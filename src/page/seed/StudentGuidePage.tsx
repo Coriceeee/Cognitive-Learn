@@ -16,59 +16,60 @@ type GuideStep = {
 const steps: GuideStep[] = [
   {
     number: "01",
-    name: "Seed · Bản sắc học tập",
-    role: "Bắt buộc bắt đầu tại đây",
-    input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn, bảng điểm 6 học kỳ lớp 10–12 và các chỉ báo hành vi tự báo cáo.",
-    output: "Hồ sơ, GPA theo dữ liệu đã nhập và một Cognitive snapshot khi người dùng chủ động lưu.",
+    name: "SEED · Hồ sơ học tập",
+    role: "Bước 1 · Tạo hồ sơ của bạn",
+    input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn và điểm các học kỳ bạn hiện có. Kỳ hoặc môn chưa có điểm cứ để trống.",
+    output: "Hồ sơ được lưu và GPA được đối chiếu theo dữ liệu hợp lệ. CLA không tự điền điểm cho phần còn thiếu.",
     status: "ready",
     href: "/student/profile",
   },
   {
     number: "02",
-    name: "Lumen · Dấu vân tay trí tuệ",
-    role: "Đọc dữ liệu Seed",
-    input: "Hồ sơ và chỉ báo hành vi đã lưu; lịch sử Cognitive nếu đã có nhiều lần đo.",
-    output: "SCI/MAS/CSL và các proxy GVI/BDI/FRI/CRI theo quy tắc thử nghiệm; Gemini chỉ giải thích bổ sung khi được gọi.",
+    name: "LUMEN · Phân tích năng lực",
+    role: "Bước 2 · Mở sau khi đã lưu hồ sơ",
+    input: "Hồ sơ Seed, các chỉ báo hành vi tự báo cáo và lịch sử Cognitive nếu đã có nhiều lần đo.",
+    output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Gemini giải thích bổ sung khi được gọi.",
     status: "partial",
     href: "/lumen",
   },
   {
     number: "03",
-    name: "Orion · Kiến trúc tương lai",
-    role: "Dùng điểm hiện tại từ Seed, cần mục tiêu do học sinh nhập",
-    input: "Điểm hiện tại được điền từ bảng điểm khi có; học sinh nhập điểm mục tiêu từng môn, ngành mục tiêu và số tuần còn lại.",
-    output: "Danh sách môn ưu tiên, ba kịch bản và mốc hành động theo tuần bằng công thức quy tắc; không phải dự báo ML đã kiểm định.",
-    status: "partial",
-    href: "/orion",
-  },
-  {
-    number: "04",
-    name: "Atlas · Bản đồ tương lai",
-    role: "Tra cứu nguồn trước, chạy engine sau",
-    input: "Nguồn chính thức theo trường/năm; Admission Engine hiện yêu cầu nhập điểm môn và cần dữ liệu chương trình đã được Admin đưa vào Knowledge Base.",
-    output: "Thông tin nguồn, phương thức và đối chiếu chương trình khi dữ liệu chương trình có đủ trường bắt buộc. Danh mục nguồn không đồng nghĩa đã có toàn bộ ngành.",
+    name: "ATLAS · Ngành, trường & tuyển sinh",
+    role: "Bước 3 · Khám phá và kiểm tra lựa chọn",
+    input: "Hồ sơ, điểm môn, năm tuyển sinh và nguồn chính thức. Admission Engine cần dữ liệu chương trình đã được đưa vào và xác minh.",
+    output: "Thông tin ngành/trường, tổ hợp và phương thức khi nguồn có đủ trường dữ liệu. Danh mục nguồn không đồng nghĩa đã bao phủ mọi ngành hoặc trường.",
     status: "partial",
     href: "/atlas",
   },
   {
-    number: "05",
-    name: "Haven · Hành trang thế giới",
-    role: "Tra cứu học bổng và tự kiểm hồ sơ",
-    input: "Thư viện 7 hồ sơ học bổng có nguồn; GPA/tiếng Anh có thể lấy từ bảng điểm, các chỉ báo áp lực tài chính cần người dùng nhập.",
-    output: "Điều kiện, chứng từ cần kiểm tra, đường dẫn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
+    number: "04",
+    name: "ORION · Lập kế hoạch đạt mục tiêu",
+    role: "Bước 4 · Đặt mục tiêu và chọn chiến lược",
+    input: "Điểm hiện tại từ Seed khi có; học sinh nhập điểm mục tiêu từng môn, ngành mục tiêu và số tuần còn lại.",
+    output: "Môn ưu tiên, ba kịch bản và hành động theo tuần bằng công thức quy tắc; không phải dự báo ML đã kiểm định.",
     status: "partial",
-    href: "/haven/scholarships",
+    href: "/orion",
   },
   {
-    number: "06",
-    name: "Pulse · Đường cong tiến hóa",
-    role: "Hiện là báo cáo mô phỏng, chưa phải closed-loop tự động",
-    input: "Tám chỉ số hiện được nhập thủ công; Admin có thêm công cụ chỉ đọc để kiểm tra sự tồn tại của một số nguồn dữ liệu.",
-    output: "Báo cáo và việc cần làm theo công thức. Pulse chưa tự tổng hợp toàn bộ kết quả từ Lumen, Atlas và Orion.",
+    number: "05",
+    name: "PULSE · Theo dõi tiến độ",
+    role: "Bước 5 · Ghi nhận việc đã thực hiện",
+    input: "Các chỉ số và check-in học tập do học sinh tự cập nhật; một số nguồn được Admin kiểm tra ở chế độ chỉ đọc.",
+    output: "Báo cáo và việc cần làm theo dữ liệu hiện có. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ thành vòng lặp tự động.",
     status: "manual",
     href: "/pulse",
   },
 ];
+
+const supportStep: GuideStep = {
+  number: "↗",
+  name: "HAVEN · Học bổng & tài chính",
+  role: "Không bắt buộc · Mở khi bạn cần",
+  input: "Thư viện học bổng có nguồn; GPA và tiếng Anh có thể lấy từ bảng điểm. Các thông tin về áp lực tài chính cần học sinh nhập.",
+  output: "Điều kiện, chứng từ cần kiểm tra, liên kết nguồn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
+  status: "partial",
+  href: "/haven/scholarships",
+};
 
 function StatusLabel({ status }: { status: GuideStep["status"] }) {
   if (status === "ready") return <span className="cla-guide-status is-ready">Đã có luồng chính</span>;
@@ -83,7 +84,7 @@ export default function StudentGuidePage() {
     <main className="cla-ops-guide-page">
       <header className="cla-ops-guide-header">
         <a href="/student" aria-label="Về tổng quan học sinh"><img src={appLogo} alt="Cognitive Learn AI" /></a>
-        <div><span>CLA · HƯỚNG DẪN SỬ DỤNG</span><strong>Hướng dẫn vận hành</strong></div>
+        <div><span>CLA · HƯỚNG DẪN SỬ DỤNG</span><strong>Cách sử dụng CLA</strong></div>
         <UserMenu />
       </header>
 
@@ -91,8 +92,8 @@ export default function StudentGuidePage() {
         <a className="cla-ops-back" href="/student">← Quay lại tổng quan</a>
         <section className="cla-ops-hero">
           <span>BẮT ĐẦU · DÀNH CHO HỌC SINH</span>
-          <h1>Bắt đầu từ hồ sơ học tập của bạn.</h1>
-          <p>Hãy nhập thông tin và bảng điểm bạn đang có, sau đó nhấn lưu. Những phân hệ khác sẽ dùng dữ liệu phù hợp để hiển thị phân tích và gợi ý. Nếu chưa đủ dữ liệu, CLA sẽ báo rõ thay vì tự tạo kết quả.</p>
+          <h1>Đi theo 5 bước để tìm hướng đi phù hợp.</h1>
+          <p>Hành trình chính là SEED → LUMEN → ATLAS → ORION → PULSE. Mỗi bước cho bạn biết cần nhập gì và sẽ nhận được kết quả nào. HAVEN là phần bổ trợ khi cần học bổng hoặc tính chi phí; chatbot nổi có thể hỗ trợ ở mọi bước.</p>
           <div className="cla-ops-hero-actions">
             <a href="/student/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
             <a href="/student/transcript">Mở bảng điểm ↗</a>
@@ -101,7 +102,7 @@ export default function StudentGuidePage() {
 
         <section className="cla-ops-mode-grid" aria-label="Chọn cách sử dụng">
           <article>
-            <span className="cla-ops-kicker">CÁCH 1 · BẮT ĐẦU HỌC</span>
+            <span className="cla-ops-kicker">BẮT ĐẦU TẠI ĐÂY</span>
             <h2>Dùng dữ liệu của chính bạn</h2>
             <ol>
               <li>Đăng nhập bằng tài khoản học sinh của bạn.</li>
@@ -135,7 +136,7 @@ export default function StudentGuidePage() {
         </section>
 
         <section className="cla-ops-section">
-          <div className="cla-ops-section-heading"><span>TỪNG BƯỚC</span><h2>Luồng sử dụng từng bước</h2><p>Đi theo thứ tự dưới đây. Không cần mở tất cả module cùng lúc.</p></div>
+          <div className="cla-ops-section-heading"><span>HÀNH TRÌNH CHÍNH · 5 BƯỚC</span><h2>Từ hồ sơ đến kế hoạch hành động</h2><p>Đi theo thứ tự này khi mới sử dụng. Mỗi bước dùng dữ liệu phù hợp từ bước trước; phần chưa đủ dữ liệu sẽ được thông báo rõ.</p></div>
           <div className="cla-ops-step-list">
             {steps.map(step => (
               <article className="cla-ops-step" key={step.number}>
@@ -150,26 +151,56 @@ export default function StudentGuidePage() {
           </div>
         </section>
 
+        <section className="cla-ops-section cla-ops-support-section">
+          <div className="cla-ops-section-heading">
+            <span>KHÔNG GIAN BỔ TRỢ · TÙY CHỌN</span>
+            <h2>Học bổng và tài chính</h2>
+            <p>Không cần hoàn thành HAVEN để sử dụng hành trình chính. Mở phần này khi bạn muốn tìm cơ hội học bổng, kiểm tra điều kiện hoặc ước tính chi phí.</p>
+          </div>
+          <article className="cla-ops-step">
+            <div className="cla-ops-step-number">{supportStep.number}</div>
+            <div className="cla-ops-step-body">
+              <div className="cla-ops-step-title">
+                <div><h3>{supportStep.name}</h3><small>{supportStep.role}</small></div>
+                <StatusLabel status={supportStep.status} />
+              </div>
+              <div className="cla-ops-io-grid">
+                <div><strong>Bạn cần cung cấp</strong><p>{supportStep.input}</p></div>
+                <div><strong>Bạn nhận được</strong><p>{supportStep.output}</p></div>
+              </div>
+              <a href={supportStep.href}>Tìm hiểu học bổng ↗</a>
+            </div>
+          </article>
+        </section>
+
         <section className="cla-ops-section cla-ops-dataflow">
-          <div className="cla-ops-section-heading"><span>DỮ LIỆU ĐƯỢC SỬ DỤNG THẾ NÀO</span><h2>Dữ liệu đang đi như thế nào?</h2></div>
+          <div className="cla-ops-section-heading"><span>CÁCH CLA SỬ DỤNG DỮ LIỆU</span><h2>Dữ liệu được chuyển qua các bước ra sao?</h2></div>
           <div className="cla-ops-flow-grid">
-            <article><strong>Seed</strong><p>Lưu hồ sơ, bảng điểm và snapshot Cognitive trong tài khoản hiện tại.</p></article>
+            <article><strong>01 · SEED</strong><p>Lưu hồ sơ và bảng điểm của bạn. Đây là nguồn đầu vào; điểm chưa có vẫn để trống.</p></article>
             <i>→</i>
-            <article><strong>Lumen</strong><p>Đọc hồ sơ và lịch sử; tính proxy bằng engine quy tắc, Gemini là tùy chọn.</p></article>
+            <article><strong>02 · LUMEN</strong><p>Đọc hồ sơ và lịch sử Cognitive; các chỉ số hiện là proxy theo quy tắc thử nghiệm.</p></article>
             <i>→</i>
-            <article><strong>Orion</strong><p>Đọc điểm hiện tại từ bảng điểm; mục tiêu và số tuần vẫn cần nhập.</p></article>
+            <article><strong>03 · ATLAS</strong><p>Đối chiếu hồ sơ với dữ liệu chương trình và nguồn tuyển sinh có sẵn, theo năm cụ thể.</p></article>
           </div>
           <div className="cla-ops-flow-grid is-second-row">
-            <article><strong>Atlas</strong><p>Kho chương trình tuyển sinh tách riêng với danh mục nguồn; Admin cần nạp và xác minh dữ liệu ngành.</p></article>
-            <article><strong>Haven</strong><p>Đọc GPA/tiếng Anh ở một số trường; thư viện học bổng là danh mục nguồn, chưa phải kết quả đủ điều kiện cá nhân.</p></article>
-            <article><strong>Pulse</strong><p>Hiện dùng bản nháp chỉ số nhập tay; chưa tự nối toàn bộ kết quả module thành vòng lặp.</p></article>
+            <article><strong>04 · ORION</strong><p>Đọc điểm hiện tại khi có; bạn vẫn cần nhập mục tiêu điểm và thời gian để mô phỏng chiến lược.</p></article>
+            <article><strong>05 · PULSE</strong><p>Hiện ghi nhận một số chỉ số và check-in thủ công; chưa tự tổng hợp toàn bộ kết quả liên phân hệ.</p></article>
+            <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải bước riêng trong hành trình.</p></article>
           </div>
+          <p className="cla-ops-data-note">Lưu ý: HAVEN là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>
         </section>
 
         <section className="cla-ops-next-actions">
-          <div><span>NEXT ACTION</span><h2>Muốn demo có kết quả ngay?</h2><p>Dùng tài khoản Admin, nạp preset demo 3 năm trong Seed, lưu vào UID Admin, rồi đi theo thứ tự Seed → Lumen → Orion → Atlas → Haven → Pulse. Ghi rõ đây là demo synthetic.</p></div>
+          <div>
+            <span>{isAdmin ? "KIỂM THỬ QUẢN TRỊ" : "BƯỚC TIẾP THEO"}</span>
+            <h2>{isAdmin ? "Kiểm thử bằng hồ sơ minh họa" : "Sẵn sàng bắt đầu hành trình?"}</h2>
+            <p>{isAdmin
+              ? "Admin có thể nạp preset demo trong Seed để kiểm tra giao diện. Dữ liệu này là synthetic, chỉ phục vụ kiểm thử và không được dùng làm bằng chứng nghiên cứu."
+              : "Tạo hồ sơ bằng thông tin bạn đang có, lưu lại rồi mở LUMEN để xem phân tích. Bạn có thể bổ sung dữ liệu còn thiếu sau; CLA sẽ không tự tạo điểm thay bạn."}</p>
+          </div>
           <a href={isAdmin ? "/student/profile?from=admin" : "/student/profile"}>{isAdmin ? "Mở preset demo" : "Tạo hồ sơ của tôi"} ↗</a>
         </section>
+        <p className="cla-ops-assistant-note">Cần trợ giúp? Mở chatbot nổi ở góc màn hình để hỏi về cách sử dụng CLA hoặc chuyển đến đúng phân hệ.</p>
       </section>
     </main>
   );
