@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("UX-V7-02: Student dashboard exposes six connected student spaces in the learning circuit", () => {
+test("UX-V7-02: Student dashboard exposes five core steps and one optional support space across six student modules", () => {
   const page = read("src/page/seed/StudentPage.tsx");
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
@@ -14,8 +14,10 @@ test("UX-V7-02: Student dashboard exposes six connected student spaces in the le
     assert.ok(circuit.includes(`code:"${code}"`), `missing learning space: ${code}`);
     assert.ok(circuit.includes(`href:"${path}"`), `missing student destination: ${path}`);
   }
-  assert.match(circuit, /Sáu hệ trí tuệ/);
-  assert.match(circuit, /aria-label="Sơ đồ sáu không gian học tập"/);
+  assert.match(circuit, /5 bước chính\. 1 không gian bổ trợ\./);
+  assert.match(circuit, /aria-label="Sơ đồ 5 bước chính và 1 không gian bổ trợ"/);
+  assert.match(circuit, /BỔ TRỢ · KHI CẦN/);
+  assert.match(circuit, /TÙY CHỌN/);
   assert.doesNotMatch(page, /href:\s*["']\/admin/);
 });
 
