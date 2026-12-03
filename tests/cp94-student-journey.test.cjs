@@ -9,11 +9,18 @@ const guide = fs.readFileSync(path.join(root, "src/page/seed/StudentGuidePage.ts
 const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
 
 const coreSteps = [
-  "SEED · Hồ sơ học tập",
-  "LUMEN · Phân tích năng lực",
-  "ATLAS · Ngành, trường & tuyển sinh",
-  "ORION · Lập kế hoạch đạt mục tiêu",
-  "PULSE · Theo dõi tiến độ",
+  "SEED · Bản sắc học tập",
+  "LUMEN · Dấu vân tay trí tuệ",
+  "ATLAS · Bản đồ tương lai",
+  "ORION · Kiến trúc tương lai",
+  "PULSE · Đường cong tiến hóa",
+];
+const coreTaskLabels = [
+  "Bước 1 · Hồ sơ học tập",
+  "Bước 2 · Phân tích năng lực",
+  "Bước 3 · Khám phá ngành, trường và tuyển sinh",
+  "Bước 4 · Lập kế hoạch để đạt mục tiêu",
+  "Bước 5 · Theo dõi tiến độ và ghi nhận check-in",
 ];
 
 test("dashboard explains the five core steps and one optional support space", () => {
@@ -42,6 +49,7 @@ test("student guide lists exactly five core steps in the same order", () => {
     assert.ok(position > previous, `Expected ${name} after the previous core step`);
     previous = position;
   }
+  for (const label of coreTaskLabels) assert.ok(core.includes(label), label);
   assert.equal((core.match(/number: "0[1-5]"/g) || []).length, 5);
   assert.doesNotMatch(core, /HAVEN/);
 });
@@ -51,7 +59,8 @@ test("Haven is documented separately as optional support, not a required journey
   const end = guide.indexOf("function StatusLabel", start);
   assert.ok(start >= 0 && end > start);
   const support = guide.slice(start, end);
-  assert.match(support, /HAVEN · Học bổng & tài chính/);
+  assert.match(support, /HAVEN · Hành trang thế giới/);
+  assert.match(support, /Học bổng & tài chính/);
   assert.match(support, /Không bắt buộc/);
   assert.match(guide, /KHÔNG GIAN BỔ TRỢ · TÙY CHỌN/);
 });
