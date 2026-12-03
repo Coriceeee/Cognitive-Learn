@@ -27,8 +27,8 @@ test("CP37-02: dashboard and task finder link to the practical operating guide",
 test("CP37-03: student guide keeps practical onboarding and hides internal limitation disclosures", () => {
   const guide = read("src/page/seed/StudentGuidePage.tsx");
   for (const phrase of [
-    "Nạp hồ sơ demo 3 năm", "synthetic", "Luồng sử dụng từng bước",
-    "Dữ liệu đang đi như thế nào?", "Mở bảng điểm của tôi",
+    "Nạp hồ sơ demo 3 năm", "synthetic", "Từ hồ sơ đến kế hoạch hành động",
+    "Dữ liệu được chuyển qua các bước ra sao?", "Mở bảng điểm của tôi",
   ]) assert.ok(guide.includes(phrase), `Missing practical guide content: ${phrase}`);
   for (const phrase of [
     "cla-ops-warning-grid", "Không có dữ liệu tự sinh cho tài khoản mới",
