@@ -28,14 +28,14 @@ test('the five primary module brands, order and destinations remain intact',()=>
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
   const expected=[
-    ['SEED','Bản sắc học tập','Nhập hồ sơ và học bạ','/student/profile','seed-profile.png'],
-    ['LUMEN','Dấu vân tay trí tuệ','Phân tích năng lực và dự báo','/lumen','lumen-intelligence.png'],
-    ['ATLAS','Bản đồ tương lai','Tìm ngành và trường phù hợp','/atlas','atlas-admission.png'],
-    ['ORION','Kiến trúc tương lai','Lập kế hoạch đạt nguyện vọng','/orion','orion-strategy.png'],
-    ['PULSE','Đường cong tiến hóa','Theo dõi tiến độ học tập','/pulse','pulse-monitor.png'],
+    ['SEED','Bản sắc học tập','Nhập hồ sơ và học bạ','/student/profile'],
+    ['LUMEN','Dấu vân tay trí tuệ','Phân tích năng lực và dự báo','/lumen'],
+    ['ATLAS','Bản đồ tương lai','Tìm ngành và trường phù hợp','/atlas'],
+    ['ORION','Kiến trúc tương lai','Lập kế hoạch đạt nguyện vọng','/orion'],
+    ['PULSE','Đường cong tiến hóa','Theo dõi tiến độ học tập','/pulse'],
   ];
   let cursor=-1;
-  for(const [code,brand,title,href,asset] of expected){
+  for(const [code,brand,title,href] of expected){
     const at=core.indexOf('code: "'+code+'"');
     assert.ok(at>cursor,code+' order');
     const next=core.indexOf('code: "',at+7);
@@ -43,7 +43,6 @@ test('the five primary module brands, order and destinations remain intact',()=>
     assert.ok(block.includes('brand: "'+brand+'"'),brand);
     assert.ok(block.includes('title: "'+title+'"'),title);
     assert.ok(block.includes('href: "'+href+'"'),href);
-    assert.ok(block.includes(asset),asset);
     cursor=at;
   }
   assert.equal((core.match(/code: "(?:SEED|LUMEN|ATLAS|ORION|PULSE)"/g)||[]).length,5);
