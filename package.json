@@ -7,6 +7,7 @@
     "dev": "node tools/cla_vite_dev.mjs",
     "build": "tsc -b && tsc -p tsconfig.api.json && vite build",
     "preview": "vite preview",
+    "test:cp94:journey": "node --test tests/cp94-student-journey.test.cjs",
     "test:decision-p5": "node --experimental-strip-types --test tests/decision-p5.test.mjs",
     "test:focused": "node --test tests/focused-admission.test.cjs",
     "verify:focused": "node tools/verify-focused-release.cjs && npm run test:focused && npm run test:decision-handoff && npm run test:decision-p2 && npm run test:decision-p3 && npm run test:decision-p4 && npm run test:decision-p5 && npm run test:advisor:personal-learning && npm run test:hotfix",
