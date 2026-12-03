@@ -19,8 +19,8 @@ test("CP37-01: student guide route is registered and allowed for students", () =
 test("CP37-02: dashboard and task finder link to the practical operating guide", () => {
   const dashboard = read("src/page/seed/components/LearningCircuit.tsx");
   const finder = read("src/page/seed/StudentModulesPage.tsx");
-  assert.match(dashboard, /href:\s*"\/student\/guide"/);
-  assert.ok(dashboard.includes('label:"Hướng dẫn sử dụng"'));
+  assert.match(dashboard, /href="\/student\/guide"/);
+  assert.ok(dashboard.includes("Xem hướng dẫn sử dụng"));
   assert.match(finder, /href\s*=\s*"\/student\/guide"/);
 });
 
