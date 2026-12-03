@@ -41,6 +41,11 @@ function harness(moduleName = 'orion') {
       isServerConfirmedSnapshot:m=>m?.fromCache === false && m?.hasPendingWrites === false,
       isMatchingAccountRecord:(value, owner)=>value && (value.userId === undefined || value.userId === owner),
     },
+    './localOrionDraftStore': {
+      canUseLocalOrionDraftFallback: () => false,
+      readLocalOrionDraft: async () => null,
+      writeLocalOrionDraft: async () => { throw new Error('Local fallback is disabled in this Firestore callback test.'); },
+    },
     './serializedDraftWrites': {createDraftWriteQueue:()=>({enqueue:fn=>fn()})},
     './draftNavigationGuard': {registerNavigationGuard:()=>()=>{}, isLeavingDraftWorkspace:()=>true},
     './draftAsyncGuards': {assertDraftRefreshUninterrupted:()=>{},
