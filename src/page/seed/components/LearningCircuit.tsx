@@ -20,12 +20,12 @@ type Link = {
 };
 
 const links: Link[] = [
-  { code:"SEED",icon:seedLogo,short:"Bước 1",phase:"BƯỚC 1 · HỒ SƠ",title:"Hồ sơ học tập",description:"Bước 1/5 · Nhập thông tin, học bạ, môn lựa chọn và mục tiêu. Đây là dữ liệu đầu vào cho các bước tiếp theo.",href:"/student/profile",x:16,y:26 },
-  { code:"LUMEN",icon:lumenLogo,short:"Bước 2",phase:"BƯỚC 2 · PHÂN TÍCH",title:"Phân tích năng lực",description:"Bước 2/5 · Xem các chỉ số thử nghiệm, điểm mạnh, khoảng trống và dự báo khi dữ liệu đáp ứng điều kiện.",href:"/lumen",x:49,y:18 },
-  { code:"ATLAS",icon:atlasLogo,short:"Bước 3",phase:"BƯỚC 3 · ĐỊNH HƯỚNG",title:"Ngành, trường & tuyển sinh",description:"Bước 3/5 · Khám phá ngành, trường, tổ hợp và phương thức theo nguồn tuyển sinh hiện có; kiểm tra năm và nguồn trước khi quyết định.",href:"/atlas",x:81,y:30 },
-  { code:"ORION",icon:orionLogo,short:"Bước 4",phase:"BƯỚC 4 · LẬP KẾ HOẠCH",title:"Lập kế hoạch đạt mục tiêu",description:"Bước 4/5 · Đặt mục tiêu điểm, so sánh các chiến lược và xác định việc cần làm theo tuần.",href:"/orion",x:81,y:73 },
-  { code:"PULSE",icon:pulseLogo,short:"Bước 5",phase:"BƯỚC 5 · THEO DÕI",title:"Theo dõi tiến độ",description:"Bước 5/5 · Ghi nhận check-in, xem tiến độ và xác định điều cần điều chỉnh. Kết quả phụ thuộc dữ liệu đã cập nhật.",href:"/pulse",x:49,y:84 },
-  { code:"HAVEN",icon:havenLogo,short:"Bổ trợ",phase:"BỔ TRỢ · KHI CẦN",title:"Học bổng & tài chính",description:"Không bắt buộc trong hành trình chính · Mở khi bạn cần tìm hiểu học bổng, chi phí và điều kiện chuẩn bị.",href:"/haven",x:17,y:72 },
+  { code:"SEED",icon:seedLogo,short:"Bản sắc học tập",phase:"BƯỚC 1 · HỒ SƠ",title:"Hồ sơ học tập",description:"Bước 1/5 · Nhập thông tin, học bạ, môn lựa chọn và mục tiêu. Đây là dữ liệu đầu vào cho các bước tiếp theo.",href:"/student/profile",x:16,y:26 },
+  { code:"LUMEN",icon:lumenLogo,short:"Dấu vân tay trí tuệ",phase:"BƯỚC 2 · PHÂN TÍCH",title:"Phân tích năng lực",description:"Bước 2/5 · Xem các chỉ số thử nghiệm, điểm mạnh, khoảng trống và dự báo khi dữ liệu đáp ứng điều kiện.",href:"/lumen",x:49,y:18 },
+  { code:"ATLAS",icon:atlasLogo,short:"Bản đồ tương lai",phase:"BƯỚC 3 · ĐỊNH HƯỚNG",title:"Ngành, trường & tuyển sinh",description:"Bước 3/5 · Khám phá ngành, trường, tổ hợp và phương thức theo nguồn tuyển sinh hiện có; kiểm tra năm và nguồn trước khi quyết định.",href:"/atlas",x:81,y:30 },
+  { code:"ORION",icon:orionLogo,short:"Kiến trúc tương lai",phase:"BƯỚC 4 · LẬP KẾ HOẠCH",title:"Lập kế hoạch đạt mục tiêu",description:"Bước 4/5 · Đặt mục tiêu điểm, so sánh các chiến lược và xác định việc cần làm theo tuần.",href:"/orion",x:81,y:73 },
+  { code:"PULSE",icon:pulseLogo,short:"Đường cong tiến hóa",phase:"BƯỚC 5 · THEO DÕI",title:"Theo dõi tiến độ",description:"Bước 5/5 · Ghi nhận check-in, xem tiến độ và xác định điều cần điều chỉnh. Kết quả phụ thuộc dữ liệu đã cập nhật.",href:"/pulse",x:49,y:84 },
+  { code:"HAVEN",icon:havenLogo,short:"Hành trang thế giới",phase:"BỔ TRỢ · KHI CẦN",title:"Học bổng & tài chính",description:"Không bắt buộc trong hành trình chính · Mở khi bạn cần tìm hiểu học bổng, chi phí và điều kiện chuẩn bị.",href:"/haven",x:17,y:72 },
 ];
 
 const quickLinks = [
