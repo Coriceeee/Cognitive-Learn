@@ -5,19 +5,25 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("UX-V7-02: Student dashboard exposes five core steps and one optional support space across six student modules", () => {
+test("UX-V7-02: Student dashboard gives a profile-aware next action and keeps the five-step journey plus optional Haven", () => {
   const page = read("src/page/seed/StudentPage.tsx");
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
-  assert.match(page, /<LearningCircuit profilePath={profilePath} \/>/);
-  for (const [code, path] of [["SEED", "/student/profile"], ["LUMEN", "/lumen"], ["ATLAS", "/atlas"], ["ORION", "/orion"], ["PULSE", "/pulse"], ["HAVEN", "/haven"]]) {
-    assert.ok(circuit.includes(`code:"${code}"`), `missing learning space: ${code}`);
-    assert.ok(circuit.includes(`href:"${path}"`), `missing student destination: ${path}`);
+  assert.match(page, /<LearningCircuit/);
+  assert.match(page, /hasProfile=\{hasProfile\}/);
+  assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
+  const core = circuit.slice(circuit.indexOf("const primarySteps: Step[] = ["), circuit.indexOf("const supportStep: Step"));
+  for (const [code, href] of [["SEED", "/student/profile"], ["LUMEN", "/lumen"], ["ATLAS", "/atlas"], ["ORION", "/orion"], ["PULSE", "/pulse"]]) {
+    assert.ok(core.includes('code: "' + code + '"'), "missing core step: " + code);
+    assert.ok(core.includes('href: "' + href + '"'), "missing student destination: " + href);
   }
-  assert.match(circuit, /5 bước chính\. 1 không gian bổ trợ\./);
-  assert.match(circuit, /aria-label="Sơ đồ 5 bước chính và 1 không gian bổ trợ"/);
-  assert.match(circuit, /BỔ TRỢ · KHI CẦN/);
-  assert.match(circuit, /TÙY CHỌN/);
+  const support = circuit.slice(circuit.indexOf("const supportStep: Step"), circuit.indexOf("export default function LearningCircuit"));
+  assert.match(support, /code: "HAVEN"/);
+  assert.match(support, /href: "\/haven\/scholarships"/);
+  assert.match(circuit, /const nextAction = !hasProfile/);
+  assert.match(circuit, /BẮT ĐẦU TẠI ĐÂY/);
+  assert.match(circuit, /KHÔNG BẮT BUỘC · KHI CẦN/);
+  assert.doesNotMatch(circuit, /<svg|cla-circuit-map|onMouseEnter/);
   assert.doesNotMatch(page, /href:\s*["']\/admin/);
 });
 
