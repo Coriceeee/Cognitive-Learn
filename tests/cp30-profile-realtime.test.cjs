@@ -180,7 +180,9 @@ test('CP30-P12 server history uses getDocsFromServer rather than an offline cach
   const dash=fs.readFileSync(path.join(root,'src/page/seed/StudentPage.tsx'),'utf8');
   const lumen=fs.readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
   assert.match(dash,/if \(syncing\)/);assert.match(lumen,/if \(syncing\)/);
-  assert.match(dash,/!syncing && !hasProfile/);
+  const journey=fs.readFileSync(path.join(root,'src/page/seed/components/LearningCircuit.tsx'),'utf8');
+  assert.match(journey,/const nextAction = !hasProfile/);
+  assert.match(journey,/Tạo hồ sơ học tập của bạn/);
   assert.match(lumen,/historyLoading &&/);
   assert.match(dash,/hasProfile\s*\? \{kind:"info"/);
 });
