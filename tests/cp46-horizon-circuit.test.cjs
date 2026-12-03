@@ -8,7 +8,7 @@ const horizon=read('src/components/student/ExamHorizon.tsx');
 const circuit=read('src/page/seed/components/LearningCircuit.tsx');
 const board=read('src/components/student/ExamReminderBoard.tsx');
 test('CP46: calendar appears on student home after greeting and before analytic canvas',()=>{
-  assert.ok(page.indexOf('<ExamHorizon />') > page.indexOf('cla-observatory-intro'));
+  assert.ok(page.indexOf('<ExamHorizon />') > page.indexOf('cla-student-welcome'));
   assert.ok(page.indexOf('<ExamHorizon />') < page.indexOf('<StudentDecisionCanvas'));
   assert.match(page,/!isAdminPreview && <ExamHorizon/);
   assert.match(page,/view === "\/student\/exams" && \(!isAdminPreview \? <ExamReminderBoard/);
@@ -35,11 +35,12 @@ test('CP46: account changes, same-tab updates, cross-tab updates and midnight up
   assert.match(horizon,/setInterval\(/);
   assert.match(board,/dispatchEvent\(new Event\(EXAM_CALENDAR_UPDATED\)\)/);
 });
-test('CP46: orbit links real module routes with accessible hover/focus preview',()=>{
-  for(const href of ['\/student\/profile','\/lumen','\/atlas','\/orion','\/pulse','\/haven'])assert.ok(circuit.includes(href.replaceAll('\\','')));
-  assert.match(circuit,/onMouseEnter=\{\(\)=>setActive\(i\)\}/);
-  assert.match(circuit,/onFocus=\{\(\)=>setActive\(i\)\}/);
-  assert.match(circuit,/aria-label=/);
+test('CP46: student journey links real module routes without hover-only navigation',()=>{
+  for(const href of ['/student/profile','/lumen','/atlas','/orion','/pulse','/haven/scholarships']) assert.ok(circuit.includes('href: "'+href+'"'),href);
+  assert.match(circuit,/cla-student-path__steps/);
+  assert.match(circuit,/aria-current=\{isNext \? "step" : undefined\}/);
+  assert.match(circuit,/aria-label="Các bước sử dụng Cognitive Learn AI"/);
+  assert.doesNotMatch(circuit,/onMouseEnter|onFocus=|<svg/);
   assert.doesNotMatch(page,/student-dash-module-grid/);
 });
 test('CP46: scoped CSS includes mobile fallback and reduced-motion guard',()=>{
