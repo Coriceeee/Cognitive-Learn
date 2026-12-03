@@ -32,7 +32,7 @@ test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
   const dash=read('src/page/seed/StudentPage.tsx');
   assert.doesNotMatch(bridge,/nodes\.map|cla-journey-handoff__route/);
   assert.match(bridge,/handoff\.primaryHref/);
-  assert.equal((dash.match(/<LearningCircuit /g)||[]).length,1);
+  assert.equal((dash.match(/<LearningCircuit\b/g)||[]).length,1);
   assert.doesNotMatch(dash,/Bảng điểm THPT <span aria-hidden/);
 });
 test('CP78.03 no quick action duplicates the same two Atlas subnav destinations',()=>{
