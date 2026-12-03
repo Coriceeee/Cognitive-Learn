@@ -5,6 +5,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const circuit = fs.readFileSync(path.join(root, "src/page/seed/components/LearningCircuit.tsx"), "utf8");
+const page = fs.readFileSync(path.join(root, "src/page/seed/StudentPage.tsx"), "utf8");
 const guide = fs.readFileSync(path.join(root, "src/page/seed/StudentGuidePage.tsx"), "utf8");
 const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
 
@@ -23,19 +24,27 @@ const coreTaskLabels = [
   "Bước 5 · Theo dõi tiến độ và ghi nhận check-in",
 ];
 
-test("dashboard explains the five core steps and one optional support space", () => {
-  assert.match(circuit, /5 bước chính\. 1 không gian bổ trợ\./);
-  assert.match(circuit, /SEED → LUMEN → ATLAS → ORION → PULSE/);
-  assert.match(circuit, /phase:"BỔ TRỢ · KHI CẦN"/);
-  assert.match(circuit, /TÙY CHỌN/);
-  assert.match(circuit, /Trợ lý chat nổi có thể hỗ trợ ở mọi bước/);
+test("dashboard explains the student outcome before naming the modules", () => {
+  assert.match(page, /cùng tìm hướng đi phù hợp nhé/);
+  assert.match(circuit, /HÀNH TRÌNH CỦA BẠN/);
+  assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
+  assert.match(circuit, /VIỆC NÊN LÀM TIẾP THEO|BẮT ĐẦU TẠI ĐÂY/);
+  assert.match(circuit, /Trợ lý CLA ở góc màn hình có thể hỗ trợ bạn trong mọi bước/);
+  assert.doesNotMatch(circuit, /Learning Network|onMouseEnter|<svg/);
 });
 
-test("dashboard keeps all six student spaces but marks Haven as optional", () => {
-  const codes = [...circuit.matchAll(/\{ code:"(SEED|LUMEN|ATLAS|ORION|PULSE|HAVEN)"/g)].map(match => match[1]);
-  assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION", "PULSE", "HAVEN"]);
-  assert.match(circuit, /title:"Học bổng & tài chính"/);
-  assert.match(circuit, /Không bắt buộc trong hành trình chính/);
+test("dashboard keeps the five primary module routes and separates Haven as optional support", () => {
+  const start = circuit.indexOf("const primarySteps: Step[] = [");
+  const end = circuit.indexOf("const supportStep: Step", start);
+  assert.ok(start >= 0 && end > start);
+  const core = circuit.slice(start, end);
+  const codes = [...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION|PULSE)"/g)].map(match => match[1]);
+  assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION", "PULSE"]);
+  const support = circuit.slice(end, circuit.indexOf("export default function LearningCircuit", end));
+  assert.match(support, /code: "HAVEN"/);
+  assert.match(support, /Học bổng & tài chính/);
+  assert.match(support, /href: "\/haven\/scholarships"/);
+  assert.match(circuit, /KHÔNG BẮT BUỘC · KHI CẦN/);
 });
 
 test("student guide lists exactly five core steps in the same order", () => {
@@ -46,7 +55,7 @@ test("student guide lists exactly five core steps in the same order", () => {
   let previous = -1;
   for (const name of coreSteps) {
     const position = core.indexOf(name);
-    assert.ok(position > previous, `Expected ${name} after the previous core step`);
+    assert.ok(position > previous, \`Expected \${name} after the previous step\`);
     previous = position;
   }
   for (const label of coreTaskLabels) assert.ok(core.includes(label), label);

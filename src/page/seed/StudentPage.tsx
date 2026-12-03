@@ -1,6 +1,5 @@
 import { currentFocusedPath } from "../../lib/focusedModuleRoute";
-import { navigateTo } from "../../lib/clientNavigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { pushAppNotice } from "../../lib/appNotices";
 import { auth } from "../../lib/firebase";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
@@ -12,7 +11,6 @@ import StudentDecisionCanvas from "./components/StudentDecisionCanvas";
 import StudentHeader from "./components/StudentHeader";
 import StudentLoading from "./components/StudentLoading";
 import StudentPlanPanel from "./components/StudentPlanPanel";
-import StudentProfileNoticeModal from "./components/StudentProfileNoticeModal";
 import StudentRecommendationGrid from "./components/StudentRecommendationGrid";
 import ExamHorizon from "../../components/student/ExamHorizon";
 import LearningCircuit from "./components/LearningCircuit";
@@ -39,15 +37,9 @@ export default function StudentPage() {
   } = useVerifiedStudentProfile();
   const gpaIntegrity = useAcademicGpaIntegrity();
 
-  const [showProfileNotice, setShowProfileNotice] = useState(false);
-
   const profilePath = isAdminPreview
     ? "/student/profile?from=admin"
     : "/student/profile";
-
-  useEffect(() => {
-    setShowProfileNotice(view === "/student" && !loading && !syncing && !hasProfile && !error);
-  }, [view, loading, syncing, hasProfile, error]);
 
   useEffect(() => {
     if (loading || syncing || !error) return;
@@ -76,14 +68,10 @@ export default function StudentPage() {
     return () => window.cancelAnimationFrame(frame);
   }, [loading]);
 
-  function goTo(path: string) {
-    navigateTo(path);
-  }
-
   const displayName =
     hasProfile && isMeaningfulText(profile.fullName)
       ? profile.fullName
-      : "Học sinh";
+      : "bạn";
   const targetMajor =
     hasProfile && isMeaningfulText(profile.targetMajor)
       ? profile.targetMajor
@@ -106,43 +94,45 @@ export default function StudentPage() {
     <main className="student-page">
       <StudentHeader isAdminPreview={isAdminPreview} />
 
-      <StudentProfileNoticeModal
-        open={showProfileNotice}
-        onClose={() => setShowProfileNotice(false)}
-        onCreateProfile={() => goTo(profilePath)}
-      />
-
       <section className="student-shell student-dash">
         {error && (
           <div className="student-data-alert" role="alert">
             {error}
           </div>
         )}
-        {hasProfile && gpaIntegrity.status === "MISMATCH" && (
+        {view !== "/student" && hasProfile && gpaIntegrity.status === "MISMATCH" && (
           <div className="student-data-alert" role="alert">
             GPA trong hồ sơ chưa khớp với bảng điểm trên máy chủ. Hãy mở
             {" "}<a href="/student/transcript">trang bảng điểm</a>{" "}
             để đối soát trước khi sử dụng kết quả học lực trong phân tích hoặc tư vấn.
           </div>
         )}
-        {hasProfile && (gpaIntegrity.status === "LEGACY" || gpaIntegrity.status === "INCOMPLETE") && (
+        {view !== "/student" && hasProfile && (gpaIntegrity.status === "LEGACY" || gpaIntegrity.status === "INCOMPLETE") && (
           <div className="student-data-alert" role="status">
             GPA chưa được đối chiếu đầy đủ giữa hồ sơ và bảng điểm. Kết quả cũ không được coi là đã xác minh.
           </div>
         )}
 
         {view === "/student" && <>
-        <section className="student-dash-hero cla-observatory-intro" aria-labelledby="student-dash-title">
-          <div className="cla-intro-copy">
-            <span className="cla-canvas-index">HỒ SƠ HỌC SINH</span>
-            <h1 id="student-dash-title">Xin chào, {displayName}.</h1>
-            <p>Bắt đầu từ hồ sơ và bảng điểm. CLA phân tích năng lực, hỗ trợ ước lượng điểm thi từ hai bài thi thử, gợi ý tổ hợp xét tuyển, ngành và trường phù hợp; sau đó giúp bạn lập kế hoạch đạt nguyện vọng.</p>
+        <section className="cla-student-welcome" aria-labelledby="student-dash-title">
+          <div className="cla-student-welcome__copy">
+            <span>KHÔNG GIAN HỌC TẬP CỦA BẠN</span>
+            <h1 id="student-dash-title">Chào {displayName}, cùng tìm hướng đi phù hợp nhé.</h1>
+            <p>Bắt đầu từ học bạ bạn đang có. CLA giúp bạn hiểu năng lực, tham khảo dự báo khi đủ dữ liệu, tìm ngành và trường phù hợp rồi xây dựng kế hoạch tiến gần nguyện vọng.</p>
           </div>
-          <div className="cla-intro-target"><span>MỤC TIÊU CỦA BẠN</span><strong>{targetMajor}</strong><small>{hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường mục tiêu"}</small><a href={profilePath}>{hasProfile ? "Cập nhật hồ sơ" : "Tạo hồ sơ"} ↗</a></div>
+          <aside className="cla-student-welcome__target">
+            <span>MỤC TIÊU HIỆN TẠI</span>
+            <strong>{targetMajor}</strong>
+            <small>{hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Bạn chưa chọn trường mong muốn"}</small>
+            <a href={profilePath}>{hasProfile ? "Cập nhật mục tiêu" : "Thiết lập mục tiêu"}<span aria-hidden="true">↗</span></a>
+          </aside>
         </section>
 
-        {/* Primary admissions journey: one clear next step per stage. */}
-        <LearningCircuit profilePath={profilePath} />
+        <LearningCircuit
+          profilePath={profilePath}
+          hasProfile={hasProfile}
+          gpaStatus={gpaIntegrity.status}
+        />
         </>}
         {view !== "/student" && <ModuleSectionNav moduleKey="seed" />}
         {view === "/student" && <>

@@ -115,3 +115,6 @@
 
 /* CP88: readable historical THPT comparison for mock-score projections. */
 @import "./styles/56-cla-projection-benchmark.css";
+
+/* CP95: learner-first dashboard, clear next action and plain-language journey. */
+@import "./styles/57-cla-student-first-home.css";
