@@ -14,7 +14,7 @@ test('first-time students see one clear next action without a blocking duplicate
   assert.match(circuit,/BẮT ĐẦU TẠI ĐÂY/);
   assert.match(circuit,/Tạo hồ sơ học tập của bạn/);
   assert.match(circuit,/Không cần đủ tất cả học kỳ mới bắt đầu/);
-  assert.match(circuit,/if \(!hasProfile\)/);
+  assert.match(circuit,/const nextAction = !hasProfile/);
   assert.doesNotMatch(page,/StudentProfileNoticeModal|showProfileNotice/);
 });
 

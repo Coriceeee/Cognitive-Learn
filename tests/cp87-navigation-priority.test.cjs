@@ -76,7 +76,7 @@ test('all six module marks remain available, while Haven is a separate optional 
 });
 
 test('next action follows profile and GPA integrity state and retains student help destinations',()=>{
-  assert.match(component,/if \(!hasProfile\)/);
+  assert.match(component,/const nextAction = !hasProfile/);
   assert.match(component,/gpaStatus === "MISMATCH"/);
   assert.match(component,/gpaStatus === "INCOMPLETE"/);
   assert.match(component,/gpaStatus === "LEGACY"/);
