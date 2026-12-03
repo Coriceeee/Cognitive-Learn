@@ -16,8 +16,8 @@ type GuideStep = {
 const steps: GuideStep[] = [
   {
     number: "01",
-    name: "SEED · Hồ sơ học tập",
-    role: "Bước 1 · Tạo hồ sơ của bạn",
+    name: "SEED · Bản sắc học tập",
+    role: "Bước 1 · Hồ sơ học tập — tạo hồ sơ của bạn",
     input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn và điểm các học kỳ bạn hiện có. Kỳ hoặc môn chưa có điểm cứ để trống.",
     output: "Hồ sơ được lưu và GPA được đối chiếu theo dữ liệu hợp lệ. CLA không tự điền điểm cho phần còn thiếu.",
     status: "ready",
@@ -25,8 +25,8 @@ const steps: GuideStep[] = [
   },
   {
     number: "02",
-    name: "LUMEN · Phân tích năng lực",
-    role: "Bước 2 · Mở sau khi đã lưu hồ sơ",
+    name: "LUMEN · Dấu vân tay trí tuệ",
+    role: "Bước 2 · Phân tích năng lực sau khi lưu hồ sơ",
     input: "Hồ sơ Seed, các chỉ báo hành vi tự báo cáo và lịch sử Cognitive nếu đã có nhiều lần đo.",
     output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Gemini giải thích bổ sung khi được gọi.",
     status: "partial",
@@ -34,8 +34,8 @@ const steps: GuideStep[] = [
   },
   {
     number: "03",
-    name: "ATLAS · Ngành, trường & tuyển sinh",
-    role: "Bước 3 · Khám phá và kiểm tra lựa chọn",
+    name: "ATLAS · Bản đồ tương lai",
+    role: "Bước 3 · Khám phá ngành, trường và tuyển sinh",
     input: "Hồ sơ, điểm môn, năm tuyển sinh và nguồn chính thức. Admission Engine cần dữ liệu chương trình đã được đưa vào và xác minh.",
     output: "Thông tin ngành/trường, tổ hợp và phương thức khi nguồn có đủ trường dữ liệu. Danh mục nguồn không đồng nghĩa đã bao phủ mọi ngành hoặc trường.",
     status: "partial",
@@ -43,8 +43,8 @@ const steps: GuideStep[] = [
   },
   {
     number: "04",
-    name: "ORION · Lập kế hoạch đạt mục tiêu",
-    role: "Bước 4 · Đặt mục tiêu và chọn chiến lược",
+    name: "ORION · Kiến trúc tương lai",
+    role: "Bước 4 · Lập kế hoạch để đạt mục tiêu",
     input: "Điểm hiện tại từ Seed khi có; học sinh nhập điểm mục tiêu từng môn, ngành mục tiêu và số tuần còn lại.",
     output: "Môn ưu tiên, ba kịch bản và hành động theo tuần bằng công thức quy tắc; không phải dự báo ML đã kiểm định.",
     status: "partial",
@@ -52,8 +52,8 @@ const steps: GuideStep[] = [
   },
   {
     number: "05",
-    name: "PULSE · Theo dõi tiến độ",
-    role: "Bước 5 · Ghi nhận việc đã thực hiện",
+    name: "PULSE · Đường cong tiến hóa",
+    role: "Bước 5 · Theo dõi tiến độ và ghi nhận check-in",
     input: "Các chỉ số và check-in học tập do học sinh tự cập nhật; một số nguồn được Admin kiểm tra ở chế độ chỉ đọc.",
     output: "Báo cáo và việc cần làm theo dữ liệu hiện có. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ thành vòng lặp tự động.",
     status: "manual",
@@ -63,8 +63,8 @@ const steps: GuideStep[] = [
 
 const supportStep: GuideStep = {
   number: "↗",
-  name: "HAVEN · Học bổng & tài chính",
-  role: "Không bắt buộc · Mở khi bạn cần",
+  name: "HAVEN · Hành trang thế giới",
+  role: "Học bổng & tài chính · Không bắt buộc, mở khi cần",
   input: "Thư viện học bổng có nguồn; GPA và tiếng Anh có thể lấy từ bảng điểm. Các thông tin về áp lực tài chính cần học sinh nhập.",
   output: "Điều kiện, chứng từ cần kiểm tra, liên kết nguồn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
   status: "partial",
