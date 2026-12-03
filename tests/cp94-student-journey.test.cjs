@@ -55,7 +55,7 @@ test("student guide lists exactly five core steps in the same order", () => {
   let previous = -1;
   for (const name of coreSteps) {
     const position = core.indexOf(name);
-    assert.ok(position > previous, \`Expected \${name} after the previous step\`);
+    assert.ok(position > previous, "Expected " + name + " after the previous step");
     previous = position;
   }
   for (const label of coreTaskLabels) assert.ok(core.includes(label), label);
