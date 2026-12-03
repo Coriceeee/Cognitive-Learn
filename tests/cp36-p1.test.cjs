@@ -10,8 +10,10 @@ test('CP36: Student Cognitive Path is task-first, no duplicate six-module select
   const finder = read('src/page/seed/StudentModulesPage.tsx');
   const circuit = read('src/page/seed/components/LearningCircuit.tsx');
   assert.match(dashboard, /<LearningCircuit profilePath={profilePath} \/>/);
-  assert.match(circuit, /Sáu hệ trí tuệ/);
+  assert.match(circuit, /5 bước chính\. 1 không gian bổ trợ\./);
   assert.match(circuit, /LEARNING NETWORK/);
+  assert.match(circuit, /BỔ TRỢ · KHI CẦN/);
+  assert.match(circuit, /TÙY CHỌN/);
   assert.match(finder, /Tìm theo công việc/);
   assert.match(finder, /studentSubmoduleDirectory/);
   assert.match(finder, /Định hướng tương lai/);
