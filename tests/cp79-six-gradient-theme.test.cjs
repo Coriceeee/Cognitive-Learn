@@ -35,7 +35,7 @@ test('CP79.02 all module label names, routes and menu topology remain unchanged'
     assert.ok(nav.includes(name)&&map.includes(name),key);
     assert.ok(nav.includes(`data-module={moduleKey}`));
   }
-  for(const url of ['/student','/lumen','/atlas','/orion','/pulse','/haven']) assert.ok(map.includes(`href:"${url}"`)||url==='/student');
+  for(const url of ['/student/profile','/lumen','/atlas','/orion','/pulse','/haven/scholarships']) assert.ok(map.includes(`href: "${url}"`),url);
   assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
@@ -55,14 +55,15 @@ test('CP79.03 selected navigation keeps sufficient readable contrast and unique 
   assert.ok(css.includes('--unav-badge-gradient: #274664;'),'dark mode badge safeguard');
   assert.ok(css.includes('--unav-gradient: #234669;'),'dark mode active tab safeguard');
 });
-test('CP79.04 circuit nodes, focus panel and mobile links share the matching per-module palette',()=>{
+test('CP79.04 five-step journey rows use their matching module palette and retain optional Haven support',()=>{
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  const css=read('src/styles/40-cla-exam-horizon-learning-circuit.css');
-  assert.match(map,/data-module=\{item\.code\.toLowerCase\(\)\}/);
-  assert.match(map,/data-module=\{selected\.code\.toLowerCase\(\)\}/);
-  assert.ok(map.includes('stopColor="#74B8FF"')&&map.includes('stopColor="#67D3E8"')&&map.includes('stopColor="#A998FF"'));
-  for(const name of Object.keys(palette)) assert.ok(css.includes(`data-module="${name}"]`),name);
-  assert.match(css,/cla-circuit-detail-links > a[\s\S]*?linear-gradient/);
+  const css=read('src/styles/57-cla-student-first-home.css');
+  assert.match(map,/data-module=\{step\.code\.toLowerCase\(\)\}/);
+  assert.match(map,/aria-current=\{isNext \? "step" : undefined\}/);
+  assert.match(map,/cla-student-path__support/);
+  for(const name of ['seed','lumen','atlas','orion','pulse']) assert.ok(css.includes(`data-module="${name}"]`),name);
+  assert.match(css,/cla-student-path__step-link:hover/);
+  assert.match(css,/@media \(max-width: 620px\)/);
 });
 test('CP79.05 page accents, charts and public cards remain scoped; no duplicate UX or new layout layer',()=>{
   const css=read('src/styles/49-cla-product-polish.css');

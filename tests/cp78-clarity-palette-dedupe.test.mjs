@@ -23,7 +23,9 @@ test('CP78.01 six agreed Vietnamese labels are visible in the map, bar, public A
     assert.ok(navigation.available.every(s=>s.href!==home));
   }
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  assert.match(map, /className="cla-circuit-node-name">\{item.title\}/);
+  assert.match(map, /className="cla-student-path__step-copy"/);
+  assert.match(map, /className="cla-student-path__brand"/);
+  assert.match(map, /<strong>\{step.title\}<\/strong>/);
 });
 test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
   const bridge=read('src/page/seed/components/StudentJourneyBridge.tsx');
