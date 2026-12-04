@@ -25,12 +25,12 @@ export default function LearningCircuit({profilePath,reviewPath,hasProfile,gpaSt
   const isChecking = gpaStatus==="loading" || gpaStatus==="syncing";
   const needsReview = gpaStatus==="MISMATCH" || gpaStatus==="INCOMPLETE" || gpaStatus==="LEGACY"
     || gpaStatus==="error" || gpaStatus==="signed-out";
-  const shouldHoldAnalysis = isChecking || needsReview;
+  const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;
   const activeId:Stage["id"] = !hasProfile || shouldHoldAnalysis ? "profile" : "analysis";
   const activeIndex = activeId==="profile" ? 0 : 1;
   const stages:Stage[] = [
     {id:"profile",number:"01",title:"Tạo hồ sơ học tập",description:"Bắt đầu từ thông tin và học bạ bạn đang có.",studentAction:"Nhập thông tin cơ bản, chọn môn học và thêm điểm hiện có.",claAction:"Kiểm tra dữ liệu, đối chiếu học kỳ và giữ nguyên những phần còn thiếu.",outcome:"Một hồ sơ học tập có cấu trúc, sẵn sàng cho phân tích.",href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath,action:!hasProfile?"Bắt đầu tại đây":isChecking?"Đang đối soát":shouldHoldAnalysis?"Rà soát bảng điểm":"Cập nhật hồ sơ"},
-    {id:"analysis",number:"02",title:"Hiểu năng lực của bạn",description:"Nhìn rõ điểm mạnh, khoảng trống và dự báo khi đủ dữ liệu.",studentAction:"Mở phân tích sau khi hồ sơ đã được lưu và đối chiếu.",claAction:"Tổng hợp học lực, các chỉ báo thử nghiệm và căn cứ của từng kết quả.",outcome:"Bức tranh năng lực dễ hiểu; dự báo chỉ xuất hiện khi đủ điều kiện.",href:"/lumen",action:"Xem phân tích"},
+    {id:"analysis",number:"02",title:"Hiểu năng lực của bạn",description:"Nhìn rõ điểm mạnh, khoảng trống và dự báo khi đủ dữ liệu.",studentAction:"Mở phân tích sau khi hồ sơ đã được lưu và đối chiếu.",claAction:"Tổng hợp học lực, các chỉ báo thử nghiệm và căn cứ của từng kết quả.",outcome:"Bức tranh năng lực dễ hiểu; dự báo chỉ xuất hiện khi đủ điều kiện.",href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen",action:!hasProfile?"Tạo hồ sơ trước":isChecking?"Đang đối soát":shouldHoldAnalysis?"Rà soát bảng điểm trước":"Xem phân tích"},
     {id:"choice",number:"03",title:"Khám phá ngành và trường",description:"So sánh lựa chọn trước khi chốt nguyện vọng.",studentAction:"Chọn lĩnh vực quan tâm hoặc khám phá từ những gợi ý.",claAction:"Đối chiếu tổ hợp, phương thức, điểm chuẩn và nguồn tuyển sinh.",outcome:"Các lựa chọn có căn cứ để bạn xem xét và so sánh.",href:"/atlas",action:"Khám phá lựa chọn"},
     {id:"action",number:"04",title:"Biến mục tiêu thành kế hoạch",description:"Chia mục tiêu thành việc học theo tuần và nhìn lại tiến độ.",studentAction:"Chọn chiến lược, thực hiện và ghi nhận những gì đã làm.",claAction:"Tổ chức kế hoạch, lưu dấu mốc và hỗ trợ điều chỉnh khi có dữ liệu mới.",outcome:"Bạn biết việc tiếp theo và có lý do rõ ràng để quay lại.",href:"/orion",action:"Lập kế hoạch"},
   ];
