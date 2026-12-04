@@ -604,7 +604,7 @@
 
 /* CP104 — user-first redesign: clarify the next action, reduce visual noise, keep optional tools secondary. */
 .student-page:has(.cla-student-welcome) { padding:0 24px 42px; background:radial-gradient(circle at 8% 9%,rgba(65,133,197,.10),transparent 25%),radial-gradient(circle at 92% 28%,rgba(30,153,151,.08),transparent 23%),#f3f7fb; }
-.student-page .student-floating-header { position:relative; inset:auto; z-index:20; width:min(1360px,100%); margin:16px auto 22px; padding:9px 13px; border:1px solid #dce6f0; border-radius:17px; background:rgba(255,255,255,.86); box-shadow:0 8px 26px rgba(25,57,91,.055); backdrop-filter:blur(16px); }
+.student-page:has(.cla-student-welcome) .student-floating-header { position:relative; inset:auto; z-index:20; width:min(1360px,100%); margin:16px auto 22px; padding:9px 13px; border:1px solid #dce6f0; border-radius:17px; background:rgba(255,255,255,.86); box-shadow:0 8px 26px rgba(25,57,91,.055); backdrop-filter:blur(16px); }
 .student-floating-left { min-width:0; gap:20px; }
 .student-home-logo img { width:112px; }
 .cla-student-header-nav { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
@@ -715,7 +715,7 @@
 .cla-student-path__footer a:hover { text-decoration:underline; }
 
 :root[data-theme="dark"] .student-page:has(.cla-student-welcome) { background:radial-gradient(circle at 8% 9%,rgba(48,116,151,.13),transparent 26%),#0d1825; }
-:root[data-theme="dark"] .student-page .student-floating-header { border-color:#30475e; background:rgba(20,36,52,.92); }
+:root[data-theme="dark"] .student-page:has(.cla-student-welcome) .student-floating-header { border-color:#30475e; background:rgba(20,36,52,.92); }
 :root[data-theme="dark"] .cla-student-header-nav a { color:#c1d0df; }
 :root[data-theme="dark"] .cla-student-header-nav a:hover { background:#243c54; color:#e5f0fa; }
 :root[data-theme="dark"] .student-dash .cla-student-welcome { border-color:#294b63; background:linear-gradient(116deg,#0d2239 0%,#153c5b 55%,#115a62 100%); }
@@ -753,7 +753,7 @@
 @media (max-width:1040px) { .cla-student-route-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cla-student-dataflow-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:760px) {
   .student-page:has(.cla-student-welcome) { padding:0 16px 30px; }
-  .student-page .student-floating-header { width:100%; margin:10px auto 15px; padding:8px 10px; }
+  .student-page:has(.cla-student-welcome) .student-floating-header { width:100%; margin:10px auto 15px; padding:8px 10px; }
   .student-floating-left { gap:10px; }
   .student-home-logo img { width:92px; }
   .cla-student-header-nav { gap:1px; }
@@ -764,7 +764,7 @@
 }
 @media (max-width:560px) {
   .student-page:has(.cla-student-welcome) { padding:0 11px 24px; }
-  .student-page .student-floating-header { border-radius:14px; }
+  .student-page:has(.cla-student-welcome) .student-floating-header { border-radius:14px; }
   .student-floating-left { flex-wrap:wrap; }
   .student-home-logo img { width:84px; }
   .cla-student-header-nav a { padding:6px 7px; font-size:9px; }
