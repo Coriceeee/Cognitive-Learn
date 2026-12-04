@@ -167,3 +167,22 @@ test('the transcript area explains the three input actions and keeps formula det
   assert.match(transcript,/calculateSemesterAverage\(row\)/);
   assert.match(transcript,/calculateProvisionalAverage\(row\)/);
 });
+
+
+test('CP103 dashboard presents four user-facing stages and merges planning with progress',()=>{
+  const circuit=read('src/page/seed/components/LearningCircuit.tsx');
+  const guide=read('src/page/seed/StudentGuidePage.tsx');
+  const page=read('src/page/seed/StudentPage.tsx');
+  assert.match(circuit,/Bốn chặng sử dụng Cognitive Learn AI/);
+  assert.match(circuit,/Từ học bạ đến nguyện vọng, từng bước một/);
+  assert.match(circuit,/Bạn không cần nhớ tên các phân hệ/);
+  assert.match(circuit,/ORION \+ PULSE · HÀNH ĐỘNG/);
+  assert.match(circuit,/Kế hoạch → thực hiện → check-in → đánh giá lại/);
+  assert.match(circuit,/cla-student-return-loop/);
+  assert.match(circuit,/KHÔNG BẮT BUỘC · KHI CẦN/);
+  assert.match(circuit,/href: "\/haven\/scholarships"/);
+  assert.match(page,/<LearningCircuit/);
+  assert.match(guide,/Đi theo 4 chặng/);
+  assert.match(guide,/ORION \+ PULSE · Kế hoạch & theo dõi/);
+  assert.match(guide,/secondaryHref: "\/pulse"/);
+});

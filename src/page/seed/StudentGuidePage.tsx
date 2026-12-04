@@ -11,6 +11,8 @@ type GuideStep = {
   output: string;
   status: "ready" | "partial" | "manual";
   href: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 };
 
 const steps: GuideStep[] = [
@@ -51,13 +53,15 @@ const steps: GuideStep[] = [
     href: "/orion",
   },
   {
-    number: "05",
-    name: "PULSE · Đường cong tiến hóa",
-    role: "Bước 5 · Theo dõi tiến độ và ghi nhận check-in",
-    input: "Các chỉ số và check-in học tập do học sinh tự cập nhật; một số nguồn được Admin kiểm tra ở chế độ chỉ đọc.",
-    output: "Báo cáo và việc cần làm theo dữ liệu hiện có. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ thành vòng lặp tự động.",
-    status: "manual",
-    href: "/pulse",
+    number: "04",
+    name: "ORION + PULSE · Kế hoạch & theo dõi",
+    role: "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại",
+    input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
+    output: "Kế hoạch theo tuần, nhật ký thực hiện và phần đối chiếu trước–sau khi có dữ liệu phù hợp. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ; một số thông tin vẫn do học sinh tự cập nhật.",
+    status: "partial",
+    href: "/orion",
+    secondaryHref: "/pulse",
+    secondaryLabel: "Mở theo dõi tiến độ",
   },
 ];
 
@@ -92,8 +96,8 @@ export default function StudentGuidePage() {
         <a className="cla-ops-back" href="/student">← Quay lại tổng quan</a>
         <section className="cla-ops-hero">
           <span>BẮT ĐẦU · DÀNH CHO HỌC SINH</span>
-          <h1>Đi theo 5 bước để tìm hướng đi phù hợp.</h1>
-          <p>Hành trình chính là SEED → LUMEN → ATLAS → ORION → PULSE. Mỗi bước cho bạn biết cần nhập gì và sẽ nhận được kết quả nào. HAVEN là phần bổ trợ khi cần học bổng hoặc tính chi phí; chatbot nổi có thể hỗ trợ ở mọi bước.</p>
+          <h1>Đi theo 4 chặng để tìm hướng đi phù hợp.</h1>
+          <p>Hành trình chính gồm 4 chặng: hồ sơ → phân tích → chọn ngành/trường → lập kế hoạch và theo dõi. Tên SEED, LUMEN, ATLAS, ORION và PULSE là tên kỹ thuật phía sau; bạn chỉ cần làm theo hướng dẫn. HAVEN là phần bổ trợ khi cần học bổng hoặc tính chi phí; chatbot nổi có thể hỗ trợ ở mọi bước.</p>
           <div className="cla-ops-hero-actions">
             <a href="/student/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
             <a href="/student/transcript">Mở bảng điểm ↗</a>
@@ -136,7 +140,7 @@ export default function StudentGuidePage() {
         </section>
 
         <section className="cla-ops-section">
-          <div className="cla-ops-section-heading"><span>HÀNH TRÌNH CHÍNH · 5 BƯỚC</span><h2>Từ hồ sơ đến kế hoạch hành động</h2><p>Đi theo thứ tự này khi mới sử dụng. Mỗi bước dùng dữ liệu phù hợp từ bước trước; phần chưa đủ dữ liệu sẽ được thông báo rõ.</p></div>
+          <div className="cla-ops-section-heading"><span>HÀNH TRÌNH CHÍNH · 4 CHẶNG</span><h2>Từ hồ sơ đến kế hoạch hành động</h2><p>Đi theo thứ tự này khi mới sử dụng. Mỗi chặng sử dụng dữ liệu phù hợp từ chặng trước; phần chưa đủ dữ liệu sẽ được thông báo rõ.</p></div>
           <div className="cla-ops-step-list">
             {steps.map(step => (
               <article className="cla-ops-step" key={step.number}>
@@ -144,7 +148,7 @@ export default function StudentGuidePage() {
                 <div className="cla-ops-step-body">
                   <div className="cla-ops-step-title"><div><h3>{step.name}</h3><small>{step.role}</small></div><StatusLabel status={step.status} /></div>
                   <div className="cla-ops-io-grid"><div><strong>Đầu vào</strong><p>{step.input}</p></div><div><strong>Đầu ra</strong><p>{step.output}</p></div></div>
-                  <a href={step.href}>Mở chức năng ↗</a>
+                  <div className="cla-ops-step-links"><a href={step.href}>Mở chức năng ↗</a>{step.secondaryHref && <a href={step.secondaryHref}>{step.secondaryLabel ?? "Mở thêm"} ↗</a>}</div>
                 </div>
               </article>
             ))}
@@ -183,9 +187,8 @@ export default function StudentGuidePage() {
             <article><strong>03 · ATLAS</strong><p>Đối chiếu hồ sơ với dữ liệu chương trình và nguồn tuyển sinh có sẵn, theo năm cụ thể.</p></article>
           </div>
           <div className="cla-ops-flow-grid is-second-row">
-            <article><strong>04 · ORION</strong><p>Đọc điểm hiện tại khi có; bạn vẫn cần nhập mục tiêu điểm và thời gian để mô phỏng chiến lược.</p></article>
-            <article><strong>05 · PULSE</strong><p>Hiện ghi nhận một số chỉ số và check-in thủ công; chưa tự tổng hợp toàn bộ kết quả liên phân hệ.</p></article>
-            <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải bước riêng trong hành trình.</p></article>
+            <article><strong>04 · ORION + PULSE</strong><p>Chọn kịch bản, thực hiện kế hoạch, check-in và đánh giá lại khi có dữ liệu phù hợp. Một số thông tin vẫn do học sinh tự cập nhật.</p></article>
+            <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải một chặng riêng.</p></article>
           </div>
           <p className="cla-ops-data-note">Lưu ý: HAVEN là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>
         </section>

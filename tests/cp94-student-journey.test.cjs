@@ -14,26 +14,28 @@ const coreSteps = [
   "LUMEN · Dấu vân tay trí tuệ",
   "ATLAS · Bản đồ tương lai",
   "ORION · Kiến trúc tương lai",
-  "PULSE · Đường cong tiến hóa",
+  "ORION + PULSE · Kế hoạch & theo dõi",
 ];
 const coreTaskLabels = [
   "Bước 1 · Hồ sơ học tập",
   "Bước 2 · Phân tích năng lực",
   "Bước 3 · Khám phá ngành, trường và tuyển sinh",
-  "Bước 4 · Lập kế hoạch để đạt mục tiêu",
-  "Bước 5 · Theo dõi tiến độ và ghi nhận check-in",
+  "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại",
 ];
 
 test("dashboard explains the student outcome before naming the modules", () => {
   assert.match(page, /cùng tìm hướng đi phù hợp nhé/);
-  assert.match(circuit, /HÀNH TRÌNH CỦA BẠN/);
+  assert.match(circuit, /CÁCH SỬ DỤNG COGNITIVE LEARN AI/);
+  assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
+  assert.match(circuit, /Bạn không cần nhớ tên các phân hệ/);
+  assert.match(circuit, /Bốn chặng sử dụng Cognitive Learn AI/);
   assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
   assert.match(circuit, /VIỆC NÊN LÀM TIẾP THEO|BẮT ĐẦU TẠI ĐÂY/);
   assert.match(circuit, /Trợ lý CLA ở góc màn hình có thể hỗ trợ bạn trong mọi bước/);
   assert.doesNotMatch(circuit, /Learning Network|onMouseEnter|<svg/);
 });
 
-test("dashboard keeps the five primary module routes and separates Haven as optional support", () => {
+test("dashboard groups the internal modules into four student-facing stages and keeps Haven optional", () => {
   const start = circuit.indexOf("const primarySteps: Step[] = [");
   const end = circuit.indexOf("const supportStep: Step", start);
   assert.ok(start >= 0 && end > start);
@@ -45,6 +47,10 @@ test("dashboard keeps the five primary module routes and separates Haven as opti
   assert.match(support, /Học bổng & tài chính/);
   assert.match(support, /href: "\/haven\/scholarships"/);
   assert.match(circuit, /KHÔNG BẮT BUỘC · KHI CẦN/);
+  assert.match(circuit, /ORION \+ PULSE · HÀNH ĐỘNG/);
+  assert.match(circuit, /Kế hoạch → thực hiện → check-in → đánh giá lại/);
+  assert.match(circuit, /cla-student-route-grid/);
+  assert.match(circuit, /cla-student-return-loop/);
 });
 
 test("student guide lists exactly five core steps in the same order", () => {
@@ -59,7 +65,7 @@ test("student guide lists exactly five core steps in the same order", () => {
     previous = position;
   }
   for (const label of coreTaskLabels) assert.ok(core.includes(label), label);
-  assert.equal((core.match(/number: "0[1-5]"/g) || []).length, 5);
+  assert.equal((core.match(/number: "0[1-4]"/g) || []).length, 4);
   assert.doesNotMatch(core, /HAVEN/);
 });
 
@@ -76,6 +82,8 @@ test("Haven is documented separately as optional support, not a required journey
 
 test("guide is user-facing and states the current Pulse limitation", () => {
   assert.match(guide, /Cách sử dụng CLA/);
+  assert.match(guide, /Đi theo 4 chặng/);
+  assert.match(guide, /ORION \+ PULSE/);
   assert.match(guide, /Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ/);
   assert.match(guide, /chatbot nổi có thể hỗ trợ ở mọi bước/);
   assert.doesNotMatch(guide, /Hướng dẫn vận hành/);
