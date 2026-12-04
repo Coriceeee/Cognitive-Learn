@@ -17,7 +17,7 @@ test('CP76: internal module identities remain in the architecture catalog',()=>{
 
 test('CP109: student navigation preserves Vietnamese workspace identity with plain-language shortcuts',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
-  for(const name of Object.values(brandNames)) assert.ok(nav.includes(`name: "${name}"`),name);
+  for(const name of Object.values(brandNames)) assert.ok(nav.includes(`brandName: "${name}"`),name);
   for(const name of shortNames) assert.ok(nav.includes(`short: "${name}"`),name);
   for(const name of homeNames) assert.ok(nav.includes(`"${name}"`),name);
   assert.match(nav,/homeTabLabels\[moduleKey\]/);
