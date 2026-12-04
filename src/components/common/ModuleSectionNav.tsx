@@ -17,6 +17,7 @@ const hiddenFromStudentNav: Partial<Record<StudentModuleKey, readonly string[]>>
   seed: ["storage", "exams"],
   lumen: ["state", "growth", "roadmap", "assistant"],
   pulse: ["inputs"],
+  haven: ["plan"],
 };
 
 const focusPriority: Record<StudentModuleKey, string[]> = {
@@ -70,6 +71,7 @@ function studyAbroadSections(): GuidedSection[] {
 /** One student-only navigation component and one visual bar across all
  * six workspaces. Keep the student's default navigation focused; redundant and
  * technical destinations remain on their direct routes but are not promoted.
+ * The student dashboard owns the cross-module journey.
  * Works with existing SPA anchors and unsaved-draft navigation guard. */
 export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModuleKey }) {
   const hidden = new Set(hiddenFromStudentNav[moduleKey] ?? []);
