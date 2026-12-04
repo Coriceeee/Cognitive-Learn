@@ -324,7 +324,7 @@ export default function LoginPage() {
             </span>
           </div>
 
-          <p className="login-role-hint">Đăng ký bằng email hoặc Google. Bạn có thể bổ sung ngành và trường sau khi đã tạo hồ sơ học tập.</p>
+          <p className="login-role-hint">Tài khoản học sinh được tạo tự động. Quản trị viên dùng tài khoản đã được cấp quyền. Bạn có thể bổ sung ngành và trường sau khi đăng nhập.</p>
 
           <form
             className="login-form"
