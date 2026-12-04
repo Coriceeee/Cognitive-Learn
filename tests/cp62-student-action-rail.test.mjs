@@ -41,7 +41,8 @@ describe('CP62 dashboard data-source signal rail', () => {
     assert.doesNotMatch(page,/import StudentActionSignalRail from/);
     assert.ok(page.indexOf('<LearningCircuit') < page.indexOf('<ExamHorizon'));
     assert.ok(page.indexOf('<ExamHorizon') < page.indexOf('<StudentDecisionCanvas'));
-    assert.match(page,/<details className="cla-student-analysis-details">/);
+    assert.match(page,/isAdminPreview && \(/);
+    assert.match(page,/<details className="cla-student-analysis-details cla-student-admin-analysis">/);
     assert.doesNotMatch(page,/hasComparableGrowth=/);
   });
   it('keeps the exam calendar first and the preview isolated', () => {
