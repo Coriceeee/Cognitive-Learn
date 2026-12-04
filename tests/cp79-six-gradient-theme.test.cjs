@@ -28,14 +28,16 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
     assert.ok(css.includes(`--${name}-gradient: linear-gradient(135deg, var(--${name}-500), var(--${name}-300));`));
   }
 });
-test('CP79.02 all module label names, routes and menu topology remain unchanged',()=>{
+test('CP79.02 Vietnamese workspace brands, plain-language journey, routes and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   for(const [key,name] of Object.entries({seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
     assert.ok(nav.includes(`brandName: "${name}"`),key);
-    assert.ok(!map.includes(name),"journey does not expose "+key+" branding");
-    assert.ok(nav.includes(`data-module={moduleKey}`));
+    assert.ok(nav.includes('data-module={moduleKey}'));
   }
+  for(const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) assert.ok(map.includes(label),label);
+  assert.ok(map.includes('title="Đường cong tiến hóa"'));
+  assert.ok(map.includes('title="Hành trang thế giới"'));
   assert.ok(map.includes('href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath'),'profile review route stays dynamic for admin preview');
   assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"'),'Lumen route is gated by profile and GPA integrity');
   for(const url of ['/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
