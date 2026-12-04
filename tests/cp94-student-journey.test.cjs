@@ -2,98 +2,83 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-
 const root = path.resolve(__dirname, "..");
-const circuit = fs.readFileSync(path.join(root, "src/page/seed/components/LearningCircuit.tsx"), "utf8");
-const page = fs.readFileSync(path.join(root, "src/page/seed/StudentPage.tsx"), "utf8");
-const guide = fs.readFileSync(path.join(root, "src/page/seed/StudentGuidePage.tsx"), "utf8");
-const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const circuit = read("src/page/seed/components/LearningCircuit.tsx");
+const page = read("src/page/seed/StudentPage.tsx");
+const header = read("src/page/seed/components/StudentHeader.tsx");
+const guide = read("src/page/seed/StudentGuidePage.tsx");
+const app = read("src/App.tsx");
+const css = read("src/styles/58-cla-student-home-redesign.css");
 
-const coreSteps = [
-  "SEED · Bản sắc học tập",
-  "LUMEN · Dấu vân tay trí tuệ",
-  "ATLAS · Bản đồ tương lai",
-  "ORION + PULSE · Kế hoạch & theo dõi",
-];
-const coreTaskLabels = [
-  "Bước 1 · Hồ sơ học tập",
-  "Bước 2 · Phân tích năng lực",
-  "Bước 3 · Khám phá ngành, trường và tuyển sinh",
-  "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại",
-];
-
-test("dashboard explains the student outcome before naming the modules", () => {
-  assert.match(page, /Từ học bạ đến lựa chọn đại học có căn cứ/);
-  assert.match(page, /cla-student-welcome__flow/);
-  assert.match(circuit, /BỐN CHẶNG SỬ DỤNG CLA/);
-  assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
-  assert.match(circuit, /Bạn không cần nhớ tên các phân hệ/);
-  assert.match(circuit, /Bốn chặng sử dụng Cognitive Learn AI/);
-  assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
-  assert.match(circuit, /VIỆC NÊN LÀM TIẾP THEO|BẮT ĐẦU TẠI ĐÂY/);
-  assert.match(guide, /chatbot nổi có thể hỗ trợ ở mọi bước/);
-  assert.doesNotMatch(circuit, /Learning Network|onMouseEnter|<svg/);
+test("homepage speaks in student outcomes and presents one state-aware next action", () => {
+  assert.match(page, /Chọn ngành, chọn trường bằng hiểu biết về chính mình/);
+  assert.match(page, /nextActionHref/);
+  assert.match(page, /nextActionLabel/);
+  assert.match(page, /Nhập học bạ để bắt đầu/);
+  assert.match(page, /Kiểm tra bảng điểm/);
+  assert.match(page, /Xem phân tích năng lực/);
+  assert.match(page, /Xem 4 bước sử dụng/);
+  assert.doesNotMatch(page, /cla-student-welcome__flow/);
 });
 
-test("dashboard groups internal modules into four user-facing stages and keeps Haven optional", () => {
-  const start = circuit.indexOf("const stages: JourneyStage[] = [");
+test("the four main journey steps are understandable without module jargon", () => {
+  const start = circuit.indexOf("const stages:Stage[] = [");
   const end = circuit.indexOf("const dataFlow = [", start);
   assert.ok(start >= 0 && end > start);
-  const core = circuit.slice(start, end);
-  const codes = [...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(match => match[1]);
-  assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION"]);
-  assert.match(core, /href:\s*profilePath/);
-  for (const route of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(route), route);
-  const supportStart = circuit.indexOf("const supportStep = {");
-  const supportEnd = circuit.indexOf("export default function LearningCircuit", supportStart);
-  const support = circuit.slice(supportStart, supportEnd);
-  assert.match(support, /code: "HAVEN"/);
-  assert.match(support, /Học bổng & tài chính/);
-  assert.match(support, /href: "\/haven\/scholarships"/);
-  assert.match(circuit, /KHÔNG BẮT BUỘC · KHI CẦN/);
-  assert.match(circuit, /ORION \+ PULSE · HÀNH ĐỘNG/);
-  assert.match(circuit, /Kế hoạch → thực hiện → check-in → đánh giá lại/);
-  assert.match(circuit, /cla-student-route-grid/);
-  assert.match(circuit, /cla-student-return-loop/);
+  const stages = circuit.slice(start, end);
+  assert.deepEqual([...stages.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x => x[1]), ["SEED", "LUMEN", "ATLAS", "ORION"]);
+  for (const phrase of ["Nhập học bạ", "Hiểu năng lực", "Chọn ngành và trường", "Lập kế hoạch và theo dõi"]) assert.ok(stages.includes(phrase), phrase);
+  for (const href of ["profilePath", '"/lumen"', '"/atlas"', '"/orion"', '"/pulse/checkin"']) assert.ok(stages.includes(href), href);
+  assert.match(circuit, /BẠN NHẬN ĐƯỢC/);
+  assert.match(circuit, /BƯỚC TIẾP THEO/);
+  assert.match(circuit, /aria-current=\{stage.current\?"step":undefined\}/);
+});
+
+test("homepage removes duplicate journey panels and keeps return-use guidance concise", () => {
+  assert.match(circuit, /cla-student-return-hint/);
+  assert.match(circuit, /Khi có điểm mới/);
+  assert.match(circuit, /Không cần đăng nhập mỗi ngày cho đủ lượt/);
+  assert.doesNotMatch(circuit, /cla-journey-next|cla-student-return-loop|cla-student-support-strip/);
   assert.match(circuit, /cla-student-dataflow-details/);
+  assert.match(circuit, /CLA xử lý dữ liệu như thế nào/);
+  assert.match(circuit, /Gemini hỗ trợ giải thích và hỏi đáp/);
 });
 
-test("student guide lists exactly four user-facing stages in the same order", () => {
-  const start = guide.indexOf("const steps: GuideStep[] = [");
-  const end = guide.indexOf("const supportStep: GuideStep", start);
-  assert.ok(start >= 0 && end > start, "core steps and optional support step must be separate");
-  const core = guide.slice(start, end);
-  let previous = -1;
-  for (const name of coreSteps) {
-    const position = core.indexOf(name);
-    assert.ok(position > previous, "Expected " + name + " after the previous step");
-    previous = position;
-  }
-  for (const label of coreTaskLabels) assert.ok(core.includes(label), label);
-  assert.equal((core.match(/number: "0[1-4]"/g) || []).length, 4);
-  assert.doesNotMatch(core, /HAVEN/);
+test("HAVEN and companion remain optional tools outside the four-step core journey", () => {
+  const coreStart = circuit.indexOf("const stages:Stage[] = [");
+  const coreEnd = circuit.indexOf("const dataFlow = [", coreStart);
+  const core = circuit.slice(coreStart, coreEnd);
+  assert.doesNotMatch(core, /HAVEN|PULSE/);
+  assert.match(circuit, /const supportStep=/);
+  assert.match(circuit, /href=\{supportStep.href\}/);
+  assert.match(circuit, /href="\/student\/companion"/);
+  assert.match(circuit, /href="\/student\/modules"/);
 });
 
-test("Haven is documented separately as optional support, not a required journey step", () => {
-  const start = guide.indexOf("const supportStep: GuideStep");
-  const end = guide.indexOf("function StatusLabel", start);
-  assert.ok(start >= 0 && end > start);
-  const support = guide.slice(start, end);
-  assert.match(support, /HAVEN · Hành trang thế giới/);
-  assert.match(support, /Học bổng & tài chính/);
-  assert.match(support, /Không bắt buộc/);
-  assert.match(guide, /KHÔNG GIAN BỔ TRỢ · TÙY CHỌN/);
+test("student navigation contains only three primary destinations and compact account controls", () => {
+  assert.match(header, /Hành trình/);
+  assert.match(header, /Cách sử dụng/);
+  assert.match(header, /Hồ sơ của tôi/);
+  assert.match(header, /<UserMenu compact\/>/);
+  assert.doesNotMatch(header, /Quyền dữ liệu|Đồng hành mỗi ngày|Giới thiệu|Liên hệ/);
+  const menu = read("src/components/common/UserMenu.tsx");
+  assert.match(menu, /compact\?: boolean/);
+  assert.match(menu, /!compact/);
 });
 
-test("guide is user-facing and states the current Pulse limitation", () => {
-  assert.match(guide, /Cách sử dụng CLA/);
+test("guide and chatbot remain accessible without competing with first-use flow", () => {
   assert.match(guide, /Đi theo 4 chặng/);
-  assert.match(guide, /ORION \+ PULSE/);
-  assert.match(guide, /Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ/);
   assert.match(guide, /chatbot nổi có thể hỗ trợ ở mọi bước/);
-  assert.doesNotMatch(guide, /Hướng dẫn vận hành/);
+  assert.match(app, /<FloatingAdvisorChat \/>/);
+  assert.match(circuit, /href="\/student\/guide"/);
+  assert.match(circuit, /href="\/student\/consent"/);
 });
 
-test("the existing floating advisor remains globally mounted", () => {
-  assert.match(app, /<FloatingAdvisorChat \/>/);
+test("redesigned homepage is responsive, keyboard accessible and supports dark theme", () => {
+  assert.match(css, /\.cla-student-route-grid/);
+  assert.match(css, /@media\(max-width:980px\)/);
+  assert.match(css, /@media\(max-width:680px\)/);
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.match(css, /:focus-visible/);
 });
