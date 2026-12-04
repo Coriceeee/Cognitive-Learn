@@ -27,8 +27,8 @@ test('CP78.01 six agreed Vietnamese labels are visible in the map, bar, public A
     assert.ok(map.includes(stage), stage);
   }
   assert.match(map, /CLA dẫn bạn đi qua 4 bước/);
-  assert.match(map, /title="Đường cong tiến hóa"/);
-  assert.match(map, /title="Hành trang thế giới"/);
+  assert.match(map, /href="\/pulse">Theo dõi tiến độ/);
+  assert.match(map, /href="\/haven\/scholarships">Học bổng & tài chính/);
   assert.doesNotMatch(map, /cla-student-route-code|cla-student-route-card|stage\.code/);
 });
 test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
