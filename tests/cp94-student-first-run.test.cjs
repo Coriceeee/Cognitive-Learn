@@ -78,8 +78,9 @@ test('students may leave major and university undecided without blocking their f
   assert.ok(start>=0 && end>start);
   const goals=profile.slice(start,end);
   assert.match(goals,/Thông tin học sinh & định hướng hiện tại/);
-  assert.match(goals,/Bắt đầu với 3 thông tin cơ bản/);
+  assert.match(goals,/Chưa cần chốt ngành và trường ngay/);
   assert.match(goals,/Điền họ tên, lớp và khu vực/);
+  assert.match(goals,/tiếp tục nhập học bạ và thông tin học tập để CLA phân tích/);
   const majorStart=goals.indexOf('Ngành đang quan tâm (không bắt buộc)');
   const majorEnd=goals.indexOf('</label>',majorStart);
   const universityStart=goals.indexOf('Trường đang cân nhắc (không bắt buộc)');

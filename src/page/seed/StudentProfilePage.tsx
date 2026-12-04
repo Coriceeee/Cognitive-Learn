@@ -871,10 +871,10 @@ export default function TrangNhapHoSoHocTap() {
             </div>
 
             <div className="cla-seed-goal-guidance" role="note">
-              <strong>Bắt đầu với 3 thông tin cơ bản</strong>
+              <strong>Chưa cần chốt ngành và trường ngay</strong>
               <p>
                 Điền họ tên, lớp và khu vực. Ngành học và trường đại học chỉ là định hướng ban đầu, không bắt buộc.
-                Chưa xác định thì cứ để trống — bạn vẫn có thể phân tích học bạ và khám phá lựa chọn phù hợp ở Atlas.
+                Chưa xác định thì cứ để trống; hãy tiếp tục nhập học bạ và thông tin học tập để CLA phân tích, rồi khám phá lựa chọn ở Atlas.
               </p>
             </div>
 
