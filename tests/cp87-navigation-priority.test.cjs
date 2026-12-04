@@ -18,7 +18,7 @@ test('student dashboard puts the next useful action directly after the welcome',
   assert.match(page,/gpaStatus=\{gpaIntegrity\.status\}/);
   assert.match(component,/VIỆC NÊN LÀM TIẾP THEO|BẮT ĐẦU TẠI ĐÂY/);
   assert.match(component,/Tạo hồ sơ học tập của bạn/);
-  assert.match(component,/Tiếp tục với phân tích năng lực/);
+  assert.match(component,/Hiểu rõ năng lực trước khi chọn ngành/);
   assert.doesNotMatch(page,/StudentProfileNoticeModal|showProfileNotice/);
 });
 
@@ -48,13 +48,15 @@ test('the five primary module brands, order and destinations remain intact',()=>
   assert.equal((core.match(/code: "(?:SEED|LUMEN|ATLAS|ORION|PULSE)"/g)||[]).length,5);
 });
 
-test('the journey is a clear ordered list, not an abstract map or hover-only menu',()=>{
-  assert.match(component,/cla-student-path__steps/);
-  assert.match(component,/<ol className="cla-student-path__steps"/);
-  assert.match(component,/aria-current=\{isNext \? "step" : undefined\}/);
+test('the journey is a clear four-stage student flow, responsive and accessible',()=>{
+  assert.match(component,/cla-student-route-grid/);
+  assert.match(component,/<div className="cla-student-route-grid"/);
+  assert.match(component,/Bốn chặng sử dụng Cognitive Learn AI/);
+  assert.match(component,/aria-current=\{stage.current \? "step" : undefined\}/);
+  assert.match(component,/secondaryActions/);
   assert.doesNotMatch(component,/cla-circuit-map|cla-circuit-wires|onMouseEnter|<svg/);
-  assert.match(css,/\.cla-student-path__steps/);
-  assert.match(css,/@media \(max-width: 620px\)/);
+  assert.match(css,/\.cla-student-route-grid/);
+  assert.match(css,/@media \(max-width:620px\)/);
   assert.match(css,/:root\[data-theme="dark"\]/);
   assert.match(styleEntry,/57-cla-student-first-home\.css/);
 });

@@ -45,15 +45,6 @@ const steps: GuideStep[] = [
   },
   {
     number: "04",
-    name: "ORION · Kiến trúc tương lai",
-    role: "Bước 4 · Lập kế hoạch để đạt mục tiêu",
-    input: "Điểm hiện tại từ Seed khi có; học sinh nhập điểm mục tiêu từng môn, ngành mục tiêu và số tuần còn lại.",
-    output: "Môn ưu tiên, ba kịch bản và hành động theo tuần bằng công thức quy tắc; không phải dự báo ML đã kiểm định.",
-    status: "partial",
-    href: "/orion",
-  },
-  {
-    number: "04",
     name: "ORION + PULSE · Kế hoạch & theo dõi",
     role: "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",

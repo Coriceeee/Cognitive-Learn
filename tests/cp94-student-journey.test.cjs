@@ -13,7 +13,6 @@ const coreSteps = [
   "SEED · Bản sắc học tập",
   "LUMEN · Dấu vân tay trí tuệ",
   "ATLAS · Bản đồ tương lai",
-  "ORION · Kiến trúc tương lai",
   "ORION + PULSE · Kế hoạch & theo dõi",
 ];
 const coreTaskLabels = [
@@ -53,7 +52,7 @@ test("dashboard groups the internal modules into four student-facing stages and 
   assert.match(circuit, /cla-student-return-loop/);
 });
 
-test("student guide lists exactly five core steps in the same order", () => {
+test("student guide lists exactly four user-facing stages in the same order", () => {
   const start = guide.indexOf("const steps: GuideStep[] = [");
   const end = guide.indexOf("const supportStep: GuideStep", start);
   assert.ok(start >= 0 && end > start, "core steps and optional support step must be separate");

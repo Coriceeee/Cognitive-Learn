@@ -114,7 +114,7 @@ test('CP70.18 student dashboard owns the next action and the five-step module jo
     assert.ok(map.includes('href: "'+route+'"'), route);
   }
   assert.match(map, /const nextAction = !hasProfile/);
-  assert.match(map, /Tiếp tục với phân tích năng lực/);
+  assert.match(map, /Hiểu rõ năng lực trước khi chọn ngành/);
   assert.match(map, /KHÔNG BẮT BUỘC · KHI CẦN/);
   assert.match(student, /<LearningCircuit/);
   assert.match(student, /hasProfile=\{hasProfile\}/);
