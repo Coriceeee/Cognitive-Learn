@@ -76,17 +76,25 @@ export default function StudentPage() {
     hasProfile && isMeaningfulText(profile.targetMajor)
       ? profile.targetMajor
       : "Chưa chọn ngành";
+  const gpaCheckPending = gpaIntegrity.status === "loading" || gpaIntegrity.status === "syncing";
+  const gpaCheckUnavailable = gpaIntegrity.status === "signed-out" || gpaIntegrity.status === "error";
   const needsTranscriptReview = gpaIntegrity.status === "MISMATCH" || gpaIntegrity.status === "INCOMPLETE"
-    || gpaIntegrity.status === "LEGACY" || gpaIntegrity.status === "error";
-  const nextActionHref = !hasProfile ? profilePath : needsTranscriptReview ? "/student/transcript" : "/lumen";
-  const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập" : needsTranscriptReview ? "Rà soát bảng điểm" : "Mở phân tích của tôi";
+    || gpaIntegrity.status === "LEGACY";
+  const shouldHoldAnalysis = gpaCheckPending || gpaCheckUnavailable || needsTranscriptReview;
+  const reviewHref = isAdminPreview ? profilePath : "/student/transcript";
+  const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/lumen";
+  const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập"
+    : gpaCheckPending ? "Đang xác minh học lực"
+    : needsTranscriptReview ? "Rà soát bảng điểm"
+    : gpaCheckUnavailable ? "Kiểm tra kết nối học lực"
+    : "Mở phân tích của tôi";
   const verifiedOverall = gpaIntegrity.status === "VERIFIED" ? gpaIntegrity.result?.derived?.overall : null;
   const academicSummary = gpaIntegrity.status === "VERIFIED"
     ? typeof verifiedOverall !== "number" ? "Chưa đủ dữ liệu" : `${verifiedOverall.toLocaleString("vi-VN", {maximumFractionDigits: 2})}/10`
     : gpaIntegrity.status === "MISMATCH" ? "Cần rà soát"
     : gpaIntegrity.status === "LEGACY" ? "Cần đối soát"
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
-    : gpaIntegrity.status === "error" ? "Chưa xác minh" : "Đang kiểm tra";
+    : gpaCheckUnavailable ? "Chưa xác minh" : "Đang kiểm tra";
   const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
 
   if (loading) return <StudentLoading />;
@@ -124,6 +132,13 @@ export default function StudentPage() {
             GPA chưa được đối chiếu đầy đủ giữa hồ sơ và bảng điểm. Kết quả cũ không được coi là đã xác minh.
           </div>
         )}
+        {view !== "/student" && hasProfile && (gpaCheckPending || gpaCheckUnavailable) && (
+          <div className="student-data-alert" role={gpaCheckUnavailable ? "alert" : "status"}>
+            {gpaCheckPending
+              ? "CLA đang xác minh học lực từ máy chủ. Chưa sử dụng kết quả phân tích cho đến khi đối soát hoàn tất."
+              : "Chưa xác minh được học lực từ máy chủ. Hãy kiểm tra kết nối rồi thử lại trước khi sử dụng kết quả phân tích."}
+          </div>
+        )}
 
         {view === "/student" && <>
         <section className="cla-student-home-hero" aria-labelledby="student-dash-title">
@@ -159,12 +174,21 @@ export default function StudentPage() {
               <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">01</span><span><small>Hồ sơ học tập</small><strong>{hasProfile ? "Đã lưu" : "Chưa tạo"}</strong></span><i className={hasProfile ? "is-ready" : ""} aria-hidden="true"/></div>
               <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">02</span><span><small>Học lực đã đối soát</small><strong>{academicSummary}</strong></span><i className={gpaIntegrity.status === "VERIFIED" ? "is-ready" : ""} aria-hidden="true"/></div>
               <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">03</span><span><small>Ngành đang quan tâm</small><strong>{targetMajor}</strong></span></div>
-              <p>{!hasProfile ? "Chưa cần chọn ngành hoặc trường ngay. Hãy bắt đầu với thông tin và điểm số bạn đang có." : needsTranscriptReview ? "Một số dữ liệu cần được rà soát trước khi dùng cho phân tích và tư vấn." : `Trường đang cân nhắc: ${targetUniversity}. Bạn có thể cập nhật mục tiêu bất cứ lúc nào.`}</p>
+              <p>{!hasProfile
+                ? "Chưa cần chọn ngành hoặc trường ngay. Hãy bắt đầu với thông tin và điểm số bạn đang có."
+                : gpaCheckPending
+                  ? "CLA đang đối soát học lực từ máy chủ. Bạn có thể xem bảng điểm, nhưng kết quả phân tích chỉ nên dùng sau khi xác minh hoàn tất."
+                  : gpaCheckUnavailable
+                    ? "Chưa thể xác minh học lực từ máy chủ. Kiểm tra kết nối trước khi dùng kết quả phân tích hoặc tư vấn."
+                    : needsTranscriptReview
+                      ? "Một số dữ liệu cần được rà soát trước khi dùng cho phân tích và tư vấn."
+                      : `Trường đang cân nhắc: ${targetUniversity}. Bạn có thể cập nhật mục tiêu bất cứ lúc nào.`}</p>
             </div>
           </aside>
         </section>
         <LearningCircuit
           profilePath={profilePath}
+          reviewPath={reviewHref}
           hasProfile={hasProfile}
           gpaStatus={gpaIntegrity.status}
         />

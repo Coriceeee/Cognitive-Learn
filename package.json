@@ -240,7 +240,8 @@
     "test:cp97:integration": "node --experimental-strip-types --test tests/cp97-cross-module-lineage.test.mjs",
     "test:cp98:spark-vercel": "node --experimental-strip-types --test tests/cp98-spark-vercel-gemini.test.mjs",
     "test:orion-local-fallback": "node --experimental-strip-types --test tests/orion-local-fallback.test.mjs",
-    "test:cp108:experience": "node --test tests/cp108-student-experience.test.cjs"
+    "test:cp108:experience": "node --test tests/cp108-student-experience.test.cjs",
+    "test:cp109:student-experience": "node --test tests/cp108-student-experience.test.cjs tests/ux-v7.test.cjs tests/cp87-navigation-priority.test.cjs tests/cp94-student-first-run.test.cjs tests/cp94-student-journey.test.cjs && node --experimental-strip-types --test tests/cp63-guided-workspaces.test.mjs tests/cp70-student-journey-integration.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
