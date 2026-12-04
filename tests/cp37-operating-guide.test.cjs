@@ -20,7 +20,7 @@ test("CP37-02: dashboard and task finder link to the practical operating guide",
   const dashboard = read("src/page/seed/components/LearningCircuit.tsx");
   const finder = read("src/page/seed/StudentModulesPage.tsx");
   assert.match(dashboard, /href="\/student\/guide"/);
-  assert.ok(dashboard.includes("Xem hướng dẫn sử dụng"));
+  assert.ok(dashboard.includes("Cách sử dụng chi tiết"));
   assert.match(finder, /href\s*=\s*"\/student\/guide"/);
 });
 
