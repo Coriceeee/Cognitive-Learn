@@ -46,7 +46,7 @@ const steps: GuideStep[] = [
   {
     number: "04",
     name: "ORION + PULSE · Kế hoạch & theo dõi",
-    role: "Bước 4 · ORION – Kiến trúc tương lai kết hợp PULSE – Đường cong tiến hóa: lập kế hoạch, thực hiện và đánh giá lại",
+    role: "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại (ORION – Kiến trúc tương lai + PULSE – Đường cong tiến hóa)",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
     output: "Kế hoạch theo tuần, nhật ký thực hiện và phần đối chiếu trước–sau khi có dữ liệu phù hợp. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ; một số thông tin vẫn do học sinh tự cập nhật.",
     status: "partial",
