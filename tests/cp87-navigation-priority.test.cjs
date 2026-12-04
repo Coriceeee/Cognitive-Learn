@@ -27,7 +27,7 @@ test('the dashboard uses four user-facing stages and keeps internal module names
   const end=component.indexOf('const activeStage',start);
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.deepEqual([...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   for(const title of ['Nhập học bạ','Hiểu năng lực','Chọn ngành và trường','Lập kế hoạch và theo dõi']) assert.ok(core.includes(title));
   for(const href of ['profilePath','"/lumen"','"/atlas"','"/orion"','"/pulse/checkin"']) assert.ok(core.includes(href));
   assert.doesNotMatch(core,/HAVEN|code:"PULSE"/);

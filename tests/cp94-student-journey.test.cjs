@@ -27,7 +27,7 @@ test("the four main journey steps are understandable without module jargon", () 
   const end = circuit.indexOf("const activeStage", start);
   assert.ok(start >= 0 && end > start);
   const stages = circuit.slice(start, end);
-  assert.deepEqual([...stages.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x => x[1]), ["SEED", "LUMEN", "ATLAS", "ORION"]);
+  assert.deepEqual([...stages.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x => x[1]), ["SEED", "LUMEN", "ATLAS", "ORION"]);
   for (const phrase of ["Nhập học bạ", "Hiểu năng lực", "Chọn ngành và trường", "Lập kế hoạch và theo dõi"]) assert.ok(stages.includes(phrase), phrase);
   for (const href of ["profilePath", '"/lumen"', '"/atlas"', '"/orion"', '"/pulse/checkin"']) assert.ok(stages.includes(href), href);
   assert.match(circuit, /BẠN NHẬN ĐƯỢC/);
