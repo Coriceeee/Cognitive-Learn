@@ -1019,17 +1019,26 @@ export default function TrangNhapHoSoHocTap() {
               <h2>Bảng điểm 3 năm THPT</h2>
             </div>
 
-            <div className="profile-note-box">
-              <strong>Công thức trung bình môn học kì</strong>
+            <div className="cla-seed-transcript-guide" role="note">
+              <strong>Cách nhập bảng điểm</strong>
+              <ol>
+                <li>Chọn lớp và học kỳ muốn nhập.</li>
+                <li>Nhập điểm có trên học bạ theo thang 0–10.</li>
+                <li>Để trống cột điểm chưa có; CLA tự tính khi đủ dữ liệu.</li>
+              </ol>
+            </div>
+
+            <details className="cla-seed-formula-details">
+              <summary>Xem cách tính điểm trung bình môn</summary>
               <p>
                 TB môn học kì = (tổng điểm thường xuyên + giữa kì × 2 + cuối kì
                 × 3) / (số cột thường xuyên + 2 + 3). Mỗi môn có tối đa 5 cột
                 điểm thường xuyên.
               </p>
-            </div>
+            </details>
 
             <div className="profile-note-box">
-              <strong>Dành cho học sinh đang học lớp 12</strong>
+              <strong>Nếu bạn chưa có đủ 6 học kỳ</strong>
               <p>
                 Không cần nhập đủ 6 học kỳ. Điểm chưa có hãy để trống; điểm 0 chỉ nhập khi thực sự nhận 0.
                 Các điểm hiện có được ghi là tạm tính, không được xem là GPA học kỳ/năm chính thức.
@@ -1063,6 +1072,15 @@ export default function TrangNhapHoSoHocTap() {
               ))}
             </div>
 
+            <div className="cla-seed-active-term" aria-live="polite">
+              <span>Đang nhập điểm:</span>
+              <strong>
+                {gradeOptions.find((grade) => grade.key === activeGrade)?.label}
+                {" · "}
+                {semesterOptions.find((semester) => semester.key === activeSemester)?.label}
+              </strong>
+            </div>
+
             <div className="profile-gpa-summary">
               <article>
                 <span>Trung bình học kỳ đang chọn</span>
@@ -1082,8 +1100,11 @@ export default function TrangNhapHoSoHocTap() {
               </article>
             </div>
 
+            <p className="cla-seed-transcript-scroll-hint">
+              Bảng có nhiều cột; trên điện thoại, vuốt ngang để xem đủ điểm thường xuyên, giữa kỳ và cuối kỳ.
+            </p>
             <div className="profile-transcript-wrapper">
-              <table className="profile-transcript-table">
+              <table className="profile-transcript-table" aria-label="Bảng nhập điểm học tập theo môn">
                 <thead>
                   <tr>
                     <th>Môn học</th>

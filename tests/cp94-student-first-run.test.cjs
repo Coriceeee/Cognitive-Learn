@@ -144,3 +144,25 @@ test('the learning-behaviour form visibly separates required inputs from optiona
   assert.match(behavior,/Số đề luyện bạn hoàn thành trung bình trong một tuần/);
   assert.match(behavior,/Không cần đoán để hoàn thành biểu mẫu/);
 });
+
+
+test('the transcript area explains the three input actions and keeps formula details available on demand',()=>{
+  const page=read('src/page/seed/StudentProfilePage.tsx');
+  const start=page.indexOf('<section id="cla-seed-section-transcript"');
+  const end=page.indexOf('<section id="cla-seed-section-behavior"',start);
+  assert.ok(start>=0 && end>start);
+  const transcript=page.slice(start,end);
+  assert.match(transcript,/Cách nhập bảng điểm/);
+  assert.match(transcript,/Chọn lớp và học kỳ muốn nhập/);
+  assert.match(transcript,/Nhập điểm có trên học bạ theo thang 0–10/);
+  assert.match(transcript,/Để trống cột điểm chưa có/);
+  assert.match(transcript,/<details className="cla-seed-formula-details">/);
+  assert.match(transcript,/TB môn học kì =/);
+  assert.match(transcript,/Nếu bạn chưa có đủ 6 học kỳ/);
+  assert.match(transcript,/Không cần nhập đủ 6 học kỳ/);
+  assert.match(transcript,/Đang nhập điểm:/);
+  assert.match(transcript,/aria-live="polite"/);
+  assert.match(transcript,/vuốt ngang để xem đủ điểm thường xuyên/);
+  assert.match(transcript,/calculateSemesterAverage\(row\)/);
+  assert.match(transcript,/calculateProvisionalAverage\(row\)/);
+});
