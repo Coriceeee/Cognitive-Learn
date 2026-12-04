@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Deliver one coherent, student-first experience across sign-in, the first profile, the four-stage decision journey and all six student workspaces. The dashboard explains the next useful action without exposing internal module names or presenting unverified academic information as ready.
+Deliver one coherent, student-first experience across sign-in, the first profile, the four-stage decision journey and all six student workspaces. The dashboard explains the next useful action without requiring students to memorize internal English acronyms or presenting unverified academic information as ready.
 
 ## Included
 
@@ -25,7 +25,7 @@ Deliver one coherent, student-first experience across sign-in, the first profile
 
 ## Acceptance criteria
 
-1. A first-time student can identify the first action without knowing CLA's internal module names.
+1. A first-time student can identify the first action without learning internal English acronyms.
 2. The dashboard explains all four decision stages and preserves optional entry points to Pulse, Companion, exams, Haven and the guide.
 3. If GPA reconciliation is pending or unavailable, the primary action does not send the student to Lumen as though the academic record were verified.
 4. The student navigation keeps implemented destinations reachable without promoting planned-only or admin-only routes.

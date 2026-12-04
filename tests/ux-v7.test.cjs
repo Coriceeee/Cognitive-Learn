@@ -20,7 +20,7 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   for (const label of ["Tạo hồ sơ học tập", "Hiểu năng lực của bạn", "Khám phá ngành và trường", "Biến mục tiêu thành kế hoạch"]) {
     assert.ok(circuit.includes(label), "missing learner stage: " + label);
   }
-  for (const href of ['href:profilePath', 'href:"/lumen"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
+  for (const href of ['profilePath', 'reviewPath', 'href:"/lumen"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
     assert.ok(circuit.includes(href), "missing student destination: " + href);
   }
   assert.match(circuit, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*shouldHoldAnalysis/);
@@ -86,7 +86,7 @@ test("CP28-01: Account role labels are restored and sourced from the Firestore p
   assert.match(userMenu, /Vai trò hiện tại/);
   assert.match(userMenu, /profile\?\.active === true/);
   assert.doesNotMatch(userMenu, /profile\?\.active !== false/);
-  assert.match(login, /Đăng ký bằng email hoặc Google/);
+  assert.match(login, /Tài khoản học sinh được tạo tự động/);
   assert.match(login, /const role: UserRole = "student"/);
   assert.match(login, /await createUserProfile/);
   assert.match(login, /active: true/);

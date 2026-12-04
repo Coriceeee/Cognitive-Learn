@@ -117,7 +117,7 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   assert.match(map,/const isChecking = gpaStatus==="loading" \|\| gpaStatus==="syncing"/);
   assert.match(map,/shouldHoldAnalysis/);
   assert.match(map,/reviewPath/);
-  assert.match(map, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*needsReview/);
+  assert.match(map, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*shouldHoldAnalysis/);
   assert.match(map, /BẠN LÀM GÌ\?/);
   assert.match(map, /CLA XỬ LÝ GÌ\?/);
   assert.match(map, /CLA xử lý dữ liệu như thế nào/);
