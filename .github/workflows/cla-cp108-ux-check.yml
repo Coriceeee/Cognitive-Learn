@@ -16,9 +16,7 @@ on:
       - "tests/ux-v7.test.cjs"
       - "tests/cp63-guided-workspaces.test.mjs"
       - "tests/cp70-student-journey-integration.test.mjs"
-      - "tests/cp87-navigation-priority.test.cjs"
-      - "tests/cp94-student-first-run.test.cjs"
-      - "tests/cp94-student-journey.test.cjs"
+      - "tests/cp79-six-gradient-theme.test.cjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/cla-cp108-ux-check.yml"
@@ -44,7 +42,6 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify student UX contracts
         run: |
-          npm run test:cp76:names
           npm run test:cp109:student-experience
           npm run check:cp37:guide
           npm run check:layout

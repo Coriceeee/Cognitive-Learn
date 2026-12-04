@@ -32,10 +32,12 @@ test('CP79.02 all module label names, routes and menu topology remain unchanged'
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   for(const [key,name] of Object.entries({seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
-    assert.ok(nav.includes(name)&&map.includes(name),key);
+    assert.ok(nav.includes(`brandName: "${name}"`),key);
+    assert.ok(!map.includes(name),"journey does not expose "+key+" branding");
     assert.ok(nav.includes(`data-module={moduleKey}`));
   }
-  assert.ok(map.includes('href:profilePath'),'student profile route stays dynamic for admin preview');
+  assert.ok(map.includes('href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath'),'profile review route stays dynamic for admin preview');
+  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"'),'Lumen route is gated by profile and GPA integrity');
   for(const url of ['/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
   assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
@@ -56,15 +58,21 @@ test('CP79.03 selected navigation keeps sufficient readable contrast and unique 
   assert.ok(css.includes('--unav-badge-gradient: #274664;'),'dark mode badge safeguard');
   assert.ok(css.includes('--unav-gradient: #234669;'),'dark mode active tab safeguard');
 });
-test('CP79.04 four-stage journey cards use their own module palettes and retain optional Haven support',()=>{
+test('CP79.04 four-stage journey stays task-first, responsive and keeps optional Haven support',()=>{
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  const css=read('src/styles/57-cla-student-first-home.css');
-  assert.match(map,/data-module=\{stage\.code\.toLowerCase\(\)\}/);
-  assert.match(map,/aria-current=\{stage\.current \? "step" : undefined\}/);
-  assert.match(map,/cla-student-support-strip/);
-  for(const name of ['seed','lumen','atlas','orion']) assert.ok(css.includes(`data-module="${name}"`),name);
-  assert.match(css,/cla-student-route-card:hover/);
-  assert.match(css,/@media \(max-width:560px\)/);
+  const css=read('src/styles/59-cla-student-first-wow.css');
+  assert.match(map,/className="cla-student-journey-v2"/);
+  assert.match(map,/aria-current=\{current\?"step":undefined\}/);
+  assert.match(map,/cla-student-journey-card__secondary/);
+  assert.match(map,/href="\\/haven\\/scholarships"/);
+  assert.match(map,/KHI CẦN/);
+  assert.match(map,/href:!hasProfile\?profilePath:shouldHoldAnalysis\?reviewPath:"\\/lumen"/);
+  assert.match(css,/cla-student-journey-card:before/);
+  for(const index of [2,3,4]) assert.ok(css.includes(`cla-student-journey-card:nth-child(${index}):before`),"stage palette "+index);
+  assert.match(css,/cla-student-journey-card:hover/);
+  assert.match(css,/@media\(max-width:1080px\)/);
+  assert.match(css,/:focus-visible/);
+  assert.match(css,/prefers-reduced-motion/);
   assert.match(css,/:root\[data-theme="dark"\]/);
 });
 test('CP79.05 page accents, charts and public cards remain scoped; no duplicate UX or new layout layer',()=>{
