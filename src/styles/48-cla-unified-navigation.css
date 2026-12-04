@@ -309,3 +309,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cla-unified-bar :is(a,summary,.cla-guided-chevron) { transition: none !important; }
 }
+
+
+/* CP109: preserve branded Vietnamese workspace names without crowding mobile navigation. */
+.cla-unified-bar .cla-unified-identity-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cla-unified-bar .cla-unified-identity-copy small{color:var(--unav-muted,#6b7e91);font-size:9px;line-height:1.2;font-weight:700;white-space:nowrap}
+@media(max-width:720px){.cla-unified-bar .cla-unified-identity-copy small{display:none}}
