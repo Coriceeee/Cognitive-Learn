@@ -24,5 +24,6 @@
 .login-card{border-color:#dce7f1;border-radius:24px;box-shadow:0 22px 55px -40px rgba(28,66,104,.3)}
 .login-card-head p{font-size:9px;letter-spacing:.14em}.login-card-head h2{color:#173d5a;font-size:clamp(24px,2.4vw,32px)}.login-card-head span{font-size:11px;line-height:1.65}
 .login-role-hint{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#f0f6fb;color:#668097;font-size:9px;line-height:1.6}
+.cla-login-first-journey a:focus-visible,.login-card a:focus-visible,.login-card button:focus-visible,.login-card input:focus-visible{outline:3px solid rgba(52,128,226,.52);outline-offset:3px}
 @media(max-width:1100px){.login-page{grid-template-columns:minmax(0,1fr);gap:22px}.profile-showcase-left.cla-login-first-journey{min-height:0}.auth-side{width:min(620px,100%)}}
 @media(max-width:600px){.login-page{padding:12px;gap:16px}.profile-showcase-left.cla-login-first-journey{gap:18px;padding:24px 18px;border-radius:22px}.cla-login-first-journey__intro h1{font-size:clamp(29px,8vw,38px)}.cla-login-first-journey__steps{grid-template-columns:minmax(0,1fr)}.cla-login-first-journey__steps li{min-height:0}.cla-login-first-journey__prepare{grid-template-columns:minmax(0,1fr)}.login-card{padding:24px 18px;border-radius:20px}.auth-logo{width:220px}}
