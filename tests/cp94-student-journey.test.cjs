@@ -24,7 +24,7 @@ test("homepage speaks in student outcomes and presents one state-aware next acti
 
 test("the four main journey steps are understandable without module jargon", () => {
   const start = circuit.indexOf("const stages: Stage[] = [");
-  const end = circuit.indexOf("return <section", start);
+  const end = circuit.indexOf("const activeStage", start);
   assert.ok(start >= 0 && end > start);
   const stages = circuit.slice(start, end);
   assert.deepEqual([...stages.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x => x[1]), ["SEED", "LUMEN", "ATLAS", "ORION"]);
