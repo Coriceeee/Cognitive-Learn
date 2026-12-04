@@ -66,7 +66,7 @@ test('CP79.04 four-stage journey stays task-first, responsive and keeps optional
   assert.match(map,/cla-student-journey-card__secondary/);
   assert.match(map,/href="\\/haven\\/scholarships"/);
   assert.match(map,/KHI CẦN/);
-  assert.match(map,/href:!hasProfile\?profilePath:shouldHoldAnalysis\?reviewPath:"\\/lumen"/);
+  assert.match(map,/href:!hasProfile\?profilePath:shouldHoldAnalysis\?reviewPath:"\/lumen"/);
   assert.match(css,/cla-student-journey-card:before/);
   for(const index of [2,3,4]) assert.ok(css.includes(`cla-student-journey-card:nth-child(${index}):before`),"stage palette "+index);
   assert.match(css,/cla-student-journey-card:hover/);
