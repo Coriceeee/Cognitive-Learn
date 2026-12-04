@@ -23,8 +23,8 @@ test("homepage speaks in student outcomes and presents one state-aware next acti
 });
 
 test("the four main journey steps are understandable without module jargon", () => {
-  const start = circuit.indexOf("const stages:Stage[] = [");
-  const end = circuit.indexOf("const dataFlow = [", start);
+  const start = circuit.indexOf("const stages:Stage[]=[");
+  const end = circuit.indexOf("const dataFlow=[", start);
   assert.ok(start >= 0 && end > start);
   const stages = circuit.slice(start, end);
   assert.deepEqual([...stages.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x => x[1]), ["SEED", "LUMEN", "ATLAS", "ORION"]);
@@ -46,8 +46,8 @@ test("homepage removes duplicate journey panels and keeps return-use guidance co
 });
 
 test("HAVEN and companion remain optional tools outside the four-step core journey", () => {
-  const coreStart = circuit.indexOf("const stages:Stage[] = [");
-  const coreEnd = circuit.indexOf("const dataFlow = [", coreStart);
+  const coreStart = circuit.indexOf("const stages:Stage[]=[");
+  const coreEnd = circuit.indexOf("const dataFlow=[", coreStart);
   const core = circuit.slice(coreStart, coreEnd);
   assert.doesNotMatch(core, /HAVEN|PULSE/);
   assert.match(circuit, /const supportStep=/);

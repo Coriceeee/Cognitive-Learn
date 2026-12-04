@@ -23,8 +23,8 @@ test('student dashboard gives one useful next action based on profile state',()=
 });
 
 test('the dashboard uses four user-facing stages and keeps internal module names secondary',()=>{
-  const start=component.indexOf('const stages:Stage[] = [');
-  const end=component.indexOf('const dataFlow = [',start);
+  const start=component.indexOf('const stages:Stage[]=[');
+  const end=component.indexOf('const dataFlow=[',start);
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
   assert.deepEqual([...core.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);

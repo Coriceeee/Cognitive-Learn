@@ -104,3 +104,15 @@
  .cla-student-path__footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.cla-student-route-card{transition:none}.cla-student-route-card:hover{transform:none}}
+
+/* Keyboard users receive the same clear focus cues as pointer users. */
+.cla-student-header-nav a:focus-visible,
+.cla-student-welcome__primary:focus-visible,
+.cla-student-welcome__jump:focus-visible,
+.cla-student-route-primary:focus-visible,
+.cla-student-route-secondary:focus-visible,
+.cla-student-path__footer a:focus-visible,
+.cla-student-dataflow-details > summary:focus-visible {
+  outline: 3px solid #347cc1;
+  outline-offset: 3px;
+}
