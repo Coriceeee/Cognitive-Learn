@@ -15,7 +15,7 @@ Rework the first-use experience around the real student decision journey. A firs
 - Gemini is described as an explanation and Q&A assistant. It does not create grades, admission requirements or unsupported probabilities.
 
 ## Scope
-Changed: student homepage hero and status snapshot; four-step journey explanation; optional tools; student primary navigation; plain-language module navigation labels; guide wording; responsive visual layer; UX contract tests.
+Changed: pre-login explanation replacing synthetic sample learner metrics; student homepage hero and verified status snapshot; four-step journey explanation; optional tools; student primary navigation; plain-language module navigation labels; focused subnavigation; guide wording; responsive visual layer; UX contract tests.
 Not changed: Firebase Authentication, Firestore, Rules, consent, roles, data schemas, ML models, scoring formulas, admission logic, research claims, existing module engines and the Firebase Spark + Vercel Gemini architecture.
 
 ## Verification

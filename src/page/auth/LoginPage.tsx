@@ -277,101 +277,54 @@ export default function LoginPage() {
 
   return (
     <main className="login-page">
-      <section className="login-left profile-showcase-left">
-  <div className="showcase-copy">
-    <span>COGNITIVE LEARN AI</span>
-
-    <h1 className="cla-login-manifesto">
-      Mỗi con người là một tiềm năng chưa có giới hạn.
-      <br />
-      Mỗi tương lai là một hành trình chưa được viết nên.
-    </h1>
-
-    <p className="cla-login-manifesto-caption">
-      CLA — Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi
-      học sinh tìm thấy con đường của chính mình.
-    </p>
-  </div>
-
-  <div className="profile-showcase-card">
-    <span className="dot d1"></span>
-    <span className="dot d2"></span>
-    <span className="dot d3"></span>
-    <span className="dot d4"></span>
-    <span className="dot d5"></span>
-
-    <div className="showcase-avatar-ring">
-      <div className="showcase-avatar">
-        <span>A</span>
-      </div>
-    </div>
-
-    <h3>Nguyễn Minh Anh</h3>
-    <p>Cognitive Learner</p>
-
-    <div className="showcase-pill">Mục tiêu: CNTT</div>
-
-    <div className="showcase-stats">
-      <article>
-        <strong>78</strong>
-        <span>SCI</span>
-      </article>
-
-      <article>
-        <strong>64</strong>
-        <span>MAS</span>
-      </article>
-
-      <article>
-        <strong>82</strong>
-        <span>CSL</span>
-      </article>
-
-      <article>
-        <strong>25.6</strong>
-        <span>Điểm dự báo</span>
-      </article>
-    </div>
-
-    <div className="showcase-note">
-      <span></span>
-      <p>
-        Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14
-        ngày tới.
-      </p>
-    </div>
-  </div>
-</section>
+      <section className="login-left profile-showcase-left cla-login-first-journey" aria-labelledby="cla-login-journey-title">
+        <div className="cla-login-first-journey__intro">
+          <span>COGNITIVE LEARN AI · HÀNH TRÌNH HỌC SINH</span>
+          <h1 id="cla-login-journey-title">Đừng chọn ngành bằng cảm tính.<br/><strong>Hãy bắt đầu từ chính bạn.</strong></h1>
+          <p>CLA kết nối học bạ, năng lực học tập và thông tin tuyển sinh để bạn hiểu mình, so sánh lựa chọn và biết bước tiếp theo.</p>
+        </div>
+        <ol className="cla-login-first-journey__steps" aria-label="Bốn bước sử dụng CLA">
+          <li><span>01</span><div><strong>Tạo hồ sơ học tập</strong><small>Nhập thông tin và điểm số bạn đang có.</small></div></li>
+          <li><span>02</span><div><strong>Hiểu năng lực</strong><small>Xem điểm mạnh, khoảng trống và dự báo khi đủ dữ liệu.</small></div></li>
+          <li><span>03</span><div><strong>Khám phá ngành và trường</strong><small>So sánh tổ hợp, phương thức và thông tin tuyển sinh.</small></div></li>
+          <li><span>04</span><div><strong>Lập kế hoạch học tập</strong><small>Chọn việc cần làm và nhìn lại tiến độ theo tuần.</small></div></li>
+        </ol>
+        <div className="cla-login-first-journey__prepare">
+          <article><strong>Bạn cần chuẩn bị</strong><p>Thông tin cơ bản, học bạ và các môn học bạn lựa chọn.</p></article>
+          <article><strong>Chưa cần quyết định ngay</strong><p>Ngành và trường có thể để trống. Bạn được khám phá sau khi hiểu năng lực.</p></article>
+        </div>
+        <p className="cla-login-first-journey__trust">Có thể bắt đầu với dữ liệu đang có · Điểm thiếu không tự thành 0 · Bạn là người quyết định cuối cùng</p>
+      </section>
 
       <section className="auth-side">
         <div className="auth-logo-block">
           <img src={appLogo} alt="Cognitive Learn" className="auth-logo" />
 
-          <h1>Nền tảng AI nhận thức tối ưu học tập và tuyển sinh</h1>
+          <h1>Hiểu năng lực. Khám phá lựa chọn. Chủ động tiến bộ.</h1><p>Học bạ → Phân tích → Ngành & trường → Kế hoạch</p>
         </div>
 
         <section className="login-card">
           <div className="login-card-head">
             <p>
               {mode === "login"
-                ? "ĐĂNG NHẬP HỆ THỐNG"
-                : "TẠO TÀI KHOẢN MỚI"}
+                ? "ĐĂNG NHẬP ĐỂ TIẾP TỤC"
+                : "BẮT ĐẦU HÀNH TRÌNH CỦA BẠN"}
             </p>
 
             <h2>
               {mode === "login"
-                ? "Chào mừng đến với Cognitive Learn"
-                : "Tạo tài khoản Cognitive Learn"}
+                ? "Chào mừng bạn trở lại"
+                : "Tạo tài khoản học sinh"}
             </h2>
 
             <span>
               {mode === "login"
-                ? "Đăng nhập bằng tài khoản hiện có; nếu được cấp vai trò Admin, hệ thống tự chuyển đến trang quản trị."
-                : "Tạo tài khoản học sinh để bắt đầu lộ trình cá nhân."}
+                ? "Đăng nhập để xem hồ sơ, tiếp tục phân tích và cập nhật kế hoạch học tập."
+                : "Tạo tài khoản để bắt đầu. Bạn có thể bổ sung học bạ và mục tiêu sau khi đăng nhập."}
             </span>
           </div>
 
-          <p className="login-role-hint">Tài khoản học sinh được tạo tự động. Quản trị viên đăng nhập bằng tài khoản đã được cấp quyền.</p>
+          <p className="login-role-hint">Đăng ký bằng email hoặc Google. Bạn có thể bổ sung ngành và trường sau khi đã tạo hồ sơ học tập.</p>
 
           <form
             className="login-form"

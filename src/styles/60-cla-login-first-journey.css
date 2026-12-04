@@ -1,0 +1,28 @@
+/* CP108: pre-login experience explains the real product flow; no synthetic learner data. */
+.login-page{grid-template-columns:minmax(0,1.06fr) minmax(420px,.94fr);gap:clamp(20px,3vw,42px);padding:clamp(16px,2.5vw,32px);align-items:stretch;background:radial-gradient(circle at 10% 5%,rgba(75,147,220,.11),transparent 28rem),#f3f7fc}
+.profile-showcase-left.cla-login-first-journey{display:flex;min-height:720px;flex-direction:column;justify-content:center;gap:26px;padding:clamp(26px,3.4vw,48px);border:1px solid #d7e6f2;border-radius:30px;background:radial-gradient(circle at 84% 12%,rgba(255,255,255,.95),transparent 18rem),linear-gradient(135deg,#eaf5ff 0%,#f0f0ff 54%,#e8faf4 100%);color:#183c59;box-shadow:0 24px 60px -42px rgba(31,79,128,.28)}
+.profile-showcase-left.cla-login-first-journey:before{inset:13px;border-color:rgba(89,136,181,.14);border-radius:22px}
+.cla-login-first-journey__intro,.cla-login-first-journey__steps,.cla-login-first-journey__prepare,.cla-login-first-journey__trust{position:relative;z-index:1}
+.cla-login-first-journey__intro>span{display:inline-flex;align-items:center;gap:8px;color:#286b91;font-size:9px;font-weight:950;letter-spacing:.13em}
+.cla-login-first-journey__intro>span:before{width:7px;height:7px;border-radius:50%;background:#39b99a;box-shadow:0 0 0 4px rgba(57,185,154,.14);content:""}
+.cla-login-first-journey__intro h1{max-width:680px;margin:18px 0 0;color:#163a59;font-size:clamp(32px,3.7vw,48px);font-weight:900;line-height:1.06;letter-spacing:-.05em}
+.cla-login-first-journey__intro h1 strong{background:linear-gradient(90deg,#2877a8,#5c6fce 55%,#269982);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cla-login-first-journey__intro p{max-width:62ch;margin:14px 0 0;color:#5c758d;font-size:12px;line-height:1.75;font-weight:600}
+.cla-login-first-journey__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.cla-login-first-journey__steps li{display:flex;min-height:92px;align-items:flex-start;gap:12px;padding:14px;border:1px solid rgba(213,228,241,.95);border-radius:15px;background:rgba(255,255,255,.82);box-shadow:0 10px 26px -25px rgba(37,83,127,.4)}
+.cla-login-first-journey__steps li>span{display:grid;width:30px;height:30px;flex:0 0 auto;place-items:center;border-radius:10px;background:#edf5fc;color:#397ca8;font-size:9px;font-weight:950}
+.cla-login-first-journey__steps li div{min-width:0}.cla-login-first-journey__steps strong{display:block;color:#254f6e;font-size:11px;font-weight:900}
+.cla-login-first-journey__steps small{display:block;margin-top:5px;color:#71869a;font-size:9px;line-height:1.55}
+.cla-login-first-journey__steps li:nth-child(2)>span{background:#f0efff;color:#7065b6}.cla-login-first-journey__steps li:nth-child(3)>span{background:#f9eff6;color:#a46d9c}.cla-login-first-journey__steps li:nth-child(4)>span{background:#eaf7f1;color:#36896f}
+.cla-login-first-journey__prepare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cla-login-first-journey__prepare article{padding:13px 15px;border-left:3px solid #66a6c7;border-radius:0 11px 11px 0;background:rgba(255,255,255,.62)}
+.cla-login-first-journey__prepare article:nth-child(2){border-left-color:#64b69d}
+.cla-login-first-journey__prepare strong{display:block;color:#315d79;font-size:10px;font-weight:900}.cla-login-first-journey__prepare p{margin:5px 0 0;color:#6c8295;font-size:9px;line-height:1.6}
+.cla-login-first-journey__trust{margin:0;color:#6c8295;font-size:8px;font-weight:800;line-height:1.6}
+.auth-side{align-self:center}.auth-logo-block h1{max-width:460px;color:#173b58;font-size:clamp(22px,2.4vw,31px);line-height:1.15}
+.auth-logo-block p{margin:9px 0 0;color:#698198;font-size:10px;font-weight:800;letter-spacing:.03em}
+.login-card{border-color:#dce7f1;border-radius:24px;box-shadow:0 22px 55px -40px rgba(28,66,104,.3)}
+.login-card-head p{font-size:9px;letter-spacing:.14em}.login-card-head h2{color:#173d5a;font-size:clamp(24px,2.4vw,32px)}.login-card-head span{font-size:11px;line-height:1.65}
+.login-role-hint{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#f0f6fb;color:#668097;font-size:9px;line-height:1.6}
+@media(max-width:1100px){.login-page{grid-template-columns:minmax(0,1fr);gap:22px}.profile-showcase-left.cla-login-first-journey{min-height:0}.auth-side{width:min(620px,100%)}}
+@media(max-width:600px){.login-page{padding:12px;gap:16px}.profile-showcase-left.cla-login-first-journey{gap:18px;padding:24px 18px;border-radius:22px}.cla-login-first-journey__intro h1{font-size:clamp(29px,8vw,38px)}.cla-login-first-journey__steps{grid-template-columns:minmax(0,1fr)}.cla-login-first-journey__steps li{min-height:0}.cla-login-first-journey__prepare{grid-template-columns:minmax(0,1fr)}.login-card{padding:24px 18px;border-radius:20px}.auth-logo{width:220px}}
