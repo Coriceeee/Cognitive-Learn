@@ -19,7 +19,7 @@ test('student dashboard gives one useful next action based on profile state',()=
   assert.match(page,/Nhập học bạ để bắt đầu/);
   assert.match(page,/Kiểm tra bảng điểm/);
   assert.match(page,/Xem phân tích năng lực/);
-  assert.match(component,/const active=!hasProfile\|\|needsReview/);
+  assert.match(component,/const activeId: Stage\["id"\] = !hasProfile \|\| needsReview/);
 });
 
 test('the dashboard uses four user-facing stages and keeps internal module names secondary',()=>{
@@ -34,12 +34,12 @@ test('the dashboard uses four user-facing stages and keeps internal module names
 });
 
 test('the four-step journey is compact, responsive and accessible',()=>{
-  assert.match(component,/cla-student-route-grid/);
-  assert.match(component,/role="list"/);
-  assert.match(component,/aria-current=\{stage.current\?"step":undefined\}/);
+  assert.match(component,/cla-student-steps/);
+  assert.match(component,/aria-label="Bốn bước trong hành trình"/);
+  assert.match(component,/aria-current=\{current \? "step" : undefined\}/);
   assert.match(component,/BẠN NHẬN ĐƯỢC/);
-  assert.match(css,/\.cla-student-route-grid/);
-  assert.match(css,/@media\(max-width:680px\)/);
+  assert.match(css,/\.cla-student-steps/);
+  assert.match(css,/@media \(max-width: 560px\)/);
   assert.match(css,/:root\[data-theme="dark"\]/);
   assert.match(css,/:focus-visible/);
   assert.match(styleEntry,/58-cla-student-home-redesign\.css/);

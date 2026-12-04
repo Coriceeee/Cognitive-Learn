@@ -16,7 +16,7 @@ type Stage = {
 const supportStep = { title: "Học bổng và tài chính", href: "/haven/scholarships" };
 
 const dataFlow = [
-  { code: "01", title: "Bạn cung cấp dữ liệu", detail: "Học bạ, môn học và mục tiêu bạn đã có. Thông tin chưa có được để trống." },
+  { code: "01", title: "Bạn cung cấp dữ liệu", detail: "Học bạ, môn học và mục tiêu bạn đã có. Dữ liệu chưa có được để trống." },
   { code: "02", title: "CLA kiểm tra", detail: "Đối chiếu học kỳ, môn học và điểm số trước khi sử dụng dữ liệu." },
   { code: "03", title: "CLA phân tích và đối chiếu", detail: "Làm rõ điểm mạnh, dự báo khi đủ điều kiện và so sánh lựa chọn với thông tin tuyển sinh." },
   { code: "04", title: "Bạn quyết định", detail: "Xem căn cứ, chọn phương án phù hợp và điều chỉnh kế hoạch theo tình hình thực tế." },
