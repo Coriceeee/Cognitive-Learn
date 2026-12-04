@@ -36,10 +36,10 @@ test('the four student-facing stages are ordered and link to the real product ro
   const end=circuit.indexOf('const dataFlow = [',start);
   assert.ok(start>=0 && end>start);
   const core=circuit.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code:\\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.deepEqual([...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   assert.match(core,/href: profilePath/);
   for(const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
-  assert.match(core,/ORION \\+ PULSE · HÀNH ĐỘNG/);
+  assert.match(core,/ORION \+ PULSE · HÀNH ĐỘNG/);
   assert.match(core,/Kế hoạch → thực hiện → check-in → đánh giá lại/);
   assert.doesNotMatch(core,/code: "PULSE"/);
   assert.doesNotMatch(core,/code: "HAVEN"/);
@@ -164,7 +164,7 @@ test('CP104 dashboard makes the operating flow, repeat-use moments and optional 
   assert.match(circuit,/Bốn chặng sử dụng Cognitive Learn AI/);
   assert.match(circuit,/Từ học bạ đến nguyện vọng, từng bước một/);
   assert.match(circuit,/Bạn không cần nhớ tên các phân hệ/);
-  assert.match(circuit,/ORION \\+ PULSE · HÀNH ĐỘNG/);
+  assert.match(circuit,/ORION \+ PULSE · HÀNH ĐỘNG/);
   assert.match(circuit,/Kế hoạch → thực hiện → check-in → đánh giá lại/);
   assert.match(circuit,/cla-student-return-loop/);
   assert.match(circuit,/cla-student-dataflow-details/);
@@ -177,7 +177,7 @@ test('CP104 dashboard makes the operating flow, repeat-use moments and optional 
   assert.match(page,/Phân tích dữ liệu minh họa dành cho kiểm thử Admin/);
   assert.match(page,/<ExamHorizon \/>/);
   assert.match(guide,/Đi theo 4 chặng/);
-  assert.match(guide,/ORION \\+ PULSE · Kế hoạch & theo dõi/);
+  assert.match(guide,/ORION \+ PULSE · Kế hoạch & theo dõi/);
 });
  
 test('CP103 dashboard presents four user-facing stages and merges planning with progress',()=>{
