@@ -97,7 +97,7 @@ export default function LearningCircuit({ profilePath, hasProfile, gpaStatus }: 
     <section className="cla-student-path" aria-labelledby="cla-student-path-title">
       <header className="cla-student-path__header">
         <div>
-          <span className="cla-student-path__eyebrow">CÁCH SỬ DỤNG COGNITIVE LEARN AI</span>
+          <span className="cla-student-path__eyebrow">HÀNH TRÌNH CỦA BẠN · CÁCH SỬ DỤNG COGNITIVE LEARN AI</span>
           <h2 id="cla-student-path-title">Từ học bạ đến nguyện vọng, từng bước một</h2>
           <p>Bạn không cần nhớ tên các phân hệ. Hãy đi theo 4 chặng; CLA sẽ chỉ rõ cần làm gì và bạn sẽ nhận được gì sau mỗi chặng.</p>
         </div>
