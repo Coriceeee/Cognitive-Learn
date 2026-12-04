@@ -7,175 +7,62 @@ type Stage = {
   code: "SEED" | "LUMEN" | "ATLAS" | "ORION";
   title: string;
   description: string;
+  studentAction: string;
+  claAction: string;
   outcome: string;
   href: string;
   action: string;
-  secondary?: { label: string; href: string };
 };
-
-const supportStep = { title: "Học bổng và tài chính", href: "/haven/scholarships" };
-
 const dataFlow = [
-  { code: "01", title: "Bạn cung cấp dữ liệu", detail: "Học bạ, môn học và mục tiêu bạn đã có. Dữ liệu chưa có được để trống." },
-  { code: "02", title: "CLA kiểm tra", detail: "Đối chiếu học kỳ, môn học và điểm số trước khi sử dụng dữ liệu." },
-  { code: "03", title: "CLA phân tích và đối chiếu", detail: "Làm rõ điểm mạnh, dự báo khi đủ điều kiện và so sánh lựa chọn với thông tin tuyển sinh." },
-  { code: "04", title: "Bạn quyết định", detail: "Xem căn cứ, chọn phương án phù hợp và điều chỉnh kế hoạch theo tình hình thực tế." },
+  { code: "01", title: "Bạn cung cấp", detail: "Học bạ, môn học và mục tiêu bạn đã có. Kỳ hoặc môn chưa có điểm được để trống." },
+  { code: "02", title: "CLA kiểm tra", detail: "Đối chiếu môn học, học kỳ, điểm số và mức độ đầy đủ trước khi phân tích." },
+  { code: "03", title: "CLA phân tích", detail: "Engine xử lý dữ liệu; nguồn tuyển sinh được đối chiếu; Gemini hỗ trợ giải thích khi cần." },
+  { code: "04", title: "Bạn quyết định", detail: "Bạn xem căn cứ, chọn phương án và cập nhật kế hoạch theo tình hình thực tế." },
 ];
 
-export default function LearningCircuit({
-  profilePath,
-  hasProfile,
-  gpaStatus,
-}: {
-  profilePath: string;
-  hasProfile: boolean;
-  gpaStatus: GpaStatus;
+export default function LearningCircuit({profilePath,hasProfile,gpaStatus}:{
+  profilePath:string; hasProfile:boolean; gpaStatus:GpaStatus;
 }) {
-  const needsReview =
-    gpaStatus === "MISMATCH" ||
-    gpaStatus === "INCOMPLETE" ||
-    gpaStatus === "LEGACY" ||
-    gpaStatus === "error";
-
-  const activeId: Stage["id"] = !hasProfile || needsReview ? "profile" : "analysis";
-  const stages: Stage[] = [
-    {
-      id: "profile",
-      number: "01",
-      code: "SEED",
-      title: "Nhập học bạ",
-      description: "Thêm thông tin học sinh và điểm các môn đang có.",
-      outcome: "Hồ sơ học tập được lưu và kiểm tra.",
-      href: profilePath,
-      action: hasProfile ? "Cập nhật hồ sơ" : "Bắt đầu nhập học bạ",
-    },
-    {
-      id: "analysis",
-      number: "02",
-      code: "LUMEN",
-      title: "Hiểu năng lực",
-      description: "Xem điểm mạnh, phần cần cải thiện và dự báo khi đủ dữ liệu.",
-      outcome: "Bản phân tích có giải thích và giới hạn.",
-      href: "/lumen",
-      action: "Xem phân tích năng lực",
-    },
-    {
-      id: "choice",
-      number: "03",
-      code: "ATLAS",
-      title: "Chọn ngành và trường",
-      description: "Đối chiếu tổ hợp, phương thức và thông tin tuyển sinh.",
-      outcome: "Các lựa chọn để bạn so sánh trước khi quyết định.",
-      href: "/atlas",
-      action: "Khám phá ngành và trường",
-    },
-    {
-      id: "action",
-      number: "04",
-      code: "ORION",
-      title: "Lập kế hoạch và theo dõi",
-      description: "Chia mục tiêu thành việc học theo tuần và ghi nhận tiến độ.",
-      outcome: "Kế hoạch có thể điều chỉnh theo tiến độ thực tế.",
-      href: "/orion",
-      action: "Lập kế hoạch học tập",
-      secondary: { label: "Ghi nhận tiến độ", href: "/pulse/checkin" },
-    },
+  const needsReview = gpaStatus==="MISMATCH" || gpaStatus==="INCOMPLETE" || gpaStatus==="LEGACY" || gpaStatus==="error";
+  const activeId:Stage["id"] = !hasProfile || needsReview ? "profile" : "analysis";
+  const activeIndex = activeId==="profile" ? 0 : 1;
+  const stages:Stage[] = [
+    {id:"profile",number:"01",code:"SEED",title:"Tạo hồ sơ học tập",description:"Bắt đầu từ thông tin và học bạ bạn đang có.",studentAction:"Nhập thông tin cơ bản, chọn môn học và thêm điểm hiện có.",claAction:"Kiểm tra dữ liệu, đối chiếu học kỳ và giữ nguyên những phần còn thiếu.",outcome:"Một hồ sơ học tập có cấu trúc, sẵn sàng cho phân tích.",href:profilePath,action:hasProfile?"Cập nhật hồ sơ":"Bắt đầu tại đây"},
+    {id:"analysis",number:"02",code:"LUMEN",title:"Hiểu năng lực của bạn",description:"Nhìn rõ điểm mạnh, khoảng trống và dự báo khi đủ dữ liệu.",studentAction:"Mở phân tích sau khi hồ sơ đã được lưu và đối chiếu.",claAction:"Tổng hợp học lực, các chỉ báo thử nghiệm và căn cứ của từng kết quả.",outcome:"Bức tranh năng lực dễ hiểu; dự báo chỉ xuất hiện khi đủ điều kiện.",href:"/lumen",action:"Xem phân tích"},
+    {id:"choice",number:"03",code:"ATLAS",title:"Khám phá ngành và trường",description:"So sánh lựa chọn trước khi chốt nguyện vọng.",studentAction:"Chọn lĩnh vực quan tâm hoặc khám phá từ những gợi ý.",claAction:"Đối chiếu tổ hợp, phương thức, điểm chuẩn và nguồn tuyển sinh.",outcome:"Các lựa chọn có căn cứ để bạn xem xét và so sánh.",href:"/atlas",action:"Khám phá lựa chọn"},
+    {id:"action",number:"04",code:"ORION",title:"Biến mục tiêu thành kế hoạch",description:"Chia mục tiêu thành việc học theo tuần và nhìn lại tiến độ.",studentAction:"Chọn chiến lược, thực hiện và ghi nhận những gì đã làm.",claAction:"Tổ chức kế hoạch, lưu dấu mốc và hỗ trợ điều chỉnh khi có dữ liệu mới.",outcome:"Bạn biết việc tiếp theo và có lý do rõ ràng để quay lại.",href:"/orion",action:"Lập kế hoạch"},
   ];
-  const activeStage = stages.find((stage) => stage.id === activeId) ?? stages[0];
-  const activeIndex = stages.findIndex((stage) => stage.id === activeId);
-
   return (
-    <section
-      id="cla-student-journey"
-      className="cla-student-path"
-      aria-labelledby="cla-student-path-title"
-    >
-      <header className="cla-student-path__header">
-        <div>
-          <span className="cla-student-path__eyebrow">CÁCH CLA GIÚP BẠN RA QUYẾT ĐỊNH</span>
-          <h2 id="cla-student-path-title">Một hành trình, bốn bước rõ ràng</h2>
-          <p>Bắt đầu từ học bạ. Đi tiếp khi bạn sẵn sàng. Mỗi bước đều cho bạn biết cần làm gì và nhận được gì.</p>
-        </div>
-        <span className="cla-student-path__count" aria-label="Bốn bước">
-          <strong>04</strong><small>BƯỚC</small>
-        </span>
-      </header>
-
-      <section className="cla-student-next" aria-label="Việc nên làm tiếp theo">
-        <div className="cla-student-next__copy">
-          <span className="cla-student-next__eyebrow">
-            {needsReview && hasProfile ? "CẦN KIỂM TRA DỮ LIỆU" : hasProfile ? "BƯỚC TIẾP THEO CỦA BẠN" : "BẮT ĐẦU TỪ ĐÂY"}
-          </span>
-          <div className="cla-student-next__title-row">
-            <span className="cla-student-next__number">{activeStage.number}</span>
-            <h3>{needsReview && hasProfile ? "Kiểm tra lại học bạ trước khi phân tích" : activeStage.title}</h3>
-          </div>
-          <p>{needsReview && hasProfile ? "Một số điểm chưa được đối chiếu đầy đủ. Hãy kiểm tra bảng điểm để kết quả tư vấn không dựa trên dữ liệu chưa xác minh." : activeStage.description}</p>
-          <small><strong>BẠN NHẬN ĐƯỢC:</strong> {needsReview && hasProfile ? "Dữ liệu học tập rõ ràng và đáng tin cậy hơn." : activeStage.outcome}</small>
-        </div>
-        <a className="cla-student-next__action" href={needsReview && hasProfile ? "/student/transcript" : activeStage.href}>
-          {needsReview && hasProfile ? "Kiểm tra bảng điểm" : activeStage.action}
-          <span aria-hidden="true">↗</span>
-        </a>
-      </section>
-
-      <ol className="cla-student-steps" aria-label="Bốn bước trong hành trình">
-        {stages.map((stage, index) => {
-          const complete = index < activeIndex;
-          const current = stage.id === activeId;
-          return (
-            <li
-              className={`cla-student-step${current ? " is-current" : ""}${complete ? " is-complete" : ""}`}
-              key={stage.id}
-            >
-              <a href={stage.href} aria-current={current ? "step" : undefined}>
-                <span className="cla-student-step__top">
-                  <span className="cla-student-step__number">{stage.number}</span>
-                  <span className="cla-student-step__state">
-                    {complete ? "ĐÃ QUA" : current ? "ĐANG Ở ĐÂY" : "SAU ĐÓ"}
-                  </span>
-                </span>
-                <span className="cla-student-step__title">{stage.title}</span>
-                <span className="cla-student-step__description">{stage.description}</span>
-                <span className="cla-student-step__module">{stage.code}</span>
-              </a>
-              {stage.secondary && <a className="cla-student-step__secondary" href={stage.secondary.href}>{stage.secondary.label} ↗</a>}
-            </li>
-          );
+    <section id="cla-student-journey" className="cla-student-journey-v2" aria-labelledby="cla-student-journey-title">
+      <header className="cla-student-journey-v2__header"><div><span className="cla-student-journey-v2__eyebrow">BẠN KHÔNG CẦN TỰ TÌM TỪNG CHỨC NĂNG</span><h2 id="cla-student-journey-title">CLA dẫn bạn đi qua 4 bước</h2><p>Mỗi bước đều có việc bạn cần làm, phần CLA xử lý và kết quả bạn nhận được.</p></div><span className="cla-student-journey-v2__count"><strong>04</strong><small>CHẶNG</small></span></header>
+      <ol className="cla-student-journey-v2__grid" aria-label="Bốn bước sử dụng Cognitive Learn AI">
+        {stages.map((stage,index)=>{
+          const current=index===activeIndex;
+          const state=current?(needsReview&&hasProfile?"CẦN RÀ SOÁT":!hasProfile?"BẮT ĐẦU TẠI ĐÂY":"BƯỚC TIẾP THEO"):index<activeIndex?"ĐÃ CÓ DỮ LIỆU":index===1&&needsReview?"SAU KHI RÀ SOÁT":"MỞ KHI CẦN";
+          return <li className={`cla-student-journey-card${current?" is-current":""}`} key={stage.id}>
+            <div className="cla-student-journey-card__top"><span className="cla-student-journey-card__number">{stage.number}</span><span className="cla-student-journey-card__state">{state}</span></div>
+            <h3>{stage.title}</h3><p className="cla-student-journey-card__description">{stage.description}</p>
+            <div className="cla-student-journey-card__explain"><div><span>BẠN LÀM GÌ?</span><p>{stage.studentAction}</p></div><div><span>CLA XỬ LÝ GÌ?</span><p>{stage.claAction}</p></div></div>
+            <div className="cla-student-journey-card__outcome"><span>BẠN NHẬN ĐƯỢC</span><strong>{stage.outcome}</strong></div>
+            <a className="cla-student-journey-card__link" href={stage.href} aria-current={current?"step":undefined}>{stage.action}<span aria-hidden="true">↗</span></a>
+            {stage.id==="action"&&<a className="cla-student-journey-card__secondary" href="/pulse/checkin">Ghi nhận tiến độ trong tuần ↗</a>}
+          </li>;
         })}
       </ol>
-
-      <div className="cla-student-return-hint">
-        <span className="cla-student-return-hint__icon" aria-hidden="true">↻</span>
-        <p><strong>Khi nào nên quay lại?</strong> Khi có điểm mới, sau một tuần học để xem tiến độ, hoặc khi muốn kiểm tra lại ngành và trường đang cân nhắc. Không cần đăng nhập mỗi ngày cho đủ lượt.</p>
-      </div>
-
-      <details className="cla-student-dataflow-details">
-        <summary>
-          <span className="cla-student-dataflow-summary-mark" aria-hidden="true">i</span>
-          <span><strong>CLA xử lý dữ liệu như thế nào?</strong><small>Xem cách dữ liệu đầu vào trở thành gợi ý có căn cứ</small></span>
-        </summary>
-        <div className="cla-student-dataflow-content">
-          <div className="cla-student-dataflow-grid">
-            {dataFlow.map((item) => (
-              <article key={item.code}>
-                <span>{item.code}</span><strong>{item.title}</strong><p>{item.detail}</p>
-              </article>
-            ))}
-          </div>
-          <p className="cla-student-dataflow-note">
-            Gemini hỗ trợ giải thích và hỏi đáp; không tự tạo điểm số hoặc điều kiện tuyển sinh. Dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Bạn luôn là người quyết định cuối cùng.
-          </p>
+      <section className="cla-student-return-v2" aria-labelledby="cla-student-return-title">
+        <div className="cla-student-return-v2__heading"><span>KHÔNG CHỈ DÙNG MỘT LẦN</span><h3 id="cla-student-return-title">Khi nào bạn nên quay lại?</h3><p>CLA hữu ích nhất khi có thay đổi mới trong học tập hoặc lựa chọn của bạn.</p></div>
+        <div className="cla-student-return-v2__cards">
+          <a href={profilePath}><span>01 · CÓ ĐIỂM MỚI</span><strong>Cập nhật học bạ</strong><small>Để phân tích phản ánh dữ liệu mới nhất.</small></a>
+          <a href="/atlas"><span>02 · ĐANG CÂN NHẮC</span><strong>So sánh ngành và trường</strong><small>Kiểm tra lại phương án trước khi quyết định.</small></a>
+          <a href="/pulse/checkin"><span>03 · SAU MỘT TUẦN</span><strong>Nhìn lại tiến độ</strong><small>Ghi nhận việc đã làm và điều chỉnh kế hoạch.</small></a>
         </div>
+      </section>
+      <details className="cla-student-dataflow-v2">
+        <summary><span className="cla-student-dataflow-v2__mark" aria-hidden="true">i</span><span><strong>CLA xử lý dữ liệu như thế nào?</strong><small>Xem cách học bạ trở thành phân tích và gợi ý có căn cứ</small></span><span className="cla-student-dataflow-v2__toggle" aria-hidden="true">＋</span></summary>
+        <div className="cla-student-dataflow-v2__content"><div className="cla-student-dataflow-v2__grid">{dataFlow.map(item=><article key={item.code}><span>{item.code}</span><strong>{item.title}</strong><p>{item.detail}</p></article>)}</div><p>Gemini hỗ trợ giải thích và hỏi đáp; không tự tạo điểm số hoặc điều kiện tuyển sinh. Dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Bạn luôn là người quyết định cuối cùng.</p></div>
       </details>
-
-      <footer className="cla-student-path__footer">
-        <a href="/student/guide">Hướng dẫn chi tiết</a>
-        <a href="/student/modules">Tất cả chức năng</a>
-        <a href="/student/consent">Quyền dữ liệu</a>
-        <a href={supportStep.href}>{supportStep.title} <span>Tùy chọn</span></a>
-        <a href="/student/companion">Đồng hành học tập</a>
-      </footer>
+      <div className="cla-student-quick-tools" aria-label="Công cụ bổ trợ"><span>KHI CẦN</span><a href="/student/exams">Lịch thi cá nhân ↗</a><a href="/haven/scholarships">Học bổng & tài chính ↗</a><a href="/student/guide">Hướng dẫn chi tiết ↗</a></div>
+      <p className="cla-student-return-note">Không cần đăng nhập mỗi ngày cho đủ lượt. Hãy quay lại khi có điểm mới, khi cần quyết định hoặc sau một tuần học.</p>
     </section>
   );
 }

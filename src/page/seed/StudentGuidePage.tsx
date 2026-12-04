@@ -18,7 +18,7 @@ type GuideStep = {
 const steps: GuideStep[] = [
   {
     number: "01",
-    name: "SEED · Bản sắc học tập",
+    name: "Hồ sơ học tập",
     role: "Bước 1 · Hồ sơ học tập — tạo hồ sơ của bạn",
     input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn và điểm các học kỳ bạn hiện có. Kỳ hoặc môn chưa có điểm cứ để trống.",
     output: "Hồ sơ được lưu và GPA được đối chiếu theo dữ liệu hợp lệ. CLA không tự điền điểm cho phần còn thiếu.",
@@ -27,7 +27,7 @@ const steps: GuideStep[] = [
   },
   {
     number: "02",
-    name: "LUMEN · Dấu vân tay trí tuệ",
+    name: "Phân tích năng lực",
     role: "Bước 2 · Phân tích năng lực sau khi lưu hồ sơ",
     input: "Hồ sơ Seed, các chỉ báo hành vi tự báo cáo và lịch sử Cognitive nếu đã có nhiều lần đo.",
     output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Gemini giải thích bổ sung khi được gọi.",
@@ -36,7 +36,7 @@ const steps: GuideStep[] = [
   },
   {
     number: "03",
-    name: "ATLAS · Bản đồ tương lai",
+    name: "Ngành và trường",
     role: "Bước 3 · Khám phá ngành, trường và tuyển sinh",
     input: "Hồ sơ, điểm môn, năm tuyển sinh và nguồn chính thức. Admission Engine cần dữ liệu chương trình đã được đưa vào và xác minh.",
     output: "Thông tin ngành/trường, tổ hợp và phương thức khi nguồn có đủ trường dữ liệu. Danh mục nguồn không đồng nghĩa đã bao phủ mọi ngành hoặc trường.",
@@ -45,7 +45,7 @@ const steps: GuideStep[] = [
   },
   {
     number: "04",
-    name: "ORION + PULSE · Kế hoạch & theo dõi",
+    name: "Kế hoạch và theo dõi",
     role: "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại (ORION – Kiến trúc tương lai + PULSE – Đường cong tiến hóa)",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
     output: "Kế hoạch theo tuần, nhật ký thực hiện và phần đối chiếu trước–sau khi có dữ liệu phù hợp. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ; một số thông tin vẫn do học sinh tự cập nhật.",
@@ -88,7 +88,7 @@ export default function StudentGuidePage() {
         <section className="cla-ops-hero">
           <span>BẮT ĐẦU · DÀNH CHO HỌC SINH</span>
           <h1>Đi theo 4 chặng để tìm hướng đi phù hợp.</h1>
-          <p>Hành trình chính gồm 4 chặng: hồ sơ → phân tích → chọn ngành/trường → lập kế hoạch và theo dõi. Tên SEED, LUMEN, ATLAS, ORION và PULSE là tên kỹ thuật phía sau; bạn chỉ cần làm theo hướng dẫn. HAVEN là phần bổ trợ khi cần học bổng hoặc tính chi phí; chatbot nổi có thể hỗ trợ ở mọi bước.</p>
+          <p>Bạn chỉ cần đi theo 4 chặng: tạo hồ sơ → hiểu năng lực → khám phá ngành và trường → lập kế hoạch và theo dõi. CLA sẽ chỉ rõ bạn cần làm gì ở từng bước. Học bổng và tài chính là phần bổ trợ khi bạn cần; trợ lý CLA luôn có thể hỗ trợ ngay trên màn hình.</p>
           <div className="cla-ops-hero-actions">
             <a href="/student/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
             <a href="/student/transcript">Mở bảng điểm ↗</a>
@@ -108,7 +108,7 @@ export default function StudentGuidePage() {
             <a href="/student/profile">Mở hồ sơ ↗</a>
           </article>
           <article className={isAdmin ? "is-admin" : ""}>
-            <span className="cla-ops-kicker">CÁCH 2 · CẦN HƯỚNG DẪN THÊM</span>
+            <span className="cla-ops-kicker">NẾU CHƯA CÓ ĐỦ DỮ LIỆU</span>
             <h2>{isAdmin ? "Dùng hồ sơ minh họa" : "Khi chưa có đủ dữ liệu"}</h2>
             {isAdmin ? (
               <>

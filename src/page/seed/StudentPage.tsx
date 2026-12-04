@@ -79,7 +79,15 @@ export default function StudentPage() {
   const needsTranscriptReview = gpaIntegrity.status === "MISMATCH" || gpaIntegrity.status === "INCOMPLETE"
     || gpaIntegrity.status === "LEGACY" || gpaIntegrity.status === "error";
   const nextActionHref = !hasProfile ? profilePath : needsTranscriptReview ? "/student/transcript" : "/lumen";
-  const nextActionLabel = !hasProfile ? "Nhập học bạ để bắt đầu" : needsTranscriptReview ? "Kiểm tra bảng điểm" : "Xem phân tích năng lực";
+  const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập" : needsTranscriptReview ? "Rà soát bảng điểm" : "Mở phân tích của tôi";
+  const verifiedOverall = gpaIntegrity.status === "VERIFIED" ? gpaIntegrity.result?.derived?.overall : null;
+  const academicSummary = gpaIntegrity.status === "VERIFIED"
+    ? verifiedOverall === null ? "Chưa đủ dữ liệu" : `${verifiedOverall.toLocaleString("vi-VN", {maximumFractionDigits: 2})}/10`
+    : gpaIntegrity.status === "MISMATCH" ? "Cần rà soát"
+    : gpaIntegrity.status === "LEGACY" ? "Cần đối soát"
+    : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
+    : gpaIntegrity.status === "error" ? "Chưa xác minh" : "Đang kiểm tra";
+  const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -118,22 +126,41 @@ export default function StudentPage() {
         )}
 
         {view === "/student" && <>
-        <section className="cla-student-welcome" aria-labelledby="student-dash-title">
-          <div className="cla-student-welcome__copy">
-            <span>COGNITIVE LEARN AI · TƯ VẤN TUYỂN SINH CÁ NHÂN HÓA</span>
-            <p className="cla-student-welcome__greeting">Chào {displayName} — cùng bắt đầu từ dữ liệu của bạn.</p>
-            <h1 id="student-dash-title">Chọn ngành, chọn trường bằng hiểu biết về chính mình.</h1>
-            <p>Nhập học bạ để xem điểm mạnh, dự báo khi đủ dữ liệu và đối chiếu ngành, trường với thông tin tuyển sinh. Bạn luôn có thể xem căn cứ trước khi quyết định.</p>
-            <div className="cla-student-welcome__actions">
-              <a className="cla-student-welcome__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
-              <a className="cla-student-welcome__jump" href="#cla-student-journey">Xem 4 bước sử dụng <span aria-hidden="true">↓</span></a>
+        <section className="cla-student-home-hero" aria-labelledby="student-dash-title">
+          <div className="cla-student-home-hero__copy">
+            <div className="cla-student-home-hero__eyebrow">
+              <span>COGNITIVE LEARN AI</span><span className="cla-student-home-hero__eyebrow-pill">KHÔNG GIAN CỦA BẠN</span>
+            </div>
+            {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
+            <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay bạn muốn tiến gần mục tiêu nào?</p>
+            <h1 id="student-dash-title">Hiểu mình trước.<br/><span>Chọn tương lai có căn cứ.</span></h1>
+            <p className="cla-student-home-hero__description">Từ học bạ của bạn, CLA giúp nhìn rõ năng lực, khám phá ngành và trường phù hợp, rồi biến mục tiêu thành kế hoạch học tập có thể theo dõi.</p>
+            <div className="cla-student-home-hero__actions">
+              <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
+              <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>
+            </div>
+            <div className="cla-student-home-hero__assurances" aria-label="Nguyên tắc sử dụng">
+              <span><i aria-hidden="true">✓</i> Có thể bắt đầu với điểm đang có</span>
+              <span><i aria-hidden="true">✓</i> Điểm thiếu không tự thành 0</span>
             </div>
           </div>
-          <aside className="cla-student-welcome__target" aria-label="Trạng thái hồ sơ và mục tiêu hiện tại">
-            <span>HỒ SƠ CỦA BẠN</span>
-            <strong>{!hasProfile ? "Bắt đầu từ học bạ" : needsTranscriptReview ? "Cần kiểm tra dữ liệu" : "Hồ sơ đã được lưu"}</strong>
-            <small>{hasProfile && isMeaningfulText(targetMajor) && targetMajor !== "Chưa chọn ngành" ? `Ngành đang quan tâm: ${targetMajor}` : "Chưa cần chốt ngành ở bước đầu."}</small>
-            <p>{!hasProfile ? "Bạn có thể để trống ngành và trường. Hãy nhập những điểm đang có trước." : needsTranscriptReview ? "Một số dữ liệu học bạ cần được đối chiếu trước khi dùng cho tư vấn." : hasProfile && isMeaningfulText(profile.targetUniversity) && profile.targetUniversity !== "Chưa chọn trường" ? `Trường đang cân nhắc: ${profile.targetUniversity}. Bạn có thể cập nhật mục tiêu bất cứ lúc nào.` : "Khi có điểm mới hoặc thay đổi mục tiêu, hãy cập nhật để xem lại phân tích."}</p>
+          <aside className="cla-student-home-hero__visual" aria-label="Tình trạng hồ sơ hiện tại">
+            <div className="cla-student-home-orbit" aria-hidden="true">
+              <span className="cla-student-home-orbit__ring cla-student-home-orbit__ring--outer"/>
+              <span className="cla-student-home-orbit__ring cla-student-home-orbit__ring--inner"/>
+              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--one">01</span>
+              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--two">02</span>
+              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--three">03</span>
+              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--four">04</span>
+              <span className="cla-student-home-orbit__core"><strong>CLA</strong><small>YOUR PATH</small></span>
+            </div>
+            <div className="cla-student-home-status">
+              <div className="cla-student-home-status__head"><span>TÌNH TRẠNG CỦA BẠN</span><span className={hasProfile ? "is-ready" : "is-start"}>{hasProfile ? "ĐÃ CÓ HỒ SƠ" : "BẮT ĐẦU TẠI ĐÂY"}</span></div>
+              <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">01</span><span><small>Hồ sơ học tập</small><strong>{hasProfile ? "Đã lưu" : "Chưa tạo"}</strong></span><i className={hasProfile ? "is-ready" : ""} aria-hidden="true"/></div>
+              <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">02</span><span><small>Học lực đã đối soát</small><strong>{academicSummary}</strong></span><i className={gpaIntegrity.status === "VERIFIED" ? "is-ready" : ""} aria-hidden="true"/></div>
+              <div className="cla-student-home-status__row"><span className="cla-student-home-status__icon">03</span><span><small>Ngành đang quan tâm</small><strong>{targetMajor}</strong></span></div>
+              <p>{!hasProfile ? "Chưa cần chọn ngành hoặc trường ngay. Hãy bắt đầu với thông tin và điểm số bạn đang có." : needsTranscriptReview ? "Một số dữ liệu cần được rà soát trước khi dùng cho phân tích và tư vấn." : `Trường đang cân nhắc: ${targetUniversity}. Bạn có thể cập nhật mục tiêu bất cứ lúc nào.`}</p>
+            </div>
           </aside>
         </section>
         <LearningCircuit

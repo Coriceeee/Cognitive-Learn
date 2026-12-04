@@ -3,12 +3,12 @@ import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
 
 const moduleLabels: Record<StudentModuleKey, { name: string; home: string; short: string }> = {
-  seed: { name: "Bản sắc học tập", home: "/student", short: "Seed" },
-  lumen: { name: "Dấu vân tay trí tuệ", home: "/lumen", short: "Lumen" },
-  atlas: { name: "Bản đồ tương lai", home: "/atlas", short: "Atlas" },
-  orion: { name: "Kiến trúc tương lai", home: "/orion", short: "Orion" },
-  pulse: { name: "Đường cong tiến hóa", home: "/pulse", short: "Pulse" },
-  haven: { name: "Hành trang thế giới", home: "/haven", short: "Haven" },
+  seed: { name: "Hồ sơ học tập", home: "/student", short: "Hồ sơ" },
+  lumen: { name: "Phân tích năng lực", home: "/lumen", short: "Phân tích" },
+  atlas: { name: "Ngành và trường", home: "/atlas", short: "Định hướng" },
+  orion: { name: "Kế hoạch học tập", home: "/orion", short: "Kế hoạch" },
+  pulse: { name: "Tiến độ học tập", home: "/pulse", short: "Tiến độ" },
+  haven: { name: "Học bổng và tài chính", home: "/haven", short: "Hỗ trợ" },
 };
 
 const focusPriority: Record<StudentModuleKey, string[]> = {
@@ -20,13 +20,13 @@ const focusPriority: Record<StudentModuleKey, string[]> = {
   haven: ["scholarships", "finance"],
 };
 const taskNames: Record<string,string> = {
-  "/student/profile": "Nhập hồ sơ", "/student/transcript": "Bảng điểm",
-  "/lumen/indices": "Phân tích 7 chỉ số", "/lumen/advanced": "Dự báo học tập", "/lumen/insights": "Giải thích kết quả",
-  "/atlas/subjects": "Tổ hợp & nguyện vọng", "/atlas/recommendations": "Gợi ý ngành & trường", "/atlas/vietnam": "Tra cứu tuyển sinh",
-  "/orion/scenarios": "Chiến lược học tập", "/orion/roadmap": "Lộ trình thực hiện", "/orion/inputs": "Mục tiêu học tập",
-  "/pulse/progress": "Tiến độ học tập", "/pulse/checkin": "Nhật ký học tập",
-  "/pulse/inputs": "Nguồn dữ liệu", "/pulse/reports": "Báo cáo", "/pulse/actions": "Việc cần bổ sung",
-  "/haven/scholarships": "Học bổng", "/haven/finance": "Chi phí & tài chính",
+  "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm",
+  "/lumen/indices": "Các chỉ số của tôi", "/lumen/advanced": "Dự báo học tập", "/lumen/insights": "Giải thích kết quả",
+  "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
+  "/orion/scenarios": "Thử các kế hoạch", "/orion/roadmap": "Kế hoạch từng tuần", "/orion/inputs": "Mục tiêu học tập",
+  "/pulse/progress": "Tiến độ của tôi", "/pulse/checkin": "Ghi nhận tuần học",
+  "/pulse/inputs": "Tín hiệu tiến độ", "/pulse/reports": "Tổng kết tiến độ", "/pulse/actions": "Việc nên làm tiếp",
+  "/haven/scholarships": "Học bổng phù hợp", "/haven/finance": "Chi phí và khả năng chi trả",
 };
 
 function SectionLink({ item, active }: { item: GuidedSection; active: boolean }) {
@@ -38,12 +38,12 @@ function SectionLink({ item, active }: { item: GuidedSection; active: boolean })
 }
 
 const homeTabLabels: Record<StudentModuleKey, string> = {
-  seed: "Góc nhìn của tôi",
-  lumen: "Toàn cảnh tư duy",
-  atlas: "Bản đồ của tôi",
-  orion: "Bàn thiết kế",
-  pulse: "Dòng thời gian",
-  haven: "Toàn cảnh cơ hội",
+  seed: "Tổng quan hồ sơ",
+  lumen: "Tổng quan phân tích",
+  atlas: "Khám phá",
+  orion: "Tổng quan kế hoạch",
+  pulse: "Tổng quan tiến độ",
+  haven: "Tổng quan hỗ trợ",
 };
 
 /** The four study-abroad destinations belong to the SAME navigation bar, not
