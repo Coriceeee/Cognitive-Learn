@@ -115,6 +115,6 @@ test('CP107 keeps privacy and support tools available as secondary destinations'
   const menu=read('src/components/common/UserMenu.tsx');
   assert.match(circuit,/href="\/student\/consent"/);
   assert.ok(circuit.includes('href:"/haven/scholarships"'));
-  assert.match(header,/<UserMenu compact \/>/);
+  assert.ok(header.includes("<UserMenu compact/>"));
   assert.match(menu,/compact\?: boolean/);
 });
