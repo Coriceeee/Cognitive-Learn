@@ -877,3 +877,69 @@
   .cla-student-welcome__primary { transition: none; }
   .cla-student-welcome__primary:hover { transform: none; }
 }
+
+
+/* CP106 — restore readable contrast after the light hero surface was introduced in CP105. */
+.student-dash .cla-student-welcome {
+  color: #17324d;
+  border-color: #cbdde9;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(88,160,221,.13), transparent 42%),
+    radial-gradient(ellipse at 92% 100%, rgba(65,177,160,.11), transparent 38%),
+    linear-gradient(118deg,#edf6ff 0%,#ffffff 56%,#eef9f7 100%);
+}
+.cla-student-welcome__copy > span { color: #356a8d; }
+.cla-student-welcome__greeting { color: #536e86; }
+.cla-student-welcome__copy h1 { color: #173653; }
+.cla-student-welcome__copy > p:not(.cla-student-welcome__greeting) { color: #526b84; }
+.cla-student-welcome__flow span {
+  border-color: #d4e4ed;
+  background: rgba(255,255,255,.78);
+  color: #315a75;
+}
+.cla-student-welcome__flow i { color: #238b83; }
+.cla-student-welcome__target {
+  border-color: #d7e5ed;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 30px -25px rgba(26,75,103,.38);
+  backdrop-filter: none;
+}
+.cla-student-welcome__target > span { color: #607b91; }
+.cla-student-welcome__target > strong { color: #1d4c70; }
+.cla-student-welcome__target > small { color: #60758a; }
+.cla-student-welcome__target > p {
+  border-top-color: #e3edf3;
+  color: #536e84;
+}
+.cla-student-welcome__jump { color: #315f8d; }
+.cla-student-welcome__jump:hover { color: #174f8a; }
+:root[data-theme="dark"] .student-dash .cla-student-welcome {
+  color: #e1edf7;
+  border-color: #294b63;
+  background: linear-gradient(116deg,#0d2239 0%,#153c5b 55%,#115a62 100%);
+}
+:root[data-theme="dark"] .cla-student-welcome__copy > span { color: #b9d9ef; }
+:root[data-theme="dark"] .cla-student-welcome__greeting { color: #c6e1ef; }
+:root[data-theme="dark"] .cla-student-welcome__copy h1 { color: #fff; }
+:root[data-theme="dark"] .cla-student-welcome__copy > p:not(.cla-student-welcome__greeting) { color: #d4e4ef; }
+:root[data-theme="dark"] .cla-student-welcome__flow span {
+  border-color: rgba(219,239,250,.2);
+  background: rgba(255,255,255,.075);
+  color: #e9f4fa;
+}
+:root[data-theme="dark"] .cla-student-welcome__flow i { color: #8ecfc9; }
+:root[data-theme="dark"] .cla-student-welcome__target {
+  border-color: rgba(227,244,255,.19);
+  background: linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.065));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+}
+:root[data-theme="dark"] .cla-student-welcome__target > span { color: #b7d8e9; }
+:root[data-theme="dark"] .cla-student-welcome__target > strong { color: #fff; }
+:root[data-theme="dark"] .cla-student-welcome__target > small { color: #d0e4ed; }
+:root[data-theme="dark"] .cla-student-welcome__target > p {
+  border-top-color: rgba(255,255,255,.15);
+  color: #c3dce7;
+}
+:root[data-theme="dark"] .cla-student-welcome__jump { color: #a9f1df; }
+:root[data-theme="dark"] .cla-student-welcome__jump:hover { color: #fff; }

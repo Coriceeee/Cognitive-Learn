@@ -212,3 +212,15 @@ test('CP105 first screen provides one direct start action and a separate way to 
   assert.match(css,/cla-student-welcome__primary:hover/);
   assert.match(header,/Đồng hành mỗi ngày/);
 });
+
+
+test('CP106 keeps the light student hero readable and preserves dark-theme contrast',()=>{
+  const css=read('src/styles/57-cla-student-first-home.css');
+  const light=css.slice(css.indexOf('/* CP106'));
+  assert.match(light,/\.student-dash \.cla-student-welcome \{[\s\S]*?background:/);
+  assert.match(light,/\.cla-student-welcome__copy h1 \{ color: #173653; \}/);
+  assert.match(light,/\.cla-student-welcome__copy > p:not\(\.cla-student-welcome__greeting\) \{ color: #526b84; \}/);
+  assert.match(light,/\.cla-student-welcome__target > strong \{ color: #1d4c70; \}/);
+  assert.match(light,/:root\[data-theme="dark"\] \.cla-student-welcome__copy h1 \{ color: #fff; \}/);
+  assert.match(light,/:root\[data-theme="dark"\] \.cla-student-welcome__target > strong \{ color: #fff; \}/);
+});
