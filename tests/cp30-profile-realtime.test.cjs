@@ -181,8 +181,8 @@ test('CP30-P12 server history uses getDocsFromServer rather than an offline cach
   const lumen=fs.readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
   assert.match(dash,/if \(syncing\)/);assert.match(lumen,/if \(syncing\)/);
   const journey=fs.readFileSync(path.join(root,'src/page/seed/components/LearningCircuit.tsx'),'utf8');
-  assert.match(journey,/const activeId: Stage\["id"\] = !hasProfile \|\| needsReview/);
-  assert.match(journey,/Nhập học bạ/);
+  assert.match(journey,/const activeId:\s*Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*needsReview/);
+  assert.match(journey,/Tạo hồ sơ học tập/);
   assert.match(journey,/BƯỚC TIẾP THEO/);
   assert.match(lumen,/historyLoading &&/);
   assert.match(dash,/hasProfile\s*\? \{kind:"info"/);
