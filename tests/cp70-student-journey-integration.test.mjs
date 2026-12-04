@@ -105,22 +105,22 @@ test('CP70.17 Orion and Pulse write controls require server-confirmed cycles', (
   assert.match(panel,/const canWrite = !journey\.busy && journey\.recentFromServer/);
   assert.match(panel,/journey\.status === "syncing"/);
 });
-test('CP70.18 student dashboard owns one next action and the four-stage journey', () => {
+test('CP70.18 student dashboard presents a four-stage plain-language journey while retaining all six workspaces', () => {
   const map=file('src/page/seed/components/LearningCircuit.tsx');
   const student=file('src/page/seed/StudentPage.tsx');
-  const start=map.indexOf('const stages:Stage[]=[');
-  const end=map.indexOf('return <section',start);
-  assert.ok(start>=0 && end>start);
-  const core=map.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
-  assert.ok(core.includes('href:profilePath'));
-  for (const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
-  assert.ok(map.includes('href:"/haven/scholarships"'), 'HAVEN remains optional support');
-  assert.match(map, /const active=!hasProfile\|\|needsReview/);
-  assert.match(map, /Hiểu năng lực/);
-  assert.match(map, /tùy chọn/);
+  for (const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
+    assert.ok(map.includes(label), label);
+  }
+  for (const route of ['href:profilePath','href:"/lumen"','href:"/atlas"','href:"/orion"','href="/pulse/checkin"','href="/pulse"','href="/haven/scholarships"']) {
+    assert.ok(map.includes(route), route);
+  }
+  assert.match(map, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*needsReview/);
+  assert.match(map, /BẠN LÀM GÌ\?/);
+  assert.match(map, /CLA XỬ LÝ GÌ\?/);
   assert.match(map, /CLA xử lý dữ liệu như thế nào/);
   assert.match(map, /Khi nào bạn nên quay lại/);
+  assert.match(map, /KHI CẦN/);
+  assert.doesNotMatch(map, /\\b(?:SEED|LUMEN|ATLAS|ORION|PULSE|HAVEN)\\b/);
   assert.match(student, /<LearningCircuit/);
   assert.match(student, /hasProfile=\{hasProfile\}/);
   assert.match(student, /gpaStatus=\{gpaIntegrity\.status\}/);
