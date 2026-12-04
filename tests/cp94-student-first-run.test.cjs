@@ -52,7 +52,7 @@ test('Haven remains optional and the main journey does not depend on hover',()=>
   const support=circuit.slice(supportStart,supportEnd);
   assert.match(support,/code: "HAVEN"/);
   assert.match(support,/Học bổng & tài chính/);
-  assert.match(support,/href: "\\/haven\\/scholarships"/);
+  assert.ok(support.includes('href: "/haven/scholarships"'));
   assert.match(circuit,/KHÔNG BẮT BUỘC · KHI CẦN/);
   assert.doesNotMatch(circuit,/onMouseEnter|<svg/);
   assert.match(circuit,/Tìm một chức năng khác/);

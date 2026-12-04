@@ -58,7 +58,7 @@ test('all six module marks remain available, while Haven is a separate optional 
   const support=component.slice(supportStart,supportEnd);
   assert.match(support,/code: "HAVEN"/);
   assert.match(support,/Học bổng & tài chính/);
-  assert.match(support,/href: "\\/haven\\/scholarships"/);
+  assert.ok(support.includes('href: "/haven/scholarships"'));
   assert.match(component,/KHÔNG BẮT BUỘC · KHI CẦN/);
 });
  
