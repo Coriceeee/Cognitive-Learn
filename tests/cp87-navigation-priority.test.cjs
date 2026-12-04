@@ -27,7 +27,7 @@ test('the dashboard condenses five module destinations into four learner-facing 
   const end=component.indexOf('const dataFlow = [',start);
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.deepEqual([...core.matchAll(/code:\\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   assert.match(core,/href: profilePath/);
   for(const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
   assert.match(core,/ORION \\+ PULSE · HÀNH ĐỘNG/);

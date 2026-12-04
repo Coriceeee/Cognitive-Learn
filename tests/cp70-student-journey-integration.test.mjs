@@ -112,7 +112,7 @@ test('CP70.18 student dashboard owns one next action and the four-stage journey'
   const end=map.indexOf('const dataFlow = [',start);
   assert.ok(start>=0 && end>start);
   const core=map.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.deepEqual([...core.matchAll(/code:\\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   assert.match(core,/href: profilePath/);
   for (const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
   assert.ok(map.includes('code: "HAVEN"'), 'HAVEN optional support');

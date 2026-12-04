@@ -40,7 +40,7 @@ test("dashboard groups internal modules into four user-facing stages and keeps H
   const end = circuit.indexOf("const dataFlow = [", start);
   assert.ok(start >= 0 && end > start);
   const core = circuit.slice(start, end);
-  const codes = [...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(match => match[1]);
+  const codes = [...core.matchAll(/code:\\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(match => match[1]);
   assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION"]);
   assert.match(core, /href: profilePath/);
   for (const route of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(route), route);
