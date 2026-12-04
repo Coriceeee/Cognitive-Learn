@@ -11,6 +11,14 @@ const moduleLabels: Record<StudentModuleKey, { name: string; home: string; short
   haven: { name: "Học bổng và tài chính", home: "/haven", short: "Hỗ trợ" },
 };
 
+// Hide duplicate or technical destinations from the default student navigation.
+ // Their direct routes and engines remain intact for contextual access and backward compatibility.
+const hiddenFromStudentNav: Partial<Record<StudentModuleKey, readonly string[]>> = {
+  seed: ["storage", "exams"],
+  lumen: ["state", "growth", "roadmap", "assistant"],
+  pulse: ["inputs"],
+};
+
 const focusPriority: Record<StudentModuleKey, string[]> = {
   seed: ["profile", "transcript", "exams"],
   lumen: ["indices", "insight", "advanced"],
@@ -60,11 +68,12 @@ function studyAbroadSections(): GuidedSection[] {
 }
 
 /** One student-only navigation component and one visual bar across all
- * six workspaces. Preserve every implemented destination, with no admin links.
- * Works with existing SPA anchors and unsaved-draft navigation guard.
- * No duplicate cross-module dropdown: the student dashboard owns that journey. */
+ * six workspaces. Keep the student's default navigation focused; redundant and
+ * technical destinations remain on their direct routes but are not promoted.
+ * Works with existing SPA anchors and unsaved-draft navigation guard. */
 export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModuleKey }) {
-  const items = getStudentSubmodules(moduleKey);
+  const hidden = new Set(hiddenFromStudentNav[moduleKey] ?? []);
+  const items = getStudentSubmodules(moduleKey).filter(item => !hidden.has(item.id));
   const priority = focusPriority[moduleKey];
   const ordered = [...items].sort((a,b) => (priority.indexOf(a.id) < 0 ? 99 : priority.indexOf(a.id)) - (priority.indexOf(b.id) < 0 ? 99 : priority.indexOf(b.id)));
   const module = moduleLabels[moduleKey];

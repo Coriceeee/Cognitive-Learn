@@ -44,7 +44,7 @@ export default function StudentPage() {
   useEffect(() => {
     if (loading || syncing || !error) return;
     pushAppNotice(hasProfile
-      ? {kind:"info", title:"Chưa xác minh được lịch sử Cognitive", detail:"Hồ sơ đã được đồng bộ, nhưng phân tích tăng trưởng chưa có bằng chứng mới từ máy chủ."}
+      ? {kind:"info", title:"Chưa tải được lịch sử học tập", detail:"Hồ sơ đã đồng bộ; chưa có dữ liệu học tập mới để cập nhật bức tranh tiến độ."}
       : {kind:"error", title:"Không tải được hồ sơ học tập", detail:"Dữ liệu trên Dashboard chưa sẵn sàng. Kiểm tra kết nối hoặc quyền truy cập rồi tải lại."});
   }, [loading, syncing, error, hasProfile]);
 
@@ -56,7 +56,7 @@ export default function StudentPage() {
       const key = `cla-seed-save-flash:${uid}`;
       if (window.sessionStorage.getItem(key) !== "saved") return;
       window.sessionStorage.removeItem(key);
-      pushAppNotice({kind:"success", title:"Hồ sơ đã được cập nhật", detail:"Hồ sơ và bảng điểm mới đã lưu vào Firebase. Bạn có thể mở Lumen để xem phân tích dựa trên dữ liệu mới."});
+      pushAppNotice({kind:"success", title:"Hồ sơ đã được cập nhật", detail:"Hồ sơ và bảng điểm mới đã được lưu. Mở phần Phân tích năng lực để xem kết quả cập nhật."});
     } catch { /* Private browsing may block storage, without affecting the dashboard. */ }
   }, [loading, syncing, hasProfile, historyLoading]);
 

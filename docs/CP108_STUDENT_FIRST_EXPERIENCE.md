@@ -10,7 +10,7 @@ Rework the first-use experience around the real student decision journey. A firs
 - Each stage explains what the student does, what CLA processes, and what the student receives.
 - Returning visits are tied to meaningful events: new grades, a new admission decision, or a weekly review. No daily streak or artificial engagement pressure is introduced.
 - Scholarship/finance, exam calendar and detailed help remain optional tools.
-- The all-functions directory and Daily Companion are no longer promoted from the primary journey. Their existing routes and data are not deleted in this checkpoint.
+- The all-functions directory and Daily Companion are no longer promoted from the primary journey. Technical/duplicated subpages (Seed storage/exam duplicate, Lumen state/growth/roadmap/assistant, Pulse raw inputs) are removed from the default subnavigation. Their engines and direct routes are retained for contextual access and backward compatibility.
 - Technical module names remain in the architecture and research material; they are not prerequisites for using the student interface.
 - Gemini is described as an explanation and Q&A assistant. It does not create grades, admission requirements or unsupported probabilities.
 
