@@ -83,15 +83,15 @@ test('Seed: guided section navigation and self-report copy are present without c
   assert.match(src, /href="#cla-seed-section-transcript"/);
   assert.match(src, /href="#cla-seed-section-behavior"/);
   assert.match(src, /href="#cla-seed-section-finance"/);
-  assert.match(behavior, /Chỉ báo hành vi bổ sung/);
-  assert.match(behavior, /thiếu dữ liệu thay vì tự đổi thành 0/);
-  for (const label of ['Số lần đổi mục tiêu/tháng','Tỷ lệ bỏ dở nhiệm vụ %','Tỷ lệ chuyển đổi tác vụ %']) {
+  assert.match(behavior, /Chỉ báo bổ sung/);
+  assert.match(behavior, /dữ liệu thiếu được ghi nhận riêng, không tự đổi thành 0/);
+  for (const label of ['Số lần đổi mục tiêu/tháng','Tỷ lệ bỏ dở nhiệm vụ (%)','Tỷ lệ chuyển đổi tác vụ (%)']) {
     const at = behavior.indexOf(label);
     const end = behavior.indexOf('</label>', at);
     assert.ok(at >= 0 && end > at);
     assert.doesNotMatch(behavior.slice(at, end), /required/);
   }
-  for (const label of ['Số giờ học mỗi tuần','Số đề luyện mỗi tuần','Mức hoàn thành kế hoạch %','Mức sử dụng chiến lược học tập %','Mức động lực %']) {
+  for (const label of ['Số giờ học mỗi tuần','Số đề luyện mỗi tuần','Mức hoàn thành kế hoạch (%)','Mức sử dụng chiến lược học tập (%)','Mức động lực học tập (%)']) {
     const at = behavior.indexOf(label);
     const end = behavior.indexOf('</label>', at);
     assert.ok(at >= 0 && end > at);
