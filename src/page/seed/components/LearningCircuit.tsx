@@ -60,7 +60,7 @@ export default function LearningCircuit({profilePath,hasProfile,gpaStatus}:{
         <summary><span className="cla-student-dataflow-v2__mark" aria-hidden="true">i</span><span><strong>CLA xử lý dữ liệu như thế nào?</strong><small>Xem cách học bạ trở thành phân tích và gợi ý có căn cứ</small></span><span className="cla-student-dataflow-v2__toggle" aria-hidden="true">＋</span></summary>
         <div className="cla-student-dataflow-v2__content"><div className="cla-student-dataflow-v2__grid">{dataFlow.map(item=><article key={item.code}><span>{item.code}</span><strong>{item.title}</strong><p>{item.detail}</p></article>)}</div><p>Trợ lý AI hỗ trợ giải thích và hỏi đáp; không tự tạo điểm số hoặc điều kiện tuyển sinh. Dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Bạn luôn là người quyết định cuối cùng.</p></div>
       </details>
-      <div className="cla-student-quick-tools" aria-label="Công cụ bổ trợ"><span>KHI CẦN</span><a href="/student/exams">Lịch thi cá nhân ↗</a><a href="/pulse">Theo dõi tiến độ ↗</a><a href="/haven/scholarships">Học bổng & tài chính ↗</a><a href="/student/guide">Cách sử dụng chi tiết ↗</a></div>
+      <div className="cla-student-quick-tools" aria-label="Công cụ bổ trợ"><span>KHI CẦN</span><a href="/student/exams">Lịch thi cá nhân ↗</a><a href="/pulse">Theo dõi tiến độ ↗</a><a href="/student/companion">Đồng hành học tập ↗</a><a href="/haven/scholarships">Học bổng & tài chính ↗</a><a href="/student/guide">Cách sử dụng chi tiết ↗</a></div>
       <p className="cla-student-return-note">Không cần đăng nhập mỗi ngày cho đủ lượt. Hãy quay lại khi có điểm mới, khi cần quyết định hoặc sau một tuần học.</p>
     </section>
   );
