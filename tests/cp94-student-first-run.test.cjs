@@ -21,9 +21,9 @@ test('the primary action responds to saved profile and GPA integrity state',()=>
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
   assert.match(page,/nextActionHref = !hasProfile \? profilePath : needsTranscriptReview \? "\/student\/transcript" : "\/lumen"/);
   assert.match(page,/needsTranscriptReview/);
-  for(const state of ['MISMATCH','INCOMPLETE','LEGACY']) assert.ok(circuit.includes(`gpaStatus==="${state}"`),state);
-  assert.match(circuit,/href:"\/lumen"/);
-  assert.match(circuit,/href:"\/atlas"/);
+  for(const state of ['MISMATCH','INCOMPLETE','LEGACY']) assert.ok(new RegExp(`gpaStatus\\s*===\\s*"${state}"`).test(circuit),state);
+  assert.match(circuit,/href: "\/lumen"/);
+  assert.match(circuit,/href: "\/atlas"/);
 });
 
 test('the four student-facing stages are ordered and link to real product routes',()=>{
@@ -40,8 +40,8 @@ test('the four student-facing stages are ordered and link to real product routes
 
 test('HAVEN, companion and detailed help are secondary rather than mandatory',()=>{
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
-  assert.match(circuit,/Học bổng & tài chính/);
-  assert.match(circuit,/tùy chọn/);
+  assert.match(circuit,/Học bổng và tài chính/);
+  assert.match(circuit,/Tùy chọn/);
   assert.match(circuit,/href="\/student\/companion"/);
   assert.match(circuit,/href="\/student\/guide"/);
   assert.match(circuit,/href="\/student\/modules"/);
@@ -114,7 +114,7 @@ test('CP107 keeps privacy and support tools available as secondary destinations'
   const header=read('src/page/seed/components/StudentHeader.tsx');
   const menu=read('src/components/common/UserMenu.tsx');
   assert.match(circuit,/href="\/student\/consent"/);
-  assert.ok(circuit.includes('href:"/haven/scholarships"'));
+  assert.match(circuit,/href: "\/haven\/scholarships"/);
   assert.ok(header.includes("<UserMenu compact/>"));
   assert.match(menu,/compact\?: boolean/);
 });
