@@ -17,8 +17,8 @@ test('CP36: Student Cognitive Path is task-first, no duplicate six-module select
   assert.match(circuit, /BẠN NHẬN ĐƯỢC/);
   assert.match(circuit, /Học bổng & tài chính/);
   assert.match(circuit, /KHI CẦN/);
-  assert.match(circuit, /href="\\/pulse"/);
-  assert.match(circuit, /href="\\/haven\\/scholarships"/);
+  assert.match(circuit, /href="\/pulse"/);
+  assert.match(circuit, /href="\/haven\/scholarships"/);
   assert.doesNotMatch(circuit, /Tất cả chức năng|6 phân hệ/);
   assert.match(finder, /Tìm theo công việc/);
   assert.match(finder, /studentSubmoduleDirectory/);
