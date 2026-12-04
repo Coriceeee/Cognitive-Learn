@@ -3,12 +3,12 @@ import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
 
 const moduleLabels: Record<StudentModuleKey, { name: string; home: string; short: string }> = {
-  seed: { name: "Hồ sơ học tập", brandName: "Bản sắc học tập", home: "/student", short: "Hồ sơ" },
-  lumen: { name: "Phân tích năng lực", brandName: "Dấu vân tay trí tuệ", home: "/lumen", short: "Phân tích" },
-  atlas: { name: "Ngành và trường", brandName: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
-  orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
-  pulse: { name: "Tiến độ học tập", brandName: "Đường cong tiến hóa", home: "/pulse", short: "Tiến độ" },
-  haven: { name: "Học bổng và tài chính", brandName: "Hành trang thế giới", home: "/haven", short: "Hỗ trợ" },
+  seed: { name: "Bản sắc học tập", home: "/student", short: "Hồ sơ" },
+  lumen: { name: "Dấu vân tay trí tuệ", home: "/lumen", short: "Phân tích" },
+  atlas: { name: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
+  orion: { name: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
+  pulse: { name: "Đường cong tiến hóa", home: "/pulse", short: "Tiến độ" },
+  haven: { name: "Hành trang thế giới", home: "/haven", short: "Hỗ trợ" },
 };
 
 // Hide duplicate or technical destinations from the default student navigation.
@@ -91,7 +91,7 @@ export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModu
       data-module={moduleKey} aria-label={`Chức năng ${module.name}`}>
       <div className="cla-unified-identity" aria-label={`Đang ở phân hệ ${module.name}`}>
         <span className="cla-unified-identity-mark" aria-hidden="true">{module.short.slice(0, 1)}</span>
-        <span className="cla-unified-identity-copy"><strong>{module.short}</strong><small>{module.brandName}</small></span>
+        <span className="cla-unified-identity-copy"><strong>{module.short}</strong><small>{module.name}</small></span>
       </div>
 
       <div className="cla-module-subnav-links cla-guided-primary cla-unified-tabs" role="group"
