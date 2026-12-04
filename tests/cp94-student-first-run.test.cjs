@@ -34,7 +34,7 @@ test('the four student-facing stages are ordered and link to real product routes
   const core=circuit.slice(start,end);
   assert.deepEqual([...core.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   for(const href of ['profilePath','"/lumen"','"/atlas"','"/orion"','"/pulse/checkin"']) assert.ok(core.includes(href),href);
-  assert.match(core,/BẠN NHẬN ĐƯỢC/);
+  assert.match(core,/outcome:/);
   assert.doesNotMatch(core,/HAVEN|code:"PULSE"/);
 });
 
