@@ -111,9 +111,12 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   for (const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
     assert.ok(map.includes(label), label);
   }
-  for (const route of ['href:profilePath','href:"/lumen"','href:"/atlas"','href:"/orion"','href="/pulse/checkin"','href="/pulse"','href="/haven/scholarships"']) {
+  for (const route of ['href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath','href:"/lumen"','href:"/atlas"','href:"/orion"','href="/pulse/checkin"','href="/pulse"','href="/haven/scholarships"']) {
     assert.ok(map.includes(route), route);
   }
+  assert.match(map,/const isChecking = gpaStatus==="loading" \|\| gpaStatus==="syncing"/);
+  assert.match(map,/shouldHoldAnalysis/);
+  assert.match(map,/reviewPath/);
   assert.match(map, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*needsReview/);
   assert.match(map, /BẠN LÀM GÌ\?/);
   assert.match(map, /CLA XỬ LÝ GÌ\?/);
