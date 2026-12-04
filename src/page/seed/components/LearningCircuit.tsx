@@ -10,7 +10,10 @@ type Stage = {
   outcome: string;
   href: string;
   action: string;
+  secondary?: { label: string; href: string };
 };
+
+const supportStep = { title: "Học bổng và tài chính", href: "/haven/scholarships" };
 
 const dataFlow = [
   { code: "01", title: "Bạn cung cấp dữ liệu", detail: "Học bạ, môn học và mục tiêu bạn đã có. Thông tin chưa có được để trống." },
@@ -70,11 +73,12 @@ export default function LearningCircuit({
       id: "action",
       number: "04",
       code: "ORION",
-      title: "Lập kế hoạch",
-      description: "Chia mục tiêu thành việc học theo tuần và xem lại tiến độ.",
+      title: "Lập kế hoạch và theo dõi",
+      description: "Chia mục tiêu thành việc học theo tuần và ghi nhận tiến độ.",
       outcome: "Kế hoạch có thể điều chỉnh theo tiến độ thực tế.",
       href: "/orion",
       action: "Lập kế hoạch học tập",
+      secondary: { label: "Ghi nhận tiến độ", href: "/pulse/checkin" },
     },
   ];
   const activeStage = stages.find((stage) => stage.id === activeId) ?? stages[0];
@@ -107,7 +111,7 @@ export default function LearningCircuit({
             <h3>{needsReview && hasProfile ? "Kiểm tra lại học bạ trước khi phân tích" : activeStage.title}</h3>
           </div>
           <p>{needsReview && hasProfile ? "Một số điểm chưa được đối chiếu đầy đủ. Hãy kiểm tra bảng điểm để kết quả tư vấn không dựa trên dữ liệu chưa xác minh." : activeStage.description}</p>
-          <small><strong>Bạn nhận được:</strong> {needsReview && hasProfile ? "Dữ liệu học tập rõ ràng và đáng tin cậy hơn." : activeStage.outcome}</small>
+          <small><strong>BẠN NHẬN ĐƯỢC:</strong> {needsReview && hasProfile ? "Dữ liệu học tập rõ ràng và đáng tin cậy hơn." : activeStage.outcome}</small>
         </div>
         <a className="cla-student-next__action" href={needsReview && hasProfile ? "/student/transcript" : activeStage.href}>
           {needsReview && hasProfile ? "Kiểm tra bảng điểm" : activeStage.action}
@@ -134,6 +138,7 @@ export default function LearningCircuit({
                 <span className="cla-student-step__title">{stage.title}</span>
                 <span className="cla-student-step__description">{stage.description}</span>
                 <span className="cla-student-step__module">{stage.code}</span>
+                {stage.secondary && <span className="cla-student-step__secondary">{stage.secondary.label} ↗</span>}
               </a>
             </li>
           );
@@ -166,8 +171,9 @@ export default function LearningCircuit({
 
       <footer className="cla-student-path__footer">
         <a href="/student/guide">Hướng dẫn chi tiết</a>
+        <a href="/student/modules">Tất cả chức năng</a>
         <a href="/student/consent">Quyền dữ liệu</a>
-        <a href="/haven/scholarships">Học bổng và tài chính <span>Tùy chọn</span></a>
+        <a href={supportStep.href}>{supportStep.title} <span>Tùy chọn</span></a>
         <a href="/student/companion">Đồng hành học tập</a>
       </footer>
     </section>

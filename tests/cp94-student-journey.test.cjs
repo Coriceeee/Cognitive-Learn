@@ -32,7 +32,7 @@ test("the four main journey steps are understandable without module jargon", () 
   for (const href of ["profilePath", '"/lumen"', '"/atlas"', '"/orion"', '"/pulse/checkin"']) assert.ok(stages.includes(href), href);
   assert.match(circuit, /BẠN NHẬN ĐƯỢC/);
   assert.match(circuit, /BƯỚC TIẾP THEO/);
-  assert.match(circuit, /aria-current=\{stage.current\?"step":undefined\}/);
+  assert.match(circuit, /aria-current=\{current \? "step" : undefined\}/);
 });
 
 test("homepage removes duplicate journey panels and keeps return-use guidance concise", () => {
@@ -50,7 +50,7 @@ test("HAVEN and companion remain optional tools outside the four-step core journ
   const coreEnd = circuit.indexOf("const dataFlow=[", coreStart);
   const core = circuit.slice(coreStart, coreEnd);
   assert.doesNotMatch(core, /HAVEN|PULSE/);
-  assert.match(circuit, /const supportStep=/);
+  assert.match(circuit, /const supportStep =/);
   assert.match(circuit, /href=\{supportStep.href\}/);
   assert.match(circuit, /href="\/student\/companion"/);
   assert.match(circuit, /href="\/student\/modules"/);
