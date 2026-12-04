@@ -1,0 +1,94 @@
+/*
+ * CP110 — CLA × Astryx design foundation.
+ *
+ * This file establishes CLA-owned semantic tokens and opt-in primitives.
+ * It intentionally does not import Astryx or reset existing application CSS.
+ * Astryx package adoption is gated on a local npm install + lockfile + build.
+ */
+:root {
+  color-scheme: light;
+  --cla-ds-brand: #286fba;
+  --cla-ds-brand-strong: #1d5797;
+  --cla-ds-brand-soft: #eaf3fc;
+  --cla-ds-accent: #36a7a0;
+  --cla-ds-accent-soft: #e8f7f3;
+  --cla-ds-ink: #173b59;
+  --cla-ds-ink-muted: #58728b;
+  --cla-ds-ink-subtle: #71869a;
+  --cla-ds-canvas: #f4f7fb;
+  --cla-ds-surface: #ffffff;
+  --cla-ds-surface-raised: #ffffff;
+  --cla-ds-border: #dce7f1;
+  --cla-ds-border-strong: #c7d9e9;
+  --cla-ds-success: #23856b;
+  --cla-ds-success-soft: #e8f6ef;
+  --cla-ds-warning: #a66b1c;
+  --cla-ds-warning-soft: #fff5e4;
+  --cla-ds-danger: #b34b55;
+  --cla-ds-danger-soft: #fff0f0;
+  --cla-ds-info: #347eae;
+  --cla-ds-info-soft: #edf6fc;
+  --cla-ds-radius-xs: 6px;
+  --cla-ds-radius-sm: 10px;
+  --cla-ds-radius-md: 14px;
+  --cla-ds-radius-lg: 20px;
+  --cla-ds-radius-xl: 28px;
+  --cla-ds-shadow-sm: 0 4px 14px rgba(28, 67, 105, .06);
+  --cla-ds-shadow-md: 0 14px 36px rgba(28, 67, 105, .09);
+  --cla-ds-shadow-focus: 0 0 0 3px rgba(52, 126, 174, .22);
+  --cla-ds-space-1: 4px;
+  --cla-ds-space-2: 8px;
+  --cla-ds-space-3: 12px;
+  --cla-ds-space-4: 16px;
+  --cla-ds-space-5: 20px;
+  --cla-ds-space-6: 24px;
+  --cla-ds-space-8: 32px;
+  --cla-ds-space-10: 40px;
+  --cla-ds-control-height: 42px;
+  --cla-ds-content-max: 1220px;
+}
+
+/* Opt-in primitives: only components carrying cla-ds-* classes are affected. */
+.cla-ds-page {
+  min-width: 0;
+  color: var(--cla-ds-ink);
+  background: var(--cla-ds-canvas);
+}
+.cla-ds-surface {
+  min-width: 0;
+  border: 1px solid var(--cla-ds-border);
+  border-radius: var(--cla-ds-radius-lg);
+  background: var(--cla-ds-surface);
+  box-shadow: var(--cla-ds-shadow-sm);
+}
+.cla-ds-eyebrow {
+  color: var(--cla-ds-brand);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.cla-ds-muted { color: var(--cla-ds-ink-muted); }
+.cla-ds-focusable:focus-visible,
+.cla-ds-page :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(52, 126, 174, .48);
+  outline-offset: 3px;
+  box-shadow: var(--cla-ds-shadow-focus);
+}
+.cla-ds-page :where(button, input, select, textarea) {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-ds-page *,
+  .cla-ds-page *::before,
+  .cla-ds-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .cla-ds-surface { border-color: var(--cla-ds-border-strong); }
+}
