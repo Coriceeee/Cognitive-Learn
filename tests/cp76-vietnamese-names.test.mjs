@@ -8,20 +8,21 @@ const brandNames = {
   seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
-const userNames = ['Hồ sơ học tập','Phân tích năng lực','Ngành và trường','Kế hoạch học tập','Tiến độ học tập','Học bổng và tài chính'];
+const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];
 const homeNames = ['Tổng quan hồ sơ','Tổng quan phân tích','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
 
 test('CP76: internal module identities remain in the architecture catalog',()=>{
   for(const key of Object.keys(brandNames)) assert.ok(studentSubmoduleDirectory[key].title.includes(brandNames[key]),key);
 });
 
-test('CP108: student navigation uses plain-language names instead of internal module branding',()=>{
+test('CP109: student navigation preserves Vietnamese workspace identity with plain-language shortcuts',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
-  for(const name of userNames) assert.ok(nav.includes(`name: "${name}"`),name);
+  for(const name of Object.values(brandNames)) assert.ok(nav.includes(`name: "${name}"`),name);
+  for(const name of shortNames) assert.ok(nav.includes(`short: "${name}"`),name);
   for(const name of homeNames) assert.ok(nav.includes(`"${name}"`),name);
-  for(const name of Object.values(brandNames)) assert.ok(!nav.includes(`name: "${name}"`),name);
   assert.match(nav,/homeTabLabels\[moduleKey\]/);
   assert.match(nav,/getStudentSubmodules\(moduleKey\)/);
+  assert.match(nav,/<small>\{module\.name\}<\/small>/);
 });
 
 test('CP108: the dashboard and student guide do not require students to learn module acronyms',()=>{
