@@ -28,7 +28,7 @@ test('the primary action responds to saved profile and GPA integrity state',()=>
 
 test('the four student-facing stages are ordered and link to real product routes',()=>{
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
-  const start=circuit.indexOf('const stages:Stage[]=[');
+  const start=circuit.indexOf('const stages: Stage[] = [');
   const end=circuit.indexOf('return <section',start);
   assert.ok(start>=0 && end>start);
   const core=circuit.slice(start,end);

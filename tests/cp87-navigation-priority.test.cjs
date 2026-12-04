@@ -23,7 +23,7 @@ test('student dashboard gives one useful next action based on profile state',()=
 });
 
 test('the dashboard uses four user-facing stages and keeps internal module names secondary',()=>{
-  const start=component.indexOf('const stages:Stage[]=[');
+  const start=component.indexOf('const stages: Stage[] = [');
   const end=component.indexOf('return <section',start);
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
