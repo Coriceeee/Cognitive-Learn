@@ -127,3 +127,6 @@
 @import "./styles/59-cla-student-first-wow.css";
 
 @import "./styles/60-cla-login-first-journey.css";
+
+/* CP110: CLA-owned semantic tokens and opt-in Astryx-ready primitives. */
+@import "./styles/61-cla-astryx-foundation.css";
