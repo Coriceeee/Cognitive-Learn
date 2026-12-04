@@ -23,7 +23,7 @@ test('the next action responds to verified profile and transcript state',()=>{
   assert.match(circuit,/gpaStatus === "MISMATCH"/);
   assert.match(circuit,/gpaStatus === "INCOMPLETE"/);
   assert.match(circuit,/gpaStatus === "LEGACY"/);
-  assert.match(circuit,/Tiếp tục với phân tích năng lực/);
+  assert.match(circuit,/Hiểu rõ năng lực trước khi chọn ngành/);
   assert.match(circuit,/href: "\/lumen"/);
   assert.match(circuit,/href: "\/student\/transcript"/);
 });

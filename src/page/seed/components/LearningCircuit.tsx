@@ -86,7 +86,7 @@ export default function LearningCircuit({ profilePath, hasProfile, gpaStatus }: 
       id: "action", number: "04", code: "ORION + PULSE · HÀNH ĐỘNG",
       title: "Lập kế hoạch và theo dõi tiến độ",
       description: "Chọn chiến lược, chia mục tiêu theo tuần, ghi nhận việc đã làm và xem lại để điều chỉnh.",
-      outcome: "Một chu kỳ liên tục: kế hoạch → thực hiện → check-in → đánh giá lại.",
+      outcome: "Một chu kỳ liên tục: Kế hoạch → thực hiện → check-in → đánh giá lại.",
       href: primarySteps[3].href, action: "Lập kế hoạch", icon: primarySteps[3].icon,
       status: "QUAY LẠI THEO DÕI", current: false,
       secondaryActions: [{ label: "Ghi nhận tiến độ", href: primarySteps[4].href, icon: primarySteps[4].icon }],
