@@ -22,32 +22,18 @@ test('student dashboard puts the next useful action directly after the welcome',
   assert.doesNotMatch(page,/StudentProfileNoticeModal|showProfileNotice/);
 });
 
-test('the five primary module brands, order and destinations remain intact',()=>{
-  const start=component.indexOf('const primarySteps: Step[] = [');
-  const end=component.indexOf('const supportStep: Step',start);
+test('the dashboard condenses five module destinations into four learner-facing stages',()=>{
+  const start=component.indexOf('const stages: JourneyStage[] = [');
+  const end=component.indexOf('const dataFlow = [',start);
   assert.ok(start>=0 && end>start);
   const core=component.slice(start,end);
-  const expected=[
-    ['SEED','Bản sắc học tập','Nhập hồ sơ và học bạ','/student/profile'],
-    ['LUMEN','Dấu vân tay trí tuệ','Phân tích năng lực và dự báo','/lumen'],
-    ['ATLAS','Bản đồ tương lai','Tìm ngành và trường phù hợp','/atlas'],
-    ['ORION','Kiến trúc tương lai','Lập kế hoạch đạt nguyện vọng','/orion'],
-    ['PULSE','Đường cong tiến hóa','Theo dõi tiến độ học tập','/pulse'],
-  ];
-  let cursor=-1;
-  for(const [code,brand,title,href] of expected){
-    const at=core.indexOf('code: "'+code+'"');
-    assert.ok(at>cursor,code+' order');
-    const next=core.indexOf('code: "',at+7);
-    const block=core.slice(at,next<0?core.length:next);
-    assert.ok(block.includes('brand: "'+brand+'"'),brand);
-    assert.ok(block.includes('title: "'+title+'"'),title);
-    assert.ok(block.includes('href: "'+href+'"'),href);
-    cursor=at;
-  }
-  assert.equal((core.match(/code: "(?:SEED|LUMEN|ATLAS|ORION|PULSE)"/g)||[]).length,5);
+  assert.deepEqual([...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.match(core,/href: profilePath/);
+  for(const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
+  assert.match(core,/ORION \\+ PULSE · HÀNH ĐỘNG/);
+  assert.doesNotMatch(core,/code: "PULSE"/);
 });
-
+ 
 test('the journey is a clear four-stage student flow, responsive and accessible',()=>{
   assert.match(component,/cla-student-route-grid/);
   assert.match(component,/<div className="cla-student-route-grid"/);
@@ -67,15 +53,15 @@ test('all six module marks remain available, while Haven is a separate optional 
     'orion-strategy.png','pulse-monitor.png','haven-support.png',
   ];
   for(const asset of assets) assert.ok(component.includes(asset),asset);
-  const supportStart=component.indexOf('const supportStep: Step = {');
+  const supportStart=component.indexOf('const supportStep = {');
   const supportEnd=component.indexOf('export default function LearningCircuit',supportStart);
   const support=component.slice(supportStart,supportEnd);
   assert.match(support,/code: "HAVEN"/);
   assert.match(support,/Học bổng & tài chính/);
-  assert.match(support,/href: "\/haven\/scholarships"/);
+  assert.match(support,/href: "\\/haven\\/scholarships"/);
   assert.match(component,/KHÔNG BẮT BUỘC · KHI CẦN/);
 });
-
+ 
 test('next action follows profile and GPA integrity state and retains student help destinations',()=>{
   assert.match(component,/const nextAction = !hasProfile/);
   assert.match(component,/gpaStatus === "MISMATCH"/);
@@ -85,5 +71,9 @@ test('next action follows profile and GPA integrity state and retains student he
   assert.match(component,/href: "\/lumen"/);
   assert.match(component,/href="\/student\/modules"/);
   assert.match(component,/href="\/student\/guide"/);
-  assert.match(component,/Trợ lý CLA ở góc màn hình có thể hỗ trợ bạn trong mọi bước/);
+  assert.match(component,/CLA hoạt động như thế nào/);
+  assert.match(component,/Khi nào bạn nên quay lại/);
+  assert.match(component,/Xem hướng dẫn sử dụng/);
+  assert.match(read('src/page/seed/StudentGuidePage.tsx'),/chatbot nổi có thể hỗ trợ ở mọi bước/);
+  assert.match(read('src/App.tsx'),/<FloatingAdvisorChat \/>/);
 });
