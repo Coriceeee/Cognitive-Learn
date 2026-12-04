@@ -120,7 +120,7 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   assert.match(map, /CLA xử lý dữ liệu như thế nào/);
   assert.match(map, /Khi nào bạn nên quay lại/);
   assert.match(map, /KHI CẦN/);
-  assert.doesNotMatch(map, /\\b(?:SEED|LUMEN|ATLAS|ORION|PULSE|HAVEN)\\b/);
+  assert.doesNotMatch(map, /\b(?:SEED|LUMEN|ATLAS|ORION|PULSE|HAVEN)\b/);
   assert.match(student, /<LearningCircuit/);
   assert.match(student, /hasProfile=\{hasProfile\}/);
   assert.match(student, /gpaStatus=\{gpaIntegrity\.status\}/);
