@@ -76,9 +76,9 @@ test("guide and chatbot remain accessible without competing with first-use flow"
 });
 
 test("redesigned homepage is responsive, keyboard accessible and supports dark theme", () => {
-  assert.match(css, /\.cla-student-route-grid/);
-  assert.match(css, /@media\(max-width:980px\)/);
-  assert.match(css, /@media\(max-width:680px\)/);
+  assert.match(css, /\.cla-student-steps/);
+  assert.match(css, /@media \(max-width: 1040px\)/);
+  assert.match(css, /@media \(max-width: 560px\)/);
   assert.match(css, /:root\[data-theme="dark"\]/);
   assert.match(css, /:focus-visible/);
 });
