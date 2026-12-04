@@ -13,10 +13,10 @@ const moduleLabels: Record<StudentModuleKey, { name: string; home: string; short
 
 const focusPriority: Record<StudentModuleKey, string[]> = {
   seed: ["profile", "transcript", "exams"],
-  lumen: ["indices", "advanced", "insight"],
+  lumen: ["indices", "insight", "advanced"],
   atlas: ["subjects", "fit", "vietnam"],
-  orion: ["scenario", "roadmap", "input"],
-  pulse: ["overview", "checkin"],
+  orion: ["input", "scenario", "roadmap"],
+  pulse: ["checkin", "overview"],
   haven: ["scholarships", "finance"],
 };
 const taskNames: Record<string,string> = {

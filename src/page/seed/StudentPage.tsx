@@ -75,7 +75,7 @@ export default function StudentPage() {
   const targetMajor =
     hasProfile && isMeaningfulText(profile.targetMajor)
       ? profile.targetMajor
-      : "Chưa thiết lập";
+      : "Chưa chọn ngành";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -116,15 +116,20 @@ export default function StudentPage() {
         {view === "/student" && <>
         <section className="cla-student-welcome" aria-labelledby="student-dash-title">
           <div className="cla-student-welcome__copy">
-            <span>KHÔNG GIAN HỌC TẬP CỦA BẠN</span>
-            <h1 id="student-dash-title">Chào {displayName}, cùng tìm hướng đi phù hợp nhé.</h1>
-            <p>Bắt đầu từ học bạ bạn đang có. CLA giúp bạn hiểu năng lực, tham khảo dự báo khi đủ dữ liệu, tìm ngành và trường phù hợp rồi xây dựng kế hoạch tiến gần nguyện vọng.</p>
+            <span>COGNITIVE LEARN AI · KHÔNG GIAN CỦA BẠN</span>
+            <p className="cla-student-welcome__greeting">Chào {displayName}, hành trình của bạn bắt đầu từ đây.</p>
+            <h1 id="student-dash-title">Từ học bạ đến lựa chọn đại học có căn cứ.</h1>
+            <p>Không cần hiểu tên các phân hệ. CLA dẫn bạn qua bốn việc rõ ràng: nhập học bạ, hiểu năng lực, so sánh ngành/trường, rồi lập kế hoạch và theo dõi.</p>
+            <div className="cla-student-welcome__flow" aria-label="Quy trình sử dụng CLA">
+              <span>HỌC BẠ</span><i aria-hidden="true">→</i><span>PHÂN TÍCH</span><i aria-hidden="true">→</i><span>CHỌN NGÀNH</span><i aria-hidden="true">→</i><span>HÀNH ĐỘNG</span>
+            </div>
+            <a className="cla-student-welcome__jump" href="#cla-student-journey">Xem hành trình 4 bước <span aria-hidden="true">↓</span></a>
           </div>
           <aside className="cla-student-welcome__target">
             <span>MỤC TIÊU HIỆN TẠI</span>
             <strong>{targetMajor}</strong>
-            <small>{hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Bạn chưa chọn trường mong muốn"}</small>
-            <a href={profilePath}>{hasProfile ? "Cập nhật mục tiêu" : "Thiết lập mục tiêu"}<span aria-hidden="true">↗</span></a>
+            <small>{hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường"}</small>
+            <p>{hasProfile ? "Bạn có thể cập nhật mục tiêu bất cứ lúc nào." : "Chưa cần quyết định ngay. Bạn có thể bắt đầu bằng học bạ đang có."}</p>
           </aside>
         </section>
 
@@ -137,10 +142,12 @@ export default function StudentPage() {
         {view !== "/student" && <ModuleSectionNav moduleKey="seed" />}
         {view === "/student" && <>
         {!isAdminPreview && <ExamHorizon />}
-        <details className="cla-student-analysis-details">
-          <summary>Xem phân tích dữ liệu học tập chi tiết</summary>
-          <StudentDecisionCanvas cognitive={cognitive} gpa={gpaIntegrity.status === "VERIFIED" ? gpaIntegrity.result : null} temporal={!historyLoading && !error ? temporalReport : null} hasProfile={hasProfile} demo={isAdminPreview} />
-        </details>
+        {isAdminPreview && (
+          <details className="cla-student-analysis-details cla-student-admin-analysis">
+            <summary>Phân tích dữ liệu minh họa dành cho kiểm thử Admin</summary>
+            <StudentDecisionCanvas cognitive={cognitive} gpa={gpaIntegrity.status === "VERIFIED" ? gpaIntegrity.result : null} temporal={!historyLoading && !error ? temporalReport : null} hasProfile={hasProfile} demo={isAdminPreview} />
+          </details>
+        )}
 
           {isAdminPreview && (
           <details className="student-dash-disclosure">

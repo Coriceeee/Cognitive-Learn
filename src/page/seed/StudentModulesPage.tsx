@@ -11,7 +11,7 @@ const studentFunctions = (
   moduleKey,
   category: ["seed", "lumen"].includes(moduleKey) ? "Hiểu bản thân" :
     ["atlas", "haven"].includes(moduleKey) ? "Định hướng tương lai" : "Lập kế hoạch & theo dõi",
-}))).filter(item => item.id !== "overview" || item.moduleKey !== "seed");
+}))).filter(item => item.status !== "planned" && (item.id !== "overview" || item.moduleKey !== "seed"));
 
 const categories = ["Tất cả", "Hiểu bản thân", "Định hướng tương lai", "Lập kế hoạch & theo dõi"] as const;
 
