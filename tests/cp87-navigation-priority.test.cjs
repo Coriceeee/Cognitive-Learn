@@ -30,7 +30,7 @@ test('the dashboard condenses five module destinations into four learner-facing 
   assert.deepEqual([...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
   assert.match(core,/href:\s*profilePath/);
   for(const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
-  assert.match(core,/ORION \+ PULSE · HÀNH ĐỘNG/);
+  assert.match(component,/ORION \+ PULSE · HÀNH ĐỘNG/);
   assert.doesNotMatch(core,/code: "PULSE"/);
 });
  

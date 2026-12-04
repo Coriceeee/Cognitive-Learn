@@ -35,7 +35,8 @@ test('CP79.02 all module label names, routes and menu topology remain unchanged'
     assert.ok(nav.includes(name)&&map.includes(name),key);
     assert.ok(nav.includes(`data-module={moduleKey}`));
   }
-  for(const url of ['/student/profile','/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
+  assert.ok(map.includes('href:profilePath'),'student profile route stays dynamic for admin preview');
+  for(const url of ['/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
   assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });

@@ -70,7 +70,7 @@ export default function LearningCircuit({ profilePath, hasProfile, gpaStatus }: 
     {code:"01 · BẠN CUNG CẤP",title:"Học bạ và mục tiêu",detail:"Điểm số, môn lựa chọn, mục tiêu và thông tin học tập bạn đã có."},
     {code:"02 · CLA PHÂN TÍCH",title:"Năng lực và dự báo",detail:"LUMEN tổng hợp các tín hiệu; dự báo chỉ xuất hiện khi dữ liệu đáp ứng điều kiện."},
     {code:"03 · CLA ĐỐI CHIẾU",title:"Ngành, trường và tuyển sinh",detail:"ATLAS so sánh tổ hợp, phương thức và nguồn tuyển sinh theo năm."},
-    {code:"04 · BẠN HÀNH ĐỘNG",title:"Kế hoạch và đánh giá lại",detail:"ORION hỗ trợ lập kế hoạch; PULSE ghi nhận check-in và tiến độ."},
+    {code:"04 · BẠN HÀNH ĐỘNG",title:"Kế hoạch và đánh giá lại",detail:"ORION hỗ trợ lập kế hoạch; PULSE · Đường cong tiến hóa ghi nhận check-in và tiến độ."},
   ];
 
   return (
