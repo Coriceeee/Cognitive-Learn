@@ -42,7 +42,7 @@ test("dashboard groups internal modules into four user-facing stages and keeps H
   const core = circuit.slice(start, end);
   const codes = [...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(match => match[1]);
   assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION"]);
-  assert.match(core, /href: profilePath/);
+  assert.match(core, /href:\s*profilePath/);
   for (const route of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(route), route);
   const supportStart = circuit.indexOf("const supportStep = {");
   const supportEnd = circuit.indexOf("export default function LearningCircuit", supportStart);
