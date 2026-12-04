@@ -71,7 +71,7 @@ function studyAbroadSections(): GuidedSection[] {
 /** One student-only navigation component and one visual bar across all
  * six workspaces. Keep the student's default navigation focused; redundant and
  * technical destinations remain on their direct routes but are not promoted.
- * The student dashboard owns the cross-module journey.
+ * No duplicate cross-module dropdown: the student dashboard owns that journey.
  * Works with existing SPA anchors and unsaved-draft navigation guard. */
 export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModuleKey }) {
   const hidden = new Set(hiddenFromStudentNav[moduleKey] ?? []);
