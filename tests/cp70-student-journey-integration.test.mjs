@@ -105,24 +105,30 @@ test('CP70.17 Orion and Pulse write controls require server-confirmed cycles', (
   assert.match(panel,/const canWrite = !journey\.busy && journey\.recentFromServer/);
   assert.match(panel,/journey\.status === "syncing"/);
 });
-test('CP70.18 student dashboard owns the next action and the five-step module journey', () => {
+test('CP70.18 student dashboard owns one next action and the four-stage journey', () => {
   const map=file('src/page/seed/components/LearningCircuit.tsx');
   const student=file('src/page/seed/StudentPage.tsx');
-  for (const name of ['SEED','LUMEN','ATLAS','ORION','PULSE']) assert.ok(map.includes('code: "'+name+'"'), name);
+  const start=map.indexOf('const stages: JourneyStage[] = [');
+  const end=map.indexOf('const dataFlow = [',start);
+  assert.ok(start>=0 && end>start);
+  const core=map.slice(start,end);
+  assert.deepEqual([...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.match(core,/href: profilePath/);
+  for (const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
   assert.ok(map.includes('code: "HAVEN"'), 'HAVEN optional support');
-  for (const route of ['/student/profile','/lumen','/atlas','/orion','/pulse','/haven/scholarships']) {
-    assert.ok(map.includes('href: "'+route+'"'), route);
-  }
   assert.match(map, /const nextAction = !hasProfile/);
   assert.match(map, /Hiểu rõ năng lực trước khi chọn ngành/);
   assert.match(map, /KHÔNG BẮT BUỘC · KHI CẦN/);
+  assert.match(map, /CLA hoạt động như thế nào/);
+  assert.match(map, /Khi nào bạn nên quay lại/);
   assert.match(student, /<LearningCircuit/);
   assert.match(student, /hasProfile=\{hasProfile\}/);
   assert.match(student, /gpaStatus=\{gpaIntegrity\.status\}/);
+  assert.match(student, /isAdminPreview &&/);
+  assert.match(student, /<ExamHorizon \/>/);
   assert.doesNotMatch(student, /StudentJourneyBridge/);
-  assert.match(map, /href="\/student\/modules"/);
-  assert.match(map, /href="\/student\/guide"/);
 });
+
 test('CP70.19 a new student can start a Seed profile even if journey read is offline', () => {
   const r = handoff({ hasProfile: false, status: 'error', fromServer: false });
   assert.equal(r.phase, 'profile');

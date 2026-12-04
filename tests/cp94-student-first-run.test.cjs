@@ -9,7 +9,9 @@ const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
 test('first-time students see one clear next action without a blocking duplicate modal',()=>{
   const page=read('src/page/seed/StudentPage.tsx');
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
-  assert.match(page,/Chào \{displayName\}, cùng tìm hướng đi phù hợp nhé/);
+  assert.match(page,/Từ học bạ đến lựa chọn đại học có căn cứ/);
+  assert.match(page,/cla-student-welcome__flow/);
+  assert.match(page,/Xem hành trình 4 bước/);
   assert.match(page,/gpaStatus=\{gpaIntegrity\.status\}/);
   assert.match(circuit,/BẮT ĐẦU TẠI ĐÂY/);
   assert.match(circuit,/Tạo hồ sơ học tập của bạn/);
@@ -28,48 +30,34 @@ test('the next action responds to verified profile and transcript state',()=>{
   assert.match(circuit,/href: "\/student\/transcript"/);
 });
 
-test('the five core steps are task-led, ordered, and retain their real module routes',()=>{
+test('the four student-facing stages are ordered and link to the real product routes',()=>{
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
-  const start=circuit.indexOf('const primarySteps: Step[] = [');
-  const end=circuit.indexOf('const supportStep: Step',start);
+  const start=circuit.indexOf('const stages: JourneyStage[] = [');
+  const end=circuit.indexOf('const dataFlow = [',start);
   assert.ok(start>=0 && end>start);
   const core=circuit.slice(start,end);
-  const expected=[
-    ['SEED','Bản sắc học tập','Nhập hồ sơ và học bạ','/student/profile'],
-    ['LUMEN','Dấu vân tay trí tuệ','Phân tích năng lực và dự báo','/lumen'],
-    ['ATLAS','Bản đồ tương lai','Tìm ngành và trường phù hợp','/atlas'],
-    ['ORION','Kiến trúc tương lai','Lập kế hoạch đạt nguyện vọng','/orion'],
-    ['PULSE','Đường cong tiến hóa','Theo dõi tiến độ học tập','/pulse'],
-  ];
-  let cursor=-1;
-  for(const [code,brand,title,href] of expected){
-    const at=core.indexOf('code: "'+code+'"');
-    assert.ok(at>cursor,code+' order');
-    const next=core.indexOf('code: "',at+7);
-    const block=core.slice(at,next<0?core.length:next);
-    assert.ok(block.includes('brand: "'+brand+'"'),brand);
-    assert.ok(block.includes('title: "'+title+'"'),title);
-    assert.ok(block.includes('href: "'+href+'"'),href);
-    cursor=at;
-  }
-  assert.equal((core.match(/code: "(?:SEED|LUMEN|ATLAS|ORION|PULSE)"/g)||[]).length,5);
-  assert.doesNotMatch(core,/HAVEN/);
+  assert.deepEqual([...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.match(core,/href: profilePath/);
+  for(const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
+  assert.match(core,/ORION \\+ PULSE · HÀNH ĐỘNG/);
+  assert.match(core,/Kế hoạch → thực hiện → check-in → đánh giá lại/);
+  assert.doesNotMatch(core,/code: "PULSE"/);
+  assert.doesNotMatch(core,/code: "HAVEN"/);
 });
-
-test('Haven remains a separate optional destination, and the dashboard is not hover-dependent',()=>{
+ 
+test('Haven remains optional and the main journey does not depend on hover',()=>{
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
-  const supportStart=circuit.indexOf('const supportStep: Step = {');
+  const supportStart=circuit.indexOf('const supportStep = {');
   const supportEnd=circuit.indexOf('export default function LearningCircuit',supportStart);
   const support=circuit.slice(supportStart,supportEnd);
   assert.match(support,/code: "HAVEN"/);
   assert.match(support,/Học bổng & tài chính/);
-  assert.match(support,/href: "\/haven\/scholarships"/);
+  assert.match(support,/href: "\\/haven\\/scholarships"/);
   assert.match(circuit,/KHÔNG BẮT BUỘC · KHI CẦN/);
   assert.doesNotMatch(circuit,/onMouseEnter|<svg/);
   assert.match(circuit,/Tìm một chức năng khác/);
   assert.match(circuit,/Xem hướng dẫn sử dụng/);
 });
-
 
 test('students may leave major and university undecided without blocking their first profile save',()=>{
   const profile=read('src/page/seed/StudentProfilePage.tsx');
@@ -169,6 +157,29 @@ test('the transcript area explains the three input actions and keeps formula det
 });
 
 
+test('CP104 dashboard makes the operating flow, repeat-use moments and optional tools explicit',()=>{
+  const circuit=read('src/page/seed/components/LearningCircuit.tsx');
+  const page=read('src/page/seed/StudentPage.tsx');
+  const guide=read('src/page/seed/StudentGuidePage.tsx');
+  assert.match(circuit,/Bốn chặng sử dụng Cognitive Learn AI/);
+  assert.match(circuit,/Từ học bạ đến nguyện vọng, từng bước một/);
+  assert.match(circuit,/Bạn không cần nhớ tên các phân hệ/);
+  assert.match(circuit,/ORION \\+ PULSE · HÀNH ĐỘNG/);
+  assert.match(circuit,/Kế hoạch → thực hiện → check-in → đánh giá lại/);
+  assert.match(circuit,/cla-student-return-loop/);
+  assert.match(circuit,/cla-student-dataflow-details/);
+  assert.match(circuit,/CLA hoạt động như thế nào/);
+  assert.match(circuit,/Khi nào bạn nên quay lại/);
+  assert.match(circuit,/SAU MỖI TUẦN HỌC/);
+  assert.match(circuit,/KHÔNG BẮT BUỘC · KHI CẦN/);
+  assert.match(page,/<LearningCircuit/);
+  assert.match(page,/isAdminPreview &&/);
+  assert.match(page,/Phân tích dữ liệu minh họa dành cho kiểm thử Admin/);
+  assert.match(page,/<ExamHorizon \/>/);
+  assert.match(guide,/Đi theo 4 chặng/);
+  assert.match(guide,/ORION \\+ PULSE · Kế hoạch & theo dõi/);
+});
+ 
 test('CP103 dashboard presents four user-facing stages and merges planning with progress',()=>{
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
   const guide=read('src/page/seed/StudentGuidePage.tsx');

@@ -23,25 +23,30 @@ const coreTaskLabels = [
 ];
 
 test("dashboard explains the student outcome before naming the modules", () => {
-  assert.match(page, /cùng tìm hướng đi phù hợp nhé/);
-  assert.match(circuit, /CÁCH SỬ DỤNG COGNITIVE LEARN AI/);
+  assert.match(page, /Từ học bạ đến lựa chọn đại học có căn cứ/);
+  assert.match(page, /cla-student-welcome__flow/);
+  assert.match(circuit, /BỐN CHẶNG SỬ DỤNG CLA/);
   assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
   assert.match(circuit, /Bạn không cần nhớ tên các phân hệ/);
   assert.match(circuit, /Bốn chặng sử dụng Cognitive Learn AI/);
   assert.match(circuit, /Từ học bạ đến nguyện vọng, từng bước một/);
   assert.match(circuit, /VIỆC NÊN LÀM TIẾP THEO|BẮT ĐẦU TẠI ĐÂY/);
-  assert.match(circuit, /Trợ lý CLA ở góc màn hình có thể hỗ trợ bạn trong mọi bước/);
+  assert.match(guide, /chatbot nổi có thể hỗ trợ ở mọi bước/);
   assert.doesNotMatch(circuit, /Learning Network|onMouseEnter|<svg/);
 });
 
-test("dashboard groups the internal modules into four student-facing stages and keeps Haven optional", () => {
-  const start = circuit.indexOf("const primarySteps: Step[] = [");
-  const end = circuit.indexOf("const supportStep: Step", start);
+test("dashboard groups internal modules into four user-facing stages and keeps Haven optional", () => {
+  const start = circuit.indexOf("const stages: JourneyStage[] = [");
+  const end = circuit.indexOf("const dataFlow = [", start);
   assert.ok(start >= 0 && end > start);
   const core = circuit.slice(start, end);
-  const codes = [...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION|PULSE)"/g)].map(match => match[1]);
-  assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION", "PULSE"]);
-  const support = circuit.slice(end, circuit.indexOf("export default function LearningCircuit", end));
+  const codes = [...core.matchAll(/code: "(SEED|LUMEN|ATLAS|ORION)"/g)].map(match => match[1]);
+  assert.deepEqual(codes, ["SEED", "LUMEN", "ATLAS", "ORION"]);
+  assert.match(core, /href: profilePath/);
+  for (const route of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(route), route);
+  const supportStart = circuit.indexOf("const supportStep = {");
+  const supportEnd = circuit.indexOf("export default function LearningCircuit", supportStart);
+  const support = circuit.slice(supportStart, supportEnd);
   assert.match(support, /code: "HAVEN"/);
   assert.match(support, /Học bổng & tài chính/);
   assert.match(support, /href: "\/haven\/scholarships"/);
@@ -50,6 +55,7 @@ test("dashboard groups the internal modules into four student-facing stages and 
   assert.match(circuit, /Kế hoạch → thực hiện → check-in → đánh giá lại/);
   assert.match(circuit, /cla-student-route-grid/);
   assert.match(circuit, /cla-student-return-loop/);
+  assert.match(circuit, /cla-student-dataflow-details/);
 });
 
 test("student guide lists exactly four user-facing stages in the same order", () => {

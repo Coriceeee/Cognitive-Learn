@@ -35,7 +35,7 @@ test('CP79.02 all module label names, routes and menu topology remain unchanged'
     assert.ok(nav.includes(name)&&map.includes(name),key);
     assert.ok(nav.includes(`data-module={moduleKey}`));
   }
-  for(const url of ['/student/profile','/lumen','/atlas','/orion','/pulse','/haven/scholarships']) assert.ok(map.includes(`href: "${url}"`),url);
+  for(const url of ['/student/profile','/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
   assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
@@ -55,15 +55,16 @@ test('CP79.03 selected navigation keeps sufficient readable contrast and unique 
   assert.ok(css.includes('--unav-badge-gradient: #274664;'),'dark mode badge safeguard');
   assert.ok(css.includes('--unav-gradient: #234669;'),'dark mode active tab safeguard');
 });
-test('CP79.04 five-step journey rows use their matching module palette and retain optional Haven support',()=>{
+test('CP79.04 four-stage journey cards use their own module palettes and retain optional Haven support',()=>{
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   const css=read('src/styles/57-cla-student-first-home.css');
-  assert.match(map,/data-module=\{step\.code\.toLowerCase\(\)\}/);
-  assert.match(map,/aria-current=\{isNext \? "step" : undefined\}/);
-  assert.match(map,/cla-student-path__support/);
-  for(const name of ['seed','lumen','atlas','orion','pulse']) assert.ok(css.includes(`data-module="${name}"]`),name);
-  assert.match(css,/cla-student-path__step-link:hover/);
-  assert.match(css,/@media \(max-width: 620px\)/);
+  assert.match(map,/data-module=\{stage\.code\.toLowerCase\(\)\}/);
+  assert.match(map,/aria-current=\{stage\.current \? "step" : undefined\}/);
+  assert.match(map,/cla-student-support-strip/);
+  for(const name of ['seed','lumen','atlas','orion']) assert.ok(css.includes(`data-module="${name}"`),name);
+  assert.match(css,/cla-student-route-card:hover/);
+  assert.match(css,/@media \(max-width:560px\)/);
+  assert.match(css,/:root\[data-theme="dark"\]/);
 });
 test('CP79.05 page accents, charts and public cards remain scoped; no duplicate UX or new layout layer',()=>{
   const css=read('src/styles/49-cla-product-polish.css');
