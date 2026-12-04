@@ -3,28 +3,48 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const login = fs.readFileSync(path.join(root, 'src/page/auth/LoginPage.tsx'), 'utf8');
-const styles = fs.readFileSync(path.join(root, 'src/styles/01-auth.css'), 'utf8');
-const responsive = fs.readFileSync(path.join(root, 'src/styles/99-responsive.css'), 'utf8');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const login = read('src/page/auth/LoginPage.tsx');
+const entry = read('src/styles.css');
+const styles = read('src/styles/60-cla-login-first-journey.css');
 
-test('CP77: agreed two-sentence manifesto appears in accessible main heading', () => {
-  assert.match(login, /<h1 className="cla-login-manifesto">\s*Mỗi con người là một tiềm năng chưa có giới hạn\.\s*<br \/>\s*Mỗi tương lai là một hành trình chưa được viết nên\.\s*<\/h1>/);
-  assert.doesNotMatch(login, /Hiểu bản thân học tập\.|Mở đường tương lai\./);
+test('CP77: first-use login heading explains the student journey in plain language', () => {
+  assert.match(login, /<h1 id="cla-login-journey-title">Đừng chọn ngành bằng cảm tính\.<br\/><strong>Hãy bắt đầu từ chính bạn\.<\/strong><\/h1>/);
+  assert.match(login, /CLA kết nối học bạ, năng lực học tập và thông tin tuyển sinh/);
+  assert.doesNotMatch(login, /Mỗi con người là một tiềm năng chưa có giới hạn/);
 });
 
-test('CP77: approved subtitle uses exact full copy', () => {
-  const caption = login.match(/<p className="cla-login-manifesto-caption">([\s\S]*?)<\/p>/)?.[1] || '';
-  assert.equal(caption.replace(/\s+/g, ' ').trim(), 'CLA — Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi học sinh tìm thấy con đường của chính mình.');
+test('CP77: pre-login journey shows four real product stages and preparation guidance', () => {
+  for (const copy of [
+    'HÀNH TRÌNH HỌC SINH',
+    'Tạo hồ sơ học tập',
+    'Hiểu năng lực',
+    'Khám phá ngành và trường',
+    'Lập kế hoạch học tập',
+    'Bạn cần chuẩn bị',
+    'Chưa cần quyết định ngay',
+    'Điểm thiếu không tự thành 0',
+  ]) assert.ok(login.includes(copy), copy);
 });
 
-test('CP77: preserves login card, all account entry paths and showcase illustration', () => {
-  for (const piece of ['className="auth-side"', 'className="login-card"', 'handleLogin', 'handleRegister', 'handleGoogleLogin', 'handlePasswordReset', 'handleResumeVerification', 'className="profile-showcase-card"', 'className="showcase-stats"', 'className="showcase-note"']) {
-    assert.ok(login.includes(piece), `${piece} must remain`);
-  }
+test('CP77: preserves login card and every account entry path', () => {
+  for (const piece of [
+    'className="auth-side"',
+    'className="login-card"',
+    'handleLogin',
+    'handleRegister',
+    'handleGoogleLogin',
+    'handlePasswordReset',
+    'handleResumeVerification',
+    'cla-login-first-journey__steps',
+  ]) assert.ok(login.includes(piece), `${piece} must remain`);
+  assert.doesNotMatch(login, /profile-showcase-card|showcase-stats|showcase-note/);
 });
 
-test('CP77: headline uses scoped adaptive typography rather than changing all global headings', () => {
-  assert.match(styles, /\.showcase-copy \.cla-login-manifesto\s*\{[\s\S]*?font-size: clamp\(/);
-  assert.match(styles, /\.showcase-copy \.cla-login-manifesto-caption\s*\{/);
-  assert.match(responsive, /@media \(max-width: 560px\)[\s\S]*?\.showcase-copy \.cla-login-manifesto\s*\{/);
+test('CP77: pre-login journey styles are scoped, responsive and keyboard accessible', () => {
+  assert.ok(entry.includes('60-cla-login-first-journey.css'));
+  assert.match(styles, /\.profile-showcase-left\.cla-login-first-journey/);
+  assert.match(styles, /@media\(max-width:1100px\)/);
+  assert.match(styles, /@media\(max-width:600px\)/);
+  assert.match(styles, /focus-visible/);
 });
