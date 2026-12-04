@@ -112,3 +112,35 @@ test('finance, study-abroad and scholarship constraints are opt-in and remain sa
   assert.match(profile,/maxTuition:\s*optionalNumber\(profile\.maxTuition\)/);
   assert.doesNotMatch(finance,/\brequired\b/);
 });
+
+
+test('the learning-behaviour form visibly separates required inputs from optional self-reports',()=>{
+  const page=read('src/page/seed/StudentProfilePage.tsx');
+  const start=page.indexOf('<section id="cla-seed-section-behavior"');
+  const end=page.indexOf('<section id="cla-seed-section-finance"',start);
+  assert.ok(start>=0 && end>start);
+  const behavior=page.slice(start,end);
+  assert.match(behavior,/<h2>Thói quen học tập<\/h2>/);
+  assert.match(behavior,/Thông tin cần điền/);
+  assert.match(behavior,/Bắt buộc/);
+  assert.match(behavior,/Chỉ báo bổ sung/);
+  assert.match(behavior,/Không bắt buộc/);
+  assert.match(behavior,/không phải bài kiểm tra tâm lý hay chẩn đoán/);
+  const required=['Số giờ học mỗi tuần','Số đề luyện mỗi tuần','Mức hoàn thành kế hoạch (%)','Mức sử dụng chiến lược học tập (%)','Mức động lực học tập (%)'];
+  const optional=['Số lần đổi mục tiêu/tháng','Tỷ lệ bỏ dở nhiệm vụ (%)','Tỷ lệ chuyển đổi tác vụ (%)'];
+  for(const label of required){
+    const at=behavior.indexOf(label);
+    const close=behavior.indexOf('</label>',at);
+    assert.ok(at>=0 && close>at,label);
+    assert.match(behavior.slice(at,close),/required/);
+  }
+  for(const label of optional){
+    const at=behavior.indexOf(label);
+    const close=behavior.indexOf('</label>',at);
+    assert.ok(at>=0 && close>at,label);
+    assert.doesNotMatch(behavior.slice(at,close),/required/);
+  }
+  assert.match(behavior,/max="168"/);
+  assert.match(behavior,/Số đề luyện bạn hoàn thành trung bình trong một tuần/);
+  assert.match(behavior,/Không cần đoán để hoàn thành biểu mẫu/);
+});

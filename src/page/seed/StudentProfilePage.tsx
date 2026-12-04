@@ -1192,120 +1192,157 @@ export default function TrangNhapHoSoHocTap() {
           <section id="cla-seed-section-behavior" className="profile-form-section">
             <div className="profile-section-title">
               <span>04</span>
-              <h2>Hành vi học tập và nhận thức</h2>
+              <h2>Thói quen học tập</h2>
             </div>
 
             <div className="cla-seed-measurement-note" role="note">
-              <strong>Chỉ báo hành vi bổ sung · có thể để trống</strong>
-              <p>Số lần đổi mục tiêu, tỷ lệ bỏ dở nhiệm vụ và tỷ lệ chuyển đổi tác vụ là các thông tin tự đánh giá bổ sung. Nếu chưa theo dõi hoặc không chắc con số, hãy để trống: Lumen sẽ ghi nhận thiếu dữ liệu thay vì tự đổi thành 0. Các thông tin cơ bản còn lại cần được điền để tạo phân tích ban đầu.</p>
+              <strong>Thông tin tự đánh giá phục vụ phân tích thử nghiệm</strong>
+              <p>
+                Điền 5 thông tin học tập cơ bản ở nhóm đầu. Ba chỉ báo bổ sung ở nhóm sau có thể để trống nếu bạn chưa theo dõi hoặc không chắc.
+                Đây không phải bài kiểm tra tâm lý hay chẩn đoán; dữ liệu thiếu được ghi nhận riêng, không tự đổi thành 0.
+              </p>
             </div>
 
-            <div className="profile-field-grid">
-              <label>
-                Số giờ học mỗi tuần
-                <input
-                  type="number"
-                  min="0"
-                  value={profile.studyHoursPerWeek}
-                  onChange={(event) =>
-                    updateField("studyHoursPerWeek", event.target.value)
-                  }
-                  required
-                />
-              </label>
+            <div className="cla-seed-input-group">
+              <div className="cla-seed-input-group__heading">
+                <h3>Thông tin cần điền</h3>
+                <span>Bắt buộc</span>
+              </div>
+              <div className="profile-field-grid">
+                <label>
+                  Số giờ học mỗi tuần
+                  <input
+                    type="number"
+                    min="0"
+                    max="168"
+                    step="any"
+                    value={profile.studyHoursPerWeek}
+                    onChange={(event) =>
+                      updateField("studyHoursPerWeek", event.target.value)
+                    }
+                    required
+                  />
+                  <small>Tổng số giờ bạn dành cho việc học trong một tuần.</small>
+                </label>
 
-              <label>
-                Số đề luyện mỗi tuần
-                <input
-                  type="number"
-                  min="0"
-                  value={profile.practiceTestsPerWeek}
-                  onChange={(event) =>
-                    updateField("practiceTestsPerWeek", event.target.value)
-                  }
-                  required
-                />
-              </label>
+                <label>
+                  Số đề luyện mỗi tuần
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={profile.practiceTestsPerWeek}
+                    onChange={(event) =>
+                      updateField("practiceTestsPerWeek", event.target.value)
+                    }
+                    required
+                  />
+                  <small>Số đề luyện bạn hoàn thành trung bình trong một tuần.</small>
+                </label>
 
-              <label>
-                Mức hoàn thành kế hoạch %
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={profile.planCompletionRate}
-                  onChange={(event) =>
-                    updateField("planCompletionRate", event.target.value)
-                  }
-                  required
-                />
-              </label>
+                <label>
+                  Mức hoàn thành kế hoạch (%)
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={profile.planCompletionRate}
+                    onChange={(event) =>
+                      updateField("planCompletionRate", event.target.value)
+                    }
+                    required
+                  />
+                  <small>Ước lượng phần trăm nhiệm vụ đã hoàn thành so với kế hoạch học tập.</small>
+                </label>
 
-              <label>
-                Số lần đổi mục tiêu/tháng
-                <input
-                  type="number"
-                  min="0"
-                  value={profile.goalSwitchFrequency}
-                  onChange={(event) =>
-                    updateField("goalSwitchFrequency", event.target.value)
-                  }
-                />
-              </label>
+                <label>
+                  Mức sử dụng chiến lược học tập (%) · tự đánh giá
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={profile.learningStrategy}
+                    onChange={(event) =>
+                      updateField("learningStrategy", event.target.value)
+                    }
+                    required
+                  />
+                  <small>Đánh giá mức độ bạn thường áp dụng cách học có kế hoạch; đây là chỉ báo thử nghiệm.</small>
+                </label>
 
-              <label>
-                Tỷ lệ bỏ dở nhiệm vụ %
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={profile.taskAbandonmentRate}
-                  onChange={(event) =>
-                    updateField("taskAbandonmentRate", event.target.value)
-                  }
-                />
-              </label>
+                <label>
+                  Mức động lực học tập (%) · tự đánh giá
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={profile.motivationLevel}
+                    onChange={(event) =>
+                      updateField("motivationLevel", event.target.value)
+                    }
+                    required
+                  />
+                  <small>Tự ước lượng mức độ duy trì động lực học tập trong thời gian gần đây.</small>
+                </label>
+              </div>
+            </div>
 
-              <label>
-                Tỷ lệ chuyển đổi tác vụ % (tự đánh giá, chưa kiểm định)
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={profile.contextSwitchRate}
-                  onChange={(event) =>
-                    updateField("contextSwitchRate", event.target.value)
-                  }
-                />
-              </label>
+            <div className="cla-seed-input-group cla-seed-input-group--optional">
+              <div className="cla-seed-input-group__heading">
+                <h3>Chỉ báo bổ sung</h3>
+                <span>Không bắt buộc</span>
+              </div>
+              <p className="cla-seed-input-group__description">
+                Nếu chưa ghi chép hoặc không chắc con số, hãy để trống. Không cần đoán để hoàn thành biểu mẫu.
+              </p>
+              <div className="profile-field-grid">
+                <label>
+                  Số lần đổi mục tiêu/tháng
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={profile.goalSwitchFrequency}
+                    onChange={(event) =>
+                      updateField("goalSwitchFrequency", event.target.value)
+                    }
+                  />
+                  <small>Số lần bạn thay đổi mục tiêu học tập trong một tháng.</small>
+                </label>
 
-              <label>
-                Mức sử dụng chiến lược học tập % (tự đánh giá, chưa kiểm định)
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={profile.learningStrategy}
-                  onChange={(event) =>
-                    updateField("learningStrategy", event.target.value)
-                  }
-                  required
-                />
-              </label>
+                <label>
+                  Tỷ lệ bỏ dở nhiệm vụ (%) · tự đánh giá
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={profile.taskAbandonmentRate}
+                    onChange={(event) =>
+                      updateField("taskAbandonmentRate", event.target.value)
+                    }
+                  />
+                  <small>Ước lượng tỷ lệ nhiệm vụ đã bắt đầu nhưng chưa hoàn thành.</small>
+                </label>
 
-              <label>
-                Mức động lực %
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={profile.motivationLevel}
-                  onChange={(event) =>
-                    updateField("motivationLevel", event.target.value)
-                  }
-                  required
-                />
-              </label>
+                <label>
+                  Tỷ lệ chuyển đổi tác vụ (%) · tự đánh giá, chưa kiểm định
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={profile.contextSwitchRate}
+                    onChange={(event) =>
+                      updateField("contextSwitchRate", event.target.value)
+                    }
+                  />
+                  <small>Ước lượng mức độ bạn thường chuyển sang việc khác trong lúc học; nếu không chắc, để trống.</small>
+                </label>
+              </div>
             </div>
           </section>
 
