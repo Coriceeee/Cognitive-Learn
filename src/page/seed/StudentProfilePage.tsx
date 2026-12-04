@@ -1024,7 +1024,7 @@ export default function TrangNhapHoSoHocTap() {
               <ol>
                 <li>Chọn lớp và học kỳ muốn nhập.</li>
                 <li>Nhập điểm có trên học bạ theo thang 0–10.</li>
-                <li>Để trống cột điểm chưa có; CLA tự tính khi đủ dữ liệu.</li>
+                <li>Để trống cột điểm chưa có; khi thiếu cột, CLA đánh dấu kết quả là tạm tính.</li>
               </ol>
             </div>
 

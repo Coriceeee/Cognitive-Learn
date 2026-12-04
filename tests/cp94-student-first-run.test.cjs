@@ -156,6 +156,7 @@ test('the transcript area explains the three input actions and keeps formula det
   assert.match(transcript,/Chọn lớp và học kỳ muốn nhập/);
   assert.match(transcript,/Nhập điểm có trên học bạ theo thang 0–10/);
   assert.match(transcript,/Để trống cột điểm chưa có/);
+  assert.match(transcript,/khi thiếu cột, CLA đánh dấu kết quả là tạm tính/);
   assert.match(transcript,/<details className="cla-seed-formula-details">/);
   assert.match(transcript,/TB môn học kì =/);
   assert.match(transcript,/Nếu bạn chưa có đủ 6 học kỳ/);
