@@ -29,8 +29,8 @@ const steps: GuideStep[] = [
     number: "02",
     name: "Phân tích năng lực",
     role: "Bước 2 · Phân tích năng lực sau khi lưu hồ sơ",
-    input: "Hồ sơ Seed, các chỉ báo hành vi tự báo cáo và lịch sử Cognitive nếu đã có nhiều lần đo.",
-    output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Gemini giải thích bổ sung khi được gọi.",
+    input: "Hồ sơ học tập, thói quen tự báo cáo và lịch sử theo dõi nếu đã có nhiều lần ghi nhận.",
+    output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Trợ lý CLA có thể giải thích thêm khi bạn cần.",
     status: "partial",
     href: "/lumen",
   },
@@ -38,17 +38,17 @@ const steps: GuideStep[] = [
     number: "03",
     name: "Ngành và trường",
     role: "Bước 3 · Khám phá ngành, trường và tuyển sinh",
-    input: "Hồ sơ, điểm môn, năm tuyển sinh và nguồn chính thức. Admission Engine cần dữ liệu chương trình đã được đưa vào và xác minh.",
-    output: "Thông tin ngành/trường, tổ hợp và phương thức khi nguồn có đủ trường dữ liệu. Danh mục nguồn không đồng nghĩa đã bao phủ mọi ngành hoặc trường.",
+    input: "Hồ sơ học tập, điểm môn, năm tuyển sinh và thông tin tuyển sinh từ nguồn chính thức đã được đối chiếu.",
+    output: "Thông tin ngành, trường, tổ hợp và phương thức khi nguồn có đủ dữ liệu. CLA sẽ cho biết khi chưa có thông tin để đối chiếu.",
     status: "partial",
     href: "/atlas",
   },
   {
     number: "04",
     name: "Kế hoạch và theo dõi",
-    role: "Bước 4 · Chọn chiến lược, ghi nhận thực hiện và đánh giá lại (ORION – Kiến trúc tương lai + PULSE – Đường cong tiến hóa)",
+    role: "Bước 4 · Chọn chiến lược, thực hiện và nhìn lại tiến độ",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
-    output: "Kế hoạch theo tuần, nhật ký thực hiện và phần đối chiếu trước–sau khi có dữ liệu phù hợp. Pulse chưa tự tổng hợp đầy đủ mọi kết quả liên phân hệ; một số thông tin vẫn do học sinh tự cập nhật.",
+    output: "Kế hoạch theo tuần, nhật ký thực hiện và phần nhìn lại tiến độ khi có dữ liệu phù hợp. Một số thông tin vẫn do bạn tự cập nhật.",
     status: "partial",
     href: "/orion",
     secondaryHref: "/pulse",
@@ -58,7 +58,7 @@ const steps: GuideStep[] = [
 
 const supportStep: GuideStep = {
   number: "↗",
-  name: "HAVEN · Hành trang thế giới",
+  name: "Học bổng và tài chính",
   role: "Học bổng & tài chính · Không bắt buộc, mở khi cần",
   input: "Thư viện học bổng có nguồn; GPA và tiếng Anh có thể lấy từ bảng điểm. Các thông tin về áp lực tài chính cần học sinh nhập.",
   output: "Điều kiện, chứng từ cần kiểm tra, liên kết nguồn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
@@ -113,12 +113,12 @@ export default function StudentGuidePage() {
             {isAdmin ? (
               <>
                 <ol>
-                  <li>Mở Seed Profile trong phiên Admin.</li>
+                  <li>Mở hồ sơ học tập trong phiên Admin.</li>
                   <li>Chọn “Nạp hồ sơ demo 3 năm”. Dữ liệu chỉ điền vào biểu mẫu, chưa tự lưu.</li>
                   <li>Kiểm tra nội dung rồi nhấn “Lưu hồ sơ học tập”.</li>
                   <li>Dữ liệu demo được lưu dưới chính tài khoản Admin, không giả làm học sinh thật.</li>
                 </ol>
-                <a href="/student/profile?from=admin">Mở Seed Demo Admin ↗</a>
+                <a href="/student/profile?from=admin">Mở hồ sơ minh họa Admin ↗</a>
               </>
             ) : (
               <>
@@ -171,14 +171,14 @@ export default function StudentGuidePage() {
         <section className="cla-ops-section cla-ops-dataflow">
           <div className="cla-ops-section-heading"><span>CÁCH CLA SỬ DỤNG DỮ LIỆU</span><h2>Dữ liệu được chuyển qua các bước ra sao?</h2></div>
           <div className="cla-ops-flow-grid">
-            <article><strong>01 · SEED</strong><p>Lưu hồ sơ và bảng điểm của bạn. Đây là nguồn đầu vào; điểm chưa có vẫn để trống.</p></article>
+            <article><strong>01 · HỒ SƠ HỌC TẬP</strong><p>Lưu thông tin và bảng điểm của bạn. Điểm chưa có vẫn để trống.</p></article>
             <i>→</i>
-            <article><strong>02 · LUMEN</strong><p>Đọc hồ sơ và lịch sử Cognitive; các chỉ số hiện là proxy theo quy tắc thử nghiệm.</p></article>
+            <article><strong>02 · PHÂN TÍCH NĂNG LỰC</strong><p>Phân tích hồ sơ và lịch sử theo dõi; một số chỉ số hiện là chỉ báo thử nghiệm.</p></article>
             <i>→</i>
-            <article><strong>03 · ATLAS</strong><p>Đối chiếu hồ sơ với dữ liệu chương trình và nguồn tuyển sinh có sẵn, theo năm cụ thể.</p></article>
+            <article><strong>03 · NGÀNH VÀ TRƯỜNG</strong><p>Đối chiếu hồ sơ với chương trình và thông tin tuyển sinh có nguồn, theo từng năm.</p></article>
           </div>
           <div className="cla-ops-flow-grid is-second-row">
-            <article><strong>04 · ORION + PULSE</strong><p>Chọn kịch bản, thực hiện kế hoạch, check-in và đánh giá lại khi có dữ liệu phù hợp. Một số thông tin vẫn do học sinh tự cập nhật.</p></article>
+            <article><strong>04 · KẾ HOẠCH VÀ THEO DÕI</strong><p>Chọn chiến lược, thực hiện kế hoạch, ghi nhận tiến độ và nhìn lại khi có dữ liệu phù hợp.</p></article>
             <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải một chặng riêng.</p></article>
           </div>
           <p className="cla-ops-data-note">Lưu ý: HAVEN là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>

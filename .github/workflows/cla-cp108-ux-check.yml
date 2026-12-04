@@ -1,0 +1,48 @@
+name: CLA CP108 UX functional checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/page/seed/**"
+      - "src/components/common/ModuleSectionNav.tsx"
+      - "src/styles.css"
+      - "src/styles/**"
+      - "tests/cp76-vietnamese-names.test.mjs"
+      - "tests/cp87-navigation-priority.test.cjs"
+      - "tests/cp94-student-first-run.test.cjs"
+      - "tests/cp94-student-journey.test.cjs"
+      - "tests/cp108-student-experience.test.cjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cla-cp108-ux-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ux-functional:
+    name: Student UX tests and production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # This functional job is intentionally separate from the repository's
+      # dependency-security gate; it does not waive or replace npm audit.
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify student UX contracts
+        run: |
+          npm run test:cp76:names
+          npm run test:cp87:nav
+          npm run test:cp94:student-first-run
+          npm run test:cp94:journey
+          npm run test:cp108:experience
+          npm run check:cp37:guide
+          npm run check:layout
+      - name: Build frontend and API
+        run: npm run build

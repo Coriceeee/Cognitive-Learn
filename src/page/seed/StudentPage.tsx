@@ -82,7 +82,7 @@ export default function StudentPage() {
   const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập" : needsTranscriptReview ? "Rà soát bảng điểm" : "Mở phân tích của tôi";
   const verifiedOverall = gpaIntegrity.status === "VERIFIED" ? gpaIntegrity.result?.derived?.overall : null;
   const academicSummary = gpaIntegrity.status === "VERIFIED"
-    ? verifiedOverall === null ? "Chưa đủ dữ liệu" : `${verifiedOverall.toLocaleString("vi-VN", {maximumFractionDigits: 2})}/10`
+    ? typeof verifiedOverall !== "number" ? "Chưa đủ dữ liệu" : `${verifiedOverall.toLocaleString("vi-VN", {maximumFractionDigits: 2})}/10`
     : gpaIntegrity.status === "MISMATCH" ? "Cần rà soát"
     : gpaIntegrity.status === "LEGACY" ? "Cần đối soát"
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
