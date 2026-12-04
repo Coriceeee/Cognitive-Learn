@@ -867,7 +867,15 @@ export default function TrangNhapHoSoHocTap() {
           <section id="cla-seed-section-goals" className="profile-form-section">
             <div className="profile-section-title">
               <span>01</span>
-              <h2>Thông tin mục tiêu</h2>
+              <h2>Thông tin học sinh & định hướng hiện tại</h2>
+            </div>
+
+            <div className="cla-seed-goal-guidance" role="note">
+              <strong>Bắt đầu với 3 thông tin cơ bản</strong>
+              <p>
+                Điền họ tên, lớp và khu vực. Ngành học và trường đại học chỉ là định hướng ban đầu, không bắt buộc.
+                Chưa xác định thì cứ để trống — bạn vẫn có thể phân tích học bạ và khám phá lựa chọn phù hợp ở Atlas.
+              </p>
             </div>
 
             <div className="profile-field-grid">
@@ -903,25 +911,33 @@ export default function TrangNhapHoSoHocTap() {
               </label>
 
               <label>
-                Ngành mục tiêu
+                Ngành đang quan tâm (không bắt buộc)
                 <input
                   value={profile.targetMajor}
+                  placeholder="Ví dụ: Công nghệ thông tin, Y khoa, Sư phạm..."
+                  aria-describedby="cla-seed-major-help"
                   onChange={(event) =>
                     updateField("targetMajor", event.target.value)
                   }
-                  required
                 />
+                <small id="cla-seed-major-help">
+                  Chưa rõ ngành? Để trống cũng được; bạn có thể khám phá sau khi phân tích hồ sơ.
+                </small>
               </label>
 
               <label className="wide">
-                Trường mục tiêu
+                Trường đang cân nhắc (không bắt buộc)
                 <input
                   value={profile.targetUniversity}
+                  placeholder="Ví dụ: Đại học Cần Thơ, Đại học Bách khoa..."
+                  aria-describedby="cla-seed-university-help"
                   onChange={(event) =>
                     updateField("targetUniversity", event.target.value)
                   }
-                  required
                 />
+                <small id="cla-seed-university-help">
+                  Chưa chọn trường? Không cần quyết định ngay; bạn có thể xem gợi ý trong Atlas.
+                </small>
               </label>
             </div>
           </section>
@@ -1299,7 +1315,15 @@ export default function TrangNhapHoSoHocTap() {
               <h2>Tài chính, du học và học bổng (không bắt buộc)</h2>
             </div>
 
-            <div className="profile-field-grid">
+            <details className="cla-seed-optional-details">
+              <summary>
+                <span>
+                  <strong>Mở phần thông tin bổ sung</strong>
+                  <small>Chỉ cần nếu bạn muốn lọc theo học phí, du học hoặc học bổng</small>
+                </span>
+              </summary>
+              <div className="cla-seed-optional-details__body">
+                <div className="profile-field-grid">
               <label>
                 Ngân sách giáo dục dự kiến
                 <input
@@ -1407,6 +1431,8 @@ export default function TrangNhapHoSoHocTap() {
                 </div>
               </div>
             )}
+              </div>
+            </details>
           </section>
 
           <div className="profile-submit-bar">

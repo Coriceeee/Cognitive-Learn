@@ -69,3 +69,45 @@ test('Haven remains a separate optional destination, and the dashboard is not ho
   assert.match(circuit,/Tìm một chức năng khác/);
   assert.match(circuit,/Xem hướng dẫn sử dụng/);
 });
+
+
+test('students may leave major and university undecided without blocking their first profile save',()=>{
+  const profile=read('src/page/seed/StudentProfilePage.tsx');
+  const start=profile.indexOf('<section id="cla-seed-section-goals"');
+  const end=profile.indexOf('<section id="cla-seed-section-curriculum"',start);
+  assert.ok(start>=0 && end>start);
+  const goals=profile.slice(start,end);
+  assert.match(goals,/Thông tin học sinh & định hướng hiện tại/);
+  assert.match(goals,/Bắt đầu với 3 thông tin cơ bản/);
+  assert.match(goals,/Điền họ tên, lớp và khu vực/);
+  const majorStart=goals.indexOf('Ngành đang quan tâm (không bắt buộc)');
+  const majorEnd=goals.indexOf('</label>',majorStart);
+  const universityStart=goals.indexOf('Trường đang cân nhắc (không bắt buộc)');
+  const universityEnd=goals.indexOf('</label>',universityStart);
+  assert.ok(majorStart>=0 && majorEnd>majorStart);
+  assert.ok(universityStart>=0 && universityEnd>universityStart);
+  assert.doesNotMatch(goals.slice(majorStart,majorEnd),/\brequired\b/);
+  assert.doesNotMatch(goals.slice(universityStart,universityEnd),/\brequired\b/);
+  assert.match(goals,/Chưa rõ ngành\? Để trống cũng được/);
+  assert.match(goals,/Chưa chọn trường\? Không cần quyết định ngay/);
+  assert.match(profile,/targetMajor: profile\.targetMajor/);
+  assert.match(profile,/targetUniversity: profile\.targetUniversity/);
+});
+
+test('finance, study-abroad and scholarship constraints are opt-in and remain safely persisted',()=>{
+  const profile=read('src/page/seed/StudentProfilePage.tsx');
+  const start=profile.indexOf('<section id="cla-seed-section-finance"');
+  const end=profile.indexOf('\n          </section>',start);
+  assert.ok(start>=0 && end>start);
+  const finance=profile.slice(start,end);
+  assert.match(finance,/<details className="cla-seed-optional-details">/);
+  assert.match(finance,/<summary>/);
+  assert.match(finance,/Chỉ cần nếu bạn muốn lọc theo học phí, du học hoặc học bổng/);
+  assert.match(finance,/profile\.educationBudget/);
+  assert.match(finance,/profile\.maxTuition/);
+  assert.match(finance,/profile\.studyAbroadInterest/);
+  assert.match(finance,/profile\.scholarshipInterest/);
+  assert.match(profile,/finance:\s*\{[\s\S]*?educationBudget:\s*optionalNumber\(profile\.educationBudget\)/);
+  assert.match(profile,/maxTuition:\s*optionalNumber\(profile\.maxTuition\)/);
+  assert.doesNotMatch(finance,/\brequired\b/);
+});
