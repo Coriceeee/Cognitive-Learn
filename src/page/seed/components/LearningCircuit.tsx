@@ -138,8 +138,8 @@ export default function LearningCircuit({
                 <span className="cla-student-step__title">{stage.title}</span>
                 <span className="cla-student-step__description">{stage.description}</span>
                 <span className="cla-student-step__module">{stage.code}</span>
-                {stage.secondary && <span className="cla-student-step__secondary">{stage.secondary.label} ↗</span>}
               </a>
+              {stage.secondary && <a className="cla-student-step__secondary" href={stage.secondary.href}>{stage.secondary.label} ↗</a>}
             </li>
           );
         })}
