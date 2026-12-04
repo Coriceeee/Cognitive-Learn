@@ -19,7 +19,7 @@ const steps: GuideStep[] = [
   {
     number: "01",
     name: "Hồ sơ học tập",
-    role: "Bước 1 · Hồ sơ học tập — tạo hồ sơ của bạn",
+    role: "Bước 1 · Bản sắc học tập — tạo hồ sơ của bạn",
     input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn và điểm các học kỳ bạn hiện có. Kỳ hoặc môn chưa có điểm cứ để trống.",
     output: "Hồ sơ được lưu và GPA được đối chiếu theo dữ liệu hợp lệ. CLA không tự điền điểm cho phần còn thiếu.",
     status: "ready",
@@ -28,7 +28,7 @@ const steps: GuideStep[] = [
   {
     number: "02",
     name: "Phân tích năng lực",
-    role: "Bước 2 · Phân tích năng lực sau khi lưu hồ sơ",
+    role: "Bước 2 · Dấu vân tay trí tuệ — phân tích năng lực sau khi lưu hồ sơ",
     input: "Hồ sơ học tập, thói quen tự báo cáo và lịch sử theo dõi nếu đã có nhiều lần ghi nhận.",
     output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Trợ lý CLA có thể giải thích thêm khi bạn cần.",
     status: "partial",
@@ -37,7 +37,7 @@ const steps: GuideStep[] = [
   {
     number: "03",
     name: "Ngành và trường",
-    role: "Bước 3 · Khám phá ngành, trường và tuyển sinh",
+    role: "Bước 3 · Bản đồ tương lai — khám phá ngành, trường và tuyển sinh",
     input: "Hồ sơ học tập, điểm môn, năm tuyển sinh và thông tin tuyển sinh từ nguồn chính thức đã được đối chiếu.",
     output: "Thông tin ngành, trường, tổ hợp và phương thức khi nguồn có đủ dữ liệu. CLA sẽ cho biết khi chưa có thông tin để đối chiếu.",
     status: "partial",
@@ -46,20 +46,20 @@ const steps: GuideStep[] = [
   {
     number: "04",
     name: "Kế hoạch và theo dõi",
-    role: "Bước 4 · Chọn chiến lược, thực hiện và nhìn lại tiến độ",
+    role: "Bước 4 · Kiến trúc tương lai — chọn chiến lược, thực hiện và nhìn lại tiến độ",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
     output: "Kế hoạch theo tuần, nhật ký thực hiện và phần nhìn lại tiến độ khi có dữ liệu phù hợp. Một số thông tin vẫn do bạn tự cập nhật.",
     status: "partial",
     href: "/orion",
     secondaryHref: "/pulse",
-    secondaryLabel: "Mở theo dõi tiến độ",
+    secondaryLabel: "Mở Đường cong tiến hóa · theo dõi tiến độ",
   },
 ];
 
 const supportStep: GuideStep = {
   number: "↗",
   name: "Học bổng và tài chính",
-  role: "Học bổng & tài chính · Không bắt buộc, mở khi cần",
+  role: "Hành trang thế giới · Học bổng và tài chính — không bắt buộc, mở khi cần",
   input: "Thư viện học bổng có nguồn; GPA và tiếng Anh có thể lấy từ bảng điểm. Các thông tin về áp lực tài chính cần học sinh nhập.",
   output: "Điều kiện, chứng từ cần kiểm tra, liên kết nguồn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
   status: "partial",
