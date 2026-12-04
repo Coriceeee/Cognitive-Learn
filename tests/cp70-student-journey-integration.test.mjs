@@ -108,18 +108,18 @@ test('CP70.17 Orion and Pulse write controls require server-confirmed cycles', (
 test('CP70.18 student dashboard owns one next action and the four-stage journey', () => {
   const map=file('src/page/seed/components/LearningCircuit.tsx');
   const student=file('src/page/seed/StudentPage.tsx');
-  const start=map.indexOf('const stages: JourneyStage[] = [');
-  const end=map.indexOf('const dataFlow = [',start);
+  const start=map.indexOf('const stages:Stage[]=[');
+  const end=map.indexOf('return <section',start);
   assert.ok(start>=0 && end>start);
   const core=map.slice(start,end);
-  assert.deepEqual([...core.matchAll(/code:\s*"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
-  assert.match(core,/href:\s*profilePath/);
+  assert.deepEqual([...core.matchAll(/code:"(SEED|LUMEN|ATLAS|ORION)"/g)].map(x=>x[1]),['SEED','LUMEN','ATLAS','ORION']);
+  assert.ok(core.includes('href:profilePath'));
   for (const route of ['/lumen','/atlas','/orion','/pulse/checkin']) assert.ok(core.includes(route),route);
-  assert.ok(map.includes('code: "HAVEN"'), 'HAVEN optional support');
-  assert.match(map, /const nextAction = !hasProfile/);
-  assert.match(map, /Hiểu rõ năng lực trước khi chọn ngành/);
-  assert.match(map, /KHÔNG BẮT BUỘC · KHI CẦN/);
-  assert.match(map, /CLA hoạt động như thế nào/);
+  assert.ok(map.includes('href:"/haven/scholarships"'), 'HAVEN remains optional support');
+  assert.match(map, /const active=!hasProfile\|\|needsReview/);
+  assert.match(map, /Hiểu năng lực/);
+  assert.match(map, /tùy chọn/);
+  assert.match(map, /CLA xử lý dữ liệu như thế nào/);
   assert.match(map, /Khi nào bạn nên quay lại/);
   assert.match(student, /<LearningCircuit/);
   assert.match(student, /hasProfile=\{hasProfile\}/);
