@@ -13,7 +13,7 @@ function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c
 function lum(hex){const a=rgb(hex);return .2126*a[0]+.7152*a[1]+.0722*a[2];}
 function contrast(a,b){const l=[lum(a),lum(b)].sort((x,y)=>y-x);return(l[0]+.05)/(l[1]+.05);}
 test('CP78.01 six agreed Vietnamese labels are visible in the map, bar, public About and guide',()=>{
-  const targets=['src/components/common/ModuleSectionNav.tsx','src/page/seed/components/LearningCircuit.tsx',
+  const targets=['src/components/common/ModuleSectionNav.tsx',
     'src/page/main/AboutPage.tsx','src/page/seed/StudentGuidePage.tsx'];
   for(const [key,[name,home]] of Object.entries(modules)){
     assert.ok(studentSubmoduleDirectory[key].title.includes(name));
@@ -23,10 +23,13 @@ test('CP78.01 six agreed Vietnamese labels are visible in the map, bar, public A
     assert.ok(navigation.available.every(s=>s.href!==home));
   }
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  assert.match(map, /cla-student-route-code/);
-  assert.match(map, /cla-student-route-card/);
-  assert.match(map, /<h3>\{stage.title\}<\/h3>/);
-  assert.match(map, /stage.code/);
+  for(const stage of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
+    assert.ok(map.includes(stage), stage);
+  }
+  assert.match(map, /CLA dẫn bạn đi qua 4 bước/);
+  assert.match(map, /title="Đường cong tiến hóa"/);
+  assert.match(map, /title="Hành trang thế giới"/);
+  assert.doesNotMatch(map, /cla-student-route-code|cla-student-route-card|stage\.code/);
 });
 test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
   const bridge=read('src/page/seed/components/StudentJourneyBridge.tsx');
