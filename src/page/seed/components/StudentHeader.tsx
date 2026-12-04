@@ -18,12 +18,12 @@ export default function StudentHeader({ isAdminPreview }: StudentHeaderProps) {
           <nav className="cla-student-header-nav" aria-label="Điều hướng học sinh">
             <a href="/student#cla-student-journey">Hành trình</a>
             <a href="/student/guide">Cách sử dụng</a>
-            <a href="/student/companion">Đồng hành mỗi ngày</a>
             <a href="/student/consent">Quyền dữ liệu</a>
           </nav>
         ) : (
           <span className="cla-student-preview-label">CHẾ ĐỘ XEM MINH HỌA</span>
         )}
+        {!isAdminPreview && <a href="/student/companion" className="cla-consent-nav-link">Đồng hành mỗi ngày</a>}
       </div>
       <UserMenu />
     </div>
