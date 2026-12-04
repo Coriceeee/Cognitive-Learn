@@ -11,7 +11,7 @@ test('first-time students see one clear next action without a blocking duplicate
   const circuit=read('src/page/seed/components/LearningCircuit.tsx');
   assert.match(page,/Từ học bạ đến lựa chọn đại học có căn cứ/);
   assert.match(page,/cla-student-welcome__flow/);
-  assert.match(page,/Xem hành trình 4 bước/);
+  assert.match(page,/Xem cách CLA hoạt động/);
   assert.match(page,/gpaStatus=\{gpaIntegrity\.status\}/);
   assert.match(circuit,/BẮT ĐẦU TẠI ĐÂY/);
   assert.match(circuit,/Tạo hồ sơ học tập của bạn/);
