@@ -5,27 +5,30 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("UX-V7-02: Student dashboard gives a profile-aware next action and a concise four-step journey", () => {
+test("UX-V7-02: Student dashboard gives a verified profile-aware next action and a plain-language four-stage journey", () => {
   const page = read("src/page/seed/StudentPage.tsx");
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
   assert.match(page, /<LearningCircuit/);
   assert.match(page, /hasProfile=\{hasProfile\}/);
   assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
-  assert.match(page, /Chọn ngành, chọn trường bằng hiểu biết về chính mình/);
+  assert.match(page, /Hiểu mình trước\.<br\/><span>Chọn tương lai có căn cứ\./);
+  assert.match(page, /academicSummary/);
+  assert.match(page, /gpaIntegrity\.status === "VERIFIED"/);
   assert.match(page, /nextActionHref/);
   assert.match(page, /nextActionLabel/);
-  const start = circuit.indexOf("const stages:Stage[]=[");
-  const end = circuit.indexOf("return <section", start);
-  assert.ok(start >= 0 && end > start);
-  const core = circuit.slice(start, end);
-  for (const code of ["SEED", "LUMEN", "ATLAS", "ORION"]) assert.ok(core.includes('code:"' + code + '"'), "missing learner stage: " + code);
-  assert.ok(core.includes("href:profilePath"), "Seed route must preserve admin-preview context");
-  for (const href of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(href), "missing student destination: " + href);
-  assert.ok(circuit.includes('href:"/haven/scholarships"'), "HAVEN remains optional support");
-  assert.match(circuit, /const active=!hasProfile\|\|needsReview/);
+  for (const label of ["Tạo hồ sơ học tập", "Hiểu năng lực của bạn", "Khám phá ngành và trường", "Biến mục tiêu thành kế hoạch"]) {
+    assert.ok(circuit.includes(label), "missing learner stage: " + label);
+  }
+  for (const href of ['href:profilePath', 'href:"/lumen"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
+    assert.ok(circuit.includes(href), "missing student destination: " + href);
+  }
+  assert.match(circuit, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*needsReview/);
+  assert.match(circuit, /BẠN LÀM GÌ\?/);
+  assert.match(circuit, /CLA XỬ LÝ GÌ\?/);
   assert.match(circuit, /CLA xử lý dữ liệu như thế nào/);
   assert.match(circuit, /Khi nào bạn nên quay lại/);
+  assert.match(circuit, /KHI CẦN/);
   assert.match(page, /isAdminPreview &&/);
   assert.doesNotMatch(page, /href:\s*["']\/admin/);
   assert.doesNotMatch(circuit, /<svg|cla-circuit-map|onMouseEnter|cla-journey-next/);
