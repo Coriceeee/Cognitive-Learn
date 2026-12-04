@@ -118,3 +118,6 @@
 
 /* CP95: learner-first dashboard, clear next action and plain-language journey. */
 @import "./styles/57-cla-student-first-home.css";
+
+/* CP107 learner-first homepage skin */
+@import "./styles/58-cla-student-home-redesign.css";

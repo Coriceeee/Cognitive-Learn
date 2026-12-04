@@ -76,6 +76,10 @@ export default function StudentPage() {
     hasProfile && isMeaningfulText(profile.targetMajor)
       ? profile.targetMajor
       : "Chưa chọn ngành";
+  const needsTranscriptReview = gpaIntegrity.status === "MISMATCH" || gpaIntegrity.status === "INCOMPLETE"
+    || gpaIntegrity.status === "LEGACY" || gpaIntegrity.status === "error";
+  const nextActionHref = !hasProfile ? profilePath : needsTranscriptReview ? "/student/transcript" : "/lumen";
+  const nextActionLabel = !hasProfile ? "Nhập học bạ để bắt đầu" : needsTranscriptReview ? "Kiểm tra bảng điểm" : "Xem phân tích năng lực";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -116,31 +120,22 @@ export default function StudentPage() {
         {view === "/student" && <>
         <section className="cla-student-welcome" aria-labelledby="student-dash-title">
           <div className="cla-student-welcome__copy">
-            <span>COGNITIVE LEARN AI · KHÔNG GIAN CỦA BẠN</span>
-            <p className="cla-student-welcome__greeting">Chào {displayName}, hành trình của bạn bắt đầu từ đây.</p>
-            <h1 id="student-dash-title">Từ học bạ đến lựa chọn đại học có căn cứ.</h1>
-            <p>Không cần hiểu tên các phân hệ. CLA dẫn bạn qua bốn việc rõ ràng: nhập học bạ, hiểu năng lực, so sánh ngành/trường, rồi lập kế hoạch và theo dõi.</p>
-            <div className="cla-student-welcome__flow" aria-label="Quy trình sử dụng CLA">
-              <span>HỌC BẠ</span><i aria-hidden="true">→</i><span>PHÂN TÍCH</span><i aria-hidden="true">→</i><span>CHỌN NGÀNH</span><i aria-hidden="true">→</i><span>HÀNH ĐỘNG</span>
-            </div>
+            <span>COGNITIVE LEARN AI · TƯ VẤN TUYỂN SINH CÁ NHÂN HÓA</span>
+            <p className="cla-student-welcome__greeting">Chào {displayName} — cùng bắt đầu từ dữ liệu của bạn.</p>
+            <h1 id="student-dash-title">Chọn ngành, chọn trường bằng hiểu biết về chính mình.</h1>
+            <p>Nhập học bạ để xem điểm mạnh, dự báo khi đủ dữ liệu và đối chiếu ngành, trường với thông tin tuyển sinh. Bạn luôn có thể xem căn cứ trước khi quyết định.</p>
             <div className="cla-student-welcome__actions">
-              <a className="cla-student-welcome__primary" href={profilePath}>
-                {hasProfile ? "Cập nhật học bạ" : "Bắt đầu với học bạ"}
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a className="cla-student-welcome__jump" href="#cla-student-journey">
-                Xem cách CLA hoạt động <span aria-hidden="true">↓</span>
-              </a>
+              <a className="cla-student-welcome__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
+              <a className="cla-student-welcome__jump" href="#cla-student-journey">Xem 4 bước sử dụng <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <aside className="cla-student-welcome__target">
-            <span>MỤC TIÊU HIỆN TẠI</span>
-            <strong>{targetMajor}</strong>
-            <small>{hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường"}</small>
-            <p>{hasProfile ? "Bạn có thể cập nhật mục tiêu bất cứ lúc nào." : "Chưa cần quyết định ngay. Bạn có thể bắt đầu bằng học bạ đang có."}</p>
+          <aside className="cla-student-welcome__target" aria-label="Trạng thái hồ sơ và mục tiêu hiện tại">
+            <span>HỒ SƠ CỦA BẠN</span>
+            <strong>{!hasProfile ? "Bắt đầu từ học bạ" : needsTranscriptReview ? "Cần kiểm tra dữ liệu" : "Hồ sơ đã được lưu"}</strong>
+            <small>{hasProfile && isMeaningfulText(targetMajor) && targetMajor !== "Chưa chọn ngành" ? `Ngành đang quan tâm: ${targetMajor}` : "Chưa cần chốt ngành ở bước đầu."}</small>
+            <p>{!hasProfile ? "Bạn có thể để trống ngành và trường. Hãy nhập những điểm đang có trước." : needsTranscriptReview ? "Một số dữ liệu học bạ cần được đối chiếu trước khi dùng cho tư vấn." : hasProfile && isMeaningfulText(profile.targetUniversity) && profile.targetUniversity !== "Chưa chọn trường" ? `Trường đang cân nhắc: ${profile.targetUniversity}. Bạn có thể cập nhật mục tiêu bất cứ lúc nào.` : "Khi có điểm mới hoặc thay đổi mục tiêu, hãy cập nhật để xem lại phân tích."}</p>
           </aside>
         </section>
-
         <LearningCircuit
           profilePath={profilePath}
           hasProfile={hasProfile}

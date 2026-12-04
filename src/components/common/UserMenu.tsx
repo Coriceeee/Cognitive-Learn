@@ -15,7 +15,7 @@ import { NotificationBell } from "./AppNotificationCenter";
 import { clearAppNotices } from "../../lib/appNotices";
 import { canNavigate } from "../../lib/draftNavigationGuard";
 
-export default function UserMenu() {
+export default function UserMenu({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const menuRoot = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -104,19 +104,23 @@ export default function UserMenu() {
         </a>
       )}
 
+      {!compact && (
       <a href={`/about${adminSuffix}`} className="user-nav-link">
         <span className="user-nav-icon">
           <BadgeInfo size={16} strokeWidth={2.4} />
         </span>
         <small>Giới thiệu</small>
       </a>
+      )}
 
+      {!compact && (
       <a href={`/contact${adminSuffix}`} className="user-nav-link">
         <span className="user-nav-icon">
           <PhoneCall size={16} strokeWidth={2.4} />
         </span>
         <small>Liên hệ</small>
       </a>
+      )}
 
       <button
         type="button"
