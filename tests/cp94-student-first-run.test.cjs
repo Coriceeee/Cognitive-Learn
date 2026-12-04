@@ -197,3 +197,18 @@ test('CP103 dashboard presents four user-facing stages and merges planning with 
   assert.match(guide,/ORION \+ PULSE · Kế hoạch & theo dõi/);
   assert.match(guide,/secondaryHref: "\/pulse"/);
 });
+
+
+test('CP105 first screen provides one direct start action and a separate way to understand the journey',()=>{
+  const page=read('src/page/seed/StudentPage.tsx');
+  const header=read('src/page/seed/components/StudentHeader.tsx');
+  const css=read('src/styles/57-cla-student-first-home.css');
+  assert.match(page,/cla-student-welcome__primary/);
+  assert.match(page,/href=\{profilePath\}/);
+  assert.match(page,/Bắt đầu với học bạ/);
+  assert.match(page,/Cập nhật học bạ/);
+  assert.match(page,/Xem cách CLA hoạt động/);
+  assert.match(css,/radial-gradient/);
+  assert.match(css,/cla-student-welcome__primary:hover/);
+  assert.match(header,/Đồng hành mỗi ngày/);
+});

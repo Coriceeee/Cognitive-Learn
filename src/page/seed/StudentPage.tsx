@@ -123,7 +123,15 @@ export default function StudentPage() {
             <div className="cla-student-welcome__flow" aria-label="Quy trình sử dụng CLA">
               <span>HỌC BẠ</span><i aria-hidden="true">→</i><span>PHÂN TÍCH</span><i aria-hidden="true">→</i><span>CHỌN NGÀNH</span><i aria-hidden="true">→</i><span>HÀNH ĐỘNG</span>
             </div>
-            <a className="cla-student-welcome__jump" href="#cla-student-journey">Xem hành trình 4 bước <span aria-hidden="true">↓</span></a>
+            <div className="cla-student-welcome__actions">
+              <a className="cla-student-welcome__primary" href={profilePath}>
+                {hasProfile ? "Cập nhật học bạ" : "Bắt đầu với học bạ"}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a className="cla-student-welcome__jump" href="#cla-student-journey">
+                Xem cách CLA hoạt động <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
           <aside className="cla-student-welcome__target">
             <span>MỤC TIÊU HIỆN TẠI</span>

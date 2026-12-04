@@ -789,3 +789,91 @@
   .cla-student-path__footer { align-items:flex-start; flex-direction:column; }
 }
 @media (prefers-reduced-motion:reduce) { .cla-student-route-card,.cla-student-return-actions a,.cla-journey-next__action { transition:none; } .cla-student-route-card:hover,.cla-student-return-actions a:hover,.cla-journey-next__action:hover { transform:none; } }
+
+
+/* CP105 — a decisive first action and clearer visual hierarchy for first-time students. */
+.student-dash .cla-student-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(88, 160, 221, .16), transparent 42%),
+    radial-gradient(ellipse at 92% 100%, rgba(65, 177, 160, .13), transparent 38%),
+    linear-gradient(118deg, #edf6ff 0%, #ffffff 56%, #eef9f7 100%);
+}
+.student-dash .cla-student-welcome::after {
+  position: absolute;
+  z-index: -1;
+  right: 27%;
+  bottom: -108px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(75, 130, 177, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(75,130,177,.025), 0 0 0 46px rgba(75,130,177,.02);
+  content: "";
+  pointer-events: none;
+}
+.cla-student-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px 18px;
+  margin-top: 19px;
+}
+.cla-student-welcome__primary {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 0 17px;
+  border: 1px solid #245f9e;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #286eae, #245b98);
+  box-shadow: 0 8px 18px -12px rgba(30,82,140,.72);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.cla-student-welcome__primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -12px rgba(30,82,140,.72);
+  filter: brightness(1.04);
+}
+.cla-student-welcome__primary:focus-visible,
+.cla-student-welcome__jump:focus-visible {
+  outline: 3px solid #3979cf;
+  outline-offset: 4px;
+}
+.cla-student-welcome__jump {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+  color: #315f8d;
+  font-size: 11px;
+  font-weight: 760;
+  text-decoration: none;
+}
+.cla-student-welcome__jump:hover { color: #174f8a; text-decoration: underline; }
+:root[data-theme="dark"] .student-dash .cla-student-welcome {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(62,127,181,.19), transparent 42%),
+    radial-gradient(ellipse at 92% 100%, rgba(50,139,128,.14), transparent 38%),
+    linear-gradient(118deg,#172d43 0%,#1b2c3d 56%,#1a3538 100%);
+  border-color: #344c64;
+}
+:root[data-theme="dark"] .cla-student-welcome__jump { color: #b6d5f2; }
+@media (max-width:560px) {
+  .cla-student-welcome__actions { align-items: stretch; flex-direction: column; gap: 7px; }
+  .cla-student-welcome__primary { width: 100%; }
+  .cla-student-welcome__jump { justify-content: center; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cla-student-welcome__primary { transition: none; }
+  .cla-student-welcome__primary:hover { transform: none; }
+}
