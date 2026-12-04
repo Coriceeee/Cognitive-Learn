@@ -5,31 +5,38 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("UX-V7-02: Student dashboard gives a profile-aware next action and keeps the five-step journey plus optional Haven", () => {
+test("UX-V7-02: Student dashboard gives a profile-aware next action and condenses the journey into four stages", () => {
   const page = read("src/page/seed/StudentPage.tsx");
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
   assert.match(page, /<LearningCircuit/);
   assert.match(page, /hasProfile=\{hasProfile\}/);
   assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
-  const core = circuit.slice(circuit.indexOf("const primarySteps: Step[] = ["), circuit.indexOf("const supportStep: Step"));
-  for (const [code, href] of [["SEED", "/student/profile"], ["LUMEN", "/lumen"], ["ATLAS", "/atlas"], ["ORION", "/orion"], ["PULSE", "/pulse"]]) {
-    assert.ok(core.includes('code: "' + code + '"'), "missing core step: " + code);
-    assert.ok(core.includes('href: "' + href + '"'), "missing student destination: " + href);
-  }
-  const support = circuit.slice(circuit.indexOf("const supportStep: Step"), circuit.indexOf("export default function LearningCircuit"));
+  assert.match(page, /Từ học bạ đến lựa chọn đại học có căn cứ/);
+  const start = circuit.indexOf("const stages: JourneyStage[] = [");
+  const end = circuit.indexOf("const dataFlow = [", start);
+  assert.ok(start >= 0 && end > start);
+  const core = circuit.slice(start, end);
+  for (const code of ["SEED", "LUMEN", "ATLAS", "ORION"]) assert.ok(core.includes('code:"' + code + '"'), "missing learner stage: " + code);
+  assert.ok(core.includes("href:profilePath"), "Seed route must preserve admin-preview context");
+  for (const href of ["/lumen", "/atlas", "/orion", "/pulse/checkin"]) assert.ok(core.includes(href), "missing student destination: " + href);
+  const support = circuit.slice(circuit.indexOf("const supportStep = {"), circuit.indexOf("export default function LearningCircuit"));
   assert.match(support, /code: "HAVEN"/);
   assert.match(support, /href: "\/haven\/scholarships"/);
   assert.match(circuit, /const nextAction = !hasProfile/);
   assert.match(circuit, /BẮT ĐẦU TẠI ĐÂY/);
+  assert.match(circuit, /CLA hoạt động như thế nào/);
+  assert.match(circuit, /Khi nào bạn nên quay lại/);
   assert.match(circuit, /KHÔNG BẮT BUỘC · KHI CẦN/);
-  assert.doesNotMatch(circuit, /<svg|cla-circuit-map|onMouseEnter/);
+  assert.match(page, /isAdminPreview &&/);
   assert.doesNotMatch(page, /href:\s*["']\/admin/);
+  assert.doesNotMatch(circuit, /<svg|cla-circuit-map|onMouseEnter/);
 });
 
 test("UX-V7-03: Student module navigator filters actions and uses real links only", () => {
   const grid = read("src/components/common/ModuleClusterGrid.tsx");
   const catalog = read("src/data/moduleSubmodules.ts");
+  const finder = read("src/page/seed/StudentModulesPage.tsx");
   assert.match(grid, /Tìm chức năng trong phân hệ/);
   assert.match(grid, /filteredActions/);
   assert.match(grid, /module-path-action-open/);
@@ -37,6 +44,7 @@ test("UX-V7-03: Student module navigator filters actions and uses real links onl
   assert.match(catalog, /studentSubmoduleDirectory/);
   assert.match(catalog, /id: "scholarships", title: "Cơ hội học bổng"/);
   assert.match(catalog, /id: "abroad", title: "Chạm thế giới"/);
+  assert.match(finder, /item.status !== "planned"/);
 });
 
 test("UX-V7-04: Admin remains outside student navigation", () => {
