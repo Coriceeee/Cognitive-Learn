@@ -103,7 +103,7 @@ export default function StudentGuidePage() {
               <li>Đăng nhập bằng tài khoản học sinh của bạn.</li>
               <li>Mở “Tôi muốn trở thành” để nhập thông tin và mục tiêu; nhập điểm đã có, ô chưa có điểm cứ để trống.</li>
               <li>Chọn 4 môn tự chọn và kiểm tra điểm trung bình (GPA).</li>
-              <li>Nhấn lưu. Khi đã cập nhật hồ sơ, mở LUMEN — Dấu vân tay trí tuệ để tìm hiểu các chỉ số.</li>
+              <li>Nhấn lưu. Khi đã cập nhật hồ sơ, mở trang Phân tích năng lực để xem kết quả.</li>
             </ol>
             <a href="/student/profile">Mở hồ sơ ↗</a>
           </article>
@@ -150,7 +150,7 @@ export default function StudentGuidePage() {
           <div className="cla-ops-section-heading">
             <span>KHÔNG GIAN BỔ TRỢ · TÙY CHỌN</span>
             <h2>Học bổng và tài chính</h2>
-            <p>Không cần hoàn thành HAVEN để sử dụng hành trình chính. Mở phần này khi bạn muốn tìm cơ hội học bổng, kiểm tra điều kiện hoặc ước tính chi phí.</p>
+            <p>Không cần dùng phần học bổng và tài chính để hoàn thành hành trình chính. Mở phần này khi bạn muốn tìm cơ hội học bổng, kiểm tra điều kiện hoặc ước tính chi phí.</p>
           </div>
           <article className="cla-ops-step">
             <div className="cla-ops-step-number">{supportStep.number}</div>
@@ -181,7 +181,7 @@ export default function StudentGuidePage() {
             <article><strong>04 · KẾ HOẠCH VÀ THEO DÕI</strong><p>Chọn chiến lược, thực hiện kế hoạch, ghi nhận tiến độ và nhìn lại khi có dữ liệu phù hợp.</p></article>
             <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải một chặng riêng.</p></article>
           </div>
-          <p className="cla-ops-data-note">Lưu ý: HAVEN là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>
+          <p className="cla-ops-data-note">Lưu ý: Học bổng và tài chính là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>
         </section>
 
         <section className="cla-ops-next-actions">
@@ -190,7 +190,7 @@ export default function StudentGuidePage() {
             <h2>{isAdmin ? "Kiểm thử bằng hồ sơ minh họa" : "Sẵn sàng bắt đầu hành trình?"}</h2>
             <p>{isAdmin
               ? "Admin có thể nạp preset demo trong Seed để kiểm tra giao diện. Dữ liệu này là synthetic, chỉ phục vụ kiểm thử và không được dùng làm bằng chứng nghiên cứu."
-              : "Tạo hồ sơ bằng thông tin bạn đang có, lưu lại rồi mở LUMEN để xem phân tích. Bạn có thể bổ sung dữ liệu còn thiếu sau; CLA sẽ không tự tạo điểm thay bạn."}</p>
+              : "Tạo hồ sơ bằng thông tin bạn đang có, lưu lại rồi mở phần Phân tích năng lực để xem kết quả. Bạn có thể bổ sung dữ liệu còn thiếu sau; CLA sẽ không tự tạo điểm thay bạn."}</p>
           </div>
           <a href={isAdmin ? "/student/profile?from=admin" : "/student/profile"}>{isAdmin ? "Mở preset demo" : "Tạo hồ sơ của tôi"} ↗</a>
         </section>
