@@ -25,3 +25,9 @@ Làm rõ căn cứ của từng kết quả đối chiếu ngành/trường tron
 
 ## Giới hạn nghiệm thu
 CI và test hợp đồng không thay thế browser QA trên desktop/mobile, live account test hoặc production smoke. CP111 không mở khóa Vercel deployment.
+
+
+## Execution record
+- Implemented directly on `main` in commit `94b14f5dac4377e34f14ac68294155402e9c1ae2`.
+- GitHub Actions decision-roadmap verification passed, including the CP111 contract tests, full offline regression suite, and production build.
+- Browser visual review remains a separate local acceptance step; CP111 does not authorize Vercel deployment.
