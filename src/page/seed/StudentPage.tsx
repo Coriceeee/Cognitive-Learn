@@ -144,12 +144,12 @@ export default function StudentPage() {
         <section className="cla-student-home-hero" aria-labelledby="student-dash-title">
           <div className="cla-student-home-hero__copy">
             <div className="cla-student-home-hero__eyebrow">
-              <span>COGNITIVE LEARN AI</span><span className="cla-student-home-hero__eyebrow-pill">KHÔNG GIAN CỦA BẠN</span>
+              <span>COGNITIVE LEARN AI</span><span className="cla-student-home-hero__eyebrow-pill">BẮT ĐẦU TỪ ĐÂY</span>
             </div>
             {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
-            <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay bạn muốn tiến gần mục tiêu nào?</p>
+            <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay mình bắt đầu từ một bước nhỏ nhé.</p>
             <h1 id="student-dash-title">Hiểu mình trước.<br/><span>Chọn tương lai có căn cứ.</span></h1>
-            <p className="cla-student-home-hero__description">Từ học bạ của bạn, CLA giúp nhìn rõ năng lực, khám phá ngành và trường phù hợp, rồi biến mục tiêu thành kế hoạch học tập có thể theo dõi.</p>
+            <p className="cla-student-home-hero__description">Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có. CLA sẽ hướng dẫn từng bước: hiểu năng lực, tìm ngành và trường, so sánh lựa chọn rồi lập kế hoạch phù hợp.</p>
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
               <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>

@@ -7,8 +7,8 @@ import {
 const uid='student_001', scope='student';
 const electives=['Vật lý','Hóa học','Sinh học','Tin học'];
 const identity={foreignLanguage:'Tiếng Anh',selectedElectives:electives};
-const curriculum=()=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
-  selectedElectives:electives, gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
+const curriculum=(examElectives)=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
+  selectedElectives:electives, ...(examElectives ? {examElectives:[...examElectives]} : {}), gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
   electiveSelectionLocked:true});
 const transcript={grade10:{semester1:{'Toán':{regular:['0'],midterm:'',final:''}},semester2:{}},grade11:{semester1:{},semester2:{}},grade12:{semester1:{},semester2:{}}};
 const stamp=(s,n=0)=>({seconds:s,nanoseconds:n});

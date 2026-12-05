@@ -54,6 +54,9 @@ jobs:
         run: |
           npm run test:cp94:student-first-run
           npm run test:cp94:journey
+
+      - name: CP110 — first-use student guidance and compact learner journey
+        run: npm run test:cp110:student-guidance
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions
         run: |
           npm run test:cp29:batch4

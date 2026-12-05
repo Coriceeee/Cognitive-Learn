@@ -133,3 +133,6 @@
 
 /* CP110: CLA-owned semantic tokens and opt-in Astryx-ready primitives. */
 @import "./styles/61-cla-astryx-foundation.css";
+
+/* CP110 — first-use guidance, plain-language journey and calmer student home. */
+@import "./styles/62-cla-guided-student-experience.css";

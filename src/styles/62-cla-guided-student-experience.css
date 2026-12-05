@@ -1,0 +1,220 @@
+/*
+ * CP110 — First-use student experience.
+ * The learner sees one clear next action, a compact four-step journey and
+ * evidence links in context. Legacy routes and business logic remain intact.
+ */
+.student-page:has(.cla-student-home-hero) .cla-student-home-hero {
+  min-height: 320px;
+  margin-bottom: 24px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  gap: clamp(20px, 3vw, 38px);
+}
+.cla-student-home-hero__visual {
+  min-height: 0;
+  align-content: center;
+  justify-items: stretch;
+}
+.cla-student-home-orbit { display: none; }
+.cla-student-home-status {
+  width: min(430px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+  backdrop-filter: none;
+}
+.cla-student-journey-v2 {
+  margin: 0 0 26px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #dce7f1;
+  border-radius: 22px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 14px 36px -30px rgba(31,72,111,.26);
+}
+.cla-student-journey-v2__header { margin-bottom: 15px; }
+.cla-student-journey-v2__eyebrow { font-size: 9px; letter-spacing: .11em; }
+.cla-student-journey-v2__header h2 { font-size: clamp(22px, 2.3vw, 29px); }
+.cla-student-journey-v2__header p { font-size: 12px; }
+.cla-student-journey-v2__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cla-student-journey-v2__grid > li { min-width: 0; }
+.cla-student-journey-card {
+  min-height: 0;
+  height: 100%;
+  gap: 0;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px -16px rgba(31,72,111,.22);
+}
+.cla-student-journey-card.is-current {
+  border-color: #8bb9d9;
+  background: linear-gradient(145deg, #f8fbff 0%, #ffffff 78%);
+  box-shadow: 0 0 0 2px rgba(57,119,196,.09), 0 12px 28px -24px rgba(31,72,111,.35);
+}
+.cla-student-journey-card__top { margin-bottom: 11px; }
+.cla-student-journey-card h3 {
+  margin: 0;
+  color: #1d4563;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.cla-student-journey-card__description {
+  min-height: 0;
+  margin: 7px 0 12px;
+  color: #5e7489;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.cla-student-journey-card__task {
+  padding: 11px 12px;
+  border-left: 3px solid #4f91bd;
+  border-radius: 0 10px 10px 0;
+  background: #f1f7fc;
+}
+.cla-student-journey-card__task > span {
+  display: block;
+  color: #477b9d;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.cla-student-journey-card__task p {
+  margin: 5px 0 0;
+  color: #3e5e77;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.cla-student-journey-card__details {
+  margin-top: 10px;
+  border-top: 1px solid #e7edf3;
+}
+.cla-student-journey-card__details > summary {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #5a7890;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 850;
+  list-style: none;
+}
+.cla-student-journey-card__details > summary::-webkit-details-marker { display: none; }
+.cla-student-journey-card__details > summary span:last-child {
+  color: #4c8aa9;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cla-student-journey-card__details[open] > summary { border-bottom: 1px solid #e7edf3; }
+.cla-student-journey-card__details-content { padding-top: 9px; }
+.cla-student-journey-card__details-content > p {
+  margin: 0;
+  color: #536d82;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.cla-student-journey-card__outcome {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-left: 3px solid #61ad98;
+  border-radius: 0 9px 9px 0;
+  background: #eef8f4;
+}
+.cla-student-journey-card__outcome > span {
+  color: #548579;
+  font-size: 8px;
+}
+.cla-student-journey-card__outcome strong {
+  margin-top: 4px;
+  color: #356c62;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.cla-student-journey-card__link {
+  min-height: 38px;
+  margin-top: 11px;
+  border: 1px solid #d7e5f0;
+  background: #f7fafc;
+  color: #2e648a !important;
+  font-size: 10px;
+}
+.cla-student-journey-card__link.is-current {
+  border-color: #a8c7df;
+  background: #edf5fb;
+  color: #245f8a !important;
+}
+.cla-student-journey-card__secondary {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  margin-top: 5px;
+  color: #577c96;
+  font-size: 9px;
+  font-weight: 760;
+}
+.cla-student-journey-v2 a:focus-visible,
+.cla-student-journey-card__details > summary:focus-visible {
+  outline: 3px solid rgba(52,128,226,.48);
+  outline-offset: 3px;
+  border-radius: 7px;
+}
+.cla-student-return-v2 { margin-top: 22px; }
+:root[data-theme="dark"] .cla-student-journey-v2 {
+  border-color: #30485d;
+  background: rgba(23,42,61,.96);
+}
+:root[data-theme="dark"] .cla-student-journey-card.is-current {
+  border-color: #527b9e;
+  background: linear-gradient(145deg, #203a51, #192d40);
+}
+:root[data-theme="dark"] .cla-student-journey-card h3 { color: #e0edf8; }
+:root[data-theme="dark"] .cla-student-journey-card__description,
+:root[data-theme="dark"] .cla-student-journey-card__details-content > p { color: #a9bfd2; }
+:root[data-theme="dark"] .cla-student-journey-card__task {
+  border-color: #527d9b;
+  background: #20384c;
+}
+:root[data-theme="dark"] .cla-student-journey-card__task > span { color: #9cc7df; }
+:root[data-theme="dark"] .cla-student-journey-card__task p { color: #d0e0ed; }
+:root[data-theme="dark"] .cla-student-journey-card__details { border-color: #30485d; }
+:root[data-theme="dark"] .cla-student-journey-card__details > summary { color: #a8c2d6; }
+:root[data-theme="dark"] .cla-student-journey-card__outcome {
+  border-color: #4f927f;
+  background: #1e3b39;
+}
+:root[data-theme="dark"] .cla-student-journey-card__outcome strong { color: #c0e5d8; }
+:root[data-theme="dark"] .cla-student-journey-card__link,
+:root[data-theme="dark"] .cla-student-journey-card__link.is-current {
+  border-color: #49627a;
+  background: #213a50;
+  color: #c4e2f5 !important;
+}
+:root[data-theme="dark"] .cla-student-journey-card__secondary { color: #a5c7dc; }
+@media (max-width: 900px) {
+  .student-page:has(.cla-student-home-hero) .cla-student-home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .student-page:has(.cla-student-home-hero) .cla-student-home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .cla-student-home-hero__visual { min-height: 0; }
+  .cla-student-home-status { width: 100%; margin: 0; }
+  .cla-student-journey-v2 { padding: 17px 14px; border-radius: 18px; }
+  .cla-student-journey-v2__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cla-student-journey-card { min-height: 0; }
+  .cla-student-journey-v2__header { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-student-journey-card,
+  .cla-student-journey-card:hover,
+  .cla-student-journey-card__link {
+    transition: none !important;
+    transform: none !important;
+  }
+}
