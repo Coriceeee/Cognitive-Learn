@@ -1,5 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Theme } from '@astryxdesign/core/theme';
+import { cognitiveLearnTheme } from './theme/claAstryxTheme';
 import App from './App';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './lib/firebase';
@@ -16,4 +18,10 @@ onAuthStateChanged(auth, user => {
   void revokeForeignPushOwner(uid ?? '').catch(() => {});
 });
 import './styles.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <Theme theme={cognitiveLearnTheme} mode="light">
+      <App />
+    </Theme>
+  </React.StrictMode>,
+);

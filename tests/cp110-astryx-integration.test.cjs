@@ -1,0 +1,56 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..');
+const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
+
+test('Astryx packages are pinned to compatible reproducible versions', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.dependencies['@astryxdesign/core'], '0.7.19');
+  assert.equal(pkg.dependencies['@stylexjs/stylex'], '0.19.1');
+  assert.equal(pkg.scripts['test:cp110:astryx'], 'node --test tests/cp110-astryx-integration.test.cjs');
+});
+
+test('Astryx prebuilt CSS loads before the existing CLA style stack', () => {
+  const css = read('src/styles.css');
+  const reset = css.indexOf('@import "@astryxdesign/core/reset.css";');
+  const core = css.indexOf('@import "@astryxdesign/core/astryx.css";');
+  const claTokens = css.indexOf('@import "./styles/00a-theme-tokens.css";');
+  assert.ok(reset >= 0 && core > reset && claTokens > core);
+});
+
+test('the React root applies the CLA-owned theme in the verified light mode', () => {
+  const main = read('src/main.tsx');
+  const theme = read('src/theme/claAstryxTheme.ts');
+  assert.match(main, /<Theme theme=\{cognitiveLearnTheme\} mode="light">/);
+  assert.match(theme, /defineTheme\(/);
+  assert.match(theme, /name: "cognitive-learn"/);
+  for (const token of ['--color-accent', '--color-background-body', '--color-text-primary', '--color-success', '--color-warning', '--color-error']) {
+    assert.ok(theme.includes(token), 'missing CLA theme token ' + token);
+  }
+  assert.doesNotMatch(main, /theme-neutral/);
+});
+
+test('the four-stage student journey uses Astryx Card, Badge and Button without changing its GPA gate', () => {
+  const circuit = read('src/page/seed/components/LearningCircuit.tsx');
+  assert.ok(circuit.includes('from "@astryxdesign/core/Card"'));
+  assert.ok(circuit.includes('from "@astryxdesign/core/Badge"'));
+  assert.ok(circuit.includes('from "@astryxdesign/core/Button"'));
+  assert.ok(circuit.includes('<Card className={`cla-student-journey-card'));
+  assert.ok(circuit.includes('<Badge className="cla-student-journey-card__state"'));
+  assert.ok(circuit.includes('<Button className="cla-student-journey-card__link"'));
+  assert.ok(circuit.includes('const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;'));
+});
+
+test('Vercel skips the CP110 work branch and allows normal branches to continue', () => {
+  const config = JSON.parse(read('vercel.json'));
+  assert.equal(config.ignoreCommand, 'node tools/cla_vercel_ignore_deploy.mjs');
+  const script = path.join(root, 'tools/cla_vercel_ignore_deploy.mjs');
+  const skipped = spawnSync(process.execPath, [script], { encoding: 'utf8', env: { ...process.env, VERCEL_GIT_COMMIT_REF: 'cp110-astryx-cla-design-foundation' } });
+  const continued = spawnSync(process.execPath, [script], { encoding: 'utf8', env: { ...process.env, VERCEL_GIT_COMMIT_REF: 'main' } });
+  assert.equal(skipped.status, 0, skipped.stderr);
+  assert.equal(continued.status, 1, continued.stderr);
+});

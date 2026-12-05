@@ -242,7 +242,9 @@
     "test:orion-local-fallback": "node --experimental-strip-types --test tests/orion-local-fallback.test.mjs",
     "test:cp108:experience": "node --test tests/cp108-student-experience.test.cjs",
     "test:cp109:student-experience": "node --test tests/cp108-student-experience.test.cjs tests/ux-v7.test.cjs tests/cp87-navigation-priority.test.cjs tests/cp94-student-first-run.test.cjs tests/cp94-student-journey.test.cjs tests/cp79-six-gradient-theme.test.cjs && node --experimental-strip-types --test tests/cp63-guided-workspaces.test.mjs tests/cp70-student-journey-integration.test.mjs tests/cp76-vietnamese-names.test.mjs",
-    "test:cp110:foundation": "node --test tests/cp110-astryx-foundation.test.cjs"
+    "test:cp110:foundation": "node --test tests/cp110-astryx-foundation.test.cjs",
+    "test:cp110:astryx": "node --test tests/cp110-astryx-integration.test.cjs",
+    "verify:cp110": "npm run test:cp110:foundation && npm run test:cp110:astryx && npm run test:cp109:student-experience && npm run build"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
@@ -252,7 +254,9 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "react-router-dom": "7.18.5",
-    "recharts": "3.8.1"
+    "recharts": "3.8.1",
+    "@astryxdesign/core": "0.7.19",
+    "@stylexjs/stylex": "0.19.1"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "5.0.2",

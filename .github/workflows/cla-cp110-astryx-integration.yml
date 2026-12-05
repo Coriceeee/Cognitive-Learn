@@ -1,0 +1,68 @@
+name: CLA CP110 Astryx integration checks
+
+on:
+  push:
+    branches: [cp110-astryx-cla-design-foundation]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "src/main.tsx"
+      - "src/styles.css"
+      - "src/theme/**"
+      - "src/page/seed/components/LearningCircuit.tsx"
+      - "src/styles/59-cla-student-first-wow.css"
+      - "tests/cp110-astryx-integration.test.cjs"
+      - "tools/cla_vercel_ignore_deploy.mjs"
+      - "vercel.json"
+      - ".github/workflows/cla-cp110-astryx-integration.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "src/main.tsx"
+      - "src/styles.css"
+      - "src/theme/**"
+      - "src/page/seed/components/LearningCircuit.tsx"
+      - "src/styles/59-cla-student-first-wow.css"
+      - "tests/cp110-astryx-integration.test.cjs"
+      - "tools/cla_vercel_ignore_deploy.mjs"
+      - "vercel.json"
+      - ".github/workflows/cla-cp110-astryx-integration.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Generate npm lockfile from pinned manifest
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit generated lockfile on the work branch only
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile is already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore(deps): lock Astryx design system"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run CP110 and CP109 focused regressions
+        run: |
+          npm run test:cp110:foundation
+          npm run test:cp110:astryx
+          npm run test:cp109:student-experience
+      - name: Build frontend and API (no deployment)
+        run: npm run build

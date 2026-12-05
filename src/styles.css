@@ -1,4 +1,7 @@
 /* Cognitive Learn AI — global style entrypoint. Keep component CSS ordered. */
+/* Astryx 0.7.19 prebuilt primitives; CLA retains ownership of the brand theme. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 /* Token màu light/dark (sinh bởi scripts/tokenize-colors.cjs) phải nạp đầu tiên. */
 @import "./styles/00a-theme-tokens.css";
 @import "./styles/00-base.css";

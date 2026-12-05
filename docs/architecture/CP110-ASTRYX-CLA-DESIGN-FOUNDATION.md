@@ -33,3 +33,32 @@ Astryx is a component foundation, not a replacement for CLA's identity or produc
 - Reduced-motion and increased-contrast preferences are represented.
 - `node --test tests/cp110-astryx-foundation.test.cjs` passes.
 - Full production build and existing regression suite must be run in a local checkout before declaring CP110 complete.
+
+
+## CP110 implementation update — real Astryx adoption
+
+### Verified compatibility
+- Astryx Core is pinned to `@astryxdesign/core@0.7.19`; its peer requirements are React/React DOM 19+ and `@stylexjs/stylex@^0.19.0`.
+- CLA uses React/React DOM 19.2.7 and pins StyleX to 0.19.1.
+- Astryx's Vite guide uses the published prebuilt CSS/JS and does not require a StyleX build plugin.
+- The Neutral theme is deliberately not adopted. CLA owns its six-module palette and uses `defineTheme()` to preserve the existing daylight identity and light-only contrast contract.
+
+### Implemented integration
+1. Pin Astryx Core and StyleX in `package.json`; the CP110 workflow generates and commits the matching npm lockfile instead of hand-editing it.
+2. Load Astryx reset and prebuilt component CSS before the existing CLA stylesheet stack.
+3. Add `src/theme/claAstryxTheme.ts`, a CLA-owned theme with light/dark token pairs while the application remains in its verified light mode.
+4. Apply the theme at the React root in `src/main.tsx`.
+5. Adopt Astryx `Card`, `Badge`, and `Button` in the four-stage student journey. The stages, destinations, GPA integrity gate and missing-data behavior remain CLA-owned.
+6. Add integration contracts and a branch-only CI workflow for lockfile generation, focused regressions and build.
+7. Add a branch-specific Vercel ignored-build gate: the CP110 work branch is skipped by Vercel; other branches continue their normal build policy.
+
+### Explicit non-goals
+- No Firebase Authentication, Firestore Rules/schema/data, consent, API routing, Gemini, ML, prediction, admissions scoring or research-claim changes.
+- No change to the six-module navigation or four-stage student journey.
+- No merge to `main`, no production release and no deployment.
+- Astryx is beta software; its exact version is pinned and must pass the clean install/build gate before broader adoption.
+
+### Verification status
+- Static integration contracts: `tests/cp110-astryx-integration.test.cjs`.
+- Automated checks: `.github/workflows/cla-cp110-astryx-integration.yml`.
+- Do not mark CP110 complete until the branch workflow reports successful lockfile generation, `npm ci`, CP110/CP109 focused regressions and `npm run build`.

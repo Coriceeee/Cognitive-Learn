@@ -218,5 +218,6 @@
       "source": "/pulse/audit",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "ignoreCommand": "node tools/cla_vercel_ignore_deploy.mjs"
 }
