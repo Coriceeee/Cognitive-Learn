@@ -121,3 +121,10 @@ test('09.21 official-pathway exploration is discoverable from Atlas module navig
   assert.ok(catalog.includes('href: "/atlas/subjects"'), 'Subject optimizer must remain reachable');
   assert.ok(catalog.includes('title: "Tổ hợp chiến lược"'), 'Student-facing subject pathway must be named');
 });
+
+
+test('09.22 non-English exam language does not masquerade as English in PTIT combinations',()=>{
+  const report=run(['russian','informatics']);
+  assert.deepEqual(report.supportedCombinations,[]);
+  assert.deepEqual(report.matches,[]);
+});
