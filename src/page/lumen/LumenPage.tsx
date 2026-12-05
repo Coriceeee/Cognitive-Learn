@@ -86,7 +86,7 @@ export default function LumenPage() {
   const canShowGpaScenario = gpaIsVerified && !error
     && cognitive.scoreAvailable === true && hasCompletePredictionSignals;
   const advancedGateMessage = !gpaIsVerified
-    ? "GPA chưa được đối soát đầy đủ với bảng điểm trên máy chủ. Hãy kiểm tra Seed trước khi xem kịch bản."
+    ? "GPA chưa được đối soát đầy đủ với bảng điểm trên máy chủ. Hãy kiểm tra hồ sơ ORIGO trước khi xem kịch bản."
     : cognitive.scoreAvailable !== true
       ? "Chưa đủ ba chỉ báo nền tảng SCI, MAS và CSL để tạo kịch bản. Hãy hoàn thiện các thông tin cơ bản trong ORIGO."
       : missingPredictionDimensions.length > 0
@@ -271,7 +271,7 @@ export default function LumenPage() {
                   <h2>Chưa đủ dữ liệu để tạo nhận xét</h2>
                   <p>
                     Vui lòng hoàn thiện các phép đo còn thiếu trong hồ sơ ORIGO.
-                    Lumen không đưa ra kết luận năng lực từ điểm 0 kỹ thuật.
+                    NOESIS không đưa ra kết luận năng lực từ điểm 0 kỹ thuật.
                   </p>
                   <a href="/origo/profile" className="lumen-primary-action">
                     Bổ sung dữ liệu
@@ -352,7 +352,7 @@ export default function LumenPage() {
                       <div className="lumen-gemini-message" role="status">
                         <strong>Chưa nhận được giải thích từ Gemini</strong>
                         <p>{intelligence.gemini.error}</p>
-                        <p>Phân tích nội bộ trong Lumen vẫn sử dụng được bình thường.</p>
+                        <p>Phân tích nội bộ trong NOESIS vẫn sử dụng được bình thường.</p>
                       </div>
                     )}
                     {intelligence.gemini.status === "SUCCESS" && intelligence.gemini.explanation && (

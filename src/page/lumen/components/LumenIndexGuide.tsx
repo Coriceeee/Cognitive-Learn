@@ -82,7 +82,7 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
         </div>
       </header>
 
-      <div className="lumen-guide-groups" aria-label="Ba nhóm chỉ số Lumen">
+      <div className="lumen-guide-groups" aria-label="Ba nhóm chỉ số NOESIS">
         {GROUPS.map(group => <div className="lumen-guide-group" key={group.codes}>
           <span>{group.label}</span><strong>{group.codes}</strong><p>{group.text}</p>
         </div>)}
