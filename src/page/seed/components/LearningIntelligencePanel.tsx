@@ -409,6 +409,21 @@ export default function LearningIntelligencePanel({
           </div>
         </article>
       </div>
+
+      {prediction?.resultKind === "RULE_BASED_SCENARIO" && (
+        <details className="student-prediction-method">
+          <summary>Phương pháp, phiên bản và giới hạn của kịch bản</summary>
+          <div className="student-prediction-method-grid">
+            <div><span>Engine</span><strong>{prediction.modelVersion}</strong></div>
+            <div><span>Loại đầu ra</span><strong>Kịch bản theo quy tắc</strong></div>
+            <div><span>Hiệu chuẩn</span><strong>{prediction.calibrationStatus === "NOT_CALIBRATED" ? "Chưa hiệu chuẩn bằng kết quả thực tế" : prediction.calibrationStatus}</strong></div>
+            <div><span>Mốc so sánh</span><strong>{Number.isFinite(prediction.targetScore) ? prediction.targetScore.toFixed(1) : "--"}/10 · mốc prototype, không phải mục tiêu cá nhân</strong></div>
+          </div>
+          <p className="student-prediction-method-note">Đây là kịch bản điểm học tập theo công thức thử nghiệm, không phải mô hình ML đã kiểm định, không phải dự báo điểm thi THPT và không đưa ra xác suất trúng tuyển.</p>
+          {Array.isArray(prediction.explanation) && prediction.explanation.length > 0 && <div><strong>Cách diễn giải</strong><ul>{prediction.explanation.map((item: string) => <li key={item}>{item}</li>)}</ul></div>}
+          {Array.isArray(prediction.limitations) && prediction.limitations.length > 0 && <div><strong>Giới hạn đã biết</strong><ul>{prediction.limitations.map((item: string) => <li key={item}>{item}</li>)}</ul></div>}
+        </details>
+      )}
     </section>
   );
 }

@@ -43,3 +43,8 @@ All coefficients and risk thresholds are **prototype assumptions**, not fitted/v
 5. Neither the student-facing rule outputs nor simulation outcomes have holdout/temporal validation, confidence intervals, or observed intervention-effect evidence.
 
 This record documents a semantic safety change; it is not a product/ML research acceptance gate.
+
+
+## CP113 — User-facing model card
+
+The Lumen student view now exposes the prediction engine version, output kind, calibration status, current prototype target, explanation and limitations. It explicitly identifies the 9.0/10 target used by Lumen as a fixed prototype reference, not a student-confirmed goal. It also discloses that `studyHoursPerWeek` is collected but does not enter the current formula. No coefficients or output formulas changed; no ML accuracy, probability or causal effect is claimed.

@@ -1850,3 +1850,15 @@
   .lumen-gemini-panel { border-radius: 18px; padding: 18px; }
   .lumen-gemini-answer { padding: 15px; }
 }
+
+
+/* CP113 — explicit prediction engine card, assumptions and limits. */
+.student-prediction-method { margin:16px 0 0; padding:14px 16px; border:1px solid var(--lumen-line,rgba(80,110,130,.22)); border-radius:14px; background:rgba(255,255,255,.62); color:var(--lumen-ink,#24384a); }
+.student-prediction-method summary { cursor:pointer; font-size:13px; font-weight:650; }
+.student-prediction-method-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0; }
+.student-prediction-method-grid > div { display:grid; gap:4px; min-width:0; padding:10px 12px; border-radius:10px; background:rgba(110,145,165,.08); }
+.student-prediction-method-grid span { font-size:11px; color:var(--lumen-muted,#627487); }
+.student-prediction-method-grid strong { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.student-prediction-method-note,.student-prediction-method li { font-size:12px; line-height:1.6; color:var(--lumen-muted,#627487); }
+.student-prediction-method ul { margin:7px 0 12px; padding-left:20px; }
+@media(max-width:620px) { .student-prediction-method { padding:12px; } .student-prediction-method-grid { grid-template-columns:1fr; } }

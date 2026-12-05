@@ -338,6 +338,7 @@ export function predictLearningOutcome(
       "Ước tính kịch bản dựa trên Cognitive Vector 7 chiều và các trọng số thử nghiệm.",
 
       "Chỉ số khoảng cách mục tiêu được tính từ chênh lệch điểm, KHÔNG phải xác suất đạt mục tiêu.",
+      "Mốc targetScore do nơi gọi engine cung cấp; trong Lumen hiện là mốc prototype cố định 9.0/10, không phải mục tiêu cá nhân đã xác nhận.",
 
       "Orion chỉ so sánh các kịch bản theo cùng giả định; không chứng minh hiệu quả can thiệp.",
 
@@ -349,6 +350,7 @@ export function predictLearningOutcome(
       "Không có mô hình xác suất được hiệu chuẩn bằng outcome thực tế.",
       "Điểm dự kiến là kết quả công thức giả lập, không phải dự báo ML đã qua validation.",
       "Các trọng số và mức độ rủi ro là giả định của prototype, không phải ngưỡng lâm sàng.",
+      "studyHoursPerWeek được thu thập nhưng chưa tham gia công thức hiện tại; thay đổi số giờ học không làm thay đổi kết quả kịch bản.",
     ],
 
     modelVersion:

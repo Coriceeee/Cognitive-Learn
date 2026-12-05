@@ -78,6 +78,13 @@ test('PRED-07 stability/completion weighted index is not an uncertainty interval
   assert.equal(result.stabilityCompletionIndex,Math.round((result.stability+input.completionRate)/2));
   assert.match(result.limitations.join(' '), /không phải dự báo ML/);
 });
+test('PRED-08 collected study hours are explicitly excluded from the current formula', () => {
+  const lowHours = predict({...input,studyHoursPerWeek:1});
+  const highHours = predict({...input,studyHoursPerWeek:40});
+  assert.equal(lowHours.predictedScore,highHours.predictedScore);
+  assert.equal(lowHours.improvement,highHours.improvement);
+  assert.match(lowHours.limitations.join(' '), /studyHoursPerWeek.*chưa tham gia công thức/i);
+});
 test('SIM-01 Orion scenario propagates named heuristic gap index only', () => {
   const result = simulate.simulateScenario(input,baseline);
   const prediction = predict(input);
@@ -122,6 +129,15 @@ test('CONTRACT-04 model version is bumped and terms say scenario, not validated 
   const result=predict(input);
   assert.match(result.modelVersion,/v2\.1\.0-heuristic/);
   assert.match(result.explanation.join(' '),/giả định|thử nghiệm/);
+});
+test('CONTRACT-05 Lumen exposes model version, calibration, prototype target and limitations', () => {
+  const ui=fs.readFileSync(path.join(root,'src/page/seed/components/LearningIntelligencePanel.tsx'),'utf8');
+  assert.match(ui,/prediction\.modelVersion/);
+  assert.match(ui,/prediction\.calibrationStatus/);
+  assert.match(ui,/prediction\.targetScore/);
+  assert.match(ui,/prediction\.limitations\.map/);
+  assert.match(ui,/không phải mục tiêu cá nhân/);
+  assert.match(ui,/không phải mô hình ML đã kiểm định/);
 });
 
 test('SIM-04 explanations do not equate an assumed cognitive adjustment with observed benefit', () => {
