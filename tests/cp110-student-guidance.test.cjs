@@ -38,7 +38,7 @@ test("the four visible stages describe student tasks rather than internal module
 });
 
 test("evidence and source inspection are available in context without becoming separate jargon-heavy destinations", () => {
-  assert.ok(circuit.includes('href="/lumen/evidence"'));
+  assert.ok(circuit.includes('href="/noesis/evidence"'));
   assert.ok(circuit.includes('href="/atlas/sources"'));
   assert.ok(circuit.includes('href="/pulse/checkin"'));
   assert.ok(circuit.includes('href="/student/guide"'));

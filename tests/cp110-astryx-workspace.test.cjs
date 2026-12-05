@@ -40,7 +40,7 @@ test("Astryx adoption remains presentation-only and retains CLA's GPA safety gat
   const circuit = read('src/page/seed/components/LearningCircuit.tsx');
   const styles = read('src/styles/61-cla-astryx-foundation.css');
   assert.ok(circuit.includes('const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;'));
-  assert.ok(circuit.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"'));
+  assert.ok(circuit.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"'));
   assert.match(styles, /prefers-reduced-motion/);
   assert.match(styles, /cla-module-state-badge/);
   assert.match(styles, /module-path-detail-eyebrow/);
