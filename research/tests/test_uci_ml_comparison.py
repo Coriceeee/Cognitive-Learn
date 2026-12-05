@@ -27,10 +27,11 @@ class MLComparison(unittest.TestCase):
     def test_all_models_and_intervals(self):
         r=evaluate(self.fixture())
         self.assertEqual(set(r['metrics']),set(MODEL_NAMES))
+        self.assertIn('xgb_academic',r['metrics']); self.assertIn('xgb_plus_behavior',r['metrics'])
         self.assertEqual(sum(r['counts'].values()),250)
         for m in r['metrics'].values():
             self.assertTrue(0<=m['coverage']<=1); self.assertTrue(0<=m['mean_interval_width']<=20)
-        self.assertEqual(set(r['behavior_increment']),{'ridge','forest'})
+        self.assertEqual(set(r['behavior_increment']),{'ridge','forest','xgb'})
         self.assertNotIn('G3',FEATURES)
     def test_no_source_no_report(self):
         with tempfile.TemporaryDirectory() as d:

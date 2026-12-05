@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.ensemble import RandomForestRegressor
+from xgboost import XGBRegressor
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import make_pipeline
@@ -28,7 +29,7 @@ ALPHA = .10
 ACADEMIC = ['G1', 'G2', 'failures']
 BEHAVIOR = ['studytime', 'activities']
 FEATURES = ACADEMIC + BEHAVIOR
-MODEL_NAMES = ['last_G2', 'ridge_academic', 'ridge_plus_behavior', 'forest_academic', 'forest_plus_behavior']
+MODEL_NAMES = ['last_G2', 'ridge_academic', 'ridge_plus_behavior', 'forest_academic', 'forest_plus_behavior', 'xgb_academic', 'xgb_plus_behavior']
 LIMITATIONS = [
     'External retrospective benchmark: two Portuguese secondary schools, not Vietnamese THPT or CLA students.',
     'No participant identifier or exact feature timestamps; signature grouping prevents identical predictor-vector overlap, not participant leakage.',
@@ -111,10 +112,21 @@ def evaluate(frame):
         metrics[name] = summarize(y[te], test, interval_radius(np.abs(y[ca]-cal)))
     add('last_G2', f.G2.iloc[ca].to_numpy(), f.G2.iloc[te].to_numpy())
     for name, cols in [('academic', ACADEMIC), ('plus_behavior', FEATURES)]:
-        for family, model in [('ridge', make_pipeline(StandardScaler(), Ridge(alpha=1.0))), ('forest', RandomForestRegressor(n_estimators=200, min_samples_leaf=5, random_state=SEED, n_jobs=1))]:
+        models = [
+            ('ridge', make_pipeline(StandardScaler(), Ridge(alpha=1.0))),
+            ('forest', RandomForestRegressor(n_estimators=200, min_samples_leaf=5, random_state=SEED, n_jobs=1)),
+            ('xgb', XGBRegressor(n_estimators=120, max_depth=2, learning_rate=0.05,
+                subsample=0.85, colsample_bytree=1.0, reg_lambda=1.0,
+                random_state=SEED, n_jobs=1, objective='reg:squarederror',
+                tree_method='hist', verbosity=0)),
+        ]
+        for family, model in models:
             model.fit(f.iloc[tr][cols], y[tr])
             add(f'{family}_{name}', model.predict(f.iloc[ca][cols]), model.predict(f.iloc[te][cols]))
-    comparisons = {family: paired_delta(y[te], predictions[f'{family}_academic'], predictions[f'{family}_plus_behavior'], groups[te]) for family in ['ridge','forest']}
+    comparisons = {
+        family: paired_delta(y[te], predictions[f'{family}_academic'], predictions[f'{family}_plus_behavior'], groups[te])
+        for family in ['ridge', 'forest', 'xgb']
+    }
     return {'counts': dict(zip(['train','calibration','test'], map(len, [tr,ca,te]))),
             'split_sha256': hash_bytes(json.dumps([tr.tolist(),ca.tolist(),te.tolist()],separators=(',',':')).encode()),
             'metrics': metrics, 'behavior_increment': comparisons}

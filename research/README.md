@@ -74,3 +74,19 @@ python -m unittest research.tests.test_prediction_evidence_gate -v
 ```
 
 The current committed report is NOT_EVALUABLE because no approved observational CLA cohort is present in the private intake. The gate emits no metrics and never promotes a model. Synthetic/demo fixtures and external Hugging Face/UCI datasets cannot substitute for CLA student outcomes. Only after source rights, consent/assent, retention, instrument and protocol review may a reviewer explicitly acknowledge the intake for a READY_FOR_INDEPENDENT_REVIEW status.
+
+
+## Pinned Hugging Face external ML comparison (CP116)
+
+The workflow `.github/workflows/cla-hf-external-benchmark.yml` retrieves the two public files at the immutable revision in the fetch script, validates row counts/schema/license metadata and runs Ridge, Random Forest and XGBoost comparisons. It uploads only the source manifest and aggregate JSON reports; raw CSV files stay in the ephemeral runner's gitignored private directory and are never committed or uploaded.
+
+Run locally after reviewing the CC BY 4.0 attribution:
+
+```bash
+python -m pip install -r research/requirements-cp82-ml.txt
+python research/huggingface/uci_student_performance/fetch_eval.py --accept-cc-by-4.0 --evaluate
+python research/src/uci_ml_comparison.py --acknowledge-source-rights
+python -m unittest research.tests.test_uci_ml_comparison -v
+```
+
+This is E_EXTERNAL method-feasibility evidence only. Predictor-signature grouping does not establish participant-level separation because the public files contain no participant ID. Results must not be presented as Vietnamese THPT/CLA performance or causal effects. Public UI export remains disabled until independent review.

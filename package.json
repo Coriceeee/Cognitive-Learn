@@ -149,6 +149,8 @@
     "test:cp32:public-search": "node --experimental-strip-types --test tests/cp32-public-source-search.test.mjs",
     "test:cp33:external-ml": "node --experimental-strip-types --test tests/cp33-external-ml-evidence.test.mjs && python -m unittest research.tests.test_uci_ml_comparison -v",
     "research:hf:ml-comparison": "python research/src/uci_ml_comparison.py",
+    "research:hf:external-benchmark": "python research/huggingface/uci_student_performance/fetch_eval.py --accept-cc-by-4.0 --evaluate && python research/src/uci_ml_comparison.py --acknowledge-source-rights",
+    "test:research:hf-ml-comparison": "python -m unittest research.tests.test_uci_ml_comparison -v",
     "test:cp33:measurement": "python -m unittest discover -s research/cognitive_validation/tests -v && node --experimental-strip-types --test tests/cp33-cognitive-readiness.test.mjs",
     "test:cp34:adaptive-analysis": "python -m unittest discover -s research/adaptive_study/tests -v",
     "research:cognitive:agreement:sample": "python research/cognitive_validation/reliability.py --input research/cognitive_validation/sample/paired_SYNTHETIC.csv --plan research/cognitive_validation/sample/paired_plan_SYNTHETIC.json --scope SYNTHETIC --out research/reports/private/cognitive_SYNTHETIC",
