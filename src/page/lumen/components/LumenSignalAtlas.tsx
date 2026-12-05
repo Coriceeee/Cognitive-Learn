@@ -122,7 +122,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
         <article className="cla-visual-card cla-radar-card">
           <div className="cla-visual-card-head">
             <div><span>01 / BA CHỈ BÁO NỀN TẢNG</span><h3>Hình dạng bộ chỉ số học tập</h3></div>
-            <span className="cla-visual-tag">{coreValues.length}/4 chỉ báo</span>
+            <span className="cla-visual-tag">{coreValues.length}/3 chỉ báo</span>
           </div>
           {coreValues.length >= 3 ? (
             <>
