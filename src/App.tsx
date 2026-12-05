@@ -109,7 +109,7 @@ export default function App() {
   // Preload at most two likely next module chunks on an idle connection.
   // This helps touch devices, where pointer-hover prefetch is unavailable.
   useEffect(() => {
-    if (!/^\/(student|atlas|lumen|orion|pulse|haven)(?:\/|$)/.test(path)) return;
+    if (!/^\/(student|origo|noesis|atlas|lumen|orion|pulse|haven)(?:\/|$)/.test(path)) return;
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(() => preloadLikelyRoutes(path), { timeout: 2200 });
       return () => window.cancelIdleCallback(id);
