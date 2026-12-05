@@ -45,6 +45,18 @@ test('CP78.01 six core workspaces keep clear names while the student guide expla
   assert.equal(map.includes('href="/pulse'),false,'student journey must use the PRAXIS route');
   assert.equal(map.includes('href="/haven/scholarships'),false,'scholarships are routed through ATLAS');
   assert.doesNotMatch(map,/cla-student-route-code|cla-student-route-card|stage\.code/);
+
+  const orbit=read('src/components/common/OrbitHero.tsx');
+  assert.match(orbit,/const ORDER: ModuleKey\[\] = \["seed", "lumen", "atlas", "orion", "evidentia", "pulse"\]/);
+  assert.match(orbit,/evidentia: "M7 3h7/);
+  assert.doesNotMatch(orbit,/const ORDER: ModuleKey\[\].*haven/);
+
+  const admin=read('src/page/nexus/AdminPage.tsx');
+  const adminDirectory=read('src/data/adminConsoleDirectory.ts');
+  assert.match(admin,/"evidentia-passport": "evidentia"/);
+  assert.match(admin,/evidentia: "evidentia-passport"/);
+  assert.match(admin,/Chưa có công cụ kiểm toán Admin riêng cho EVIDENTIA/);
+  assert.match(adminDirectory,/evidentia:\s*\{[\s\S]*?tasks:\s*\[\s*\]/);
 });
 test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
   const bridge=read('src/page/seed/components/StudentJourneyBridge.tsx');
@@ -88,6 +100,8 @@ test('CP78.06 all six core workspaces and the retained Haven workspace have acce
     assert.ok(contrast(sel,bg)>=4.5,`${key}: selected text contrast ${contrast(sel,bg).toFixed(2)}`);
   }
   assert.match(read('src/styles/37-cla-orbital-theme.css'),/--m-pulse: #b13d60/);
+  assert.match(read('src/styles/37-cla-orbital-theme.css'),/--m-evidentia: #0f6f8a/);
+  assert.match(css,/data-module="evidentia"[^}]*--unav-accent: var\(--m-evidentia\)/);
   assert.match(read('src/styles/38-cla-daylight-studio.css'),/--cla-bg-page: #f5f8ff/);
 });
 test('CP78.07 interaction contracts remain and true duplicate finder does not remove needed work',()=>{
