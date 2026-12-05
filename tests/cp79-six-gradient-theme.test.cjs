@@ -31,7 +31,11 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
 test('CP79.02 Vietnamese workspace brands, plain-language journey, routes and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
+<<<<<<< HEAD
   for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
+=======
+  for(const [key,name] of Object.entries({seed:'Hồ sơ & học bạ',lumen:'NOESIS',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
+>>>>>>> cf25d9ecf9b6039623c7f7660442ceb0f968ea7f
     assert.ok(nav.includes(`brandName: "${name}"`),key);
     assert.ok(nav.includes('data-module={moduleKey}'));
   }

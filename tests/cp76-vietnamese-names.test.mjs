@@ -8,7 +8,11 @@ const architectureNames = {
   seed:'Seed',lumen:'NOESIS',atlas:'Atlas',orion:'Orion',pulse:'Pulse',haven:'Haven'
 };
 const navBrandNames = {
+<<<<<<< HEAD
   seed:'ORIGO',lumen:'NOESIS',atlas:'Bản đồ tương lai',
+=======
+  seed:'Hồ sơ & học bạ',lumen:'NOESIS',atlas:'Bản đồ tương lai',
+>>>>>>> cf25d9ecf9b6039623c7f7660442ceb0f968ea7f
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const mapBrandNames = {
