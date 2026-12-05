@@ -88,7 +88,7 @@ test('shared module status, action cards and controls use the matching Astryx pr
   assert.ok(!grid.includes('<Button className="module-path-action-open"'));
 });
 
-test('Astryx adoption remains presentation-only and retains CLA's GPA safety gate', () => {
+test("Astryx adoption remains presentation-only and retains CLA's GPA safety gate", () => {
   const circuit = read('src/page/seed/components/LearningCircuit.tsx');
   const styles = read('src/styles/61-cla-astryx-foundation.css');
   assert.ok(circuit.includes('const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;'));
