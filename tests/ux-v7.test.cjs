@@ -20,7 +20,7 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   for (const label of ["Tạo hồ sơ học tập", "Hiểu năng lực của bạn", "Khám phá ngành và trường", "Biến mục tiêu thành kế hoạch"]) {
     assert.ok(circuit.includes(label), "missing learner stage: " + label);
   }
-  for (const href of ['profilePath', 'reviewPath', 'href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
+  for (const href of ['profilePath', 'reviewPath', 'href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
     assert.ok(circuit.includes(href), "missing student destination: " + href);
   }
   assert.match(circuit, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*shouldHoldAnalysis/);
