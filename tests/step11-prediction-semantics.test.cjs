@@ -130,6 +130,21 @@ test('CONTRACT-04 model version is bumped and terms say scenario, not validated 
   assert.match(result.modelVersion,/v2\.1\.0-heuristic/);
   assert.match(result.explanation.join(' '),/giả định|thử nghiệm/);
 });
+test('CP113: NOESIS handoff to ATLAS is explicit and does not claim cognitive scores are admission evidence', () => {
+  const noesis=fs.readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
+  const atlas=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasProgramDiscoveryPanel.tsx'),'utf8');
+  const career=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasCareerExploration.tsx'),'utf8');
+  const bridge=fs.readFileSync(path.join(root,'src/lib/studentJourneyBridge.ts'),'utf8');
+  assert.match(noesis,/Khám phá ngành và trường tại ATLAS/);
+  assert.match(noesis,/Chỉ số NOESIS không tự động trở thành điểm phù hợp ngành hoặc xác suất trúng tuyển/);
+  assert.match(noesis,/href="\/atlas\/recommendations#atlas-personalized-discovery"/);
+  assert.match(atlas,/Đối chiếu học lực từ ORIGO/);
+  assert.match(atlas,/NOESIS không tự chuyển chỉ số nhận thức thành điểm xét tuyển/);
+  assert.match(atlas,/href="\/origo\/transcript"/);
+  assert.match(career,/dữ liệu ORIGO/);
+  assert.match(bridge,/primaryHref: "\/origo\/profile"/);
+  assert.doesNotMatch(atlas,/xác suất trúng tuyển.*NOESIS/);
+});
 test('CONTRACT-05 Lumen exposes model version, calibration, prototype target and limitations', () => {
   const ui=fs.readFileSync(path.join(root,'src/page/seed/components/LearningIntelligencePanel.tsx'),'utf8');
   assert.match(ui,/prediction\.modelVersion/);

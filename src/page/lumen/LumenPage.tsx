@@ -244,6 +244,14 @@ export default function LumenPage() {
           <LumenObservationJourney cognitive={cognitive} growth={growthAnalytics} historyLoading={historyLoading} />
           <LumenIndexGuide cognitive={cognitive} compact />
           <LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" />
+          <section className="cla-focus-notice noesis-next-steps" aria-labelledby="noesis-next-steps-title">
+            <strong id="noesis-next-steps-title">Từ hiểu năng lực đến lựa chọn tương lai</strong>
+            <p>NOESIS giải thích các chỉ báo học tập; ATLAS là bước khám phá riêng dựa trên sở thích, môn học và nguồn tuyển sinh. Chỉ số NOESIS không tự động trở thành điểm phù hợp ngành hoặc xác suất trúng tuyển.</p>
+            <div className="noesis-next-steps__links">
+              <a href="/atlas/recommendations#atlas-personalized-discovery">Khám phá ngành và trường tại ATLAS ↗</a>
+              <a href="/orion/scenarios">Lập chiến lược học tập tại ORION ↗</a>
+            </div>
+          </section>
         </>}
 
 

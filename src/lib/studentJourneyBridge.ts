@@ -38,7 +38,7 @@ export function buildStudentJourneyHandoff(input: StudentJourneyInput): StudentJ
   // A student may create their Seed profile without waiting for the journey collection.
   // This does NOT expose an unverified cycle or grant write permission to it.
   if (!input.hasProfile) {
-    return { ...base, phase: "profile", title: "Bắt đầu từ Seed", description: "Hoàn thiện hồ sơ và bảng điểm để có dữ liệu đặt mục tiêu học tập.", primaryLabel: "Hoàn thiện hồ sơ", primaryHref: "/student/profile", currentModule: "seed" };
+    return { ...base, phase: "profile", title: "Bắt đầu từ hồ sơ học tập", description: "Hoàn thiện thông tin và bảng điểm trong ORIGO để có dữ liệu đặt mục tiêu học tập.", primaryLabel: "Hoàn thiện hồ sơ", primaryHref: "/origo/profile", currentModule: "seed" };
   }
   if (input.status === "error") {
     return { ...base, phase: "error", title: "Chưa xác minh được chu kỳ", description: "Không sử dụng dữ liệu cũ để đưa ra hành động tiếp theo. Kiểm tra kết nối và quyền truy cập Firebase.", primaryLabel: null, primaryHref: null, currentModule: null };
