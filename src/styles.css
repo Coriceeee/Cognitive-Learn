@@ -137,3 +137,5 @@
 /* CP110 — first-use guidance, plain-language journey and calmer student home. */
 @import "./styles/62-cla-guided-student-experience.css";
 @import "./styles/63-cla-origo-workspace.css";
+/* CP112: NOESIS provenance, uncertainty disclosure and composite-index clarity. */
+@import "./styles/64-cla-noesis-clarity.css";

@@ -11,7 +11,7 @@ export default function LumenDynamicState({state,temporal,historyLoading,mode="a
   const selected=temporal?.series.find(s=>s.metric===metric&&s.status==='DESCRIPTIVE')??temporal?.series.find(s=>s.status==='DESCRIPTIVE');
   const diagnostics=selected?diagnoseTemporal(selected):null;
   return <section className="cla-dynamic" aria-labelledby="cla-dynamic-title">
-    <header><span>CLA · DỮ LIỆU HỌC TẬP THEO THỜI GIAN</span><h2 id="cla-dynamic-title">{mode === "state" ? "Hồ sơ người học động" : mode === "history" ? "Diễn biến theo thời gian" : "Hồ sơ động và diễn biến theo thời gian"}</h2><p>Đọc từ Seed đã đồng bộ máy chủ; không thay đổi hồ sơ, không tự điều chỉnh chiến lược.</p></header>
+    <header><span>CLA · DỮ LIỆU HỌC TẬP THEO THỜI GIAN</span><h2 id="cla-dynamic-title">{mode === "state" ? "Hồ sơ người học động" : mode === "history" ? "Diễn biến theo thời gian" : "Hồ sơ động và diễn biến theo thời gian"}</h2><p>Đọc từ ORIGO đã đồng bộ máy chủ; không thay đổi hồ sơ, không tự điều chỉnh chiến lược.</p></header>
     {!state?<p role="status">Chưa có hồ sơ đúng phiên bản và nguồn thời gian; không dùng giá trị mặc định để tính trạng thái.</p>:<>
       <p role="status">{state.scope==='demo'?'DỮ LIỆU MINH HỌA — không dùng nghiên cứu. ':''}Bản ghi: {new Date(state.observedAt).toLocaleString('vi-VN')} · {state.observedFields}/{state.totalFields} trường có dữ liệu (độ phủ, không phải độ tin cậy).</p>
       {mode !== "state" && <><h3>Diễn biến tự báo cáo</h3>
