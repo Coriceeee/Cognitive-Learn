@@ -16,6 +16,10 @@ test("a first-time learner sees a plain-language starting point and one state-aw
   assert.ok(page.includes("nextActionHref"));
   assert.ok(page.includes("nextActionLabel"));
   assert.ok(circuit.includes("BẮT ĐẦU TẠI ĐÂY"));
+  assert.ok(circuit.includes('const isChecking = gpaStatus==="loading" || gpaStatus==="syncing";'));
+  assert.ok(circuit.includes('const activeId:Stage["id"] = !hasProfile || shouldHoldAnalysis'));
+  assert.ok(circuit.includes("href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath"));
+  assert.ok(circuit.includes('aria-current={current?"step":undefined}'));
 });
 
 test("the four visible stages describe student tasks rather than internal module names", () => {

@@ -33,7 +33,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
   const needsReview = gpaStatus === "MISMATCH" || gpaStatus === "INCOMPLETE" || gpaStatus === "LEGACY"
     || gpaStatus === "error" || gpaStatus === "signed-out";
   const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;
-  const activeId: Stage["id"] = !hasProfile || shouldHoldAnalysis ? "profile" : "analysis";
+  const activeId:Stage["id"] = !hasProfile || shouldHoldAnalysis ? "profile" : "analysis";
   const activeIndex = activeId === "profile" ? 0 : 1;
 
   const stages:Stage[] = [
@@ -45,7 +45,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       studentAction: "Nhập thông tin cơ bản, môn học đã chọn và những điểm hiện có.",
       claAction: "Kiểm tra học kỳ, môn học và tính nhất quán; không tự biến điểm còn thiếu thành 0.",
       outcome: "Hồ sơ có cấu trúc, sẵn sàng cho bước phân tích.",
-      href: hasProfile && shouldHoldAnalysis ? reviewPath : profilePath,
+      href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath,
       action: !hasProfile ? "Bắt đầu tại đây" : isChecking ? "Đang đối soát" : shouldHoldAnalysis ? "Rà soát bảng điểm" : "Cập nhật hồ sơ",
     },
     {
@@ -131,7 +131,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
                   </div>
                 </details>
 
-                <Link className={`cla-student-journey-card__link${current ? " is-current" : ""}`} href={stage.href} isStandalone type="inherit" color="inherit" aria-current={current ? "step" : undefined}>
+                <Link className={`cla-student-journey-card__link${current ? " is-current" : ""}`} href={stage.href} isStandalone type="inherit" color="inherit" aria-current={current?"step":undefined}>
                   {stage.action}<span aria-hidden="true">↗</span>
                 </Link>
 
