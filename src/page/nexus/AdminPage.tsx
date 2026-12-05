@@ -13,17 +13,18 @@ const clusterCssMap: Record<string, string> = {
   "lumen-intelligence": "lumen",
   "atlas-admission": "atlas",
   "orion-strategy": "orion",
+  "evidentia-passport": "evidentia",
   "pulse-monitor": "pulse",
   "haven-support": "haven",
 };
 const clusterAliasMap: Record<string, AdminClusterKey> = {
   nexus: "nexus-core", seed: "seed-profile", lumen: "lumen-intelligence",
-  atlas: "atlas-admission", orion: "orion-strategy",
+  atlas: "atlas-admission", orion: "orion-strategy", evidentia: "evidentia-passport",
   pulse: "pulse-monitor", haven: "haven-support",
 };
 const adminClusterOrder = [
   "nexus-core", "seed-profile", "lumen-intelligence", "atlas-admission",
-  "orion-strategy", "pulse-monitor", "haven-support",
+  "orion-strategy", "evidentia-passport", "pulse-monitor", "haven-support",
 ];
 
 function getAdminClusters() {
@@ -129,6 +130,7 @@ export default function TrangQuanTri() {
           </header>
           <p><a className="nexus-audit-link" href="/admin/audit">Kiểm toán toàn bộ 22 tác vụ · Có trang chẩn đoán ≠ PASS</a></p>
           <div className="nexus-action-grid">{primaryTasks.map(renderTask)}</div>
+          {activeDirectory.tasks.length === 0 && <p className="nexus-submodule-pending" role="note">Chưa có công cụ kiểm toán Admin riêng cho EVIDENTIA. Hộ chiếu quyết định là không gian truy xuất của học sinh; bản ghi không được coi là chữ ký số hoặc bằng chứng khoa học độc lập.</p>}
           {activeCluster.key === "atlas" && <p><a href="/atlas/library">Mở kho nhập nguồn Atlas →</a></p>}
           {activeCluster.key === "pulse" && <p><a href="/praxis/audit">Mở kiểm tra liên thông PRAXIS →</a></p>}
           {secondaryTasks.length > 0 && (
@@ -139,10 +141,10 @@ export default function TrangQuanTri() {
           )}
         </section>
 
-        <details className="cla-focus-disclosure"><summary>Sơ đồ bảy cụm quản trị</summary><section id="nexus-role-preview" className="nexus-preview-panel">
+        <details className="cla-focus-disclosure"><summary>Sơ đồ tám cụm quản trị</summary><section id="nexus-role-preview" className="nexus-preview-panel">
           <div>
             <span>ADMIN MODULE AUDIT</span>
-            <h2>Kiểm tra bảy cụm hệ thống</h2>
+            <h2>Kiểm tra tám cụm hệ thống</h2>
             <p>
               Tại đây chỉ chọn cụm quản trị và công cụ chẩn đoán theo quyền Admin.
               Trải nghiệm học sinh nằm riêng ở Cognitive Path của tài khoản Student.
