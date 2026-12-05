@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {buildTranscriptView,summarizeTranscriptCoverage} from '../src/page/seed/services/transcriptData.ts';
 import {getNineGradedSubjects} from '../src/page/seed/services/academicCurriculum.ts';
 
@@ -70,7 +71,7 @@ test('CP112: an entirely empty transcript reports zero coverage without manufact
 });
 
 test('CP112: transcript coverage UI explains partial records and two-semester year GPA rule',()=>{
- const ui=await import('node:fs').then(({readFileSync})=>readFileSync(new URL('../src/page/seed/components/TranscriptResearchView.tsx',import.meta.url),'utf8'));
+ const ui=readFileSync(new URL('../src/page/seed/components/TranscriptResearchView.tsx',import.meta.url),'utf8');
  assert.match(ui,/summarizeTranscriptCoverage/);
  assert.match(ui,/học kỳ có dữ liệu/);
  assert.match(ui,/Học kỳ thiếu không được quy thành 0/);
