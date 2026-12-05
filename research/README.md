@@ -62,3 +62,15 @@ node --experimental-strip-types --test research/tests/closed_loop_replay_demo.te
 ```
 
 This runs the current Orion strategy engine through eight traceable demo stages. Every input and the outcome are synthetic; the outcome is marked `SIMULATED_NOT_OBSERVED`, `dataScope=synthetic`, and `complete=false`. It is not persisted to Firestore and is not a learning-effectiveness result.
+
+
+## CLA prediction outcome readiness gate (CP115)
+
+Run:
+
+```bash
+python research/src/prediction_evidence_gate.py
+python -m unittest research.tests.test_prediction_evidence_gate -v
+```
+
+The current committed report is NOT_EVALUABLE because no approved observational CLA cohort is present in the private intake. The gate emits no metrics and never promotes a model. Synthetic/demo fixtures and external Hugging Face/UCI datasets cannot substitute for CLA student outcomes. Only after source rights, consent/assent, retention, instrument and protocol review may a reviewer explicitly acknowledge the intake for a READY_FOR_INDEPENDENT_REVIEW status.

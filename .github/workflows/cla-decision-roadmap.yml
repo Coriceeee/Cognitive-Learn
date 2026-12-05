@@ -105,6 +105,10 @@ jobs:
         run: npm run test:prediction-safety
       - name: CP114 — Prediction input validation and abstention gate
         run: npm run test:prediction-safety
+      - name: CP115 — Approved longitudinal outcome readiness gate
+        run: |
+          npm run test:research:prediction-gate
+          npm run research:prediction:readiness -- --out /tmp/cla-cp115-readiness.json
       - name: P3 — Institution discovery and exact school crosswalk
         run: node --experimental-strip-types --test tests/cp42-institution-discovery.test.mjs
       - name: CP97 — verified cross-module data lineage and empty Seed curriculum

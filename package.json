@@ -168,6 +168,8 @@
     "test:cp39-41:bayes": "node --experimental-strip-types --test tests/cp39-41-bayesian-shadow.test.mjs",
     "test:cp39:longitudinal": "python -m unittest research.tests.test_longitudinal_adaptive_ml -v",
     "research:cp39:longitudinal": "python research/src/longitudinal_adaptive_ml.py",
+    "research:prediction:readiness": "python research/src/prediction_evidence_gate.py",
+    "test:research:prediction-gate": "python -m unittest research.tests.test_prediction_evidence_gate -v",
     "test:chart-first": "node --experimental-strip-types --test tests/cp39-chart-first.test.mjs",
     "test:cp40:allocation": "node --experimental-strip-types --test tests/cp40-allocation-charts.test.mjs",
     "test:cp40:student-only": "node --experimental-strip-types --test tests/cp40-student-only.test.mjs",
