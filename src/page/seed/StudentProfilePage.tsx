@@ -18,7 +18,8 @@ import {
   type ScoreRow,
 } from "../../engines/academic-semester-engine";
 import { validateSeedNumericInput } from "./services/profileInputValidation";
-import { parseAcademicIdentity, sameAcademicIdentity, findForeignTranscriptSubject } from "./services/academicIdentity";
+import { parseAcademicIdentity, sameAcademicIdentity, sameExamElectives, findForeignTranscriptSubject } from "./services/academicIdentity";
+import { getExamElectiveOptionsForCurriculum } from "../../lib/examChoiceEngine";
 import { captureSeedBaseline, verifySeedTransaction, type SeedBaseline } from "./services/seedPersistenceContract";
 import {
   ELECTIVE_SUBJECTS,
@@ -193,6 +194,8 @@ export default function TrangNhapHoSoHocTap() {
   const [isAdminDemo, setIsAdminDemo] = useState(false);
   const [lockedElectives, setLockedElectives] = useState<string[] | null>(null);
   const [lockedForeignLanguage, setLockedForeignLanguage] = useState<string | null>(null);
+  const [selectedExamElectives, setSelectedExamElectives] = useState<string[]>([]);
+  const [lockedExamElectives, setLockedExamElectives] = useState<string[] | null>(null);
   const [previousPlanCompletionRate, setPreviousPlanCompletionRate] = useState<number | undefined>(undefined);
 
   const params = new URLSearchParams(window.location.search);
@@ -224,6 +227,8 @@ export default function TrangNhapHoSoHocTap() {
       setSelectedElectives([...initialElectives]);
       setLockedElectives(null);
       setLockedForeignLanguage(null);
+      setSelectedExamElectives([]);
+      setLockedExamElectives(null);
       setTranscriptScores(createInitialTranscript());
       setPreviousPlanCompletionRate(undefined);
       setMessage("Đang tải hồ sơ và bảng điểm đã lưu…");
@@ -295,7 +300,8 @@ export default function TrangNhapHoSoHocTap() {
         if ((saved.exists() && !storedProfileIdentity)
             || (savedTranscript.exists() && !storedTranscriptIdentity)
             || (storedProfileIdentity && storedTranscriptIdentity
-              && !sameAcademicIdentity(storedProfileIdentity, storedTranscriptIdentity))) {
+              && (!sameAcademicIdentity(storedProfileIdentity, storedTranscriptIdentity)
+                || !sameExamElectives(storedProfileIdentity.examElectives, storedTranscriptIdentity.examElectives)))) {
           fail("Hồ sơ hoặc bảng điểm cũ có danh tính môn học thiếu/không nhất quán. Cần kiểm toán và khôi phục theo quy trình quản trị trước khi lưu.");
           return;
         }
@@ -304,6 +310,8 @@ export default function TrangNhapHoSoHocTap() {
           setSelectedElectives([...lockedIdentity.selectedElectives]);
           setLockedElectives([...lockedIdentity.selectedElectives]);
           setLockedForeignLanguage(lockedIdentity.foreignLanguage);
+          setSelectedExamElectives(lockedIdentity.examElectives ? [...lockedIdentity.examElectives] : []);
+          setLockedExamElectives(lockedIdentity.examElectives ? [...lockedIdentity.examElectives] : null);
           setProfile(current => ({...current, foreignLanguage: lockedIdentity.foreignLanguage}));
           if (academic.transcript && findForeignTranscriptSubject(academic.transcript, lockedIdentity)) {
             fail("Bảng điểm cũ có môn học nằm ngoài tổ hợp 9 môn đã khóa. Cần đối soát dữ liệu trước khi lưu.");
@@ -337,6 +345,10 @@ export default function TrangNhapHoSoHocTap() {
 
   const gradedSubjects = useMemo(
     () => getNineGradedSubjects(profile.foreignLanguage, selectedElectives),
+    [profile.foreignLanguage, selectedElectives]
+  );
+  const examElectiveOptions = useMemo(
+    () => getExamElectiveOptionsForCurriculum(profile.foreignLanguage, selectedElectives),
     [profile.foreignLanguage, selectedElectives]
   );
 
@@ -435,6 +447,28 @@ export default function TrangNhapHoSoHocTap() {
     }
 
     setSelectedElectives((current) => [...current, subject]);
+  }
+
+  function toggleExamElective(code: string) {
+    if (lockedExamElectives !== null) {
+      setMessage("Hai môn thi tự chọn đã được xác nhận và khóa. Không thể tự thay đổi từ trình duyệt.");
+      return;
+    }
+    setMessage("");
+    if (selectedExamElectives.includes(code)) {
+      setSelectedExamElectives(current => current.filter(item => item !== code));
+      return;
+    }
+    if (selectedExamElectives.length >= 2) {
+      setMessage("Chỉ chọn đúng 2 môn thi tự chọn. Bỏ chọn một môn trước khi thay thế.");
+      return;
+    }
+    if ((code === "technologyIndustry" && selectedExamElectives.includes("technologyAgriculture"))
+      || (code === "technologyAgriculture" && selectedExamElectives.includes("technologyIndustry"))) {
+      setMessage("Chỉ chọn một định hướng Công nghệ: Công nghiệp hoặc Nông nghiệp.");
+      return;
+    }
+    setSelectedExamElectives(current => [...current, code]);
   }
 
   function getSemesterSummary(grade: GradeKey, semester: SemesterKey) {
@@ -552,6 +586,7 @@ export default function TrangNhapHoSoHocTap() {
       scholarshipGoal: "Học bổng đầu vào và học bổng học tập · DEMO",
     });
     setSelectedElectives(demoElectives);
+    setSelectedExamElectives(["physics", "chemistry"]);
     setTranscriptScores(createSyntheticDemoTranscript(demoElectives));
     setActiveGrade("grade12");
     setActiveSemester("semester1");
@@ -564,6 +599,11 @@ export default function TrangNhapHoSoHocTap() {
 
     if (profileReadFailed || !profileReady || !seedBaseline || loadedUid !== auth.currentUser?.uid) {
       setMessage(profileReadError || "Hồ sơ chưa tải xong hoặc phiên đăng nhập đã thay đổi. Hãy thử tải lại trước khi lưu.");
+      return;
+    }
+
+    if (selectedExamElectives.length === 1) {
+      setMessage("Cặp môn thi tự chọn chưa đủ 2 môn. Hãy chọn thêm một môn hoặc bỏ lựa chọn trước khi lưu.");
       return;
     }
 
@@ -654,6 +694,7 @@ export default function TrangNhapHoSoHocTap() {
             selectedElectives,
             foreignLanguage: profile.foreignLanguage,
             electiveSelectionLocked: true,
+            ...(selectedExamElectives.length === 2 ? {examElectives: [...selectedExamElectives]} : {}),
           },
           // Other modules read gpaSummary from learning_profiles; transcript lives separately.
           gpaSummary,
@@ -745,7 +786,8 @@ export default function TrangNhapHoSoHocTap() {
         const conflict = verifySeedTransaction(currentUser.uid, isAdminDemo ? "demo" : "student", seedBaseline,
           {exists: profileSnap.exists(), data: profileSnap.exists() ? profileSnap.data() : null},
           {exists: transcriptSnap.exists(), data: transcriptSnap.exists() ? transcriptSnap.data() : null},
-          {foreignLanguage: profile.foreignLanguage, selectedElectives},
+          {foreignLanguage: profile.foreignLanguage, selectedElectives,
+            examElectives: selectedExamElectives.length === 2 ? [...selectedExamElectives] : null},
         );
         if (conflict) throw new Error(`CLA_SEED_CONFLICT: ${conflict}`);
 
@@ -778,6 +820,7 @@ export default function TrangNhapHoSoHocTap() {
       });
       setLockedElectives([...selectedElectives]);
       setLockedForeignLanguage(profile.foreignLanguage);
+      if (selectedExamElectives.length === 2) setLockedExamElectives([...selectedExamElectives]);
       pushAppNotice({kind:"success", title:"Đã lưu hồ sơ học tập", detail:"Hồ sơ, bảng điểm và bản đo Cognitive đã lưu thành công. CLA sẽ chuyển về Dashboard."});
       // The app uses full-page navigation; replay this *generic* success once on the destination page.
       try { window.sessionStorage.setItem(`cla-seed-save-flash:${currentUser.uid}`, "saved"); } catch { /* In-app toast above still works if session storage is unavailable. */ }
@@ -1010,6 +1053,39 @@ export default function TrangNhapHoSoHocTap() {
                   ? "Tổ hợp 4 môn và Ngoại ngữ 1 đã khóa xuyên suốt lớp 10, 11, 12. Bất kỳ thay đổi chính thức nào phải có quy trình điều chỉnh và biên bản kiểm toán của nhà trường."
                   : "Sau lần lưu hồ sơ đầu tiên, 4 môn đã chọn sẽ được khóa và không thể tự sửa. Hãy kiểm tra kỹ trước khi xác nhận."}
               </p>
+            </div>
+
+            <div id="cla-seed-section-exam-choice" className="profile-subject-picker cla-seed-exam-elective-picker">
+              <div className="profile-picker-head">
+                <div>
+                  <span>ĐỒNG BỘ SANG ATLAS · LỰA CHỌN MỘT LẦN</span>
+                  <h3>Xác nhận đúng 2 môn thi tự chọn tốt nghiệp</h3>
+                </div>
+                <strong>{selectedExamElectives.length}/2</strong>
+              </div>
+              <p>Đây là hai môn dự kiến dùng cho kỳ thi, khác với 4 môn học lựa chọn của GDPT. Danh sách được giới hạn theo môn học đã khai trong Seed. Khi lưu hồ sơ, cặp môn sẽ đồng bộ sang Atlas và khóa để tránh mỗi phân hệ dùng một lựa chọn khác nhau.</p>
+              <div className="profile-subject-options">
+                {examElectiveOptions.map(option => (
+                  <button key={option.code} type="button"
+                    className={selectedExamElectives.includes(option.code) ? "active" : ""}
+                    onClick={() => toggleExamElective(option.code)}
+                    disabled={lockedExamElectives !== null || !profileReady || selectedElectives.length !== 4}
+                    aria-pressed={selectedExamElectives.includes(option.code)}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+              <p className="profile-note-box" role="status">
+                {lockedExamElectives
+                  ? `Đã khóa cặp môn thi: ${lockedExamElectives.map(code => examElectiveOptions.find(option => option.code === code)?.label ?? code).join(" + ")}. Atlas tự đọc đúng lựa chọn này; thay đổi cần quy trình điều chỉnh có kiểm toán.`
+                  : selectedElectives.length !== 4
+                    ? "Hãy hoàn tất 4 môn học lựa chọn trước khi xác nhận hai môn thi."
+                    : selectedExamElectives.length === 2
+                      ? "Đã chọn đủ hai môn. Nhấn Lưu hồ sơ để xác nhận và đồng bộ một lần sang Atlas."
+                      : "Chọn hai môn bạn thực sự dự kiến dự thi. Có thể bỏ chọn trước khi lưu; sau khi lưu, lựa chọn được khóa."}
+              </p>
+              {profile.foreignLanguage !== "Tiếng Anh" && <small>Ngoại ngữ 1 hiện tại chưa được ánh xạ trong bộ lựa chọn thi 2026 của CLA; không tự thay thế bằng Tiếng Anh. Vui lòng đối chiếu đề thi theo ngôn ngữ đã đăng ký.</small>}
+              {selectedElectives.includes("Công nghệ") && <small>Nếu chọn Công nghệ, hãy xác nhận đúng một định hướng Công nghiệp hoặc Nông nghiệp. Điểm Công nghệ chung không được tự dùng thay điểm theo định hướng.</small>}
             </div>
           </section>
 
