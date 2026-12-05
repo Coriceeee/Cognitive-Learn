@@ -5,18 +5,18 @@ import { moduleSubmoduleDirectory, studentSubmoduleDirectory } from '../src/data
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const architectureNames = {
-  seed:'Seed',lumen:'Lumen',atlas:'Atlas',orion:'Orion',pulse:'Pulse',haven:'Haven'
+  seed:'Seed',lumen:'NOESIS',atlas:'Atlas',orion:'Orion',pulse:'Pulse',haven:'Haven'
 };
 const navBrandNames = {
-  seed:'Hồ sơ & học bạ',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
+  seed:'Hồ sơ & học bạ',lumen:'NOESIS',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const mapBrandNames = {
-  seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
+  seed:'Bản sắc học tập',lumen:'NOESIS',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const aboutBrandNames = {
-  seed:'Hồ sơ học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
+  seed:'Hồ sơ học tập',lumen:'Phân tích năng lực',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];

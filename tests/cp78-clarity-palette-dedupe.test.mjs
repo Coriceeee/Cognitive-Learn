@@ -5,7 +5,7 @@ import { studentSubmoduleDirectory } from '../src/data/moduleSubmodules.ts';
 import { planGuidedNavigation } from '../src/lib/moduleWayfinding.ts';
 const read=(path)=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const modules={
-  seed:['Hồ sơ học tập','/origo'],lumen:['Dấu vân tay trí tuệ','/lumen'],
+  seed:['Hồ sơ học tập','/origo'],lumen:['Phân tích năng lực','/noesis'],
   atlas:['Bản đồ tương lai','/atlas'],orion:['Kiến trúc tương lai','/orion'],
   pulse:['Đường cong tiến hóa','/pulse'],haven:['Hành trang thế giới','/haven'],
 };

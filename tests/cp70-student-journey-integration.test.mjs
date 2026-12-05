@@ -70,7 +70,7 @@ test('CP70.11 no profile takes student to Seed after a server-confirmed read', (
 });
 test('CP70.12 empty verified journey starts at Lumen without a fake achievement score', () => {
   const r = handoff();
-  assert.equal(r.phase, 'new'); assert.equal(r.primaryHref, '/lumen/advanced');
+  assert.equal(r.phase, 'new'); assert.equal(r.primaryHref, '/noesis/forecast');
   assert.equal(r.checkIns, null);
 });
 test('CP70.13 active plan links to Pulse with zero observed check-ins', () => {
@@ -88,7 +88,7 @@ test('CP70.15 reviewed plan links to Lumen evidence, without making a probabilit
   const cycle = appendJourneyCheckIn(mk(), { id:'check_cp70_01',week:1,actualHours:2,completedActions:1,plannedActions:3,note:'',recordedAt:NOW });
   const reviewed = reassessJourneyCycle(cycle, { recordedAt: NOW, observations: [{ key: 'math', score: 7 }], note: '' });
   const r = handoff({ status:'ready', latest:reviewed });
-  assert.equal(r.phase, 'reviewed'); assert.equal(r.primaryHref, '/lumen/evidence'); assert.equal(r.checkIns, 1);
+  assert.equal(r.phase, 'reviewed'); assert.equal(r.primaryHref, '/noesis/evidence'); assert.equal(r.checkIns, 1);
   assert.doesNotMatch(JSON.stringify(r), /[Pp]robability|xác suất đậu/);
 });
 test('CP70.16 hook listens for metadata changes and clears stale cycles before server verification', () => {
@@ -111,7 +111,7 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   for (const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
     assert.ok(map.includes(label), label);
   }
-  for (const route of ['href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath','href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"','href:"/atlas"','href:"/orion"','href="/pulse/checkin"','href="/pulse"','href="/haven/scholarships"']) {
+  for (const route of ['href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath','href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"','href:"/atlas"','href:"/orion"','href="/pulse/checkin"','href="/pulse"','href="/haven/scholarships"']) {
     assert.ok(map.includes(route), route);
   }
   assert.match(map,/const isChecking = gpaStatus==="loading" \|\| gpaStatus==="syncing"/);
