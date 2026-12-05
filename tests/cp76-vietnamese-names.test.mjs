@@ -20,7 +20,7 @@ const aboutBrandNames = {
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];
-const homeNames = ['Tổng quan hồ sơ','Tổng quan phân tích','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
+const homeNames = ['Tổng quan hồ sơ','Tổng quan năng lực','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
 
 test('CP76: internal identities remain in the architecture catalog while the student-facing Seed label is plain-language',()=>{
   for(const key of Object.keys(architectureNames)) assert.ok(moduleSubmoduleDirectory[key].title.toLowerCase().includes(architectureNames[key].toLowerCase()),key);
