@@ -6,7 +6,7 @@ type Props = {
   growth: CognitiveGrowthAnalytics | null;
 };
 
-const CORE_CODES = ["SCI", "MAS", "CSL", "CRI"] as const;
+const CORE_CODES = ["SCI", "MAS", "CSL"] as const;
 const RISK_CODES = ["GVI", "BDI", "FRI"] as const;
 const LABELS: Record<string, string> = {
   SCI: "Nhất quán hành động",
@@ -43,7 +43,7 @@ function RadarFigure({ values }: { values: Array<{ code: string; value: number }
   }).join(" ");
 
   return (
-    <svg className="cla-radar-svg" viewBox="0 0 320 270" role="img" aria-label="Biểu đồ 4 chỉ báo học tập đang có dữ liệu, trong đó CRI là giá trị tổng hợp">
+    <svg className="cla-radar-svg" viewBox="0 0 320 270" role="img" aria-label="Biểu đồ ba chỉ báo nền tảng SCI, MAS và CSL; CRI được trình bày riêng vì là chỉ số tổng hợp">
       <defs>
         <linearGradient id="claRadarFill" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#38bdf8" stopOpacity=".34" />
@@ -95,6 +95,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
       ? [{ code, value: item.value }]
       : [];
   });
+  const composite = dimensions.find((dimension) => dimension.code === "CRI");
   const riskSignals = RISK_CODES.flatMap((code) => {
     const item = dimensions.find((dimension) => dimension.code === code);
     return item?.available === true && Number.isFinite(item.value)
@@ -110,7 +111,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
     <section className="cla-signal-atlas" aria-labelledby="cla-signal-atlas-title">
       <div className="cla-signal-atlas-heading">
         <div>
-          <span className="lumen-eyebrow">LUMEN · GIẢI THÍCH CÁC CHỈ SỐ</span>
+          <span className="lumen-eyebrow">NOESIS · GIẢI THÍCH CÁC CHỈ SỐ</span>
           <h2 id="cla-signal-atlas-title">{mode === "history" ? "Biến động giữa các lần đo" : "Bản đồ tín hiệu người học"}</h2>
           <p>{mode === "history" ? "So sánh giữa các lần ghi nhận hợp lệ." : "Biểu diễn các phép đo đã có và tín hiệu còn thiếu. CRI là chỉ số tổng hợp, không phải một phép đo độc lập với SCI, MAS, CSL."}</p>
         </div>
@@ -120,7 +121,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
       {mode !== "history" && <div className="cla-signal-grid">
         <article className="cla-visual-card cla-radar-card">
           <div className="cla-visual-card-head">
-            <div><span>01 / BỐN CHỈ BÁO NỀN TẢNG VÀ TỔNG HỢP</span><h3>Hình dạng bộ chỉ số học tập</h3></div>
+            <div><span>01 / BA CHỈ BÁO NỀN TẢNG</span><h3>Hình dạng bộ chỉ số học tập</h3></div>
             <span className="cla-visual-tag">{coreValues.length}/4 chỉ báo</span>
           </div>
           {coreValues.length >= 3 ? (
@@ -133,6 +134,13 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
           ) : (
             <div className="cla-chart-empty"><strong>Chưa đủ chiều để dựng hình radar</strong><p>Cần ít nhất ba chỉ số lõi có phép đo hợp lệ. Các chiều thiếu không được thay bằng 0.</p></div>
           )}
+          <div className="noesis-composite-metric" role="note">
+            <div>
+              <strong>CRI · Chỉ số tổng hợp</strong>
+              <p>CRI có thể được lưu trực tiếp hoặc suy ra từ SCI, MAS và CSL; không phải một trục độc lập trên biểu đồ.</p>
+            </div>
+            <span>{composite?.available === true && Number.isFinite(composite.value) ? `${Math.round(composite.value)}/100` : "Chưa có dữ liệu"}</span>
+          </div>
         </article>
 
         <article className="cla-visual-card cla-signal-quality-card">
@@ -144,7 +152,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode="all" }: Prop
             <CoverageRing coverage={coverage} observed={observed} />
             <div className="cla-coverage-copy">
               <strong>{observed === 7 ? "Đã ghi nhận đủ 7 chiều" : `Còn thiếu ${Math.max(0, 7 - observed)} chiều`}</strong>
-              <p>Ví dụ 7/7 = có số ở cả 7 ô, <strong>không phải AI chính xác 100%</strong>. Dữ liệu có thể tự khai báo hoặc do hệ thống tính; hãy kiểm tra nguồn tại SEED.</p>
+              <p>Ví dụ 7/7 = có số ở cả 7 ô, <strong>không phải AI chính xác 100%</strong>. Dữ liệu có thể tự khai báo hoặc do hệ thống tính; hãy kiểm tra nguồn tại ORIGO.</p>
             </div>
           </div>
           <div className="cla-signal-bars">

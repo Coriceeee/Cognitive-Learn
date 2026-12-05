@@ -74,7 +74,8 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
         <div>
           <span className="lumen-eyebrow">HƯỚNG DẪN ĐỌC KẾT QUẢ</span>
           <h2 id="lumen-guide-title">7 chỉ số này thực sự nói điều gì?</h2>
-          <p><strong>Chỉ nhập điểm môn học là chưa đủ.</strong> LUMEN đọc dữ liệu về kế hoạch, động lực, cách học và những lần thay đổi mà bạn cung cấp ở SEED. Hệ thống áp dụng công thức thử nghiệm để đưa ra 7 chỉ báo, <strong>không phải 7 loại trí thông minh</strong>.</p>
+          <p><strong>Chỉ nhập điểm môn học là chưa đủ.</strong> NOESIS đọc dữ liệu về kế hoạch, động lực, cách học và những lần thay đổi bạn cung cấp trong hồ sơ ORIGO. Hệ thống áp dụng công thức thử nghiệm để đưa ra 7 chỉ báo, <strong>không phải 7 loại trí thông minh</strong>.</p>
+          <small className="lumen-guide-version">Phiên bản ánh xạ dữ liệu: {cognitive.mappingVersion ?? cognitive.vector?.mappingVersion ?? "Chưa xác định"}</small>
         </div>
         <div className="lumen-guide-coverage" aria-label={`${measured} trên 7 chỉ báo có dữ liệu`}>
           <strong>{measured}/7</strong><span>có dữ liệu</span>
@@ -90,7 +91,7 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
       {compact ? (
         <div className="lumen-guide-footer">
           <p><strong>Muốn biết con số lấy từ đâu?</strong> Xem ý nghĩa từng chỉ số, mức dữ liệu hiện có và cách tính minh họa.</p>
-          <a href="/lumen/indices">Xem đủ 7 chỉ số <span aria-hidden="true">↗</span></a>
+          <a href="/noesis/indices">Xem đủ 7 chỉ số <span aria-hidden="true">↗</span></a>
         </div>
       ) : (<>
       <h3 className="lumen-guide-subtitle">Đọc từng chỉ số trong hồ sơ của bạn</h3>
@@ -107,7 +108,7 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
             <details className="lumen-guide-metric-details">
               <summary>Nguồn tính và việc nên thử</summary>
               <p><b>Dữ liệu/cách tính:</b> {item.source}</p>
-              <p><b>Ghi chú từ bộ tính:</b> {cognitive.vector?.derivationNotes?.[item.code] ?? "Chưa có ghi chú nguồn cho lần tính này; đối chiếu dữ liệu ở SEED."}</p>
+              <p><b>Ghi chú từ bộ tính:</b> {cognitive.vector?.derivationNotes?.[item.code] ?? "Chưa có ghi chú nguồn cho lần tính này; đối chiếu dữ liệu ở ORIGO."}</p>
               <p><b>Tên viết đầy đủ:</b> {item.fullName} (thuật ngữ chuyên môn).</p>
               <p><b>Bước tiếp theo:</b> {item.next}</p>
             </details>
@@ -116,7 +117,7 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
       </div>
 
       <div className="lumen-guide-interpretation" role="note">
-        <strong>Đọc đúng chiều:</strong> SCI, MAS, CSL và CRI là các chỉ báo quy tắc; GVI, BDI, FRI phản ánh biến động hoặc tín hiệu cần xem xét. <strong>Không có quy tắc “càng cao càng tốt” cho cả 7 chỉ số.</strong> Giá trị 0 có dữ liệu khác với ô “Chưa có dữ liệu”. Dữ liệu đã có không chứng minh nó là dữ liệu thực hay demo: hãy xác nhận nguồn trong SEED.
+        <strong>Đọc đúng chiều:</strong> SCI, MAS, CSL và CRI là các chỉ báo quy tắc; GVI, BDI, FRI phản ánh biến động hoặc tín hiệu cần xem xét. <strong>Không có quy tắc “càng cao càng tốt” cho cả 7 chỉ số.</strong> Giá trị 0 có dữ liệu khác với ô “Chưa có dữ liệu”. Dữ liệu đã có không chứng minh nó là dữ liệu thực hay demo: hãy xác nhận nguồn trong ORIGO.
       </div>
 
       <details className="lumen-guide-details">
@@ -126,12 +127,12 @@ export default function LumenIndexGuide({ cognitive, compact = false }: { cognit
         <p>Nếu hồ sơ đã lưu một giá trị CRI trực tiếp, engine hiện ưu tiên giá trị đó. Không suy đoán công thức CRI của hồ sơ khi chưa xác minh nguồn nhập.</p>
       </details>
       <details className="lumen-guide-details">
-        <summary>Khi nào LUMEN so sánh được sự tiến bộ?</summary>
+        <summary>Khi nào NOESIS so sánh được sự tiến bộ?</summary>
         <p>Cần tối thiểu hai lần ghi nhận hợp lệ và điều kiện so sánh tương thích. GVI hoặc BDI cao không đủ kết luận học tốt lên hay xấu đi; kết quả so sánh không chứng minh thay đổi do CLA gây ra.</p>
       </details>
       <div className="lumen-guide-footer">
-        <p><strong>Muốn hiểu kết quả?</strong> Kiểm tra dữ liệu bạn đã nhập trong SEED; sau đó đọc từng chỉ số và theo dõi thay đổi trong PULSE. Không nhập số giả chỉ để đạt 7/7. Gemini chỉ giúp giải thích, không tự đo trí thông minh.</p>
-        <a href="/student/profile">Kiểm tra hồ sơ SEED <span aria-hidden="true">↗</span></a>
+        <p><strong>Muốn hiểu kết quả?</strong> Kiểm tra dữ liệu bạn đã nhập trong ORIGO; sau đó đọc từng chỉ số và theo dõi thay đổi trong phần tiến độ. Không nhập số giả chỉ để đạt 7/7. Gemini chỉ giúp giải thích, không tự đo trí thông minh.</p>
+        <a href="/origo/profile">Kiểm tra hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
       </div>
       </>)}
     </section>

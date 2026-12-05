@@ -23,6 +23,7 @@ import {
 } from "./hooks/useLumenIntelligence";
 
 import LumenOverview from "./components/LumenOverview";
+import NoesisEvidenceLegend from "../noesis/components/NoesisEvidenceLegend";
 import LumenIndexGuide from "./components/LumenIndexGuide";
 import LumenInsightPanel from "./components/LumenInsightPanel";
 import LumenDecisionPanel from "./components/LumenDecisionPanel";
@@ -40,7 +41,11 @@ import ClosedLoopPanel from "../../components/journey/ClosedLoopPanel";
 
 
 export default function LumenPage() {
-  const view = currentFocusedPath();
+  const canonicalPath = currentFocusedPath();
+  const view = canonicalPath === "/noesis" ? "/lumen"
+    : canonicalPath === "/noesis/forecast" ? "/lumen/advanced"
+    : canonicalPath.startsWith("/noesis/") ? "/lumen" + canonicalPath.slice("/noesis".length)
+    : canonicalPath;
 
   const {
     profile,
@@ -83,7 +88,7 @@ export default function LumenPage() {
   const advancedGateMessage = !gpaIsVerified
     ? "GPA chưa được đối soát đầy đủ với bảng điểm trên máy chủ. Hãy kiểm tra Seed trước khi xem kịch bản."
     : cognitive.scoreAvailable !== true
-      ? "Chưa đủ ba chỉ báo nền tảng SCI, MAS và CSL để tạo kịch bản. Hãy hoàn thiện các thông tin cơ bản trong Seed."
+      ? "Chưa đủ ba chỉ báo nền tảng SCI, MAS và CSL để tạo kịch bản. Hãy hoàn thiện các thông tin cơ bản trong ORIGO."
       : missingPredictionDimensions.length > 0
         ? `Chưa tạo kịch bản vì còn thiếu ${missingPredictionDimensions.join(", ")}. GVI cần số lần đổi mục tiêu; FRI cần cả tỷ lệ bỏ dở và chuyển tác vụ; BDI cần ít nhất hai lần ghi nhận hợp lệ. Để trống nếu chưa biết, không nhập 0 thay thế.`
         : error
@@ -120,7 +125,7 @@ export default function LumenPage() {
 
           <div className="lumen-loading-orb" />
 
-          <ModuleStateNotice tone="loading" label="Đang tải kết quả LUMEN" message="Đang nhận hồ sơ và dữ liệu nhận thức để kiểm tra trạng thái." />
+          <ModuleStateNotice tone="loading" label="Đang tải phân tích NOESIS" message="Đang nhận hồ sơ và dữ liệu nhận thức để kiểm tra trạng thái." />
 
         </section>
 
@@ -179,13 +184,13 @@ export default function LumenPage() {
             <section className="lumen-error-card">
 
               <span className="lumen-eyebrow">
-                LUMEN · DẤU VÂN TAY TRÍ TUỆ
+                NOESIS · TRÍ TUỆ & PHÂN TÍCH NHẬN THỨC
               </span>
 
               <h1>Không thể tải dữ liệu</h1>
               <ModuleStateNotice tone="error" label="Cần kiểm tra kết nối"
                 message={error}>
-                <a href="/student/profile">Kiểm tra hồ sơ Seed</a>
+                <a href="/origo/profile">Kiểm tra hồ sơ ORIGO</a>
               </ModuleStateNotice>
 
             </section>
@@ -199,7 +204,7 @@ export default function LumenPage() {
               </div>
 
               <span className="lumen-eyebrow">
-                LUMEN · DẤU VÂN TAY TRÍ TUỆ
+                NOESIS · TRÍ TUỆ & PHÂN TÍCH NHẬN THỨC
               </span>
 
               <h1>Chưa có hồ sơ học sinh</h1>
@@ -235,6 +240,7 @@ export default function LumenPage() {
                 overallScore={cognitive.overallScore}
                 scoreAvailable={cognitive.scoreAvailable === true}
               /></div>
+          <NoesisEvidenceLegend cognitive={cognitive} prediction={advanced.prediction} />
           <LumenObservationJourney cognitive={cognitive} growth={growthAnalytics} historyLoading={historyLoading} />
           <LumenIndexGuide cognitive={cognitive} compact />
           <LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" />
@@ -251,7 +257,7 @@ export default function LumenPage() {
                 <CognitiveGrowthPanel analytics={growthAnalytics} />
               </div></>}
 
-              {view === "/lumen/indices" && <div id="lumen-indices"><LumenIndexGuide cognitive={cognitive} /><LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" /><p className="cla-focus-notice"><a href="/lumen/advanced">Tiếp theo: xem dự báo học tập →</a></p></div>}
+              {view === "/lumen/indices" && <div id="lumen-indices"><LumenIndexGuide cognitive={cognitive} /><LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" /><p className="cla-focus-notice"><a href="/noesis/forecast">Tiếp theo: xem dự báo học tập →</a></p></div>}
               {view === "/lumen/history" && <LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="history" />}
 
         {view === "/lumen/insights" && <>
@@ -264,10 +270,10 @@ export default function LumenPage() {
                 <section className="lumen-empty-card">
                   <h2>Chưa đủ dữ liệu để tạo nhận xét</h2>
                   <p>
-                    Vui lòng hoàn thiện các phép đo còn thiếu trong hồ sơ SEED.
+                    Vui lòng hoàn thiện các phép đo còn thiếu trong hồ sơ ORIGO.
                     Lumen không đưa ra kết luận năng lực từ điểm 0 kỹ thuật.
                   </p>
-                  <a href="/student/profile" className="lumen-primary-action">
+                  <a href="/origo/profile" className="lumen-primary-action">
                     Bổ sung dữ liệu
                   </a>
                 </section>
@@ -276,7 +282,7 @@ export default function LumenPage() {
 
               </div></>}
 
-              {view === "/lumen/insights" && <details className="cla-focus-disclosure"><summary>Nhận xét chi tiết theo từng chỉ số</summary><CognitiveInsightPanel cognitive={cognitive} hasProfile={hasProfile} onCreateProfile={() => {navigateTo("/student/profile");}} /></details>}
+              {view === "/lumen/insights" && <details className="cla-focus-disclosure"><summary>Nhận xét chi tiết theo từng chỉ số</summary><CognitiveInsightPanel cognitive={cognitive} hasProfile={hasProfile} onCreateProfile={() => {navigateTo("/origo/profile");}} /></details>}
               {view === "/lumen/evidence" && <LumenEvidencePanel
                 hasHistory={intelligence.growthEvidence.status === "OBSERVED"}
                 growthEvidence={intelligence.growthEvidence}
@@ -286,7 +292,7 @@ export default function LumenPage() {
               />}
 
 
-              {view === "/lumen/assistant" && cognitive.scoreAvailable !== true && <p className="cla-transcript-hint">Chưa đủ dữ liệu để giải thích bằng AI. <a href="/student/profile">Bổ sung hồ sơ</a>.</p>}
+              {view === "/lumen/assistant" && cognitive.scoreAvailable !== true && <p className="cla-transcript-hint">Chưa đủ dữ liệu để giải thích bằng AI. <a href="/origo/profile">Bổ sung hồ sơ</a>.</p>}
               {view === "/lumen/assistant" && cognitive.scoreAvailable === true && (
                 <section id="lumen-gemini" className="lumen-gemini-panel" aria-labelledby="lumen-gemini-title">
                   <div className="lumen-gemini-heading">
@@ -392,6 +398,7 @@ export default function LumenPage() {
                 </section>
               )}
 
+              {view === "/lumen/advanced" && <NoesisEvidenceLegend cognitive={cognitive} prediction={advanced.prediction} />}
               {view === "/lumen/advanced" && !error && auth.currentUser?.uid && <ExamProjectionPanel key={auth.currentUser.uid} labels={EXAM_SUBJECT_LABELS} initiallyOpen onTransfer={(previous, latest) => {
                 const uid = auth.currentUser?.uid;
                 if (!uid || !stageExamProjection(uid, previous, latest)) return;
@@ -401,7 +408,7 @@ export default function LumenPage() {
                 navigateTo("/atlas/subjects");
                 if (window.location.pathname !== "/atlas/subjects") clearExamProjection();
               }} />}
-              {view === "/lumen/advanced" && (canShowGpaScenario ? <><section className="lumen-empty-card"><h2>Dự báo học tập và định hướng tuyển sinh</h2><p>Điểm kịch bản học tập theo công thức: {Number.isFinite(advanced.prediction.predictedScore) ? advanced.prediction.predictedScore : "Chưa có"}/10. Đây là kịch bản từ GPA, không phải dự báo điểm thi THPT đã kiểm định.</p><p><a href="/atlas/subjects#cla-exam-projection">Mở Atlas nếu muốn nhập điểm trực tiếp →</a></p></section><details className="cla-focus-disclosure"><summary>Chi tiết mô hình, hướng nghề và chiến lược tham khảo</summary><LearningIntelligencePanel intelligence={advanced} /></details></> : <p className="cla-transcript-hint">{advancedGateMessage} <a href="/student/profile">Mở hồ sơ Seed</a> · <a href="/student/transcript">Đối soát bảng điểm</a>. Bạn vẫn có thể ước lượng trực tiếp từ hai bài thi thử ở đây hoặc <a href="/atlas/subjects#cla-exam-projection">mở Atlas →</a>.</p>)}
+              {view === "/lumen/advanced" && (canShowGpaScenario ? <><section className="lumen-empty-card"><h2>Dự báo học tập và định hướng tuyển sinh</h2><p>Điểm kịch bản học tập theo công thức: {Number.isFinite(advanced.prediction.predictedScore) ? advanced.prediction.predictedScore : "Chưa có"}/10. Đây là kịch bản từ GPA, không phải dự báo điểm thi THPT đã kiểm định.</p><p><a href="/atlas/subjects#cla-exam-projection">Mở Atlas nếu muốn nhập điểm trực tiếp →</a></p></section><details className="cla-focus-disclosure"><summary>Chi tiết mô hình, hướng nghề và chiến lược tham khảo</summary><LearningIntelligencePanel intelligence={advanced} /></details></> : <p className="cla-transcript-hint">{advancedGateMessage} <a href="/origo/profile">Mở hồ sơ ORIGO</a> · <a href="/origo/transcript">Đối soát bảng điểm</a>. Bạn vẫn có thể ước lượng trực tiếp từ hai bài thi thử ở đây hoặc <a href="/atlas/subjects#cla-exam-projection">mở Atlas →</a>.</p>)}
               {view === "/lumen/insights" && cognitive.scoreAvailable === true && (
                 <>
                   <LumenDecisionPanel intelligence={intelligence} />
@@ -424,7 +431,7 @@ export default function LumenPage() {
             </strong>
 
             <span>
-              LUMEN · DẤU VÂN TAY TRÍ TUỆ
+              NOESIS · TRÍ TUỆ & PHÂN TÍCH NHẬN THỨC
             </span>
 
           </div>
