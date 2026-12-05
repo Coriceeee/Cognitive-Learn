@@ -57,7 +57,7 @@ const moduleBadgeVariants: Record<string, "green" | "yellow" | "blue" | "purple"
 const roleDisplayMap: Partial<Record<UserRoleScope | "all", Partial<Record<string, ModuleDisplay>>>> = {
   student: {
     "seed-profile": { name: "Bản sắc học tập", tagline: "Seed Profile" },
-    "lumen-intelligence": { name: "Dấu vân tay trí tuệ", tagline: "Lumen Intelligence" },
+    "lumen-intelligence": { name: "NOESIS", tagline: "Phân tích năng lực" },
     "atlas-admission": { name: "Bản đồ tương lai", tagline: "Atlas Admission" },
     "orion-strategy": { name: "Kiến trúc tương lai", tagline: "Orion Strategy" },
     "pulse-monitor": { name: "Đường cong tiến hóa", tagline: "Pulse Monitor" },

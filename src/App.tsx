@@ -31,6 +31,7 @@ const DailyCompanionPage = lazy(routeModules.companion);
 
 const TrangHocSinh = lazy(routeModules.student);
 const OrigoPage = lazy(routeModules.origo);
+const NoesisPage = lazy(routeModules.noesis);
 
 const TrangNhapHoSoHocTap = lazy(routeModules.studentProfile);
 
@@ -185,6 +186,8 @@ export default function App() {
     currentPage = <DailyCompanionPage />;
   } else if (path === "/origo") {
     currentPage = <OrigoPage />;
+  } else if (path === "/noesis" || path.startsWith("/noesis/")) {
+    currentPage = <NoesisPage />;
   } else if (["/origo/profile", "/student/profile"].includes(path)) {
     currentPage = <TrangNhapHoSoHocTap />;
   } else if (["/origo/transcript", "/student/transcript"].includes(path)) {

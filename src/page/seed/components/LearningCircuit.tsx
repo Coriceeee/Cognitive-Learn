@@ -56,7 +56,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       studentAction: "Mở kết quả sau khi hồ sơ và bảng điểm đã được đối soát.",
       claAction: "Tổng hợp học lực, chỉ báo và giới hạn của từng kết quả; không biến chỉ số thử nghiệm thành kết luận chắc chắn.",
       outcome: "Bức tranh năng lực có giải thích và giới hạn rõ ràng.",
-      href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen",
+      href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis",
       action: !hasProfile ? "Tạo hồ sơ trước" : isChecking ? "Đang đối soát" : shouldHoldAnalysis ? "Rà soát bảng điểm trước" : "Xem phân tích",
     },
     {
@@ -135,7 +135,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
                   {stage.action}<span aria-hidden="true">↗</span>
                 </Link>
 
-                {stage.id === "analysis" && <a className="cla-student-journey-card__secondary" href="/lumen/evidence">Xem căn cứ của phân tích ↗</a>}
+                {stage.id === "analysis" && <a className="cla-student-journey-card__secondary" href="/noesis/evidence">Xem căn cứ của phân tích ↗</a>}
                 {stage.id === "choice" && <a className="cla-student-journey-card__secondary" href="/atlas/sources">Kiểm tra nguồn tuyển sinh ↗</a>}
                 {stage.id === "action" && <a className="cla-student-journey-card__secondary" href="/pulse/checkin">Ghi nhận tiến độ trong tuần ↗</a>}
               </Card>

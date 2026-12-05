@@ -10,7 +10,7 @@ import "../../styles.css";
 
 const modules = [
   { name: "ORIGO", title: "Hồ sơ học tập", icon: seedIcon, description: "Lưu thông tin cá nhân, mục tiêu, môn học và học bạ của bạn tại một nơi.", path: "/origo" },
-  { name: "Lumen", title: "Dấu vân tay trí tuệ", icon: lumenIcon, description: "Khám phá các chỉ báo có bằng chứng và nhận hướng dẫn phù hợp với dữ liệu hiện có.", path: "/lumen" },
+  { name: "NOESIS", title: "Phân tích năng lực", icon: lumenIcon, description: "Phân tích bảy chỉ báo học tập, xu hướng và giới hạn dự báo từ hồ sơ đã lưu.", path: "/noesis" },
   { name: "Atlas", title: "Bản đồ tương lai", icon: atlasIcon, description: "Đối chiếu phương thức xét tuyển, lịch sử tuyển sinh và nguồn công bố.", path: "/atlas" },
   { name: "Orion", title: "Kiến trúc tương lai", icon: orionIcon, description: "Xây dựng kế hoạch học tập và xem xét những kịch bản có điều kiện.", path: "/orion" },
   { name: "Pulse", title: "Đường cong tiến hóa", icon: pulseIcon, description: "Ghi nhận việc thực hiện kế hoạch, nhìn lại tiến độ qua các chu kỳ.", path: "/pulse" },
@@ -49,7 +49,7 @@ export default function GioiThieuPage() {
           <aside className="cla-public-journey" aria-label="Vòng lặp trải nghiệm học sinh">
             <span className="cla-public-panel-label">HÀNH TRÌNH HỌC TẬP</span>
             <ol>
-              <li><span>01</span><div><strong>Hiểu điểm xuất phát</strong><small>Seed · Lumen</small></div></li>
+              <li><span>01</span><div><strong>Hiểu điểm xuất phát</strong><small>ORIGO · NOESIS</small></div></li>
               <li><span>02</span><div><strong>Khám phá lựa chọn</strong><small>Atlas · Haven</small></div></li>
               <li><span>03</span><div><strong>Lập kế hoạch hành động</strong><small>Orion</small></div></li>
               <li><span>04</span><div><strong>Theo dõi và điều chỉnh</strong><small>Pulse → chu kỳ mới</small></div></li>

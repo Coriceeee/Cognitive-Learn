@@ -33,7 +33,9 @@ export default function OrigoPage() {
           ? { href: "/origo/profile#cla-seed-section-transcript", title: "Bổ sung điểm học tập", detail: "Bạn có thể nhập những học kỳ đã có. Các học kỳ chưa có điểm vẫn được giữ là chưa có dữ liệu.", action: "Bổ sung bảng điểm" }
           : transcript.status === "error"
             ? { href: "/origo/data", title: "Kiểm tra trạng thái dữ liệu", detail: "Chưa thể xác minh bảng điểm. Kiểm tra kết nối và quyền truy cập trước khi thử lại.", action: "Kiểm tra đồng bộ" }
-            : { href: "/origo/transcript", title: "Xem học bạ đã lưu", detail: "Kiểm tra điểm theo từng môn và học kỳ trước khi chuyển sang phân tích năng lực.", action: "Mở học bạ" };
+            : integrity.status === "VERIFIED" && transcript.status === "ready"
+              ? { href: "/noesis", title: "Khám phá năng lực học tập", detail: "Hồ sơ và học bạ đã được đối soát. Xem bảy chỉ báo, điểm mạnh và giới hạn của kết quả phân tích.", action: "Xem phân tích năng lực" }
+              : { href: "/origo/transcript", title: "Xem học bạ đã lưu", detail: "Kiểm tra điểm theo từng môn và học kỳ trước khi chuyển sang phân tích năng lực.", action: "Mở học bạ" };
 
   const profileStatus = hasProfile ? "Đã có hồ sơ" : "Chưa tạo hồ sơ";
   const transcriptStatus = transcript.status === "ready" ? "Có điểm đã nhập"

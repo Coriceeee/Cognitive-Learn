@@ -5,7 +5,7 @@ import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfin
 
 const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; home: string; short: string }> = {
   seed: { name: "Hồ sơ học tập", brandName: "Hồ sơ & học bạ", home: "/origo", short: "Hồ sơ" },
-  lumen: { name: "Phân tích năng lực", brandName: "Dấu vân tay trí tuệ", home: "/lumen", short: "Phân tích" },
+  lumen: { name: "Phân tích năng lực", brandName: "NOESIS", home: "/noesis", short: "Phân tích" },
   atlas: { name: "Ngành và trường", brandName: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
   orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
   pulse: { name: "Tiến độ học tập", brandName: "Đường cong tiến hóa", home: "/pulse", short: "Tiến độ" },
@@ -36,6 +36,9 @@ const focusPriority: Record<StudentModuleKey, string[]> = {
 const taskNames: Record<string,string> = {
   "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm", "/origo/profile": "Thông tin & mục tiêu", "/origo/transcript": "Học bạ & điểm số", "/origo/data": "Tình trạng đồng bộ",
   "/lumen/indices": "Các chỉ số của tôi", "/lumen/advanced": "Dự báo học tập", "/lumen/insights": "Giải thích kết quả",
+  "/noesis/indices": "Bảy chỉ báo học tập", "/noesis/forecast": "Kịch bản học tập", "/noesis/insights": "Điểm mạnh & khoảng trống",
+  "/noesis/state": "Tín hiệu hiện tại", "/noesis/history": "Diễn biến theo thời gian", "/noesis/roadmap": "Lộ trình rà soát",
+  "/noesis/evidence": "Bằng chứng & giới hạn", "/noesis/assistant": "Giải thích kết quả",
   "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
   "/orion/scenarios": "Thử các kế hoạch", "/orion/roadmap": "Kế hoạch từng tuần", "/orion/inputs": "Mục tiêu học tập",
   "/pulse/progress": "Tiến độ của tôi", "/pulse/checkin": "Ghi nhận tuần học",
@@ -53,7 +56,7 @@ function SectionLink({ item, active }: { item: GuidedSection; active: boolean })
 
 const homeTabLabels: Record<StudentModuleKey, string> = {
   seed: "Tổng quan hồ sơ",
-  lumen: "Tổng quan phân tích",
+  lumen: "Tổng quan năng lực",
   atlas: "Khám phá",
   orion: "Tổng quan kế hoạch",
   pulse: "Tổng quan tiến độ",

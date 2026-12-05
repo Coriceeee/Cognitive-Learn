@@ -78,7 +78,7 @@ export const moduleClusters: ModuleCluster[] = [
   {
     key: "seed",
     id: "seed-profile",
-    name: "Seed Profile",
+    name: "ORIGO",
     code: "SEED",
     subtitle: "Dữ liệu nền học sinh",
     tagline: "Hồ sơ học sinh",
@@ -100,21 +100,21 @@ export const moduleClusters: ModuleCluster[] = [
       {
         label: "Nhập hồ sơ học tập",
         description:
-          "Mở form Seed Profile để nhập thông tin cá nhân, môn lựa chọn, điểm số và mục tiêu.",
+          "Mở form ORIGO để nhập thông tin cá nhân, môn lựa chọn, điểm số và mục tiêu.",
         path: "/student/profile",
       },
       {
         label: "Kiểm tra dữ liệu nền",
         description:
-          "Đánh giá dữ liệu học sinh trước khi đưa sang Lumen, Atlas, Orion và Pulse.",
+          "Đánh giá dữ liệu học sinh trước khi đưa sang NOESIS, Atlas, Orion và Pulse.",
       },
     ],
   },
   {
     key: "lumen",
     id: "lumen-intelligence",
-    name: "Lumen Intelligence",
-    code: "LUMEN",
+    name: "NOESIS",
+    code: "NOESIS",
     subtitle: "Ánh sáng nhận thức",
     tagline: "Phân tích nhận thức",
     meaning:
@@ -122,7 +122,7 @@ export const moduleClusters: ModuleCluster[] = [
     description:
       "Đánh giá SCI, MAS, CSL và mức độ sẵn sàng học tập dựa trên hồ sơ học sinh.",
     icon: lumenIcon,
-    href: "/lumen",
+    href: "/noesis",
     status: "core",
     visibleFor: ["student", "admin"],
     actions: [
@@ -135,7 +135,7 @@ export const moduleClusters: ModuleCluster[] = [
       {
         label: "Kiểm tra Cognitive Engine",
         description:
-          "Đánh giá kết quả rule-based cognitive engine từ dữ liệu Seed Profile.",
+          "Đánh giá kết quả rule-based cognitive engine từ dữ liệu ORIGO.",
       },
       {
         label: "Chuẩn bị dữ liệu ML",

@@ -82,7 +82,7 @@ export default function StudentPage() {
     || gpaIntegrity.status === "LEGACY";
   const shouldHoldAnalysis = gpaCheckPending || gpaCheckUnavailable || needsTranscriptReview;
   const reviewHref = isAdminPreview ? profilePath : "/origo/transcript";
-  const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/lumen";
+  const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/noesis";
   const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập"
     : gpaCheckPending ? "Đang xác minh học lực"
     : needsTranscriptReview ? "Rà soát bảng điểm"

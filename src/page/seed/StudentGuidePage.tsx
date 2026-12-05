@@ -28,11 +28,11 @@ const steps: GuideStep[] = [
   {
     number: "02",
     name: "Phân tích năng lực",
-    role: "Bước 2 · Dấu vân tay trí tuệ — phân tích năng lực sau khi lưu hồ sơ",
+    role: "Bước 2 · Phân tích năng lực — xem bảy chỉ báo và giới hạn dự báo sau khi lưu hồ sơ",
     input: "Hồ sơ học tập, thói quen tự báo cáo và lịch sử theo dõi nếu đã có nhiều lần ghi nhận.",
     output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Trợ lý CLA có thể giải thích thêm khi bạn cần.",
     status: "partial",
-    href: "/lumen",
+    href: "/noesis",
   },
   {
     number: "03",
