@@ -22,7 +22,7 @@ test('CP109: student navigation preserves Vietnamese workspace identity with pla
   for(const name of homeNames) assert.ok(nav.includes(`"${name}"`),name);
   assert.match(nav,/homeTabLabels\[moduleKey\]/);
   assert.match(nav,/getStudentSubmodules\(moduleKey\)/);
-  assert.match(nav,/<small>\{module\.brandName\}<\/small>/);
+  assert.match(nav,/<Badge className="cla-unified-identity-brand" variant=\{moduleBrandVariant\[moduleKey\]\} label=\{module\.brandName\} \/>/);
 });
 
 test('CP108: the dashboard and student guide do not require students to learn module acronyms',()=>{
