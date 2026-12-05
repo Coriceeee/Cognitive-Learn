@@ -1,8 +1,29 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {buildTranscriptView,summarizeTranscriptCoverage} from '../src/page/seed/services/transcriptData.ts';
-import {getNineGradedSubjects} from '../src/page/seed/services/academicCurriculum.ts';
+import {createRequire} from 'node:module';
+import {readFileSync,existsSync} from 'node:fs';
+import path from 'node:path';
+
+const require=createRequire(import.meta.url);
+const ts=require('typescript');
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../src');
+const cache=new Map();
+function load(relativeFile){
+ const filename=path.resolve(root,relativeFile);
+ if(cache.has(filename))return cache.get(filename).exports;
+ const mod={exports:{}};cache.set(filename,mod);
+ const source=readFileSync(filename,'utf8');
+ const compiled=ts.transpileModule(source,{fileName:filename,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+ new Function('module','exports','require',compiled)(mod,mod.exports,request=>{
+  if(!request.startsWith('.'))return require(request);
+  const resolved=path.resolve(path.dirname(filename),request);
+  const candidate=existsSync(resolved)?resolved:existsSync(`${resolved}.ts`)?`${resolved}.ts`:`${resolved}.tsx`;
+  return load(path.relative(root,candidate));
+ });
+ return mod.exports;
+}
+const {buildTranscriptView,summarizeTranscriptCoverage}=load('page/seed/services/transcriptData.ts');
+const {getNineGradedSubjects}=load('page/seed/services/academicCurriculum.ts');
 
 const electives=['Vật lý','Hóa học','Sinh học','Tin học'];
 const subjects=getNineGradedSubjects('Tiếng Anh',electives);
@@ -17,9 +38,7 @@ function makeRaw({missingTerm=null,partialTerm=null,zeroTerm=null}={}){
    const termKey=`${grade}/${semester}`;
    const row=missingTerm===termKey?emptyRow:zeroTerm===termKey?zeroRow:completeRow;
    transcript[grade][semester]=Object.fromEntries(subjects.map(subject=>[subject,{...row,regular:[...row.regular]}]));
-   if(partialTerm===termKey){
-    transcript[grade][semester][subjects[0]]={regular:['7','','','',''],midterm:'',final:''};
-   }
+   if(partialTerm===termKey)transcript[grade][semester][subjects[0]]={regular:['7','','','',''],midterm:'',final:''};
   }
  }
  return {curriculum:{foreignLanguage:'Tiếng Anh',selectedElectives:electives},transcript};
@@ -71,7 +90,7 @@ test('CP112: an entirely empty transcript reports zero coverage without manufact
 });
 
 test('CP112: transcript coverage UI explains partial records and two-semester year GPA rule',()=>{
- const ui=readFileSync(new URL('../src/page/seed/components/TranscriptResearchView.tsx',import.meta.url),'utf8');
+ const ui=readFileSync(path.join(root,'page/seed/components/TranscriptResearchView.tsx'),'utf8');
  assert.match(ui,/summarizeTranscriptCoverage/);
  assert.match(ui,/học kỳ có dữ liệu/);
  assert.match(ui,/Học kỳ thiếu không được quy thành 0/);
