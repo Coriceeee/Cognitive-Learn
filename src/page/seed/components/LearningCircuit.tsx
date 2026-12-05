@@ -29,7 +29,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
   hasProfile: boolean;
   gpaStatus: GpaStatus;
 }) {
-  const isChecking = gpaStatus === "loading" || gpaStatus === "syncing";
+  const isChecking = gpaStatus==="loading" || gpaStatus==="syncing";
   const needsReview = gpaStatus === "MISMATCH" || gpaStatus === "INCOMPLETE" || gpaStatus === "LEGACY"
     || gpaStatus === "error" || gpaStatus === "signed-out";
   const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;
