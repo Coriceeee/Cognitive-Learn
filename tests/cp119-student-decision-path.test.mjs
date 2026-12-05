@@ -110,11 +110,11 @@ test('CP119-04 student handoff starts with NOESIS, then explicitly points to Atl
  assert.equal(state.primaryHref,'/noesis/forecast');
  assert.match(state.description,/Atlas.*Orion/);
  const lumen=readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
- assert.match(lumen,/href="\\/atlas\\/recommendations#atlas-personalized-discovery"/);
- assert.match(lumen,/href="\\/orion\\/scenarios"/);
+ assert.ok(lumen.includes('href="/atlas/recommendations#atlas-personalized-discovery"'));
+ assert.ok(lumen.includes('href="/orion/scenarios"'));
  const atlas=readFileSync(path.join(root,'src/page/atlas/components/AtlasProgramDiscoveryPanel.tsx'),'utf8');
  assert.match(atlas,/NOESIS không tự chuyển chỉ số nhận thức thành điểm xét tuyển/);
- assert.match(atlas,/href="\\/origo\\/transcript"/);
+ assert.ok(atlas.includes('href="/origo/transcript"'));
 });
 
 test('CP119-05 official exam cutoffs remain separate from school transcript marks',()=>{
@@ -122,6 +122,6 @@ test('CP119-05 official exam cutoffs remain separate from school transcript mark
  assert.match(atlas,/Tổng điểm học tập không phải điểm thi hoặc điểm xét tuyển/);
  assert.match(atlas,/Điểm xét tuyển đã tính theo đúng phương thức của trường/);
  const admission=readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');
- assert.match(admission,/setScoreBasis\\("school"\\)/);
- assert.match(admission,/setSubjectScores\\(\\{ \.\.\.defaultSubjectScores \\}\\)/);
+ assert.ok(admission.includes('setScoreBasis("school")'));
+ assert.ok(admission.includes("setSubjectScores({ ...defaultSubjectScores })"));
 });
