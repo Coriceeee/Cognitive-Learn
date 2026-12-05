@@ -6,6 +6,7 @@ import type {
 import {
   extractPredictionFeatures,
 } from "./predictionFeatures";
+import { validatePredictionInput } from "./predictionValidation";
 
 
 
@@ -29,6 +30,11 @@ function clamp(
 export function predictLearningOutcome(
   input:PredictionInput
 ):PredictionResult {
+  const audit = validatePredictionInput(input);
+  if (audit.status !== "READY") {
+    throw new RangeError(`Prediction input rejected: ${audit.errors.join(" ")}`);
+  }
+
 
 
 

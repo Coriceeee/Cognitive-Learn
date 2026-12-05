@@ -28,6 +28,7 @@ function loadTs(rel) {
   return mod.exports;
 }
 const predict = loadTs('src/engines/prediction/predictionEngine.ts').predictLearningOutcome;
+const validatePredictionInput = loadTs('src/engines/prediction/predictionValidation.ts').validatePredictionInput;
 const simulate = loadTs('src/engines/simulation/orion/simulationEngine.ts');
 const input = {
   currentScore: 6.5, targetScore: 9,
@@ -161,4 +162,62 @@ test('SIM-04 explanations do not equate an assumed cognitive adjustment with obs
   assert.match(result.tradeoffs.join(' '), /giả định|kịch bản/);
   assert.match(result.tradeoffs.join(' '), /không phải độ tin cậy thống kê/);
   assert.ok(!result.explanation.some(x=>x.startsWith('Intervention:')));
+});
+
+
+test('CP114-01 explicit zero is valid data, never confused with missing', () => {
+  const zero = { currentScore:0, targetScore:0,
+    cognitiveVector:{SCI:0,MAS:0,CSL:0,CRI:0,GVI:0,BDI:0,FRI:0},
+    studyHoursPerWeek:0, completionRate:0 };
+  const audit = validatePredictionInput(zero, {cognitiveAvailable:true,availableDimensions:['SCI','MAS','CSL','CRI','GVI','BDI','FRI']});
+  assert.equal(audit.status,'READY'); assert.deepEqual(audit.errors,[]);
+  assert.equal(predict(zero).predictedScore,0);
+});
+
+test('CP114-02 missing cognitive measurements block the Lumen scenario', () => {
+  const audit = validatePredictionInput(input,{cognitiveAvailable:true,availableDimensions:['SCI','MAS','CSL','CRI','GVI','BDI']});
+  assert.equal(audit.status,'BLOCKED'); assert.match(audit.errors.join(' '),/Thiếu phép đo FRI/);
+});
+
+test('CP114-03 out-of-range and non-finite inputs are rejected before formula execution', () => {
+  const invalid={...input,currentScore:10.1,targetScore:-0.1,completionRate:101,cognitiveVector:{...input.cognitiveVector,SCI:101}};
+  const audit=validatePredictionInput(invalid);
+  assert.equal(audit.status,'BLOCKED');
+  for(const term of ['Điểm hiện tại','Mốc tham chiếu','Tỷ lệ hoàn thành','Chỉ báo SCI']) assert.match(audit.errors.join(' '),new RegExp(term));
+  assert.throws(()=>predict(invalid),/Prediction input rejected/);
+  for(const bad of [{...input,currentScore:NaN},{...input,targetScore:Infinity},{...input,completionRate:undefined}]) {
+    assert.equal(validatePredictionInput(bad).status,'BLOCKED');
+    assert.throws(()=>predict(bad),/Prediction input rejected/);
+  }
+});
+
+test('CP114-04 placeholder zeroes do not satisfy source availability', () => {
+  const audit=validatePredictionInput(input,{cognitiveAvailable:false,availableDimensions:[]});
+  assert.equal(audit.status,'BLOCKED');
+  assert.match(audit.errors.join(' '),/NOESIS chưa xác nhận/);
+  assert.match(audit.errors.join(' '),/Thiếu phép đo SCI/);
+});
+
+test('CP114-05 collected study hours remain explicitly excluded from the formula', () => {
+  const audit=validatePredictionInput(input);
+  assert.equal(audit.status,'READY');
+  assert.match(audit.warnings.join(' '),/không tham gia công thức/);
+  assert.equal(predict({...input,studyHoursPerWeek:1}).predictedScore,predict({...input,studyHoursPerWeek:40}).predictedScore);
+});
+
+test('CP114-06 Lumen abstains from prediction, simulation and optimization when inputs are blocked', () => {
+  const lumen=fs.readFileSync(path.join(root,'src/engines/lumen/lumenEngine.ts'),'utf8');
+  assert.match(lumen,/predictionInputAudit\.status === "READY"[\s\S]*?predictLearningOutcome/);
+  assert.match(lumen,/const simulation = prediction[\s\S]*?: null/);
+  assert.match(lumen,/const optimization = prediction[\s\S]*?: null/);
+  const page=fs.readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
+  assert.match(page,/advanced\.predictionInputAudit\.status === "READY"/);
+  assert.match(page,/advanced\.prediction !== null/);
+  const legend=fs.readFileSync(path.join(root,'src/page/noesis/components/NoesisEvidenceLegend.tsx'),'utf8');
+  assert.match(legend,/predictionAudit\.errors/); assert.match(legend,/Chưa tạo kịch bản/);
+});
+
+test('CP114-07 prediction validation contract is part of CI', () => {
+  const workflow=fs.readFileSync(path.join(root,'.github/workflows/cla-decision-roadmap.yml'),'utf8');
+  assert.match(workflow,/CP114 — Prediction input validation and abstention gate/);
 });
