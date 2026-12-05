@@ -114,6 +114,12 @@ test('08.18 UI requires explicit confirmation and exposes policy/source/limits',
   assert.ok(ui.includes('source.status === "verified"'));
   assert.ok(ui.includes('program.status === "verified"'));
 });
+test('08.20 selected pair explains evidence-based ordering and labels the score basis',()=>{
+  const ui=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');
+  for(const part of ['Vì sao phương án xuất hiện ở thứ tự này?','pathwayEvidence.targetMatches','pathwayEvidence.matches.length','pathwayEvidence.schools.filter','scoreBasisLabel','không phải dự báo xác suất trúng tuyển']) assert.ok(ui.includes(part),part);
+  assert.ok(ui.includes('điểm học bạ'));
+  assert.ok(ui.includes('kịch bản từ bài thi thử'));
+});
 test('08.19 previously established Seed and school-score safety gates remain untouched',()=>{
   const ui=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');
   assert.ok(ui.includes('loadSeedSchoolMarks(seedSnapshot)'));

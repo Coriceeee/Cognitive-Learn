@@ -15,7 +15,7 @@ Roadmap này được lập lại để khóa phạm vi công việc tiếp theo
 | CP111 | Explainable Admission Decision Trace | Giải thích từng tổ hợp, điểm thành phần, dữ liệu thiếu, năm/loại nguồn/ngày rà soát. **Đã triển khai trên main; CI PASS.** |
 | CP112 | Academic Record & Score Projection | Chuẩn hóa học bạ theo học kỳ/môn; hỗ trợ hồ sơ thiếu học kỳ mà không tự bù điểm; phân biệt học bạ, thi thử, dự báo và điểm chính thức. **Đã triển khai; full CI PASS.** |
 | CP113 | Prediction & Model Evidence | Rà soát baseline và ML/XGBoost; kiểm tra leakage, chia tập theo thời gian, metric, calibration và giới hạn dự báo; không quảng cáo mô hình chưa được kiểm định. **Đã triển khai model card và công khai giới hạn; CI PASS.** |
-| CP114 | Exam Subject Combination Strategy | Đề xuất cặp môn từ môn học sinh xác nhận, điểm quan sát và tổ hợp có nguồn; giải thích vì sao phù hợp; không suy ra môn đã học chỉ từ điểm học bạ. |
+| CP114 | Exam Subject Combination Strategy | Đề xuất cặp môn từ môn học sinh xác nhận, điểm quan sát và tổ hợp có nguồn; giải thích thứ tự theo bằng chứng; không suy ra môn đã học chỉ từ điểm học bạ. **Đã hoàn thiện lớp giải thích xếp hạng; chờ full CI.**
 | CP115 | Career & Major Recommendation | Kết nối năng lực, sở thích và điều kiện ngành; giải thích tiêu chí phù hợp và các điểm còn thiếu; không áp đặt một nghề duy nhất. |
 | CP116 | National University & Program Evidence | Mở rộng danh mục trường/ngành bằng nguồn chính thức; version theo năm, cơ sở, phương thức, thang điểm và ngày rà soát; không tuyên bố bao phủ toàn quốc khi chưa đủ chứng cứ. |
 | CP117 | Admission Fit & Aspiration Strategy | Đối chiếu đúng cùng phương thức/năm/thang điểm; phân nhóm lựa chọn khi đủ dữ liệu; sắp xếp nguyện vọng có ràng buộc và để học sinh quyết định cuối cùng. |
