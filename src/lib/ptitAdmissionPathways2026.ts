@@ -91,9 +91,21 @@ export function matchPtitPublishedPathways2026(input: {
 
   const available = new Set<SubjectCode>(["math", "literature"]);
   for (const elective of electives) {
-    // Technology streams cannot be inferred from Seed's generic technology mark.
-    if (elective === "technologyIndustry" || elective === "technologyAgriculture") continue;
-    available.add(elective);
+    // These electives have no directly comparable score column in the PTIT
+    // subject map; never infer them as English or generic Technology.
+    switch (elective) {
+      case "technologyIndustry":
+      case "technologyAgriculture":
+      case "russian":
+      case "french":
+      case "chinese":
+      case "german":
+      case "japanese":
+      case "korean":
+        continue;
+      default:
+        available.add(elective);
+    }
   }
   const knownCombos = Object.entries(PTIT_2026_COMBINATION_SUBJECTS)
     .filter(([, subjects]) => subjects.every(subject => available.has(subject)));
