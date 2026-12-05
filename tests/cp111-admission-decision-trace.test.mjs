@@ -41,7 +41,7 @@ test('CP111: every programme exposes bounded source-year, source-kind and review
  const program=catalogue.find(item=>item.evidence.length>0);
  assert.ok(program);
  const summary=summarizePathwayEvidence(program);
- const dates=program.evidence.map(x=>x.reviewedAt).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+ const dates=program.evidence.map(x=>x.reviewedAt).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
  assert.equal(summary.year,2026);
  assert.equal(summary.sourceKind,program.sourceKind);
  assert.equal(summary.evidenceCount,program.evidence.length);
@@ -54,8 +54,8 @@ test('CP111: Atlas UI presents provenance and subject-level explanation without 
  const ui=readFileSync(new URL('../src/page/atlas/components/AtlasNationalPathways.tsx',import.meta.url),'utf8');
  assert.match(ui,/Ngày rà soát/);
  assert.match(ui,/Năm áp dụng/);
- assert.match(ui,/pathwaySubjectLabel\\(detail.subject\\)/);
- assert.match(ui,/m\\.scoreDetails\\.map/);
+ assert.match(ui,/pathwaySubjectLabel\(detail.subject\)/);
+ assert.match(ui,/m\.scoreDetails\.map/);
  assert.match(ui,/Không phải điểm chuẩn hoặc xác suất trúng tuyển/);
  assert.doesNotMatch(ui,/probability|xác suất đỗ/);
 });

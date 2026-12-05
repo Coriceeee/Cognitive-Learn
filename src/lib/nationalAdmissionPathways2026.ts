@@ -35,7 +35,7 @@ export type PathwayMatch=PathwayEvidence&{observedScore:number|null;scoreDetails
 export type PathwayEntry=PathwayProgram&{status:'MATCH'|'UNCONFIRMED'|'NO_OBSERVED_MATCH'|'NO_PAIR';matches:PathwayMatch[];matchesTarget:boolean};
 export type PathwayEvidenceSummary={year:number;sourceKind:PathwayProgram['sourceKind'];latestReviewedAt:string|null;evidenceCount:number;mappedCombinationCount:number;unmappedCombinationCount:number};
 export function summarizePathwayEvidence(program:PathwayProgram):PathwayEvidenceSummary{
- const reviewDates=program.evidence.map(e=>e.reviewedAt).filter(date=>/^\\d{4}-\\d{2}-\\d{2}$/.test(date)).sort();
+ const reviewDates=program.evidence.map(e=>e.reviewedAt).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)).sort();
  return {year:program.year,sourceKind:program.sourceKind,latestReviewedAt:reviewDates.at(-1)??null,evidenceCount:program.evidence.length,mappedCombinationCount:program.evidence.filter(e=>e.subjects!==null).length,unmappedCombinationCount:program.evidence.filter(e=>e.subjects===null).length};
 }
 export const pathwaySourceKindLabel=(kind:PathwayProgram['sourceKind'])=>kind==='scheme'?'Đề án tuyển sinh':kind==='cutoff'?'Điểm chuẩn công bố':'Nguồn Atlas đã duyệt';
