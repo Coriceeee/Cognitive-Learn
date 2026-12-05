@@ -13,7 +13,7 @@ Roadmap này được lập lại để khóa phạm vi công việc tiếp theo
 | CP109 | Student First Experience | Một hành trình học sinh rõ ràng; hồ sơ, phân tích, tuyển sinh, kế hoạch; giữ sáu không gian và các chốt GPA. **Đã hợp nhất vào main.** |
 | CP110 | Astryx Design Foundation | Tích hợp nền giao diện Astryx mà không viết lại ứng dụng, không phá route, dữ liệu hoặc nhận diện CLA. **CI PASS; tiếp tục xác nhận hình ảnh trên trình duyệt local.** |
 | CP111 | Explainable Admission Decision Trace | Giải thích từng tổ hợp, điểm thành phần, dữ liệu thiếu, năm/loại nguồn/ngày rà soát. **Đã triển khai trên main; CI PASS.** |
-| CP112 | Academic Record & Score Projection | Chuẩn hóa học bạ theo học kỳ/môn; hỗ trợ hồ sơ thiếu học kỳ mà không tự bù điểm; phân biệt học bạ, thi thử, dự báo và điểm chính thức. |
+| CP112 | Academic Record & Score Projection | Chuẩn hóa học bạ theo học kỳ/môn; hỗ trợ hồ sơ thiếu học kỳ mà không tự bù điểm; phân biệt học bạ, thi thử, dự báo và điểm chính thức. **Đã triển khai; full CI PASS.** |
 | CP113 | Prediction & Model Evidence | Rà soát baseline và ML/XGBoost; kiểm tra leakage, chia tập theo thời gian, metric, calibration và giới hạn dự báo; không quảng cáo mô hình chưa được kiểm định. |
 | CP114 | Exam Subject Combination Strategy | Đề xuất cặp môn từ môn học sinh xác nhận, điểm quan sát và tổ hợp có nguồn; giải thích vì sao phù hợp; không suy ra môn đã học chỉ từ điểm học bạ. |
 | CP115 | Career & Major Recommendation | Kết nối năng lực, sở thích và điều kiện ngành; giải thích tiêu chí phù hợp và các điểm còn thiếu; không áp đặt một nghề duy nhất. |
@@ -37,4 +37,5 @@ Roadmap này được lập lại để khóa phạm vi công việc tiếp theo
 - CP109: merged.
 - CP110: CI passed; browser visual acceptance is still separate.
 - CP111: implemented on main; decision-roadmap CI passed on commit `94b14f5dac4377e34f14ac68294155402e9c1ae2`.
-- Next: CP112 — Academic Record & Score Projection.
+- CP112: implemented on main; full offline regression and production build passed on commit `19404954d345535668802d2900cd9959e5820d75`.
+- Next: CP113 — Prediction & Model Evidence.

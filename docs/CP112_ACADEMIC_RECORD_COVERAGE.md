@@ -20,3 +20,9 @@ Làm rõ mức độ đầy đủ của học bạ 6 học kỳ để học sinh
 
 ## Giới hạn
 Đây là kiểm tra độ phủ và tính nhất quán của dữ liệu đã nhập, không xác nhận học bạ của nhà trường. Dự báo điểm thi vẫn phải phân biệt riêng với GPA học bạ và cần dữ liệu outcome để kiểm định.
+
+
+## Execution record
+- Implemented directly on `main`; final test-harness commit: `19404954d345535668802d2900cd9959e5820d75`.
+- GitHub Actions run `47484661375` passed the full offline regression suite, CP111/CP112 contracts, TypeScript API checks and production build.
+- No Firebase schema, Firestore Rules, user data or prediction formula was changed.
