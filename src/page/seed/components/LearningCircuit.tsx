@@ -36,9 +36,9 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
   const activeId: Stage["id"] = !hasProfile || shouldHoldAnalysis ? "profile" : "analysis";
   const activeIndex = activeId === "profile" ? 0 : 1;
 
-  const stages: Stage[] = [
+  const stages:Stage[] = [
     {
-      id: "profile",
+      id:"profile",
       number: "01",
       title: "Tạo hồ sơ học tập",
       description: "Bắt đầu bằng thông tin và điểm số bạn đang có. Chưa cần đủ sáu học kỳ.",
@@ -49,7 +49,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       action: !hasProfile ? "Bắt đầu tại đây" : isChecking ? "Đang đối soát" : shouldHoldAnalysis ? "Rà soát bảng điểm" : "Cập nhật hồ sơ",
     },
     {
-      id: "analysis",
+      id:"analysis",
       number: "02",
       title: "Hiểu năng lực của bạn",
       description: "Nhìn rõ điểm mạnh, khoảng trống và dự báo khi dữ liệu đáp ứng điều kiện.",
@@ -60,7 +60,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       action: !hasProfile ? "Tạo hồ sơ trước" : isChecking ? "Đang đối soát" : shouldHoldAnalysis ? "Rà soát bảng điểm trước" : "Xem phân tích",
     },
     {
-      id: "choice",
+      id:"choice",
       number: "03",
       title: "Khám phá ngành và trường",
       description: "Tìm hiểu ngành, trường, tổ hợp và phương thức tuyển sinh.",
@@ -71,7 +71,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       action: "Khám phá lựa chọn",
     },
     {
-      id: "action",
+      id:"action",
       number: "04",
       title: "Biến mục tiêu thành kế hoạch",
       description: "So sánh phương án, cân nhắc điều kiện và chia mục tiêu thành việc có thể làm.",

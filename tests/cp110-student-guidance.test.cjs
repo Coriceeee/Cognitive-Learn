@@ -47,10 +47,10 @@ test("secondary explanations are progressively disclosed and do not crowd the de
 
 test("the new layout removes decorative orbit, prioritizes the real student snapshot and supports mobile/dark/accessibility", () => {
   assert.ok(entry.indexOf('62-cla-guided-student-experience.css') > entry.indexOf('61-cla-astryx-foundation.css'));
-  assert.match(styles, /.cla-student-home-orbits*{s*display:s*none;/);
-  assert.match(styles, /grid-template-columns:s*repeat(2,s*minmax(0,s*1fr))/);
-  assert.match(styles, /@medias*(max-width:s*720px)/);
-  assert.match(styles, /data-theme="dark"/);
-  assert.match(styles, /:focus-visible/);
-  assert.match(styles, /prefers-reduced-motion/);
+  assert.ok(styles.includes(".cla-student-home-orbit { display: none; }"));
+  assert.ok(styles.includes("grid-template-columns: repeat(2, minmax(0, 1fr));"));
+  assert.ok(styles.includes("@media (max-width: 720px)"));
+  assert.ok(styles.includes('data-theme="dark"'));
+  assert.ok(styles.includes(":focus-visible"));
+  assert.ok(styles.includes("prefers-reduced-motion: reduce"));
 });
