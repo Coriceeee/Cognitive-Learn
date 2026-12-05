@@ -90,3 +90,16 @@ python -m unittest research.tests.test_uci_ml_comparison -v
 ```
 
 This is E_EXTERNAL method-feasibility evidence only. Predictor-signature grouping does not establish participant-level separation because the public files contain no participant ID. Results must not be presented as Vietnamese THPT/CLA performance or causal effects. Public UI export remains disabled until independent review.
+
+
+### CP118 — Human review required before public external-evidence export
+
+The external benchmark workflow prepares a PENDING review packet bound to the exact aggregate SHA-256, pinned HF revision and per-subject source hashes. Public export is blocked unless a human reviewer completes every checklist item, supplies a traceable approval reference and uses the required reviewer role. The review JSON is not a cryptographic signature; the school/research team remains responsible for retaining the underlying signed approval record.
+
+```bash
+python research/src/uci_ml_comparison.py --acknowledge-source-rights --prepare-review
+# After independent human review, preserve the completed file in the private intake:
+python research/src/uci_ml_comparison.py --acknowledge-source-rights --publish-reviewed
+```
+
+A PENDING template is never sufficient for publication. Do not commit the private review file or raw dataset.

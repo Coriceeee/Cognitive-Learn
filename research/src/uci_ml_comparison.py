@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -132,6 +133,63 @@ def evaluate(frame):
             'metrics': metrics, 'behavior_increment': comparisons}
 
 
+REVIEW_SCHEMA = "cla.uci.ml-publication-review.v1"
+REQUIRED_REVIEW_CHECKS = (
+    "source_license_and_attribution_verified",
+    "source_hashes_and_revision_verified",
+    "metrics_and_holdout_protocol_recomputed",
+    "external_only_scope_and_limitations_acknowledged",
+    "raw_rows_and_personal_identifiers_excluded",
+    "no_vietnamese_or_cla_effectiveness_claim",
+)
+
+
+def build_review_template(report: dict, payload: bytes) -> dict:
+    return {
+        "schema_version": REVIEW_SCHEMA,
+        "status": "PENDING",
+        "reviewer_ref": "",
+        "reviewer_role": "",
+        "reviewed_at": "",
+        "report_sha256": hash_bytes(payload),
+        "source_revision": report["revision"],
+        "source_hashes": {item["subject"]: item["source_sha256"] for item in report["subjects"]},
+        "checks": {key: False for key in REQUIRED_REVIEW_CHECKS},
+        "note": "A human reviewer must complete this record. This JSON is not a cryptographic signature.",
+    }
+
+
+def validate_publication_review(review: dict, report: dict, payload: bytes) -> bool:
+    if not isinstance(review, dict) or review.get("schema_version") != REVIEW_SCHEMA:
+        raise ValueError("Invalid human review record schema.")
+    if review.get("status") != "APPROVED_FOR_PUBLICATION":
+        raise ValueError("Publication requires an explicit human approval status.")
+    reviewer_ref = review.get("reviewer_ref")
+    if not isinstance(reviewer_ref, str) or len(reviewer_ref.strip()) < 8:
+        raise ValueError("A traceable human approval reference is required.")
+    if any(token in reviewer_ref.lower() for token in ("test", "fixture", "synthetic", "chatgpt", "openai", "assistant", "bot", "tbd")):
+        raise ValueError("Automated/test identities cannot approve publication.")
+    if review.get("reviewer_role") not in ("INDEPENDENT_REVIEWER", "RESEARCH_SUPERVISOR"):
+        raise ValueError("Reviewer must be an independent reviewer or research supervisor.")
+    try:
+        reviewed_at = date.fromisoformat(review.get("reviewed_at", ""))
+    except (TypeError, ValueError):
+        raise ValueError("A valid human review date is required.") from None
+    if reviewed_at > date.today():
+        raise ValueError("Review date cannot be in the future.")
+    if review.get("report_sha256") != hash_bytes(payload):
+        raise ValueError("Review does not match the exact aggregate report hash.")
+    if review.get("source_revision") != report.get("revision") or report.get("revision") != REVISION:
+        raise ValueError("Review source revision does not match the pinned dataset.")
+    expected_hashes = {item["subject"]: item["source_sha256"] for item in report.get("subjects", [])}
+    if review.get("source_hashes") != expected_hashes:
+        raise ValueError("Review source hashes do not match the recomputed report.")
+    checks = review.get("checks")
+    if not isinstance(checks, dict) or any(checks.get(key) is not True for key in REQUIRED_REVIEW_CHECKS):
+        raise ValueError("All independent publication review checks must be explicitly true.")
+    return True
+
+
 def reviewed_report(raw_dir: Path):
     manifest = json.loads((raw_dir/'manifest.json').read_text(encoding='utf8'))
     if any(manifest.get(k) != v for k,v in [('repo',REPO),('revision',REVISION),('license',LICENSE),('scope','EXTERNAL_METHOD_FEASIBILITY_ONLY')]):
@@ -159,17 +217,31 @@ def reviewed_report(raw_dir: Path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--acknowledge-source-rights',action='store_true')
-    p.add_argument('--publish-reviewed',action='store_true',help='Explicit human approval to export aggregate only')
+    p.add_argument('--prepare-review',action='store_true',help='Create a pending human review packet; never publishes')
+    p.add_argument('--publish-reviewed',action='store_true',help='Publish aggregate only after validating a human review record')
+    p.add_argument('--review-file',type=Path,default=None)
     args=p.parse_args()
     try:
         if not args.acknowledge_source_rights: raise ValueError('Source rights acknowledgement required')
+        if args.prepare_review and args.publish_reviewed: raise ValueError('Prepare-review and publish-reviewed are mutually exclusive')
         raw_dir=ROOT/'data'/'raw_private'/'uci_hf'
         report=reviewed_report(raw_dir)
         payload=(json.dumps(report,indent=2,allow_nan=False)+'\n').encode()
         atomic(raw_dir/'ml_comparison_aggregate.json',payload)
-        if args.publish_reviewed:
+        review_path=args.review_file or (raw_dir/'publication_review.json')
+        if args.prepare_review:
+            if review_path.exists(): raise FileExistsError('Existing review packet is preserved; do not overwrite a human review.')
+            packet=build_review_template(report,payload)
+            atomic(review_path,(json.dumps(packet,indent=2)+'\n').encode())
+            print('CP118_REVIEW_TEMPLATE_READY: pending human sign-off; public export remains disabled')
+        elif args.publish_reviewed:
+            if not review_path.exists(): raise FileNotFoundError('Human publication review record is required.')
+            review=json.loads(review_path.read_text(encoding='utf8'))
+            validate_publication_review(review,report,payload)
             atomic(ROOT.parent/'public'/'research'/'uci-ml-evidence.json',payload)
-        print('EXTERNAL_METHOD_FEASIBILITY_ONLY: 2 source files; no production model')
+            print('CP118_PUBLICATION_APPROVED: aggregate only; external evidence scope retained')
+        else:
+            print('EXTERNAL_METHOD_FEASIBILITY_ONLY: 2 source files; no production model; no public export')
     except Exception as exc:
         print('CP33_ML_BLOCKED:',type(exc).__name__,str(exc),file=sys.stderr)
         return 2

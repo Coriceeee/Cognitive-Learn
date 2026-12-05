@@ -10,3 +10,5 @@
 - **Fixed settings:** no holdout tuning or model selection; fixed random seed and hyperparameters.
 - **Not intended for:** Vietnamese THPT prediction, CLA student-level forecasts, admission chances, validating SCI/MAS/CSL, or estimating intervention effects.
 - **Release policy:** raw files remain ephemeral and gitignored; aggregate artifact only; no automatic public UI export and no production model promotion.
+
+- **Publication gate:** public UI export requires a PENDING review packet to be completed by an independent human reviewer, bound to the exact report SHA-256 and source hashes. A CLI flag alone is not approval.

@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from uci_ml_comparison import prepare, split, evaluate, interval_radius, reviewed_report, MODEL_NAMES, FEATURES
+from uci_ml_comparison import prepare, split, evaluate, interval_radius, reviewed_report, MODEL_NAMES, FEATURES, build_review_template, validate_publication_review, REQUIRED_REVIEW_CHECKS, REVISION
 
 class MLComparison(unittest.TestCase):
     def fixture(self):
@@ -33,6 +33,59 @@ class MLComparison(unittest.TestCase):
             self.assertTrue(0<=m['coverage']<=1); self.assertTrue(0<=m['mean_interval_width']<=20)
         self.assertEqual(set(r['behavior_increment']),{'ridge','forest','xgb'})
         self.assertNotIn('G3',FEATURES)
+
+    def review_fixture(self):
+        report={"revision":REVISION,"subjects":[{"subject":"math","source_sha256":"a"*64},{"subject":"portuguese","source_sha256":"b"*64}]}
+        payload=b"immutable aggregate report bytes"
+        review=build_review_template(report,payload)
+        review.update({
+            "status":"APPROVED_FOR_PUBLICATION",
+            "reviewer_ref":"SCHOOL_RESEARCH_SUPERVISOR_APPROVAL_2026_12_05",
+            "reviewer_role":"RESEARCH_SUPERVISOR",
+            "reviewed_at":"2026-12-05",
+            "checks":{key:True for key in REQUIRED_REVIEW_CHECKS},
+        })
+        return report,payload,review
+
+    def test_review_template_is_pending_and_never_auto_approves(self):
+        report,payload,_=self.review_fixture()
+        pending=build_review_template(report,payload)
+        self.assertEqual(pending["status"],"PENDING")
+        self.assertFalse(any(pending["checks"].values()))
+        with self.assertRaisesRegex(ValueError,"explicit human approval"):
+            validate_publication_review(pending,report,payload)
+
+    def test_publication_requires_exact_hashes_and_all_human_checks(self):
+        report,payload,review=self.review_fixture()
+        self.assertTrue(validate_publication_review(review,report,payload))
+        bad=dict(review);bad["report_sha256"]="0"*64
+        with self.assertRaisesRegex(ValueError,"aggregate report hash"):
+            validate_publication_review(bad,report,payload)
+        bad=dict(review);bad["source_hashes"]={"math":"0"*64}
+        with self.assertRaisesRegex(ValueError,"source hashes"):
+            validate_publication_review(bad,report,payload)
+        bad=dict(review);bad["checks"]={**review["checks"],"no_vietnamese_or_cla_effectiveness_claim":False}
+        with self.assertRaisesRegex(ValueError,"checks"):
+            validate_publication_review(bad,report,payload)
+
+    def test_automated_or_untraceable_reviewer_cannot_publish(self):
+        report,payload,review=self.review_fixture()
+        bad=dict(review);bad["reviewer_ref"]="ChatGPT-approved"
+        with self.assertRaisesRegex(ValueError,"Automated/test identities"):
+            validate_publication_review(bad,report,payload)
+        bad=dict(review);bad["reviewer_ref"]=""
+        with self.assertRaisesRegex(ValueError,"traceable human"):
+            validate_publication_review(bad,report,payload)
+
+    def test_review_date_and_role_are_required(self):
+        report,payload,review=self.review_fixture()
+        bad=dict(review);bad["reviewed_at"]="not-a-date"
+        with self.assertRaisesRegex(ValueError,"review date"):
+            validate_publication_review(bad,report,payload)
+        bad=dict(review);bad["reviewer_role"]="AUTOMATED_AGENT"
+        with self.assertRaisesRegex(ValueError,"Reviewer must be"):
+            validate_publication_review(bad,report,payload)
+
     def test_no_source_no_report(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(FileNotFoundError): reviewed_report(Path(d))

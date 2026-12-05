@@ -41,7 +41,7 @@ jobs:
       - name: Fetch pinned CC BY 4.0 files and run subject baselines
         run: python research/huggingface/uci_student_performance/fetch_eval.py --accept-cc-by-4.0 --evaluate
       - name: Run Ridge, Random Forest and XGBoost comparison
-        run: python research/src/uci_ml_comparison.py --acknowledge-source-rights
+        run: python research/src/uci_ml_comparison.py --acknowledge-source-rights --prepare-review
       - name: Stage aggregate-only evidence
         run: |
           mkdir -p hf-aggregate-artifact
@@ -49,6 +49,7 @@ jobs:
           cp research/data/raw_private/uci_hf/math_aggregate.json hf-aggregate-artifact/
           cp research/data/raw_private/uci_hf/portuguese_aggregate.json hf-aggregate-artifact/
           cp research/data/raw_private/uci_hf/ml_comparison_aggregate.json hf-aggregate-artifact/
+          cp research/data/raw_private/uci_hf/publication_review.json hf-aggregate-artifact/
           test ! -e hf-aggregate-artifact/student-mat.csv
           test ! -e hf-aggregate-artifact/student-por.csv
       - name: Upload aggregate-only research artifact
