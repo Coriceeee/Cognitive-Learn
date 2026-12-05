@@ -1,14 +1,15 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { moduleClusters, type ModuleKey } from "../../data/moduleClusters";
 
-/** Vòng lặp khép kín: Seed → Lumen → Atlas → Orion → Pulse → Haven → Seed, Nexus ở tâm. */
-const ORDER: ModuleKey[] = ["seed", "lumen", "atlas", "orion", "pulse", "haven"];
+/** Vòng lặp sáu phân hệ cốt lõi: ORIGO → NOESIS → ATLAS → PRONOIA → EVIDENTIA → PRAXIS; Nexus ở tâm, Haven là không gian hỗ trợ kế thừa. */
+const ORDER: ModuleKey[] = ["seed", "lumen", "atlas", "orion", "evidentia", "pulse"];
 
 const GLYPH: Record<ModuleKey, string> = {
   seed: "M12 20v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z",
   lumen: "M12 3a6 6 0 0 0-3.2 11V17h6.4v-3A6 6 0 0 0 12 3zM9.5 20.5h5",
   atlas: "M3.5 12h17M12 3.5c3.2 3.4 3.2 13.6 0 17M12 3.5c-3.2 3.4-3.2 13.6 0 17M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z",
   orion: "M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z",
+  evidentia: "M7 3h7l4 4v14H7zM14 3v5h5M10 13h5M10 17h5",
   pulse: "M3 12h4l2.2-6 4 12 2.2-6H21",
   haven: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
   nexus: "M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z",
