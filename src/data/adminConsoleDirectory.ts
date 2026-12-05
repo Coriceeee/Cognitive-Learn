@@ -68,6 +68,11 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
       { id: "orion-scenarios", title: "Kiểm thử kịch bản", description: "Kiểm toán replay mô phỏng có version, baseline, horizon và điều kiện so sánh; không tạo kết luận nhân quả.", group: "Nghiên cứu", href: "/admin/diagnostics?view=orion-scenarios", status: "limited" },
     ],
   },
+  evidentia: {
+    title: "Evidentia · Hộ chiếu quyết định",
+    description: "Không gian EVIDENTIA dành cho học sinh truy xuất chu kỳ và giới hạn bằng chứng. Hiện chưa có công cụ kiểm toán Admin riêng; không suy ra PASS từ bản ghi tự báo cáo.",
+    tasks: [],
+  },
   pulse: {
     title: "Pulse · Kiểm toán kết quả",
     description: "Giám sát dữ liệu theo thời gian, bằng chứng outcome và báo cáo theo quyền.",
