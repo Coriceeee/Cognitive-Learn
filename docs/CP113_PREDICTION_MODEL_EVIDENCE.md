@@ -27,3 +27,9 @@ Làm rõ bản chất thật của kịch bản dự báo đang chạy trong Lum
 - Cần dữ liệu outcome có đồng thuận, split theo học sinh/thời gian, baseline, MAE/RMSE và calibration trước mọi tuyên bố hiệu năng.
 - Benchmark VNHSGE là benchmark trả lời câu hỏi thi, không phải dữ liệu học sinh để huấn luyện/kiểm định dự báo điểm học tập.
 - Không có bằng chứng nhân quả về hiệu quả can thiệp từ kịch bản hiện tại.
+
+
+## Execution record
+- Implemented directly on `main` in commit `48cfafe839869caf012e146b3aa7fa11516d3be7`.
+- GitHub Actions run `47485319347` passed prediction-safety contracts, full offline regression, TypeScript API checks and production build.
+- Prediction formulas and coefficients were not changed; no ML accuracy or probability claim was introduced.
