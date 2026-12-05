@@ -89,6 +89,8 @@ jobs:
         run: npm run test:cp88:projection-admissions
       - name: P3 — National university pathways and source coverage
         run: node --experimental-strip-types --test tests/cp42-national-pathways.test.mjs
+      - name: CP111 — Explainable admission decision trace
+        run: npm run test:cp111:admission-trace
       - name: P3 — Institution discovery and exact school crosswalk
         run: node --experimental-strip-types --test tests/cp42-institution-discovery.test.mjs
       - name: CP97 — verified cross-module data lineage and empty Seed curriculum

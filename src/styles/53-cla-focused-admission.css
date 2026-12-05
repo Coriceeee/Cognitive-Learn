@@ -65,3 +65,29 @@
 .cla-study-abroad-page .cla-study-hero.cla-study-focused-hero .cla-eyebrow {
   color: #1e55a4 !important;
 }
+
+
+/* CP111 — explainable admission evidence and subject-level score trace. */
+.atlas-national-provenance {
+ display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0; padding:9px 11px;
+ border:1px solid var(--cla-theme-border,#c9d9ea); border-radius:10px;
+ background:var(--cla-theme-soft,#f2f7fc); color:var(--cla-theme-ink,#244d75);
+ font-size:12px; line-height:1.5;
+}
+.atlas-national-provenance strong { font-weight:700; }
+.atlas-national-matches { display:grid; gap:9px; margin:10px 0; padding-left:20px; }
+.atlas-national-matches > li { padding:9px 10px; border:1px solid var(--cla-theme-border,#c9d9ea); border-radius:10px; background:rgba(255,255,255,.56); }
+.atlas-national-match-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; }
+.atlas-national-match-heading strong { font-size:12px; color:var(--cla-theme-ink,#244d75); }
+.atlas-national-score-details { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; list-style:none; }
+.atlas-national-score-details li { display:inline-flex; align-items:center; gap:7px; padding:5px 8px; border:1px solid var(--cla-theme-border,#d6e1ec); border-radius:8px; background:var(--cla-theme-surface,#fff); font-size:12px; }
+.atlas-national-score-details li strong { font-variant-numeric:tabular-nums; }
+.atlas-national-score-details .is-observed { color:#176346; }
+.atlas-national-score-details .is-missing { color:#80551c; }
+.atlas-national-score-details .is-not_separately_scored { color:#52677b; }
+@media(max-width:720px) {
+ .atlas-national-provenance { gap:5px 10px; }
+ .atlas-national-match-heading { align-items:flex-start; flex-direction:column; }
+ .atlas-national-score-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .atlas-national-score-details li { justify-content:space-between; min-width:0; }
+}

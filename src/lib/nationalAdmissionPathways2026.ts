@@ -30,8 +30,16 @@ const DTHU_X:Readonly<Record<string,readonly ExamSubject[]>>={...Object.fromEntr
 export type PathwayEvidenceKind='THPT_PUBLISHED'|'COMPOSITE_PUBLISHED'|'BASE_COMBINATION'|'ATLAS_REVIEWED'|'THPT_WITH_APTITUDE';
 export type PathwayEvidence={code:string;kind:PathwayEvidenceKind;source:string;subjects:readonly ExamSubject[]|null;reviewedAt:string};
 export type PathwayProgram={id:string;universityId:string;universityName:string;campus:string;majorCode:string;majorName:string;year:2026;sourceUrl:string;sourceKind:'scheme'|'cutoff'|'reviewed';methods:readonly string[];evidence:PathwayEvidence[];publishedQuota?:number;publishedMethodCodes?:readonly string[];otherExamRoutes?:readonly string[];schemeNote?:string;combinationFormat?:'named_subjects'|'codes'};
-export type PathwayMatch=PathwayEvidence&{observedScore:number|null};
+export type PathwayScoreDetail={subject:ExamSubject;score:number|null;status:'OBSERVED'|'MISSING'|'NOT_SEPARATELY_SCORED'};
+export type PathwayMatch=PathwayEvidence&{observedScore:number|null;scoreDetails:PathwayScoreDetail[]};
 export type PathwayEntry=PathwayProgram&{status:'MATCH'|'UNCONFIRMED'|'NO_OBSERVED_MATCH'|'NO_PAIR';matches:PathwayMatch[];matchesTarget:boolean};
+export type PathwayEvidenceSummary={year:number;sourceKind:PathwayProgram['sourceKind'];latestReviewedAt:string|null;evidenceCount:number;mappedCombinationCount:number;unmappedCombinationCount:number};
+export function summarizePathwayEvidence(program:PathwayProgram):PathwayEvidenceSummary{
+ const reviewDates=program.evidence.map(e=>e.reviewedAt).filter(date=>/^\\d{4}-\\d{2}-\\d{2}$/.test(date)).sort();
+ return {year:program.year,sourceKind:program.sourceKind,latestReviewedAt:reviewDates.at(-1)??null,evidenceCount:program.evidence.length,mappedCombinationCount:program.evidence.filter(e=>e.subjects!==null).length,unmappedCombinationCount:program.evidence.filter(e=>e.subjects===null).length};
+}
+export const pathwaySourceKindLabel=(kind:PathwayProgram['sourceKind'])=>kind==='scheme'?'Đề án tuyển sinh':kind==='cutoff'?'Điểm chuẩn công bố':'Nguồn Atlas đã duyệt';
+export const pathwaySubjectLabel=(subject:ExamSubject)=>({math:'Toán',literature:'Ngữ văn',english:'Tiếng Anh',physics:'Vật lý',chemistry:'Hóa học',biology:'Sinh học',history:'Lịch sử',geography:'Địa lý',civicEducation:'Giáo dục kinh tế và pháp luật',informatics:'Tin học',technology:'Công nghệ (chưa tách định hướng)',technologyIndustry:'Công nghệ Công nghiệp',technologyAgriculture:'Công nghệ Nông nghiệp'} as Record<ExamSubject,string>)[subject];
 export const officialPathwaySchools=officialUniversities.map(u=>({id:u.id,name:u.name,source:u.years.find(y=>y.year===2026)?.schemeUrl??u.portalUrl}));
 const officialSchoolMap=new Map(officialUniversities.map(u=>[u.id,u]));
 const programId=(school:string,campus:string,code:string)=>JSON.stringify([school,campus,code,2026]);
@@ -135,7 +143,18 @@ export function matchNationalPathways2026(catalogue:readonly PathwayProgram[],el
  const available=new Set<ExamSubject>(['math','literature',...electives]);const target=normalizeNational(targetMajor);
  const needle=target==='cntt'?'cong nghe thong tin':target==='ai'?'tri tue nhan tao':target==='qtkd'?'quan tri kinh doanh':target;
  const entries:PathwayEntry[]=catalogue.map(p=>{
-  const matches:PathwayMatch[]=pair?p.evidence.filter(e=>e.subjects&&e.subjects.every(s=>available.has(s))).map(e=>{const ss=e.subjects!;const values=ss.map(s=>s==='technologyIndustry'||s==='technologyAgriculture'?undefined:scores[s]);const observedScore=values.every(observed)?Math.round((values as number[]).reduce((a,b)=>a+b,0)*100)/100:null;return {...e,observedScore};}):[];
+  const matches:PathwayMatch[]=pair?p.evidence.filter(e=>e.subjects&&e.subjects.every(s=>available.has(s))).map(e=>{
+  const scoreDetails:PathwayScoreDetail[]=e.subjects!.map(subject=>{
+   if(subject==='technologyIndustry'||subject==='technologyAgriculture')return {subject,score:null,status:'NOT_SEPARATELY_SCORED' as const};
+   const score=scores[subject as SubjectCode];
+   return observed(score)?{subject,score,status:'OBSERVED' as const}:{subject,score:null,status:'MISSING' as const};
+  });
+  // A total is shown only when every required subject has an observed score.
+  // Missing subjects and Technology specializations are never imputed as zero.
+  const observedScore=scoreDetails.every(detail=>detail.status==='OBSERVED')
+   ?Math.round(scoreDetails.reduce((sum,detail)=>sum+(detail.score??0),0)*100)/100:null;
+  return {...e,observedScore,scoreDetails};
+ }):[];
   const status:PathwayEntry['status']=!pair?'NO_PAIR':matches.length?'MATCH':p.evidence.some(e=>e.subjects)?'NO_OBSERVED_MATCH':'UNCONFIRMED';
   return {...p,status,matches,matchesTarget:Boolean(needle)&&normalizeNational(`${p.majorName} ${p.majorCode}`).includes(needle)};
  });
