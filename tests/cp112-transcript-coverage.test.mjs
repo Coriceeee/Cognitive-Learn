@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync,existsSync} from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const require=createRequire(import.meta.url);
 const ts=require('typescript');
-const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../src');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../src');
 const cache=new Map();
 function load(relativeFile){
  const filename=path.resolve(root,relativeFile);
