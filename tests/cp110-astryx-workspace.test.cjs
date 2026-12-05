@@ -1,3 +1,10 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
+
 test('shared workspace navigation applies six CLA-owned Astryx category accents', () => {
   const nav = read('src/components/common/ModuleSectionNav.tsx');
   const grid = read('src/components/common/ModuleClusterGrid.tsx');
