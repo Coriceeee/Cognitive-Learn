@@ -46,12 +46,15 @@ test('the four-stage student journey uses Astryx Card, Badge and Link without ch
   assert.ok(circuit.includes('const shouldHoldAnalysis = !hasProfile || isChecking || needsReview;'));
 });
 
-test('Vercel skips the CP110 work branch and allows normal branches to continue', () => {
+test('Vercel skips main and the CP110 work branch until deployment is authorized', () => {
   const config = JSON.parse(read('vercel.json'));
   assert.equal(config.ignoreCommand, 'node tools/cla_vercel_ignore_deploy.mjs');
   const script = path.join(root, 'tools/cla_vercel_ignore_deploy.mjs');
-  const skipped = spawnSync(process.execPath, [script], { encoding: 'utf8', env: { ...process.env, VERCEL_GIT_COMMIT_REF: 'cp110-astryx-cla-design-foundation' } });
-  const continued = spawnSync(process.execPath, [script], { encoding: 'utf8', env: { ...process.env, VERCEL_GIT_COMMIT_REF: 'main' } });
-  assert.equal(skipped.status, 0, skipped.stderr);
-  assert.equal(continued.status, 1, continued.stderr);
+  const env = branch => ({ ...process.env, VERCEL_GIT_COMMIT_REF: branch });
+  const workSkipped = spawnSync(process.execPath, [script], { encoding: 'utf8', env: env('cp110-astryx-cla-design-foundation') });
+  const mainSkipped = spawnSync(process.execPath, [script], { encoding: 'utf8', env: env('main') });
+  const previewContinues = spawnSync(process.execPath, [script], { encoding: 'utf8', env: env('feature/qa-preview') });
+  assert.equal(workSkipped.status, 0, workSkipped.stderr);
+  assert.equal(mainSkipped.status, 0, mainSkipped.stderr);
+  assert.equal(previewContinues.status, 1, previewContinues.stderr);
 });

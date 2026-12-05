@@ -25,7 +25,7 @@ Astryx is a component foundation, not a replacement for CLA's identity or produc
 - No changes to Firestore schema/rules, authentication, consent, API routing, Gemini, ML models, prediction formulas, admissions scoring, or research evidence. Route destinations, ordering, access rules, and the four-stage journey's business logic remain unchanged; later shared adoption changes presentation only.
 - No migration of the whole app to StyleX.
 - No use of the Neutral theme as CLA's final brand.
-- No merge or Vercel deployment.
+- No Vercel deployment; direct fast-forward to `main` is allowed without a merge commit.
 
 ## Acceptance checks
 - Existing CSS import order remains unchanged except for one final additive import.
