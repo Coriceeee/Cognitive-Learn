@@ -61,5 +61,5 @@ export function buildStudentJourneyHandoff(input: StudentJourneyInput): StudentJ
   if (assessment.stage === "READY_TO_REASSESS") {
     return { ...confirmed, phase: "reassess", title: "Có nhật ký — sẵn sàng xem lại kế hoạch", description: "Bạn đã ghi check-in; chỉ đo lại khi có bài đánh giá thực tế, không coi nhật ký là bằng chứng tăng điểm.", primaryLabel: "Đo lại hoặc cập nhật ở PRAXIS", primaryHref: "/praxis/checkin", currentModule: "pulse" };
   }
-  return { ...confirmed, phase: "check-in", title: "Đang thực hiện kế hoạch PRONOIA", description: "Bắt đầu ghi nhật ký học tập tại Pulse để theo dõi số tuần và công việc thực tế.", primaryLabel: "Ghi check-in ở PRAXIS", primaryHref: "/praxis/checkin", currentModule: "pulse" };
+  return { ...confirmed, phase: "check-in", title: "Đang thực hiện kế hoạch PRONOIA", description: "Bắt đầu ghi nhật ký học tập tại PRAXIS để theo dõi số tuần và công việc thực tế.", primaryLabel: "Ghi check-in ở PRAXIS", primaryHref: "/praxis/checkin", currentModule: "pulse" };
 }

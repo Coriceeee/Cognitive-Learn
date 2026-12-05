@@ -18,7 +18,7 @@ const {studentDecisionLedger:ledger}=load(pathLib.join(root,'src/lib/studentDeci
 const {captureAdvisorDecision,createAdvisorDecisionStore,answerLocalDecision,advisorLocalIntent,remoteAdvisorTurns}=load(pathLib.join(root,'src/lib/advisorDecisionContext.ts'));
 const {buildExamProjectionSnapshot}=load(pathLib.join(root,'src/lib/examProjectionHandoff.ts'));
 let store;
-const path={projection:'/atlas/subjects',goal:'/orion/inputs',gap:'/orion/inputs'};
+const path={projection:'/atlas/subjects',goal:'/pronoia/inputs',gap:'/pronoia/inputs'};
 const projection=()=>({kind:'projection',value:buildExamProjectionSnapshot({math:6,english:0},{math:8,english:0},100)});
 const goal=()=>({kind:'goal',value:{majorName:'CNTT',universityName:'Trường ví dụ',majorCode:'TEST',year:2026}});
 const gap=()=>({kind:'gap',subjects:[{subject:'math',score:7},{subject:'physics',score:8},{subject:'chemistry',score:6}],target:24});

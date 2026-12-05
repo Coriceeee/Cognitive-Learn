@@ -73,10 +73,10 @@ test('CP70.12 empty verified journey starts at Lumen without a fake achievement 
   assert.equal(r.phase, 'new'); assert.equal(r.primaryHref, '/noesis/forecast');
   assert.equal(r.checkIns, null);
 });
-test('CP70.13 active plan links to Pulse with zero observed check-ins', () => {
+test('CP70.13 active plan links to PRAXIS with zero observed check-ins', () => {
   const r = handoff({ status: 'ready', latest: mk() });
   assert.equal(r.phase, 'check-in'); assert.equal(r.checkIns, 0); assert.equal(r.plannedWeeks, 8);
-  assert.equal(r.primaryHref, '/pulse/checkin');
+  assert.equal(r.primaryHref, '/praxis/checkin');
   assert.match(r.sourceNote, /tự báo cáo/);
 });
 test('CP70.14 check-in links to reassessment, without treating self-report as academic progress', () => {
@@ -111,7 +111,7 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   for (const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
     assert.ok(map.includes(label), label);
   }
-  for (const route of ['href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath','href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"','href:"/atlas"','href:"/pronoia"','href="/pulse/checkin"','href="/pulse"','href="/atlas/scholarships"']) {
+  for (const route of ['href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath','href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"','href:"/atlas"','href:"/pronoia"','href="/praxis/checkin"','href="/praxis"','href="/atlas/scholarships"']) {
     assert.ok(map.includes(route), route);
   }
   assert.match(map,/const isChecking = gpaStatus==="loading" \|\| gpaStatus==="syncing"/);

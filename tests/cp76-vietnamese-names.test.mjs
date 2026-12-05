@@ -5,22 +5,24 @@ import { moduleSubmoduleDirectory, studentSubmoduleDirectory } from '../src/data
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const architectureNames = {
-  seed:'Seed',lumen:'NOESIS',atlas:'Atlas',orion:'Orion',pulse:'Pulse',haven:'Haven'
+  seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'Haven'
 };
 const navBrandNames = {
-  seed:'Hồ sơ & học bạ',lumen:'NOESIS',atlas:'Bản đồ tương lai',
-  orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
+  seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'Hành trang thế giới'
 };
 const mapBrandNames = {
-  seed:'Bản sắc học tập',lumen:'NOESIS',atlas:'Bản đồ tương lai',
-  orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
+  seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
+  evidentia:'EVIDENTIA',pulse:'PRAXIS'
 };
 const aboutBrandNames = {
-  seed:'Hồ sơ học tập',lumen:'Phân tích năng lực',atlas:'Bản đồ tương lai',
-  orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
+  seed:'Hồ sơ học tập',lumen:'Phân tích năng lực',atlas:'Đại học và cơ hội',
+  orion:'Phòng thí nghiệm quyết định',evidentia:'Hộ chiếu quyết định',
+  pulse:'Hành động và thích ứng'
 };
-const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];
-const homeNames = ['Tổng quan hồ sơ','Tổng quan năng lực','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
+const shortNames = ['Hồ sơ','Phân tích','Định hướng','Quyết định','Bằng chứng','Hành động','Hỗ trợ'];
+const homeNames = ['Tổng quan hồ sơ','Tổng quan năng lực','Khám phá','Tổng quan quyết định','Hộ chiếu quyết định','Tổng quan hành động','Tổng quan hỗ trợ'];
 
 test('CP76: internal identities remain in the architecture catalog while the student-facing Seed label is plain-language',()=>{
   for(const key of Object.keys(architectureNames)) assert.ok(moduleSubmoduleDirectory[key].title.toLowerCase().includes(architectureNames[key].toLowerCase()),key);

@@ -13,7 +13,7 @@ const TTL=5*60_000;
 export type AdvisorDecisionRecord={data:AdvisorDecisionData;pin:DecisionSnapshot;createdAt:number};
 export function captureAdvisorDecision(uid:string,data:AdvisorDecisionData,now=Date.now()):AdvisorDecisionRecord|null {
   if(!Number.isFinite(now)) return null;
-  const pin=studentDecisionLedger.capture(uid,data.kind==='projection'?'NOESIS':data.kind==='goal'?'Atlas':'PRONOIA',deps[data.kind]);
+  const pin=studentDecisionLedger.capture(uid,data.kind==='projection'?'Lumen':data.kind==='goal'?'Atlas':'Orion',deps[data.kind]);
   if(!pin)return null;
   return {data:JSON.parse(JSON.stringify(data)) as AdvisorDecisionData,pin,createdAt:now};
 }
