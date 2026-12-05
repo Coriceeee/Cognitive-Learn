@@ -33,6 +33,7 @@ test("the four visible stages describe student tasks rather than internal module
     assert.ok(!circuit.includes(internalName), internalName);
   }
   assert.ok(circuit.includes("Bốn bước sử dụng Cognitive Learn AI"));
+  assert.ok(circuit.includes("CLA dẫn bạn đi qua 4 bước"));
 });
 
 test("evidence and source inspection are available in context without becoming separate jargon-heavy destinations", () => {
