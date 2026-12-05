@@ -53,7 +53,7 @@ export default function LearningCircuit({profilePath,reviewPath,hasProfile,gpaSt
               <h3>{stage.title}</h3><p className="cla-student-journey-card__description">{stage.description}</p>
               <div className="cla-student-journey-card__explain"><div><span>BẠN LÀM GÌ?</span><p>{stage.studentAction}</p></div><div><span>CLA XỬ LÝ GÌ?</span><p>{stage.claAction}</p></div></div>
               <div className="cla-student-journey-card__outcome"><span>BẠN NHẬN ĐƯỢC</span><strong>{stage.outcome}</strong></div>
-              <Button className="cla-student-journey-card__link" label={stage.action} href={stage.href} variant={current ? "primary" : "secondary"} size="sm" aria-current={current ? "step" : undefined} endContent={<span aria-hidden="true">↗</span>}/>
+              <Button className="cla-student-journey-card__link" label={stage.action} href={stage.href} variant={current ? "primary" : "secondary"} size="sm" aria-current={current?"step":undefined} endContent={<span aria-hidden="true">↗</span>}/>
               {stage.id==="action"&&<a className="cla-student-journey-card__secondary" href="/pulse/checkin">Ghi nhận tiến độ trong tuần ↗</a>}
             </Card>
           </li>;
