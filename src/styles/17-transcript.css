@@ -19,3 +19,17 @@
 .cla-transcript-page .profile-transcript-table td { text-align:center; }
 .cla-transcript-page .profile-transcript-table td:first-child { text-align:left; }
 @media(max-width:600px) { .cla-transcript-dashboard .student-subject-row { grid-template-columns: minmax(0,1fr) 58px 78px; padding:10px; gap:6px; } .cla-live-score-row em { font-size:11px; } .cla-transcript-term { padding:10px; } .cla-transcript-year-status { flex-direction: column; align-items: flex-start; } }
+
+
+/* CP112 — six-semester transcript coverage, without imputing missing terms. */
+.cla-transcript-coverage-summary {
+ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0 8px;
+}
+.cla-transcript-coverage-summary > div {
+ display:flex; flex-direction:column; gap:4px; min-width:0; padding:12px 14px;
+ border:1px solid rgb(var(--tc-bd-dbeafe)); border-radius:14px; background:rgb(var(--tc-bg-f6faff));
+}
+.cla-transcript-coverage-summary strong { color:rgb(var(--tc-tx-0f3675)); font-size:21px; font-variant-numeric:tabular-nums; }
+.cla-transcript-coverage-summary span { color:rgb(var(--tc-tx-475569)); font-size:12px; }
+.cla-transcript-coverage-note { margin:8px 0 16px; color:rgb(var(--tc-tx-64748b)); font-size:12px; line-height:1.6; }
+@media(max-width:640px) { .cla-transcript-coverage-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .cla-transcript-coverage-summary > div { padding:10px; } }

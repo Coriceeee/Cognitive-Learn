@@ -39,6 +39,37 @@ export type TranscriptView = {
   yearly: Record<GradeKey, number | null>;
   updatedAt: Date | null;
 };
+export type TranscriptCoverageSummary = {
+  totalSemesters: number;
+  semestersWithData: number;
+  completeSemesters: number;
+  partialSemesters: number;
+  missingSemesters: number;
+  totalSubjectCells: number;
+  observedSubjectCells: number;
+  completeSubjectCells: number;
+  completeYears: number;
+  incompleteYears: number;
+};
+/** Coverage is descriptive only: missing semesters stay missing and are never imputed. */
+export function summarizeTranscriptCoverage(view: Pick<TranscriptView, "terms" | "yearly">): TranscriptCoverageSummary {
+  const totalSemesters = view.terms.length;
+  const completeSemesters = view.terms.filter(term => term.summary.status === "COMPLETE").length;
+  const partialSemesters = view.terms.filter(term => term.summary.status === "PARTIAL").length;
+  const missingSemesters = view.terms.filter(term => term.summary.status === "MISSING").length;
+  return {
+    totalSemesters,
+    semestersWithData: completeSemesters + partialSemesters,
+    completeSemesters,
+    partialSemesters,
+    missingSemesters,
+    totalSubjectCells: view.terms.reduce((sum, term) => sum + term.summary.expectedSubjects, 0),
+    observedSubjectCells: view.terms.reduce((sum, term) => sum + term.summary.observedSubjects, 0),
+    completeSubjectCells: view.terms.reduce((sum, term) => sum + term.summary.completedSubjects, 0),
+    completeYears: Object.values(view.yearly).filter(value => value !== null).length,
+    incompleteYears: Object.values(view.yearly).filter(value => value === null).length,
+  };
+}
 
 function asObject(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)

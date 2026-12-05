@@ -1,5 +1,5 @@
 import type { TranscriptView } from "../services/transcriptData";
-import { GRADES, SEMESTERS } from "../services/transcriptData";
+import { GRADES, SEMESTERS, summarizeTranscriptCoverage } from "../services/transcriptData";
 
 type Props = { data: TranscriptView };
 
@@ -39,9 +39,10 @@ export default function TranscriptResearchView({ data }: Props) {
   });
   if (active.length > 1) segments.push(active.join(" "));
 
-  const totalCells = data.currentSubjects.length * data.terms.length;
-  const observedCells = data.terms.reduce((sum, term) => sum + term.subjects.filter((item) => item.average !== null || item.provisional !== null).length, 0);
-  const completeCells = data.terms.reduce((sum, term) => sum + term.subjects.filter((item) => item.average !== null).length, 0);
+  const coverage = summarizeTranscriptCoverage(data);
+  const totalCells = coverage.totalSubjectCells;
+  const observedCells = coverage.observedSubjectCells;
+  const completeCells = coverage.completeSubjectCells;
 
   return (
     <section className="cla-transcript-research" aria-labelledby="cla-transcript-research-title">
@@ -49,6 +50,19 @@ export default function TranscriptResearchView({ data }: Props) {
         <div><span>SEED PROFILE · ACADEMIC OBSERVATORY</span><h2 id="cla-transcript-research-title">Quỹ đạo học tập 6 học kỳ</h2><p>Đường nối chỉ đi qua các học kỳ có dữ liệu; mốc rỗng là điểm tạm tính, mốc đặc là trung bình học kỳ đủ dữ liệu.</p></div>
         <div className="cla-transcript-coverage"><strong>{observedCells}/{totalCells}</strong><span>ô có dữ liệu</span><em>{completeCells} chính thức</em></div>
       </div>
+
+      <div className="cla-transcript-coverage-summary" aria-label="Tóm tắt độ đầy đủ học bạ">
+        <div><strong>{coverage.semestersWithData}/{coverage.totalSemesters}</strong><span>học kỳ có dữ liệu</span></div>
+        <div><strong>{coverage.completeSemesters}/{coverage.totalSemesters}</strong><span>học kỳ đủ điểm</span></div>
+        <div><strong>{coverage.partialSemesters}</strong><span>học kỳ đang nhập dở</span></div>
+        <div><strong>{coverage.missingSemesters}</strong><span>học kỳ chưa có điểm</span></div>
+      </div>
+      <p className="cla-transcript-coverage-note">
+        {coverage.missingSemesters > 0 || coverage.partialSemesters > 0
+          ? "Hồ sơ chưa đủ 6 học kỳ vẫn có thể xem các phần dữ liệu đã có. Học kỳ thiếu không được quy thành 0; trung bình năm chỉ có khi cả hai học kỳ hoàn chỉnh."
+          : "Đã có đủ dữ liệu cho 6 học kỳ. GPA vẫn là phép tính từ điểm đã nhập, không phải xác nhận của nhà trường."}
+        {" "}Năm học có GPA hoàn chỉnh: {coverage.completeYears}/{coverage.incompleteYears + coverage.completeYears}.
+      </p>
 
       <div className="cla-transcript-trajectory-wrap">
         <svg className="cla-transcript-trajectory" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Quỹ đạo điểm trung bình qua sáu học kỳ từ lớp 10 đến lớp 12">
