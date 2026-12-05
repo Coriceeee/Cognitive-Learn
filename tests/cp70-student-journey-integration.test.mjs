@@ -64,9 +64,9 @@ test('CP70.10 verified but wrong UID is blocked in navigation handoff as defense
   const r = handoff({ status:'ready', latest: { ...mk(), userId: 'other' } });
   assert.equal(r.phase, 'error'); assert.equal(r.currentModule, null);
 });
-test('CP70.11 no profile takes student to Seed after a server-confirmed read', () => {
+test('CP70.11 no profile takes student to ORIGO after a server-confirmed read', () => {
   const r = handoff({ hasProfile: false });
-  assert.equal(r.phase, 'profile'); assert.equal(r.primaryHref, '/student/profile');
+  assert.equal(r.phase, 'profile'); assert.equal(r.primaryHref, '/origo/profile');
 });
 test('CP70.12 empty verified journey starts at Lumen without a fake achievement score', () => {
   const r = handoff();
@@ -132,9 +132,9 @@ test('CP70.18 student dashboard presents a four-stage plain-language journey whi
   assert.doesNotMatch(student, /StudentJourneyBridge/);
 });
 
-test('CP70.19 a new student can start a Seed profile even if journey read is offline', () => {
+test('CP70.19 a new student can start an ORIGO profile even if journey read is offline', () => {
   const r = handoff({ hasProfile: false, status: 'error', fromServer: false });
   assert.equal(r.phase, 'profile');
-  assert.equal(r.primaryHref, '/student/profile');
+  assert.equal(r.primaryHref, '/origo/profile');
   assert.equal(r.checkIns, null);
 });
