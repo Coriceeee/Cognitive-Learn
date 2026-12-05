@@ -1,9 +1,9 @@
 # CP110 — CLA × Astryx Design Foundation
 
 ## Status
-- Work branch: `cp110-astryx-cla-design-foundation`
+- Integration source: `cp110-astryx-cla-design-foundation`; direct fast-forward to `main` is authorized for local QA.
 - Base: CP109 student-first experience commit `609099a98b7a0f153fe7b95c7c4c8dfb95f9c896`
-- Scope: additive design-system foundation; no merge, deploy, Firebase mutation, or production release.
+- Scope: additive design-system foundation; no Vercel deployment, Firebase mutation, or production release.
 
 ## Verified repository constraints
 - React and React DOM are 19.2.7; Vite 8.3.5; TypeScript 6.0.3; Tailwind 4.3.0; Recharts 3.8.1.
@@ -52,18 +52,19 @@ Astryx is a component foundation, not a replacement for CLA's identity or produc
 5. Adopt Astryx `Card` and `Badge` in the four-stage student journey, and use `Link` for navigation rather than styling navigation as an action button. The stages, destinations, GPA integrity gate and missing-data behavior remain CLA-owned.
 6. Extend Astryx `Badge`, `Card`, `Button`, and `Link` into the shared module chooser, six-workspace identity strip, and common status notices. Preserve all six Vietnamese names and separate color identities; keep route destinations and permissions unchanged.
 7. Retain Recharts for data visualization. Astryx Core does not provide a chart primitive in the inspected package, so do not replace CLA's existing chart engine. Evaluate Astryx `Table` separately in the relevant module only after data, empty, loading, responsive, and accessibility contracts are mapped.
-6. Add integration contracts and a branch-only CI workflow for lockfile generation, focused regressions and build.
-7. Add a branch-specific Vercel ignored-build gate: the CP110 work branch is skipped by Vercel; other branches continue their normal build policy.
+8. Add integration contracts and CI verification for lockfile generation, focused regressions and build on both the integration branch and `main`.
+9. Add a no-deploy Vercel ignored-build gate for both `main` and the CP110 integration branch. This is temporary for local QA; re-enable production deployment only after explicit authorization.
 
 ### Explicit non-goals
 - No Firebase Authentication, Firestore Rules/schema/data, consent, API routing, Gemini, ML, prediction, admissions scoring or research-claim changes.
 - No change to route destinations, access rules, or the four-stage student journey's business logic. Shared module labels and status surfaces use Astryx presentation components only.
-- No merge to `main`, no production release and no deployment.
+- Direct fast-forward to `main` is authorized; no merge commit, Vercel deployment, production release, or Firebase mutation.
 - Astryx is beta software; its exact version is pinned and must pass the clean install/build gate before broader adoption.
 
 ### Verification status
 - Static integration contracts: `tests/cp110-astryx-integration.test.cjs`.
 - Automated checks: `.github/workflows/cla-cp110-astryx-integration.yml`.
-- GitHub Actions run `47479384127` passed CP110 foundation, Astryx integration, shared-workspace contracts, CP76/CP109 focused regressions, and frontend/API build on commit `80205f2b9702f435dffa1160890cf9ecd40ff3ce`.
-- Both Vercel checks reported `Canceled by Ignored Build Step` for the work branch. This confirms skipped deployments, not deployed previews.
+- GitHub Actions run `47479677637` passed CP110 foundation, Astryx integration, shared-workspace contracts, CP76/CP109 focused regressions, and frontend/API build on commit `5456307dc786f602a78459103d4af605362fce31`.
+- The CP110 workflow also runs on direct pushes to `main`; its generated-lockfile writeback is restricted to the integration branch.
+- Vercel ignore policy skips both `main` and the integration branch until deployment is explicitly re-authorized. This is a no-deploy safeguard, not a preview deployment.
 - Browser visual QA remains NOT TESTED; CP110 is technically green but not fully visually accepted.

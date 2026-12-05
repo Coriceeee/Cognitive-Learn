@@ -2,7 +2,7 @@ name: CLA CP110 Astryx integration checks
 
 on:
   push:
-    branches: [cp110-astryx-cla-design-foundation]
+    branches: [main, cp110-astryx-cla-design-foundation]
     paths:
       - "package.json"
       - "package-lock.json"
@@ -60,7 +60,7 @@ jobs:
       - name: Generate npm lockfile from pinned manifest
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Commit generated lockfile on the work branch only
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref_name == 'cp110-astryx-cla-design-foundation'
         run: |
           if git diff --quiet -- package-lock.json; then
             echo "Lockfile is already current."
