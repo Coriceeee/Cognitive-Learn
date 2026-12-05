@@ -35,18 +35,43 @@ const focusPriority: Record<StudentModuleKey, string[]> = {
   pulse: ["checkin", "overview"],
   haven: ["scholarships", "finance"],
 };
-const taskNames: Record<string,string> = {
-  "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm", "/origo/profile": "Thông tin & mục tiêu", "/origo/transcript": "Học bạ & điểm số", "/origo/data": "Tình trạng đồng bộ",
-  "/noesis/indices": "Các chỉ số của tôi", "/noesis/advanced": "Dự báo học tập", "/noesis/insights": "Giải thích kết quả",
-  "/noesis/indices": "Bảy chỉ báo học tập", "/noesis/forecast": "Kịch bản học tập", "/noesis/insights": "Điểm mạnh & khoảng trống",
-  "/noesis/state": "Tín hiệu hiện tại", "/noesis/history": "Diễn biến theo thời gian", "/noesis/roadmap": "Lộ trình rà soát",
-  "/noesis/evidence": "Bằng chứng & giới hạn", "/noesis/assistant": "Giải thích kết quả",
-  "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/scholarships": "Học bổng có nguồn", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
-  "/pronoia/scenarios": "Thử các kế hoạch", "/pronoia/roadmap": "Kế hoạch từng tuần", "/pronoia/inputs": "Mục tiêu học tập",
-  "/pronoia/inputs": "Mục tiêu & giả định", "/pronoia/scenarios": "So sánh phương án", "/pronoia/roadmap": "Lộ trình hành động", "/pronoia/finance": "Kịch bản tài chính", "/evidentia": "Hộ chiếu quyết định",
-  "/praxis/progress": "Tiến độ của tôi", "/praxis/checkin": "Ghi nhận tuần học",
-  "/praxis/inputs": "Tín hiệu tiến độ", "/praxis/reports": "Tổng kết tiến độ", "/praxis/actions": "Việc nên làm tiếp", "/praxis/audit": "Kiểm tra liên thông",
-  "/haven/scholarships": "Học bổng phù hợp", "/haven/finance": "Chi phí và khả năng chi trả",
+const taskNames: Record<string, string> = {
+  "/student/profile": "Hồ sơ học tập",
+  "/student/transcript": "Bảng điểm",
+  "/origo/profile": "Thông tin & mục tiêu",
+  "/origo/transcript": "Học bạ & điểm số",
+  "/origo/data": "Tình trạng đồng bộ",
+
+  "/noesis/indices": "Bảy chỉ báo học tập",
+  "/noesis/advanced": "Dự báo học tập",
+  "/noesis/forecast": "Kịch bản học tập",
+  "/noesis/insights": "Điểm mạnh & khoảng trống",
+  "/noesis/state": "Tín hiệu hiện tại",
+  "/noesis/history": "Diễn biến theo thời gian",
+  "/noesis/roadmap": "Lộ trình rà soát",
+  "/noesis/evidence": "Bằng chứng & giới hạn",
+  "/noesis/assistant": "Giải thích kết quả",
+
+  "/atlas/subjects": "Tổ hợp xét tuyển",
+  "/atlas/scholarships": "Học bổng có nguồn",
+  "/atlas/recommendations": "Gợi ý ngành và trường",
+  "/atlas/vietnam": "Tuyển sinh trong nước",
+
+  "/pronoia/inputs": "Mục tiêu & giả định",
+  "/pronoia/scenarios": "So sánh phương án",
+  "/pronoia/roadmap": "Lộ trình hành động",
+  "/pronoia/finance": "Kịch bản tài chính",
+  "/evidentia": "Hộ chiếu quyết định",
+
+  "/praxis/progress": "Tiến độ của tôi",
+  "/praxis/checkin": "Ghi nhận tuần học",
+  "/praxis/inputs": "Tín hiệu tiến độ",
+  "/praxis/reports": "Tổng kết tiến độ",
+  "/praxis/actions": "Việc nên làm tiếp",
+  "/praxis/audit": "Kiểm tra liên thông",
+
+  "/haven/scholarships": "Học bổng phù hợp",
+  "/haven/finance": "Chi phí và khả năng chi trả",
 };
 
 function SectionLink({ item, active }: { item: GuidedSection; active: boolean }) {
