@@ -30,6 +30,7 @@ const AdminAuditPage = lazy(routeModules.adminAudit);
 const DailyCompanionPage = lazy(routeModules.companion);
 
 const TrangHocSinh = lazy(routeModules.student);
+const OrigoPage = lazy(routeModules.origo);
 
 const TrangNhapHoSoHocTap = lazy(routeModules.studentProfile);
 
@@ -182,6 +183,14 @@ export default function App() {
     currentPage = <AdminAuditPage />;
   } else if (path === "/student/companion") {
     currentPage = <DailyCompanionPage />;
+  } else if (path === "/origo") {
+    currentPage = <OrigoPage />;
+  } else if (["/origo/profile", "/student/profile"].includes(path)) {
+    currentPage = <TrangNhapHoSoHocTap />;
+  } else if (["/origo/transcript", "/student/transcript"].includes(path)) {
+    currentPage = <StudentTranscriptPage />;
+  } else if (["/origo/data", "/student/storage"].includes(path)) {
+    currentPage = <StudentStorageStatusPage />;
   } else if (["/student", "/student/exams"].includes(path)) {
     currentPage = (
       <TrangHocSinh />

@@ -57,6 +57,9 @@ jobs:
 
       - name: CP110 — first-use student guidance and compact learner journey
         run: npm run test:cp110:student-guidance
+
+      - name: CP111 — ORIGO profile, transcript and verified-data workspace
+        run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions
         run: |
           npm run test:cp29:batch4

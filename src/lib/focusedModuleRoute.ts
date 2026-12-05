@@ -25,6 +25,9 @@ export function resolveFocusedPath(pathname: string, hash = ''): string {
   const key = path + hash;
   const legacy = Object.prototype.hasOwnProperty.call(legacyModuleAnchors,key) ? legacyModuleAnchors[key] : undefined;
   if (legacy) return legacy;
+  if (path === '/student/profile') return '/origo/profile';
+  if (path === '/student/transcript') return '/origo/transcript';
+  if (path === '/student/storage') return '/origo/data';
   if (path === '/study-abroad' || path === '/haven/study-abroad') return '/atlas/study-abroad';
   return path;
 }

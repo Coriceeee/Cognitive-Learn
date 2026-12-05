@@ -4,7 +4,7 @@ import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
 
 const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; home: string; short: string }> = {
-  seed: { name: "Hồ sơ học tập", brandName: "Bản sắc học tập", home: "/student", short: "Hồ sơ" },
+  seed: { name: "Hồ sơ học tập", brandName: "Hồ sơ & học bạ", home: "/origo", short: "Hồ sơ" },
   lumen: { name: "Phân tích năng lực", brandName: "Dấu vân tay trí tuệ", home: "/lumen", short: "Phân tích" },
   atlas: { name: "Ngành và trường", brandName: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
   orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
@@ -34,7 +34,7 @@ const focusPriority: Record<StudentModuleKey, string[]> = {
   haven: ["scholarships", "finance"],
 };
 const taskNames: Record<string,string> = {
-  "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm",
+  "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm", "/origo/profile": "Thông tin & mục tiêu", "/origo/transcript": "Học bạ & điểm số", "/origo/data": "Tình trạng đồng bộ",
   "/lumen/indices": "Các chỉ số của tôi", "/lumen/advanced": "Dự báo học tập", "/lumen/insights": "Giải thích kết quả",
   "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
   "/orion/scenarios": "Thử các kế hoạch", "/orion/roadmap": "Kế hoạch từng tuần", "/orion/inputs": "Mục tiêu học tập",

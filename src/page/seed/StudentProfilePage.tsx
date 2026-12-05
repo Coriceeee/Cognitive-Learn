@@ -830,7 +830,7 @@ export default function TrangNhapHoSoHocTap() {
       );
 
       setTimeout(() => {
-        goTo(isAdminPreview ? "/student?from=admin" : "/student");
+        goTo(isAdminPreview ? "/origo?from=admin" : "/origo");
       }, 800);
     } catch (error) {
       console.error(error);
@@ -855,7 +855,7 @@ export default function TrangNhapHoSoHocTap() {
         <div className="profile-floating-left">
           <a
             className="profile-home-logo"
-            href={isAdminPreview ? "/student?from=admin" : "/student"}
+            href={isAdminPreview ? "/origo?from=admin" : "/origo"}
             aria-label="Về trang học sinh"
           >
             <img src={appLogo} alt="Cognitive Learn" />
@@ -904,7 +904,7 @@ export default function TrangNhapHoSoHocTap() {
           </>
         )}
 
-        <div className="cla-transcript-page-actions"><a href="/student/transcript">Xem bảng điểm đã lưu →</a></div>
+        <div className="cla-transcript-page-actions"><a href="/origo/transcript">Xem bảng điểm đã lưu →</a></div>
 
         <form className="profile-form" onSubmit={handleSubmit}>
           <section id="cla-seed-section-goals" className="profile-form-section">

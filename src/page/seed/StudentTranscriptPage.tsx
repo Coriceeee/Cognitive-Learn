@@ -19,7 +19,7 @@ export default function StudentTranscriptPage() {
   return (
     <main className="profile-page cla-transcript-page">
       <div className="profile-floating-header">
-        <a className="profile-home-logo" href="/student" aria-label="Về Dashboard Student"><img src={appLogo} alt="Cognitive Learn" /></a>
+        <a className="profile-home-logo" href="/origo" aria-label="Về tổng quan hồ sơ"><img src={appLogo} alt="Cognitive Learn" /></a>
         <UserMenu />
       </div>
       <section className="profile-shell">
@@ -29,8 +29,8 @@ export default function StudentTranscriptPage() {
           <h1>Bảng điểm THPT đã lưu</h1>
           <p>Kho điểm hiển thị 9 môn hiện đang học, gồm Giáo dục quốc phòng và an ninh. Điểm của môn từng học trước đây vẫn được giữ trong cơ sở dữ liệu, nhưng không cộng vào trung bình của tổ hợp hiện tại.</p>
         </header>
-        <div className="cla-transcript-page-actions"><a href="/student/profile">Nhập / sửa bảng điểm →</a></div>
-        <details className="cla-focus-disclosure"><summary>Điểm gần nhất theo từng môn</summary><StudentSubjectPanel onUpdate={() => { navigateTo("/student/profile"); }} /></details>
+        <div className="cla-transcript-page-actions"><a href="/origo/profile">Nhập / sửa bảng điểm →</a></div>
+        <details className="cla-focus-disclosure"><summary>Điểm gần nhất theo từng môn</summary><StudentSubjectPanel onUpdate={() => { navigateTo("/origo/profile"); }} /></details>
         {status === "loading" && <ModuleStateNotice tone="loading" label="Đang tải bảng điểm" message="Đang tải bảng điểm đã lưu từ máy chủ…" />}
         {status === "syncing" && <ModuleStateNotice tone="loading" label="Đang xác minh với Firestore"
           message="Bảng điểm trong cache hoặc đang ghi dở chưa được coi là đã đồng bộ. Hãy kiểm tra kết nối mạng.">

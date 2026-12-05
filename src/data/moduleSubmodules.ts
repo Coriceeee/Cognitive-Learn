@@ -35,13 +35,13 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
     ],
   },
   seed: {
-    title: "Seed · Hồ sơ & dữ liệu nền",
-    description: "Dữ liệu học sinh được nhập, tính toán và lưu ở đây; các module khác sử dụng kết quả đã đồng bộ.",
+    title: "Hồ sơ học tập",
+    description: "Một nơi để quản lý thông tin cá nhân, học bạ, môn học và trạng thái đồng bộ.",
     submodules: [
-      { id: "overview", title: "Tổng quan học sinh", description: "Hồ sơ, mức độ đầy đủ và việc cần làm tiếp theo.", group: "Hồ sơ", href: "/student", status: "available" },
-      { id: "profile", title: "Hồ sơ & mục tiêu", description: "Thông tin học tập, mục tiêu, bốn môn lựa chọn và dữ liệu đầu vào.", group: "Hồ sơ", href: "/student/profile", status: "available" },
-      { id: "transcript", title: "Bảng điểm & GPA", description: "Điểm theo năm/học kỳ và kết quả học bạ, không tự điền điểm thiếu.", group: "Học lực", href: "/student/transcript", status: "partial" },
-      { id: "storage", title: "Kho dữ liệu & đồng bộ", description: "Kiểm tra trạng thái lưu trữ Firestore và lịch sử dữ liệu.", group: "Dữ liệu", href: "/student/storage", status: "partial" },
+      { id: "overview", title: "Tổng quan học sinh", description: "Hồ sơ, mức độ đầy đủ và việc cần làm tiếp theo.", group: "Hồ sơ", href: "/origo", status: "available" },
+      { id: "profile", title: "Hồ sơ & mục tiêu", description: "Thông tin học tập, mục tiêu, bốn môn lựa chọn và dữ liệu đầu vào.", group: "Hồ sơ", href: "/origo/profile", status: "available" },
+      { id: "transcript", title: "Bảng điểm & GPA", description: "Điểm theo năm/học kỳ và kết quả học bạ, không tự điền điểm thiếu.", group: "Học lực", href: "/origo/transcript", status: "partial" },
+      { id: "storage", title: "Kho dữ liệu & đồng bộ", description: "Kiểm tra trạng thái lưu trữ Firestore và lịch sử dữ liệu.", group: "Dữ liệu", href: "/origo/data", status: "partial" },
     ],
   },
   lumen: {
@@ -113,14 +113,14 @@ export function getSubmodules(key: ModuleKey): ModuleSubmodule[] {
 export type StudentModuleKey = Exclude<ModuleKey, "nexus">;
 export const studentSubmoduleDirectory: Record<StudentModuleKey, ModuleSubmoduleDirectory> = {
   seed: {
-    title: "Seed · Bản sắc học tập",
-    description: "Nhập và xem hồ sơ của chính bạn, điểm học tập, mục tiêu và lịch sử lưu dữ liệu.",
+    title: "Hồ sơ học tập",
+    description: "Cập nhật thông tin, xem học bạ và kiểm tra dữ liệu đã được đồng bộ.",
     submodules: [
-      { id: "overview", title: "Góc nhìn của tôi", description: "Xem thông tin học sinh và các việc cần hoàn thiện.", group: "Hồ sơ", href: "/student", status: "available" },
-      { id: "profile", title: "Tôi muốn trở thành", description: "Cập nhật học tập, mục tiêu và bốn môn lựa chọn.", group: "Hồ sơ", href: "/student/profile", status: "available" },
-      { id: "transcript", title: "Hành trình học lực", description: "Xem và nhập điểm các năm học, không mặc định điểm thiếu là 0.", group: "Học lực", href: "/student/transcript", status: "partial" },
+      { id: "overview", title: "Tổng quan hồ sơ", description: "Xem tình trạng hồ sơ, học bạ và bước tiếp theo.", group: "Hồ sơ", href: "/origo", status: "available" },
+      { id: "profile", title: "Thông tin & mục tiêu", description: "Cập nhật thông tin học tập, mục tiêu và môn học.", group: "Hồ sơ", href: "/origo/profile", status: "available" },
+      { id: "transcript", title: "Học bạ & điểm số", description: "Xem điểm theo năm và học kỳ; điểm còn thiếu không tự chuyển thành 0.", group: "Học lực", href: "/origo/transcript", status: "partial" },
       { id: "exams", title: "Những cột mốc", description: "Chọn kỳ thi, nhập ngày và nguồn; mốc sắp tới hiện trên trang tổng quan.", group: "Học lực", href: "/student/exams", status: "available" },
-      { id: "storage", title: "Kho dữ liệu của tôi", description: "Xem trạng thái lưu và đồng bộ hồ sơ của chính bạn.", group: "Cá nhân", href: "/student/storage", status: "partial" },
+      { id: "storage", title: "Tình trạng đồng bộ", description: "Kiểm tra trạng thái lưu dữ liệu học tập của bạn.", group: "Cá nhân", href: "/origo/data", status: "partial" },
     ],
   },
   lumen: {

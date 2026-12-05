@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test:cp94:journey": "node --test tests/cp94-student-journey.test.cjs",
     "test:cp110:student-guidance": "node --test tests/cp110-student-guidance.test.cjs",
+    "test:cp111:origo-workspace": "node --test tests/cp111-origo-workspace.test.cjs",
     "test:decision-p5": "node --experimental-strip-types --test tests/decision-p5.test.mjs",
     "test:focused": "node --test tests/focused-admission.test.cjs",
     "verify:focused": "node tools/verify-focused-release.cjs && npm run test:focused && npm run test:decision-handoff && npm run test:decision-p2 && npm run test:decision-p3 && npm run test:decision-p4 && npm run test:decision-p5 && npm run test:advisor:personal-learning && npm run test:hotfix",
