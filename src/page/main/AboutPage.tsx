@@ -9,7 +9,7 @@ import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 
 const modules = [
-  { name: "Seed", title: "Bản sắc học tập", icon: seedIcon, description: "Lưu mục tiêu, bảng điểm THPT và những thông tin bạn chủ động cung cấp.", path: "/student" },
+  { name: "ORIGO", title: "Hồ sơ học tập", icon: seedIcon, description: "Lưu thông tin cá nhân, mục tiêu, môn học và học bạ của bạn tại một nơi.", path: "/origo" },
   { name: "Lumen", title: "Dấu vân tay trí tuệ", icon: lumenIcon, description: "Khám phá các chỉ báo có bằng chứng và nhận hướng dẫn phù hợp với dữ liệu hiện có.", path: "/lumen" },
   { name: "Atlas", title: "Bản đồ tương lai", icon: atlasIcon, description: "Đối chiếu phương thức xét tuyển, lịch sử tuyển sinh và nguồn công bố.", path: "/atlas" },
   { name: "Orion", title: "Kiến trúc tương lai", icon: orionIcon, description: "Xây dựng kế hoạch học tập và xem xét những kịch bản có điều kiện.", path: "/orion" },

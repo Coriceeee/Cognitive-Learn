@@ -203,9 +203,9 @@ export default function LumenPage() {
               </span>
 
               <h1>Chưa có hồ sơ học sinh</h1>
-              <ModuleStateNotice tone="neutral" label="Bắt đầu từ Seed"
-                message="Hoàn thiện hồ sơ SEED để bắt đầu quan sát các chỉ số nhận thức. Không suy đoán điểm số khi thiếu dữ liệu.">
-                <a href="/student/profile" className="lumen-primary-action">Hoàn thiện hồ sơ</a>
+              <ModuleStateNotice tone="neutral" label="Bắt đầu từ hồ sơ học tập"
+                message="Hoàn thiện hồ sơ học tập và bảng điểm để bắt đầu xem các chỉ số năng lực. Không suy đoán điểm số khi thiếu dữ liệu.">
+                <a href="/origo/profile" className="lumen-primary-action">Hoàn thiện hồ sơ</a>
               </ModuleStateNotice>
 
             </section>
