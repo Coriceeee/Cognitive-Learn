@@ -17,7 +17,8 @@ function load(file, stubs={}) {
   return mod.exports;
 }
 const rules = load(examRulesPath);
-const api = load(optimizerPath,{'./examMethodRules':rules});
+const curriculum = load(path.join(root,'src/page/seed/services/academicCurriculum.ts'));
+const api = load(optimizerPath,{'./examMethodRules':rules,'../page/seed/services/academicCurriculum':curriculum});
 const common = {math:8,literature:7,english:9,physics:8.5,chemistry:8,history:6,geography:6,civicEducation:9.5,informatics:9.9};
 const get = (subjects,scores=common, rest={}) => api.optimizeExamChoices2026({confirmedGrade12Subjects:subjects,subjectScores:scores,...rest});
 
