@@ -4,7 +4,7 @@ import { inspectModuleInputs, type ReadinessGroup } from "../../lib/moduleInputR
 export default function ModuleInputObservatory({
   moduleName, groups, editHref, resultHref, resultLabel, canSimulate, note, mode = "input",
 }: {
-  moduleName: "Orion" | "Pulse" | "Haven";
+  moduleName: string;
   groups: ReadinessGroup[];
   editHref: string;
   resultHref: string;
