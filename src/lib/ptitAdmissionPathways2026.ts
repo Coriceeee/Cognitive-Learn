@@ -7,7 +7,7 @@
  * Source review in CLA data registry: 2026-11-08.
  */
 import type { SubjectCode, SubjectScoreMap } from "./admissionTypes";
-import { EXAM_ELECTIVES_2026, type ExamElective2026 } from "./examChoiceEngine";
+import type { ExamElective2026 } from "./examChoiceEngine";
 import { verifiedPrograms, type VerifiedProgram } from "../data/verifiedAdmissionPrograms";
 
 /** Codes shown in PTIT's 2026 official admissions notice for BVH. */
@@ -91,12 +91,21 @@ export function matchPtitPublishedPathways2026(input: {
 
   const available = new Set<SubjectCode>(["math", "literature"]);
   for (const elective of electives) {
-    // Technology streams cannot be inferred from Seed's generic technology mark.
-    if (elective === "technologyIndustry" || elective === "technologyAgriculture") continue;
-    // Only add a real score subject. Other foreign-language exam codes have no
-    // corresponding academic score column and must not be treated as English.
-    const scoreSubject = EXAM_ELECTIVES_2026.find(option => option.code === elective)?.scoreSubject;
-    if (scoreSubject) available.add(scoreSubject);
+    // These electives have no directly comparable score column in the PTIT
+    // subject map; never infer them as English or generic Technology.
+    switch (elective) {
+      case "technologyIndustry":
+      case "technologyAgriculture":
+      case "russian":
+      case "french":
+      case "chinese":
+      case "german":
+      case "japanese":
+      case "korean":
+        continue;
+      default:
+        available.add(elective);
+    }
   }
   const knownCombos = Object.entries(PTIT_2026_COMBINATION_SUBJECTS)
     .filter(([, subjects]) => subjects.every(subject => available.has(subject)));
