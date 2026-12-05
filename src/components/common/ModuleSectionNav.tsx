@@ -4,7 +4,7 @@ import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
 
 const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; home: string; short: string }> = {
-  seed: { name: "Hồ sơ học tập", brandName: "ORIGO", home: "/origo", short: "Hồ sơ" },
+  seed: { name: "Hồ sơ học tập", brandName: "Hồ sơ & học bạ", home: "/origo", short: "Hồ sơ" },
   lumen: { name: "Phân tích năng lực", brandName: "NOESIS", home: "/noesis", short: "Phân tích" },
   atlas: { name: "Ngành và trường", brandName: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
   orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
