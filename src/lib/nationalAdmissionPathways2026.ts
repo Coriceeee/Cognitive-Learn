@@ -36,7 +36,7 @@ export type PathwayEntry=PathwayProgram&{status:'MATCH'|'UNCONFIRMED'|'NO_OBSERV
 export type PathwayEvidenceSummary={year:number;sourceKind:PathwayProgram['sourceKind'];latestReviewedAt:string|null;evidenceCount:number;mappedCombinationCount:number;unmappedCombinationCount:number};
 export function summarizePathwayEvidence(program:PathwayProgram):PathwayEvidenceSummary{
  const reviewDates=program.evidence.map(e=>e.reviewedAt).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)).sort();
- return {year:program.year,sourceKind:program.sourceKind,latestReviewedAt:reviewDates.at(-1)??null,evidenceCount:program.evidence.length,mappedCombinationCount:program.evidence.filter(e=>e.subjects!==null).length,unmappedCombinationCount:program.evidence.filter(e=>e.subjects===null).length};
+ return {year:program.year,sourceKind:program.sourceKind,latestReviewedAt:reviewDates.length?reviewDates[reviewDates.length-1]:null,evidenceCount:program.evidence.length,mappedCombinationCount:program.evidence.filter(e=>e.subjects!==null).length,unmappedCombinationCount:program.evidence.filter(e=>e.subjects===null).length};
 }
 export const pathwaySourceKindLabel=(kind:PathwayProgram['sourceKind'])=>kind==='scheme'?'Đề án tuyển sinh':kind==='cutoff'?'Điểm chuẩn công bố':'Nguồn Atlas đã duyệt';
 export const pathwaySubjectLabel=(subject:ExamSubject)=>({math:'Toán',literature:'Ngữ văn',english:'Tiếng Anh',physics:'Vật lý',chemistry:'Hóa học',biology:'Sinh học',history:'Lịch sử',geography:'Địa lý',civicEducation:'Giáo dục kinh tế và pháp luật',informatics:'Tin học',technology:'Công nghệ (chưa tách định hướng)',technologyIndustry:'Công nghệ Công nghiệp',technologyAgriculture:'Công nghệ Nông nghiệp'} as Record<ExamSubject,string>)[subject];
