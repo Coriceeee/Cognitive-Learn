@@ -120,8 +120,9 @@ test('CP119-04 student handoff starts with NOESIS, then explicitly points to Atl
 test('CP119-05 official exam cutoffs remain separate from school transcript marks',()=>{
  const atlas=readFileSync(path.join(root,'src/page/atlas/components/AtlasProgramDiscoveryPanel.tsx'),'utf8');
  assert.match(atlas,/Tổng điểm học tập không phải điểm thi hoặc điểm xét tuyển/);
- assert.match(atlas,/Điểm xét tuyển đã tính theo đúng phương thức của trường/);
  const admission=readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');
+ assert.match(admission,/không phải điểm xét tuyển chính thức/);
+ assert.match(admission,/điểm chuẩn có thể đã bao gồm điểm cộng/);
  assert.ok(admission.includes('setScoreBasis("school")'));
  assert.ok(admission.includes("setSubjectScores({ ...defaultSubjectScores })"));
 });
