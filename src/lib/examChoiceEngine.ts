@@ -9,6 +9,7 @@
  */
 import type { SubjectCode, SubjectScoreMap } from "./admissionTypes";
 import { admissionCombinations } from "./examMethodRules";
+import { getExamElectiveCodesForCurriculum } from "../page/seed/services/academicCurriculum";
 
 export type ExamElective2026 =
   | Exclude<SubjectCode, "math" | "literature" | "technology">
@@ -41,6 +42,11 @@ export const EXAM_ELECTIVES_2026: ReadonlyArray<{code: ExamElective2026; label: 
   {code: "technologyIndustry", label: "Công nghệ Công nghiệp", scoreSubject: null},
   {code: "technologyAgriculture", label: "Công nghệ Nông nghiệp", scoreSubject: null},
 ];
+
+export function getExamElectiveOptionsForCurriculum(foreignLanguage: string, selectedElectives: readonly string[]) {
+  const allowed = new Set(getExamElectiveCodesForCurriculum(foreignLanguage, selectedElectives));
+  return EXAM_ELECTIVES_2026.filter(option => allowed.has(option.code));
+}
 
 export type ExamChoiceOption = {
   id: string;

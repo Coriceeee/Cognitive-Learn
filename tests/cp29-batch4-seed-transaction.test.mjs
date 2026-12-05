@@ -81,3 +81,20 @@ test('C5 failed transaction gets visible conflict, not false success',()=>{
   assert.match(ui,/Hãy tải lại trang/);
   assert.match(ui,/await runTransaction/);
 });
+
+test('CP114: first explicit exam pair may be saved once, then cannot be changed or removed',()=>{
+  const p=rec(),t=rec('transcript'),b=versions(p,t);
+  const pair=['physics','chemistry'];
+  assert.equal(verifySeedTransaction(uid,scope,b,p,t,{...identity,examElectives:pair}),null);
+  const savedP=rec('profile',{curriculum:curriculum(pair)},stamp(1763200001,1));
+  const savedT=rec('transcript',{curriculum:curriculum(pair)},stamp(1763200001,1));
+  const savedBaseline=versions(savedP,savedT);
+  assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['chemistry','physics']}),null);
+  assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','biology']}),/đã được khóa/);
+  assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,identity),/đã được khóa/);
+});
+test('CP114: mismatched saved exam pairs across profile and transcript fail closed',()=>{
+  const p=rec('profile',{curriculum:curriculum(['physics','chemistry'])});
+  const t=rec('transcript',{curriculum:curriculum(['physics','biology'])});
+  assert.match(verify(p,t),/không nhất quán/);
+});

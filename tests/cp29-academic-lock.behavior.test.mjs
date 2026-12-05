@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseAcademicIdentity, sameAcademicIdentity, findForeignTranscriptSubject} from '../src/page/seed/services/academicIdentity.ts';
+import {parseAcademicIdentity, sameAcademicIdentity, sameExamElectives, findForeignTranscriptSubject} from '../src/page/seed/services/academicIdentity.ts';
 
 const electives = ['Vật lý', 'Hóa học', 'Sinh học', 'Tin học'];
 const example = (changes={}) => ({
@@ -11,7 +11,18 @@ const example = (changes={}) => ({
 });
 const subjectRows=(subject='Toán')=>({grade10:{semester1:{[subject]:{regular:['0'],midterm:'',final:''}},semester2:{}},grade11:{semester1:{},semester2:{}},grade12:{semester1:{},semester2:{}}});
 test('CP29-C4-01 valid curriculum identity accepted without inventing scores',()=>{
-  assert.deepEqual(parseAcademicIdentity(example()),{foreignLanguage:'Tiếng Anh',selectedElectives:electives});
+  assert.deepEqual(parseAcademicIdentity(example()),{foreignLanguage:'Tiếng Anh',selectedElectives:electives,examElectives:null});
+});
+test('CP114: one saved pair must belong to the Seed curriculum and cannot include both Technology streams',()=>{
+  const valid=parseAcademicIdentity(example({examElectives:['physics','chemistry']}));
+  assert.deepEqual(valid?.examElectives,['physics','chemistry']);
+  assert.equal(parseAcademicIdentity(example({examElectives:['physics','geography']})),null);
+  assert.equal(parseAcademicIdentity(example({examElectives:['physics','physics']})),null);
+  const techElectives=['Vật lý','Hóa học','Sinh học','Công nghệ'];
+  const techCurriculum=example({selectedElectives:techElectives,gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...techElectives],examElectives:['technologyIndustry','technologyAgriculture']});
+  assert.equal(parseAcademicIdentity(techCurriculum),null);
+  assert.equal(sameExamElectives(['physics','chemistry'],['chemistry','physics']),true);
+  assert.equal(sameExamElectives(['physics','chemistry'],['physics','biology']),false);
 });
 test('CP29-C4-02 rejects duplicate, malformed and unknown elective',()=>{
   for (const value of [null,[],example({selectedElectives:[...electives.slice(0,3),'Vật lý']}),example({selectedElectives:['Vật lý']}),example({selectedElectives:[...electives.slice(0,3),'Giáo dục thể chất']})]) {

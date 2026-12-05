@@ -28,3 +28,20 @@ export function isValidElectiveSelection(items: readonly string[]): boolean {
 export function getNineGradedSubjects(foreignLanguage: string, electives: readonly string[]): string[] {
   return ["Toán", "Ngữ văn", foreignLanguage, "Lịch sử", NATIONAL_DEFENSE_SUBJECT, ...electives];
 }
+
+/** Exam choices are derived only from the student's declared GDPT curriculum. */
+const examElectivesByCurriculumSubject: Readonly<Record<string, readonly string[]>> = {
+  "Vật lý": ["physics"],
+  "Hóa học": ["chemistry"],
+  "Sinh học": ["biology"],
+  "Địa lý": ["geography"],
+  "Giáo dục kinh tế và pháp luật": ["civicEducation"],
+  "Tin học": ["informatics"],
+  "Công nghệ": ["technologyIndustry", "technologyAgriculture"],
+};
+export function getExamElectiveCodesForCurriculum(foreignLanguage: string, electives: readonly string[]): string[] {
+  const allowed = new Set<string>(["history"]);
+  if (foreignLanguage === "Tiếng Anh") allowed.add("english");
+  electives.forEach(subject => (examElectivesByCurriculumSubject[subject] ?? []).forEach(code => allowed.add(code)));
+  return [...allowed];
+}

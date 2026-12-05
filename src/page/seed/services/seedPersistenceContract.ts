@@ -3,7 +3,7 @@
  * This is a client-side concurrency guard, NOT a substitute for Firestore Rules.
  * Missing/unversioned legacy records require an explicit migration, never a blind overwrite.
  */
-import { findForeignTranscriptSubject, parseAcademicIdentity, sameAcademicIdentity, type AcademicIdentity } from './academicIdentity.ts';
+import { findForeignTranscriptSubject, parseAcademicIdentity, sameAcademicIdentity, sameExamElectives, type AcademicIdentity } from './academicIdentity.ts';
 
 export const SEED_SCHEMA_VERSION = 1;
 export type SeedScope = 'student' | 'demo';
@@ -68,6 +68,12 @@ export function verifySeedTransaction(
     return 'Tổ hợp môn của bảng điểm đã được khóa. Không thể thay đổi từ trình duyệt.';
   if (profileIdentity && transcriptIdentity && !sameAcademicIdentity(profileIdentity, transcriptIdentity))
     return 'Hồ sơ và bảng điểm lưu trên máy chủ không nhất quán.';
+  if (profileIdentity && transcriptIdentity && !sameExamElectives(profileIdentity.examElectives, transcriptIdentity.examElectives))
+    return 'Cặp môn thi tự chọn trong hồ sơ và bảng điểm không nhất quán.';
+  if (profileIdentity?.examElectives && !sameExamElectives(profileIdentity.examElectives, requestedIdentity.examElectives))
+    return 'Cặp môn thi tự chọn đã được khóa; không thể tự thay đổi từ trình duyệt.';
+  if (transcriptIdentity?.examElectives && !sameExamElectives(transcriptIdentity.examElectives, requestedIdentity.examElectives))
+    return 'Cặp môn thi tự chọn trong bảng điểm đã được khóa; không thể tự thay đổi từ trình duyệt.';
   if (previousTranscript.exists && findForeignTranscriptSubject(transcriptData?.transcript, requestedIdentity))
     return 'Bảng điểm cũ có môn hoặc học kỳ không hợp lệ; cần đối soát trước khi lưu.';
   return null;

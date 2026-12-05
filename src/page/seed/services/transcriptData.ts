@@ -1,4 +1,5 @@
 import { getNineGradedSubjects } from "./academicCurriculum";
+import { parseExamElectives } from "./academicIdentity.ts";
 import {
   calculateProvisionalAverage,
   calculateSemesterAverage,
@@ -38,6 +39,7 @@ export type TranscriptView = {
   currentSubjects: string[];
   yearly: Record<GradeKey, number | null>;
   updatedAt: Date | null;
+  examElectives: string[];
 };
 export type TranscriptCoverageSummary = {
   totalSemesters: number;
@@ -111,6 +113,7 @@ export function buildTranscriptView(raw: unknown): TranscriptView {
     : Array.isArray(curriculum.gradedSubjects) && typeof curriculum.gradedSubjects[2] === "string"
       ? curriculum.gradedSubjects[2]
       : "Tiếng Anh";
+  const examElectives = parseExamElectives(curriculum) ?? [];
   const subjects = getNineGradedSubjects(foreignLanguage, electives);
   const currentSubjects = subjects;
   const terms = GRADES.flatMap(({ key: grade }) => SEMESTERS.map(({ key: semester }): TermGrade => {
@@ -130,7 +133,7 @@ export function buildTranscriptView(raw: unknown): TranscriptView {
     const s2 = terms.find(t => t.grade === key && t.semester === "semester2")!;
     yearly[key] = calculateYearAverage(s1.summary, s2.summary);
   });
-  return { terms, subjects, currentSubjects, yearly, updatedAt: timestampToDate(doc.updatedAt) };
+  return { terms, subjects, currentSubjects, yearly, updatedAt: timestampToDate(doc.updatedAt), examElectives };
 }
 
 /** Select observed grades from newest available term; do not invent deltas. */

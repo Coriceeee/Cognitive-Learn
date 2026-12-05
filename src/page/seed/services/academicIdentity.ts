@@ -1,7 +1,27 @@
 /** CP29 C4/D3: independent client-side guard; server Rules remain authoritative. */
-import { getNineGradedSubjects, isValidElectiveSelection } from "./academicCurriculum.ts";
+import { getExamElectiveCodesForCurriculum, getNineGradedSubjects, isValidElectiveSelection } from "./academicCurriculum.ts";
 
-export type AcademicIdentity = Readonly<{foreignLanguage: string; selectedElectives: readonly string[]}>;
+export type AcademicIdentity = Readonly<{foreignLanguage: string; selectedElectives: readonly string[]; examElectives?: readonly string[] | null}>;
+
+export function parseExamElectives(value: unknown): string[] | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const curriculum = value as Record<string, unknown>;
+  if (!Object.prototype.hasOwnProperty.call(curriculum, "examElectives")) return null;
+  const pair = curriculum.examElectives;
+  if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(item => typeof item === "string")
+    || pair[0] === pair[1] || (pair.includes("technologyIndustry") && pair.includes("technologyAgriculture"))) return null;
+  const language = typeof curriculum.foreignLanguage === "string" ? curriculum.foreignLanguage : "";
+  const electives = Array.isArray(curriculum.selectedElectives)
+    ? curriculum.selectedElectives.filter((item): item is string => typeof item === "string") : [];
+  const allowed = getExamElectiveCodesForCurriculum(language, electives);
+  return pair.every(item => allowed.includes(item)) ? [...pair] : null;
+}
+
+export function sameExamElectives(a: readonly string[] | null | undefined, b: readonly string[] | null | undefined): boolean {
+  if (!a && !b) return true;
+  if (!a || !b || a.length !== 2 || b.length !== 2) return false;
+  return [...a].sort().join("|") === [...b].sort().join("|");
+}
 
 export function parseAcademicIdentity(value: unknown): AcademicIdentity | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -17,7 +37,10 @@ export function parseAcademicIdentity(value: unknown): AcademicIdentity | null {
     || !Array.isArray(graded)) return null;
   const expected = getNineGradedSubjects(foreignLanguage, electives);
   if (graded.length !== expected.length || expected.some((subject, i) => graded[i] !== subject)) return null;
-  return {foreignLanguage, selectedElectives: [...electives]};
+  const hasExamChoice = Object.prototype.hasOwnProperty.call(curriculum, "examElectives");
+  const examElectives = parseExamElectives(curriculum);
+  if (hasExamChoice && !examElectives) return null;
+  return {foreignLanguage, selectedElectives: [...electives], examElectives};
 }
 
 export function sameAcademicIdentity(a: AcademicIdentity, b: AcademicIdentity): boolean {
