@@ -31,6 +31,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/origo/data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo/transcript",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo",
+      "destination": "/index.html"
+    },
+    {
       "source": "/student/profile",
       "destination": "/index.html"
     },
