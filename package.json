@@ -244,7 +244,8 @@
     "test:cp109:student-experience": "node --test tests/cp108-student-experience.test.cjs tests/ux-v7.test.cjs tests/cp87-navigation-priority.test.cjs tests/cp94-student-first-run.test.cjs tests/cp94-student-journey.test.cjs tests/cp79-six-gradient-theme.test.cjs && node --experimental-strip-types --test tests/cp63-guided-workspaces.test.mjs tests/cp70-student-journey-integration.test.mjs tests/cp76-vietnamese-names.test.mjs",
     "test:cp110:foundation": "node --test tests/cp110-astryx-foundation.test.cjs",
     "test:cp110:astryx": "node --test tests/cp110-astryx-integration.test.cjs",
-    "verify:cp110": "npm run test:cp110:foundation && npm run test:cp110:astryx && npm run test:cp109:student-experience && npm run build"
+    "verify:cp110": "npm run test:cp110:foundation && npm run test:cp110:astryx && npm run test:cp110:workspace && npm run test:cp109:student-experience && npm run build",
+    "test:cp110:workspace": "node --test tests/cp110-astryx-workspace.test.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",

@@ -10,6 +10,10 @@ on:
       - "src/styles.css"
       - "src/theme/**"
       - "src/page/seed/components/LearningCircuit.tsx"
+      - "src/components/common/ModuleClusterGrid.tsx"
+      - "src/components/common/ModuleSectionNav.tsx"
+      - "src/components/common/ModuleStateNotice.tsx"
+      - "src/styles/61-cla-astryx-foundation.css"
       - "src/styles/59-cla-student-first-wow.css"
       - "tests/cp110-astryx-integration.test.cjs"
       - "tests/cp79-six-gradient-theme.test.cjs"
@@ -25,6 +29,10 @@ on:
       - "src/styles.css"
       - "src/theme/**"
       - "src/page/seed/components/LearningCircuit.tsx"
+      - "src/components/common/ModuleClusterGrid.tsx"
+      - "src/components/common/ModuleSectionNav.tsx"
+      - "src/components/common/ModuleStateNotice.tsx"
+      - "src/styles/61-cla-astryx-foundation.css"
       - "src/styles/59-cla-student-first-wow.css"
       - "tests/cp110-astryx-integration.test.cjs"
       - "tests/cp79-six-gradient-theme.test.cjs"
@@ -65,6 +73,7 @@ jobs:
         run: |
           npm run test:cp110:foundation
           npm run test:cp110:astryx
+          npm run test:cp110:workspace
           npm run test:cp109:student-experience
       - name: Build frontend and API (no deployment)
         run: npm run build

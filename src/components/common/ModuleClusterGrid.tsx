@@ -1,3 +1,7 @@
+import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
+import { Card } from "@astryxdesign/core/Card";
+import { Link } from "@astryxdesign/core/Link";
 import { useEffect, useMemo, useState } from "react";
 import {
   getModulesByRole,
@@ -45,6 +49,10 @@ const moduleOrder = [
   "haven-support",
   "nexus-core",
 ];
+
+const moduleBadgeVariants: Record<string, "green" | "yellow" | "blue" | "purple" | "pink" | "cyan" | "neutral"> = {
+  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", pulse: "pink", haven: "cyan", nexus: "neutral",
+};
 
 const roleDisplayMap: Partial<Record<UserRoleScope | "all", Partial<Record<string, ModuleDisplay>>>> = {
   student: {
@@ -106,10 +114,7 @@ function getDefaultSubtitle(role: UserRoleScope | "all") {
 }
 
 function statusLabel(status?: SubmoduleStatus) {
-  if (status === "available") return "Sẵn sàng";
-  if (status === "partial") return "Có thể sử dụng · đang hoàn thiện";
-  if (status === "planned") return "Sắp triển khai";
-  return "";
+  return status === "available" ? "Sẵn sàng" : "";
 }
 
 export default function ModuleClusterGrid({ variant, role, title, subtitle }: ModuleClusterGridProps) {
@@ -186,7 +191,7 @@ export default function ModuleClusterGrid({ variant, role, title, subtitle }: Mo
           <div className="module-path-detail-hero">
             <div className="module-path-detail-icon"><img src={activeModule.icon} alt="" aria-hidden="true" /></div>
             <div>
-              <span>{activeDetail.eyebrow}</span>
+              <Badge className="module-path-detail-eyebrow" variant={moduleBadgeVariants[activeModule.key] ?? "neutral"} label={activeDetail.eyebrow} />
               <h3>{activeDetail.title}</h3>
               <p>{activeDetail.description}</p>
             </div>
@@ -206,32 +211,32 @@ export default function ModuleClusterGrid({ variant, role, title, subtitle }: Mo
 
           <div className="module-path-actions">
             {visibleActions.length > 0 ? visibleActions.map((action) => (
-              <article className="module-path-action" key={action.title}>
+              <Card className="module-path-action" key={action.title} role="article" padding={3} variant="transparent" elevation="none">
                 <div className="module-path-action-copy">
                   <div className="module-path-action-meta">
                     {action.group && <span>{action.group}</span>}
-                    {action.status && <span className={`module-path-status is-${action.status}`}>{statusLabel(action.status)}</span>}
+                    {action.status === "available" && <span className="module-path-status is-available">{statusLabel(action.status)}</span>}
+                    {action.status === "partial" && <Badge className="module-path-status-badge" variant="yellow" label="Đang hoàn thiện" />}
+                    {action.status === "planned" && <Badge className="module-path-status-badge" variant="neutral" label="Sắp triển khai" />}
                   </div>
                   <strong>{action.title}</strong>
                   <p>{action.description}</p>
                 </div>
                 {action.href && !action.disabled ? (
-                  <a className="module-path-action-open" href={action.href}>Mở chức năng <span aria-hidden="true">↗</span></a>
+                  <Link className="module-path-action-open" href={action.href} isStandalone type="inherit" color="inherit">Mở chức năng <span aria-hidden="true">↗</span></Link>
                 ) : (
                   <span className="module-path-action-disabled" aria-label={`${action.title}: chưa triển khai`}>Chưa khả dụng</span>
                 )}
-              </article>
+              </Card>
             )) : (
               <div className="module-path-empty" role="status">
                 <strong>Chưa tìm thấy chức năng phù hợp</strong>
                 <p>Thử từ khóa ngắn hơn hoặc xóa nội dung tìm kiếm.</p>
-                <button type="button" onClick={() => setSearchTerm("")}>Xóa tìm kiếm</button>
+                <Button className="module-path-empty-clear" label="Xóa tìm kiếm" variant="secondary" size="sm" onClick={() => setSearchTerm("")} />
               </div>
             )}
             {filteredActions.length > 3 && !query && (
-              <button className="module-path-more" type="button" aria-expanded={showAllSubmodules} onClick={() => setShowAllSubmodules((value) => !value)}>
-                {showAllSubmodules ? "Thu gọn danh sách" : `Xem thêm ${filteredActions.length - 3} chức năng`}
-              </button>
+              <Button className="module-path-more" label={showAllSubmodules ? "Thu gọn danh sách" : `Xem thêm ${filteredActions.length - 3} chức năng`} variant="secondary" size="sm" aria-expanded={showAllSubmodules} onClick={() => setShowAllSubmodules((value) => !value)} />
             )}
           </div>
         </article>

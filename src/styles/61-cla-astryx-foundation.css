@@ -92,3 +92,40 @@
 @media (prefers-contrast: more) {
   .cla-ds-surface { border-color: var(--cla-ds-border-strong); }
 }
+
+
+/* CP110 — shared Astryx adoption; the six CLA module identities remain distinct. */
+.cla-unified-identity-copy .cla-unified-identity-brand {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 3px;
+}
+.cla-module-state-badge { flex: 0 0 auto; margin-top: 1px; }
+.module-path-detail-hero .module-path-detail-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  color: var(--cla-theme-ink, #1d5797);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.module-path-action { min-width: 0; }
+.module-path-status-badge { flex: 0 0 auto; }
+.module-path-empty .module-path-empty-clear { min-width: 104px; }
+.module-path-v7 .module-path-more { justify-content: center; }
+.cla-student-journey-card__link {
+  color: #315b78;
+  border: 1px solid #d7e5ef;
+  background: #f3f8fc;
+}
+.cla-student-journey-card__link.is-current {
+  color: #ffffff;
+  border-color: #286fba;
+  background: #286fba;
+}
+.cla-student-journey-card__link:hover { filter: brightness(.97); }

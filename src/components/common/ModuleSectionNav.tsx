@@ -1,3 +1,4 @@
+import { Badge } from "@astryxdesign/core/Badge";
 import { getStudentSubmodules, type StudentModuleKey } from "../../data/moduleSubmodules";
 import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
@@ -9,6 +10,10 @@ const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; 
   orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
   pulse: { name: "Tiến độ học tập", brandName: "Đường cong tiến hóa", home: "/pulse", short: "Tiến độ" },
   haven: { name: "Học bổng và tài chính", brandName: "Hành trang thế giới", home: "/haven", short: "Hỗ trợ" },
+};
+
+const moduleBrandVariant: Record<StudentModuleKey, "green" | "yellow" | "blue" | "purple" | "pink" | "cyan"> = {
+  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", pulse: "pink", haven: "cyan",
 };
 
 // Hide duplicate or technical destinations from the default student navigation.
@@ -91,7 +96,7 @@ export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModu
       data-module={moduleKey} aria-label={`Chức năng ${module.name}`}>
       <div className="cla-unified-identity" aria-label={`Đang ở phân hệ ${module.name}`}>
         <span className="cla-unified-identity-mark" aria-hidden="true">{module.short.slice(0, 1)}</span>
-        <span className="cla-unified-identity-copy"><strong>{module.short}</strong><small>{module.brandName}</small></span>
+        <span className="cla-unified-identity-copy"><strong>{module.short}</strong><Badge className="cla-unified-identity-brand" variant={moduleBrandVariant[moduleKey]} label={module.brandName} /></span>
       </div>
 
       <div className="cla-module-subnav-links cla-guided-primary cla-unified-tabs" role="group"

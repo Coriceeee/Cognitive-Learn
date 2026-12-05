@@ -1,3 +1,4 @@
+import { Badge } from "@astryxdesign/core/Badge";
 import type { ReactNode } from 'react';
 import type { ModuleUiTone } from '../../lib/moduleUiStatus';
 
@@ -9,9 +10,14 @@ export default function ModuleStateNotice({tone, label, message, children, compa
   children?: ReactNode;
   compact?: boolean;
 }) {
+  const badge = tone === 'success' ? { variant: 'success' as const, label: 'Hoàn tất' }
+    : tone === 'warning' ? { variant: 'warning' as const, label: 'Cần chú ý' }
+    : tone === 'error' ? { variant: 'error' as const, label: 'Có lỗi' }
+    : tone === 'loading' ? { variant: 'info' as const, label: 'Đang tải' }
+    : { variant: 'neutral' as const, label: 'Thông tin' };
   return <div className={`cla-module-state is-${tone}${compact ? ' is-compact' : ''}`}
     role={tone === 'error' ? 'alert' : 'status'} aria-live={tone === 'error' ? 'assertive' : 'polite'}>
-    <span className="cla-module-state-icon" aria-hidden="true">{tone === 'success' ? '✓' : tone === 'error' ? '!' : tone === 'warning' ? '!' : tone === 'loading' ? '◌' : '·'}</span>
+    <Badge className="cla-module-state-badge" variant={badge.variant} label={badge.label} />
     <div className="cla-module-state-body">
       <strong className="cla-module-state-label">{label}</strong>
       <p>{message}</p>
