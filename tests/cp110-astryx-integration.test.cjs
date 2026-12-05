@@ -22,9 +22,13 @@ test('Astryx prebuilt CSS loads before the existing CLA style stack', () => {
   assert.ok(reset >= 0 && core > reset && claTokens > core);
 });
 
-test('the React root applies the CLA-owned theme in the verified light mode', () => {
+test('the React root applies the CLA-owned theme using Astryx package-root exports', () => {
   const main = read('src/main.tsx');
   const theme = read('src/theme/claAstryxTheme.ts');
+  assert.ok(main.includes("import { Theme } from '@astryxdesign/core';"));
+  assert.ok(theme.includes('import { defineTheme } from "@astryxdesign/core";'));
+  assert.ok(!main.includes('@astryxdesign/core/theme'));
+  assert.ok(!theme.includes('@astryxdesign/core/theme'));
   assert.match(main, /<Theme theme=\{cognitiveLearnTheme\} mode="light">/);
   assert.match(theme, /defineTheme\(/);
   assert.match(theme, /name: "cognitive-learn"/);

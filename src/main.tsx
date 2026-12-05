@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Theme } from '@astryxdesign/core/theme';
+import { Theme } from '@astryxdesign/core';
 import { cognitiveLearnTheme } from './theme/claAstryxTheme';
 import App from './App';
 import { onAuthStateChanged } from 'firebase/auth';

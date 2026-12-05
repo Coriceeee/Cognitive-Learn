@@ -1,4 +1,4 @@
-import { defineTheme } from "@astryxdesign/core/theme";
+import { defineTheme } from "@astryxdesign/core";
 
 /**
  * Cognitive Learn AI's Astryx theme.
