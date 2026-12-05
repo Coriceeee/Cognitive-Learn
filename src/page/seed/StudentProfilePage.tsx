@@ -19,7 +19,7 @@ import {
 } from "../../engines/academic-semester-engine";
 import { validateSeedNumericInput } from "./services/profileInputValidation";
 import { parseAcademicIdentity, sameAcademicIdentity, sameExamElectives, findForeignTranscriptSubject } from "./services/academicIdentity";
-import { getExamElectiveOptionsForCurriculum } from "../../lib/examChoiceEngine";
+import { getExamElectiveCatalogForCurriculum } from "../../lib/examChoiceEngine";
 import { captureSeedBaseline, verifySeedTransaction, type SeedBaseline } from "./services/seedPersistenceContract";
 import {
   ELECTIVE_SUBJECTS,
@@ -74,6 +74,9 @@ const semesterOptions: { key: SemesterKey; label: string }[] = [
 ];
 
 const electiveSubjects: readonly string[] = ELECTIVE_SUBJECTS;
+const foreignLanguageExamCodes = new Set([
+  "english", "russian", "french", "chinese", "german", "japanese", "korean",
+]);
 
 const initialProfile: LearningProfile = {
   fullName: "",
@@ -195,7 +198,6 @@ export default function TrangNhapHoSoHocTap() {
   const [lockedElectives, setLockedElectives] = useState<string[] | null>(null);
   const [lockedForeignLanguage, setLockedForeignLanguage] = useState<string | null>(null);
   const [selectedExamElectives, setSelectedExamElectives] = useState<string[]>([]);
-  const [lockedExamElectives, setLockedExamElectives] = useState<string[] | null>(null);
   const [previousPlanCompletionRate, setPreviousPlanCompletionRate] = useState<number | undefined>(undefined);
 
   const params = new URLSearchParams(window.location.search);
@@ -228,7 +230,6 @@ export default function TrangNhapHoSoHocTap() {
       setLockedElectives(null);
       setLockedForeignLanguage(null);
       setSelectedExamElectives([]);
-      setLockedExamElectives(null);
       setTranscriptScores(createInitialTranscript());
       setPreviousPlanCompletionRate(undefined);
       setMessage("Đang tải hồ sơ và bảng điểm đã lưu…");
@@ -311,7 +312,6 @@ export default function TrangNhapHoSoHocTap() {
           setLockedElectives([...lockedIdentity.selectedElectives]);
           setLockedForeignLanguage(lockedIdentity.foreignLanguage);
           setSelectedExamElectives(lockedIdentity.examElectives ? [...lockedIdentity.examElectives] : []);
-          setLockedExamElectives(lockedIdentity.examElectives ? [...lockedIdentity.examElectives] : null);
           setProfile(current => ({...current, foreignLanguage: lockedIdentity.foreignLanguage}));
           if (academic.transcript && findForeignTranscriptSubject(academic.transcript, lockedIdentity)) {
             fail("Bảng điểm cũ có môn học nằm ngoài tổ hợp 9 môn đã khóa. Cần đối soát dữ liệu trước khi lưu.");
@@ -348,7 +348,7 @@ export default function TrangNhapHoSoHocTap() {
     [profile.foreignLanguage, selectedElectives]
   );
   const examElectiveOptions = useMemo(
-    () => getExamElectiveOptionsForCurriculum(profile.foreignLanguage, selectedElectives),
+    () => getExamElectiveCatalogForCurriculum(profile.foreignLanguage, selectedElectives),
     [profile.foreignLanguage, selectedElectives]
   );
 
@@ -450,8 +450,9 @@ export default function TrangNhapHoSoHocTap() {
   }
 
   function toggleExamElective(code: string) {
-    if (lockedExamElectives !== null) {
-      setMessage("Hai môn thi tự chọn đã được xác nhận và khóa. Không thể tự thay đổi từ trình duyệt.");
+    const option = examElectiveOptions.find(item => item.code === code);
+    if (!option?.eligible) {
+      setMessage(option?.eligibilityReason ?? "Môn thi này chưa đủ điều kiện theo chương trình lớp 12 đã khai.");
       return;
     }
     setMessage("");
@@ -461,6 +462,10 @@ export default function TrangNhapHoSoHocTap() {
     }
     if (selectedExamElectives.length >= 2) {
       setMessage("Chỉ chọn đúng 2 môn thi tự chọn. Bỏ chọn một môn trước khi thay thế.");
+      return;
+    }
+    if (foreignLanguageExamCodes.has(code) && selectedExamElectives.some(item => foreignLanguageExamCodes.has(item))) {
+      setMessage("Cặp môn thi chỉ gồm một môn Ngoại ngữ. Bạn có thể chọn ngoại ngữ khác với môn đang học ở trường.");
       return;
     }
     if ((code === "technologyIndustry" && selectedExamElectives.includes("technologyAgriculture"))
@@ -820,7 +825,6 @@ export default function TrangNhapHoSoHocTap() {
       });
       setLockedElectives([...selectedElectives]);
       setLockedForeignLanguage(profile.foreignLanguage);
-      if (selectedExamElectives.length === 2) setLockedExamElectives([...selectedExamElectives]);
       pushAppNotice({kind:"success", title:"Đã lưu hồ sơ học tập", detail:"Hồ sơ, bảng điểm và bản đo Cognitive đã lưu thành công. CLA sẽ chuyển về Dashboard."});
       // The app uses full-page navigation; replay this *generic* success once on the destination page.
       try { window.sessionStorage.setItem(`cla-seed-save-flash:${currentUser.uid}`, "saved"); } catch { /* In-app toast above still works if session storage is unavailable. */ }
@@ -830,7 +834,7 @@ export default function TrangNhapHoSoHocTap() {
       );
 
       setTimeout(() => {
-        goTo(isAdminPreview ? "/student?from=admin" : "/student");
+        goTo(isAdminPreview ? "/origo?from=admin" : "/origo");
       }, 800);
     } catch (error) {
       console.error(error);
@@ -850,12 +854,12 @@ export default function TrangNhapHoSoHocTap() {
   const completedYearCount = gradeOptions.filter(grade => getYearGpa(grade.key) !== null).length;
 
   return (
-    <main className="profile-page">
+    <main className="profile-page cla-origo-profile-page">
       <div className="profile-floating-header">
         <div className="profile-floating-left">
           <a
             className="profile-home-logo"
-            href={isAdminPreview ? "/student?from=admin" : "/student"}
+            href={isAdminPreview ? "/origo?from=admin" : "/origo"}
             aria-label="Về trang học sinh"
           >
             <img src={appLogo} alt="Cognitive Learn" />
@@ -865,20 +869,29 @@ export default function TrangNhapHoSoHocTap() {
         <UserMenu />
       </div>
 
-      <section className="profile-shell">
+      <section className="profile-shell cla-origo-profile-shell">
         <ModuleSectionNav moduleKey="seed" />
-        <header className="profile-head">
-          <span>HỒ SƠ HỌC TẬP</span>
-          <h1>Nhập dữ liệu THPT để Cognitive Learn phân tích</h1>
+        <header className="profile-head cla-origo-profile-head">
+          <div className="cla-origo-profile-eyebrow">
+            <span>ORIGO</span>
+            <span>HỒ SƠ & HỌC BẠ</span>
+          </div>
+          <h1>Hồ sơ học tập của bạn</h1>
           <p>
-            Nhập bảng điểm lớp 10–12 và thông tin học tập để hệ thống tính GPA,
-            hiển thị các chỉ báo học tập thử nghiệm, rồi chuyển dữ liệu sang công
-            cụ dự báo và tư vấn tuyển sinh khi đủ điều kiện. Điểm chưa có hãy để
-            trống; hệ thống không tự quy đổi dữ liệu thiếu thành 0.
+            Quản lý thông tin, chương trình học và điểm số lớp 10–12 tại một nơi.
+            Dữ liệu đã xác minh sẽ được dùng chung cho NOESIS và ATLAS; điểm chưa có
+            được giữ là dữ liệu thiếu, không tự chuyển thành 0.
           </p>
+          <div className="cla-origo-profile-meta" aria-label="Trạng thái hồ sơ">
+            <span className={profileReady ? "is-ready" : profileReadFailed ? "is-error" : "is-pending"}>
+              <i aria-hidden="true" />{profileReady ? "Đã tải hồ sơ từ máy chủ" : profileReadFailed ? "Cần kiểm tra kết nối" : "Đang xác minh dữ liệu"}
+            </span>
+            <span>3 năm THPT · 6 học kỳ</span>
+            <span>Đồng bộ một nguồn dữ liệu</span>
+          </div>
         </header>
 
-        <nav className="cla-seed-form-nav" aria-label="Đi đến từng phần hồ sơ">
+        <nav className="cla-seed-form-nav cla-origo-profile-nav" aria-label="Đi đến từng phần hồ sơ">
           <a href="#cla-seed-section-goals"><span>01</span> Mục tiêu</a>
           <a href="#cla-seed-section-curriculum"><span>02</span> Môn học</a>
           <a href="#cla-seed-section-transcript"><span>03</span> Bảng điểm</a>
@@ -904,10 +917,10 @@ export default function TrangNhapHoSoHocTap() {
           </>
         )}
 
-        <div className="cla-transcript-page-actions"><a href="/student/transcript">Xem bảng điểm đã lưu →</a></div>
+        <div className="cla-transcript-page-actions"><a href="/origo/transcript">Xem bảng điểm đã lưu →</a></div>
 
-        <form className="profile-form" onSubmit={handleSubmit}>
-          <section id="cla-seed-section-goals" className="profile-form-section">
+        <form className="profile-form cla-origo-profile-form" onSubmit={handleSubmit}>
+          <section id="cla-seed-section-goals" className="profile-form-section cla-origo-section">
             <div className="profile-section-title">
               <span>01</span>
               <h2>Thông tin học sinh & định hướng hiện tại</h2>
@@ -985,7 +998,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-curriculum" className="profile-form-section">
+          <section id="cla-seed-section-curriculum" className="profile-form-section cla-origo-section">
             <div className="profile-section-title">
               <span>02</span>
               <h2>Chương trình học GDPT 2018</h2>
@@ -1022,74 +1035,90 @@ export default function TrangNhapHoSoHocTap() {
               </label>
             </div>
 
-            <div className="profile-subject-picker">
-              <div className="profile-picker-head">
-                <div>
-                  <span>MÔN HỌC LỰA CHỌN</span>
-                  <h3>Chọn đúng 4 môn học ổn định trong 3 năm THPT</h3>
+            <div className="cla-origo-curriculum-grid">
+              <div className="profile-subject-picker cla-origo-choice-card cla-origo-course-card">
+                <div className="profile-picker-head">
+                  <div>
+                    <span>CHƯƠNG TRÌNH HỌC · GDPT 2018</span>
+                    <h3>4 môn học lựa chọn</h3>
+                    <p className="cla-origo-choice-subtitle">Các môn học ổn định theo chương trình THPT của bạn.</p>
+                  </div>
+                  <strong>{selectedElectives.length}/4</strong>
                 </div>
 
-                <strong>{selectedElectives.length}/4</strong>
-              </div>
-
-              <div className="profile-subject-options">
-                {electiveSubjects.map((subject) => (
-                  <button
-                    key={subject}
-                    type="button"
-                    className={
-                      selectedElectives.includes(subject) ? "active" : ""
-                    }
-                    onClick={() => toggleElective(subject)}
-                    disabled={lockedElectives !== null || !profileReady}
-                    aria-pressed={selectedElectives.includes(subject)}
-                  >
-                    {subject}
-                  </button>
-                ))}
-              </div>
-              <p className="profile-note-box" role="status">
-                {lockedElectives
-                  ? "Tổ hợp 4 môn và Ngoại ngữ 1 đã khóa xuyên suốt lớp 10, 11, 12. Bất kỳ thay đổi chính thức nào phải có quy trình điều chỉnh và biên bản kiểm toán của nhà trường."
-                  : "Sau lần lưu hồ sơ đầu tiên, 4 môn đã chọn sẽ được khóa và không thể tự sửa. Hãy kiểm tra kỹ trước khi xác nhận."}
-              </p>
-            </div>
-
-            <div id="cla-seed-section-exam-choice" className="profile-subject-picker cla-seed-exam-elective-picker">
-              <div className="profile-picker-head">
-                <div>
-                  <span>ĐỒNG BỘ SANG ATLAS · LỰA CHỌN MỘT LẦN</span>
-                  <h3>Xác nhận đúng 2 môn thi tự chọn tốt nghiệp</h3>
+                <div className="profile-subject-options">
+                  {electiveSubjects.map((subject) => (
+                    <button
+                      key={subject}
+                      type="button"
+                      className={selectedElectives.includes(subject) ? "active" : ""}
+                      onClick={() => toggleElective(subject)}
+                      disabled={lockedElectives !== null || !profileReady}
+                      aria-pressed={selectedElectives.includes(subject)}
+                    >
+                      {subject}
+                    </button>
+                  ))}
                 </div>
-                <strong>{selectedExamElectives.length}/2</strong>
+                <p className="cla-origo-choice-note" role="status">
+                  {lockedElectives
+                    ? "Tổ hợp 4 môn và Ngoại ngữ 1 đã được lưu cho ba năm THPT. Nếu hồ sơ nhà trường cần điều chỉnh, hãy thực hiện theo quy trình đối soát chính thức."
+                    : "Kiểm tra đúng 4 môn theo hồ sơ nhà trường trước lần lưu đầu tiên. Sau khi xác nhận, tổ hợp học tập được giữ ổn định để bảo toàn bảng điểm 3 năm."}
+                </p>
               </div>
-              <p>Đây là hai môn dự kiến dùng cho kỳ thi, khác với 4 môn học lựa chọn của GDPT. Danh sách được giới hạn theo môn học đã khai trong Seed. Khi lưu hồ sơ, cặp môn sẽ đồng bộ sang Atlas và khóa để tránh mỗi phân hệ dùng một lựa chọn khác nhau.</p>
-              <div className="profile-subject-options">
-                {examElectiveOptions.map(option => (
-                  <button key={option.code} type="button"
-                    className={selectedExamElectives.includes(option.code) ? "active" : ""}
-                    onClick={() => toggleExamElective(option.code)}
-                    disabled={lockedExamElectives !== null || !profileReady || selectedElectives.length !== 4}
-                    aria-pressed={selectedExamElectives.includes(option.code)}>
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              <p className="profile-note-box" role="status">
-                {lockedExamElectives
-                  ? `Đã khóa cặp môn thi: ${lockedExamElectives.map(code => examElectiveOptions.find(option => option.code === code)?.label ?? code).join(" + ")}. Atlas tự đọc đúng lựa chọn này; thay đổi cần quy trình điều chỉnh có kiểm toán.`
-                  : selectedElectives.length !== 4
-                    ? "Hãy hoàn tất 4 môn học lựa chọn trước khi xác nhận hai môn thi."
+
+              <div id="cla-seed-section-exam-choice" className="profile-subject-picker cla-seed-exam-elective-picker cla-origo-choice-card cla-origo-exam-card">
+                <div className="profile-picker-head">
+                  <div>
+                    <span>KỲ THI TỐT NGHIỆP · ĐỒNG BỘ ATLAS</span>
+                    <h3>2 môn thi tự chọn dự kiến</h3>
+                    <p className="cla-origo-choice-subtitle">Có thể cập nhật phương án dự kiến trong CLA; sau khi đăng ký chính thức, thay đổi theo hướng dẫn của đơn vị tiếp nhận.</p>
+                  </div>
+                  <strong>{selectedExamElectives.length}/2</strong>
+                </div>
+
+                <div className="cla-origo-exam-rule">
+                  <p>
+                    Theo Quy chế thi tốt nghiệp THPT 2026, hai môn phải nằm trong số môn đã học ở lớp 12.
+                    Ngoại ngữ có thể khác môn đang học tại trường. CLA hiển thị đầy đủ danh mục; môn chưa đủ điều kiện sẽ được giữ ở trạng thái chưa thể chọn.
+                  </p>
+                  <a href="https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-so-02-vbhn-bgddt-quy-che-thi-tot-nghiep-trung-hoc-pho-thong-119260419130804242.htm"
+                    target="_blank" rel="noreferrer">Đọc quy chế thi 2026 ↗</a>
+                </div>
+
+                <div className="profile-subject-options cla-origo-exam-options">
+                  {examElectiveOptions.map(option => (
+                    <button key={option.code} type="button"
+                      className={[
+                        selectedExamElectives.includes(option.code) ? "active" : "",
+                        !option.eligible ? "is-unavailable" : "",
+                      ].filter(Boolean).join(" ")}
+                      onClick={() => toggleExamElective(option.code)}
+                      disabled={!option.eligible || !profileReady || selectedElectives.length !== 4}
+                      aria-pressed={selectedExamElectives.includes(option.code)}
+                      aria-label={`${option.label}: ${option.eligible ? "đủ điều kiện chọn" : "chưa nằm trong môn đã học lớp 12"}`}
+                      title={option.eligibilityReason}>
+                      <span>{option.label}</span>
+                      <small>{option.eligibilityLabel}</small>
+                    </button>
+                  ))}
+                </div>
+                <p className="cla-origo-choice-note" role="status">
+                  {selectedElectives.length !== 4
+                    ? "Hãy hoàn tất và xác minh 4 môn học lựa chọn trước khi chọn môn thi."
                     : selectedExamElectives.length === 2
-                      ? "Đã chọn đủ hai môn. Nhấn Lưu hồ sơ để xác nhận và đồng bộ một lần sang Atlas."
-                      : "Chọn hai môn bạn thực sự dự kiến dự thi. Có thể bỏ chọn trước khi lưu; sau khi lưu, lựa chọn được khóa."}
-              </p>
-              {profile.foreignLanguage !== "Tiếng Anh" && <small>Ngoại ngữ 1 hiện tại chưa được ánh xạ trong bộ lựa chọn thi 2026 của CLA; không tự thay thế bằng Tiếng Anh. Vui lòng đối chiếu đề thi theo ngôn ngữ đã đăng ký.</small>}
-              {selectedElectives.includes("Công nghệ") && <small>Nếu chọn Công nghệ, hãy xác nhận đúng một định hướng Công nghiệp hoặc Nông nghiệp. Điểm Công nghệ chung không được tự dùng thay điểm theo định hướng.</small>}
+                      ? "Đã chọn đủ hai môn. Bạn có thể thay đổi cặp dự kiến; nhấn Lưu hồ sơ để đồng bộ lựa chọn mới sang ATLAS."
+                      : selectedExamElectives.length === 1
+                        ? "Bạn đang chọn 1/2 môn. Hãy chọn thêm một môn hoặc bỏ lựa chọn trước khi lưu."
+                        : "Chưa chọn cặp môn thi. Bạn có thể bổ sung sau; mỗi lần lưu, ATLAS sẽ nhận lựa chọn mới nhất."}
+                </p>
+                <small>Quy chế 2026 cho phép đăng ký môn Ngoại ngữ khác với môn đang học tại trường. CLA không tự lấy điểm Tiếng Anh để thay cho điểm của ngôn ngữ khác.</small>
+                {selectedExamElectives.some(code => ["technologyIndustry", "technologyAgriculture"].includes(code)) && <small>Nếu chọn Công nghệ, hãy xác nhận đúng một định hướng Công nghiệp hoặc Nông nghiệp. Điểm Công nghệ chung không được tự dùng thay điểm theo định hướng.</small>}
+              </div>
             </div>
           </section>
 
-          <section id="cla-seed-section-transcript" className="profile-form-section">
+          <section id="cla-seed-section-transcript" className="profile-form-section cla-origo-section">
             <div className="profile-section-title">
               <span>03</span>
               <h2>Bảng điểm 3 năm THPT</h2>
@@ -1286,7 +1315,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-behavior" className="profile-form-section">
+          <section id="cla-seed-section-behavior" className="profile-form-section cla-origo-section">
             <div className="profile-section-title">
               <span>04</span>
               <h2>Thói quen học tập</h2>
@@ -1443,7 +1472,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-finance" className="profile-form-section">
+          <section id="cla-seed-section-finance" className="profile-form-section cla-origo-section">
             <div className="profile-section-title">
               <span>05</span>
               <h2>Tài chính, du học và học bổng (không bắt buộc)</h2>

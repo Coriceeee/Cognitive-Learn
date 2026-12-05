@@ -1,0 +1,61 @@
+name: CLA Hugging Face external ML benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cla-hf-external-benchmark.yml"
+      - "research/huggingface/uci_student_performance/**"
+      - "research/src/uci_ml_comparison.py"
+      - "research/src/baseline_uci_student_performance.py"
+      - "research/tests/test_uci_ml_comparison.py"
+      - "research/requirements-cp82-ml.txt"
+      - "research/registry/data_card_uci_student_performance.md"
+  workflow_dispatch:
+    inputs:
+      acknowledge_cc_by_4_0:
+        description: "Confirm CC BY 4.0 attribution and external-only use."
+        required: true
+        type: boolean
+        default: false
+
+jobs:
+  benchmark:
+    if: github.event_name == 'push' || inputs.acknowledge_cc_by_4_0 == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: research/requirements-cp82-ml.txt
+      - name: Install isolated research dependencies
+        run: python -m pip install --disable-pip-version-check -r research/requirements-cp82-ml.txt
+      - name: Verify external benchmark contracts
+        run: |
+          python -m unittest research.tests.test_uci_baseline research.tests.test_uci_fetch_gate research.tests.test_uci_ml_comparison -v
+      - name: Fetch pinned CC BY 4.0 files and run subject baselines
+        run: python research/huggingface/uci_student_performance/fetch_eval.py --accept-cc-by-4.0 --evaluate
+      - name: Run Ridge, Random Forest and XGBoost comparison
+        run: python research/src/uci_ml_comparison.py --acknowledge-source-rights --prepare-review
+      - name: Stage aggregate-only evidence
+        run: |
+          mkdir -p hf-aggregate-artifact
+          cp research/data/raw_private/uci_hf/manifest.json hf-aggregate-artifact/
+          cp research/data/raw_private/uci_hf/math_aggregate.json hf-aggregate-artifact/
+          cp research/data/raw_private/uci_hf/portuguese_aggregate.json hf-aggregate-artifact/
+          cp research/data/raw_private/uci_hf/ml_comparison_aggregate.json hf-aggregate-artifact/
+          cp research/data/raw_private/uci_hf/publication_review.json hf-aggregate-artifact/
+          test ! -e hf-aggregate-artifact/student-mat.csv
+          test ! -e hf-aggregate-artifact/student-por.csv
+      - name: Upload aggregate-only research artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLA-HF-UCI-External-Aggregates-${{ github.sha }}
+          path: hf-aggregate-artifact/
+          if-no-files-found: error
+          retention-days: 30

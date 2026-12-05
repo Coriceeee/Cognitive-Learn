@@ -148,3 +148,10 @@ export interface PredictionResult {
   modelVersion:string;
 
 }
+/** Input boundary for rule-based scenarios; a data-quality gate, not model confidence. */
+export type PredictionInputAudit = {
+  version: "cla-prediction-input-v1";
+  status: "READY" | "BLOCKED";
+  errors: string[];
+  warnings: string[];
+};

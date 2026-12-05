@@ -63,7 +63,7 @@ export default function LumenDecisionPanel({
 
         <span className="lumen-eyebrow">
 
-          LUMEN · GỢI Ý HÀNH ĐỘNG
+          NOESIS · GỢI Ý HÀNH ĐỘNG
 
         </span>
 
@@ -77,7 +77,7 @@ export default function LumenDecisionPanel({
 
         <p>
 
-          LUMEN diễn giải dữ liệu học tập hiện có và gợi ý hành động để bạn tự lựa chọn. Đây không phải quyết định thay bạn.
+          NOESIS diễn giải dữ liệu học tập hiện có và gợi ý hành động để bạn tự lựa chọn. Đây không phải quyết định thay bạn.
 
         </p>
 

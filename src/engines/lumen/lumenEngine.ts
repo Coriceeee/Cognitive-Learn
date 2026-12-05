@@ -8,6 +8,7 @@ import type { CognitiveGrowthAnalytics } from "../history/cognitiveGrowthAnalyti
 import {
   predictLearningOutcome,
 } from "../prediction/predictionEngine";
+import { validatePredictionInput } from "../prediction/predictionValidation";
 
 import type {
   PredictionInput,
@@ -112,10 +113,17 @@ export function calculateLumenIntelligence(
       profile.planCompletionRate,
   };
 
+  const availableDimensions =
+    cognitive.vector?.availableDimensions
+    ?? cognitive.dimensions.filter(item => item.available === true).map(item => item.code);
+  const predictionInputAudit = validatePredictionInput(predictionInput, {
+    cognitiveAvailable: cognitive.scoreAvailable === true,
+    availableDimensions,
+  });
   const prediction =
-    predictLearningOutcome(
-      predictionInput
-    );
+    predictionInputAudit.status === "READY"
+      ? predictLearningOutcome(predictionInput)
+      : null;
 
   const simulationInput: SimulationInput = {
     currentScore:
@@ -133,23 +141,20 @@ export function calculateLumenIntelligence(
   const scenarios =
     generateScenarios();
 
-  const simulation =
-    runSimulation(
-      simulationInput,
-      scenarios
-    );
+  const simulation = prediction
+    ? runSimulation(simulationInput, scenarios)
+    : null;
 
-  const optimization =
-    optimizeLearningStrategy(
-      cognitive.vector,
-      prediction,
-      {
-        targetScore:
-          predictionInput.targetScore,
-        targetSubject:
-          profile.targetMajor,
-      }
-    );
+  const optimization = prediction
+    ? optimizeLearningStrategy(
+        cognitive.vector,
+        prediction,
+        {
+          targetScore: predictionInput.targetScore,
+          targetSubject: profile.targetMajor,
+        }
+      )
+    : null;
 
   const career =
     calculateCareerIntelligence(
@@ -160,6 +165,7 @@ export function calculateLumenIntelligence(
   return {
     cognitive,
     prediction,
+    predictionInputAudit,
     simulation,
     optimization,
     career,

@@ -38,7 +38,7 @@ export function buildStudentJourneyHandoff(input: StudentJourneyInput): StudentJ
   // A student may create their Seed profile without waiting for the journey collection.
   // This does NOT expose an unverified cycle or grant write permission to it.
   if (!input.hasProfile) {
-    return { ...base, phase: "profile", title: "Bắt đầu từ Seed", description: "Hoàn thiện hồ sơ và bảng điểm để có dữ liệu đặt mục tiêu học tập.", primaryLabel: "Hoàn thiện hồ sơ", primaryHref: "/student/profile", currentModule: "seed" };
+    return { ...base, phase: "profile", title: "Bắt đầu từ hồ sơ học tập", description: "Hoàn thiện thông tin và bảng điểm trong ORIGO để có dữ liệu đặt mục tiêu học tập.", primaryLabel: "Hoàn thiện hồ sơ", primaryHref: "/origo/profile", currentModule: "seed" };
   }
   if (input.status === "error") {
     return { ...base, phase: "error", title: "Chưa xác minh được chu kỳ", description: "Không sử dụng dữ liệu cũ để đưa ra hành động tiếp theo. Kiểm tra kết nối và quyền truy cập Firebase.", primaryLabel: null, primaryHref: null, currentModule: null };
@@ -47,7 +47,7 @@ export function buildStudentJourneyHandoff(input: StudentJourneyInput): StudentJ
     return { ...base, phase: "waiting", title: "Đang xác minh chu kỳ học tập", description: "Chờ Firestore xác nhận dữ liệu trước khi hiện tiến trình hoặc cho phép cập nhật.", primaryLabel: null, primaryHref: null, currentModule: null };
   }
   if (!input.latest) {
-    return { ...base, phase: "new", title: "Phân tích năng lực trước khi chọn mục tiêu", description: "Xem phân tích và kịch bản dự báo tại Lumen, khám phá tổ hợp/ngành/trường ở Atlas rồi lập chiến lược ở Orion. Bạn vẫn có thể vào trực tiếp bất kỳ phân hệ nào.", primaryLabel: "Xem phân tích ở Lumen", primaryHref: "/lumen/advanced", currentModule: "lumen" };
+    return { ...base, phase: "new", title: "Phân tích năng lực trước khi chọn mục tiêu", description: "Xem phân tích và kịch bản dự báo tại NOESIS, khám phá tổ hợp/ngành/trường ở Atlas rồi lập chiến lược ở Orion. Bạn vẫn có thể vào trực tiếp bất kỳ phân hệ nào.", primaryLabel: "Xem kịch bản học tập", primaryHref: "/noesis/forecast", currentModule: "lumen" };
   }
   if (input.latest.userId !== input.uid) {
     return { ...base, phase: "error", title: "Chu kỳ không khớp tài khoản", description: "Đã ẩn dữ liệu chu kỳ; không trộn hồ sơ giữa các tài khoản.", primaryLabel: null, primaryHref: null, currentModule: null };
@@ -56,7 +56,7 @@ export function buildStudentJourneyHandoff(input: StudentJourneyInput): StudentJ
   const confirmed = { checkIns: cycle.checkIns.length, plannedWeeks: cycle.weeksLeft, sourceNote: SELF_REPORT_NOTE };
   const assessment = analyzeJourney(cycle);
   if (cycle.status === "REVIEWED") {
-    return { ...confirmed, phase: "reviewed", title: "Đã tổng kết chu kỳ gần nhất", description: "Xem bằng chứng và giới hạn diễn giải tại Lumen, rồi quyết định có tạo chu kỳ tiếp theo tại Orion hay không.", primaryLabel: "Xem bằng chứng ở Lumen", primaryHref: "/lumen/evidence", currentModule: "lumen" };
+    return { ...confirmed, phase: "reviewed", title: "Đã tổng kết chu kỳ gần nhất", description: "Xem bằng chứng và giới hạn diễn giải tại NOESIS, rồi quyết định có tạo chu kỳ tiếp theo tại Orion hay không.", primaryLabel: "Xem bằng chứng ở NOESIS", primaryHref: "/noesis/evidence", currentModule: "lumen" };
   }
   if (assessment.stage === "READY_TO_REASSESS") {
     return { ...confirmed, phase: "reassess", title: "Có nhật ký — sẵn sàng xem lại kế hoạch", description: "Bạn đã ghi check-in; chỉ đo lại khi có bài đánh giá thực tế, không coi nhật ký là bằng chứng tăng điểm.", primaryLabel: "Đo lại hoặc cập nhật ở Pulse", primaryHref: "/pulse/checkin", currentModule: "pulse" };

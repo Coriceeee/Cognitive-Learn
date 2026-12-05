@@ -30,6 +30,8 @@ const AdminAuditPage = lazy(routeModules.adminAudit);
 const DailyCompanionPage = lazy(routeModules.companion);
 
 const TrangHocSinh = lazy(routeModules.student);
+const OrigoPage = lazy(routeModules.origo);
+const NoesisPage = lazy(routeModules.noesis);
 
 const TrangNhapHoSoHocTap = lazy(routeModules.studentProfile);
 
@@ -107,7 +109,7 @@ export default function App() {
   // Preload at most two likely next module chunks on an idle connection.
   // This helps touch devices, where pointer-hover prefetch is unavailable.
   useEffect(() => {
-    if (!/^\/(student|atlas|lumen|orion|pulse|haven)(?:\/|$)/.test(path)) return;
+    if (!/^\/(student|origo|noesis|atlas|lumen|orion|pulse|haven)(?:\/|$)/.test(path)) return;
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(() => preloadLikelyRoutes(path), { timeout: 2200 });
       return () => window.cancelIdleCallback(id);
@@ -182,6 +184,16 @@ export default function App() {
     currentPage = <AdminAuditPage />;
   } else if (path === "/student/companion") {
     currentPage = <DailyCompanionPage />;
+  } else if (path === "/origo") {
+    currentPage = <OrigoPage />;
+  } else if (path === "/noesis" || path.startsWith("/noesis/")) {
+    currentPage = <NoesisPage />;
+  } else if (["/origo/profile", "/student/profile"].includes(path)) {
+    currentPage = <TrangNhapHoSoHocTap />;
+  } else if (["/origo/transcript", "/student/transcript"].includes(path)) {
+    currentPage = <StudentTranscriptPage />;
+  } else if (["/origo/data", "/student/storage"].includes(path)) {
+    currentPage = <StudentStorageStatusPage />;
   } else if (["/student", "/student/exams"].includes(path)) {
     currentPage = (
       <TrangHocSinh />

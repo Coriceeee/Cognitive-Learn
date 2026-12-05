@@ -3,7 +3,7 @@
  * This is a client-side concurrency guard, NOT a substitute for Firestore Rules.
  * Missing/unversioned legacy records require an explicit migration, never a blind overwrite.
  */
-import { findForeignTranscriptSubject, parseAcademicIdentity, sameAcademicIdentity, sameExamElectives, type AcademicIdentity } from './academicIdentity.ts';
+import { findForeignTranscriptSubject, parseAcademicIdentity, parseExamElectives, sameAcademicIdentity, sameExamElectives, type AcademicIdentity } from './academicIdentity.ts';
 
 export const SEED_SCHEMA_VERSION = 1;
 export type SeedScope = 'student' | 'demo';
@@ -55,6 +55,14 @@ export function verifySeedTransaction(
     || documentVersion(previousTranscript) !== baseline.transcriptVersion) {
     return 'Hồ sơ hoặc bảng điểm vừa được cập nhật từ phiên khác. Hãy tải lại trước khi lưu để tránh ghi đè.';
   }
+  if (requestedIdentity.examElectives
+    && !parseExamElectives({
+      foreignLanguage: requestedIdentity.foreignLanguage,
+      selectedElectives: requestedIdentity.selectedElectives,
+      examElectives: requestedIdentity.examElectives,
+    })) {
+    return 'Cặp môn thi tự chọn không hợp lệ hoặc có môn chưa học trong lớp 12.';
+  }
   if (!validExistingRecord(previousProfile, uid, scope) || !validExistingRecord(previousTranscript, uid, scope)) {
     return 'Tài liệu cũ có sai lệch schema, UID hoặc phạm vi dữ liệu. Cần đối soát trước khi lưu.';
   }
@@ -70,10 +78,11 @@ export function verifySeedTransaction(
     return 'Hồ sơ và bảng điểm lưu trên máy chủ không nhất quán.';
   if (profileIdentity && transcriptIdentity && !sameExamElectives(profileIdentity.examElectives, transcriptIdentity.examElectives))
     return 'Cặp môn thi tự chọn trong hồ sơ và bảng điểm không nhất quán.';
-  if (profileIdentity?.examElectives && !sameExamElectives(profileIdentity.examElectives, requestedIdentity.examElectives))
-    return 'Cặp môn thi tự chọn đã được khóa; không thể tự thay đổi từ trình duyệt.';
-  if (transcriptIdentity?.examElectives && !sameExamElectives(transcriptIdentity.examElectives, requestedIdentity.examElectives))
-    return 'Cặp môn thi tự chọn trong bảng điểm đã được khóa; không thể tự thay đổi từ trình duyệt.';
+  // The four GDPT elective subjects and foreign language define the stable
+  // three-year curriculum. The two graduation-exam electives are a planning
+  // preference and may be revised; the caller writes the latest pair to BOTH
+  // documents in this same transaction. Existing cross-document disagreement
+  // remains a hard conflict above.
   if (previousTranscript.exists && findForeignTranscriptSubject(transcriptData?.transcript, requestedIdentity))
     return 'Bảng điểm cũ có môn hoặc học kỳ không hợp lệ; cần đối soát trước khi lưu.';
   return null;

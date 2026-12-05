@@ -799,12 +799,16 @@ export default function AtlasAdmissionEnginePanel({
           {selectedExamPairId && (() => {
             const chosen = examChoiceReport.options.find(item => item.id === selectedExamPairId);
             if (!chosen) return null;
+            const pathwayEvidence = nationalByPair.get(chosen.id) ?? noPairNational;
+            const scoreBasisLabel = scoreBasis === "school" ? "điểm học bạ" : scoreBasis === "practice" ? "điểm thi thử/tự đánh giá" : scoreBasis === "projection" ? "kịch bản từ bài thi thử" : "điểm THPT do người dùng khai báo";
             return <div className="atlas-exam-choice-selected" role="status">
               <b>Phương án đang xem: {chosen.labels.join(" + ")}</b>
               <p>Hai môn bắt buộc vẫn là Toán và Ngữ văn. Các tổ hợp từ danh mục 9 mã tham khảo: {chosen.exploratoryCombinations.join(", ") || "chưa có"}.</p>
+              <p><b>Vì sao phương án xuất hiện ở thứ tự này?</b> ATLAS ưu tiên số chương trình có nguồn khớp ngành mục tiêu, tiếp đến số chương trình khớp tổ hợp trong kho; khi bằng nhau mới xét độ phủ tổ hợp tham khảo và điểm môn quan sát. Hiện có {pathwayEvidence.targetMatches} chương trình khớp ngành mục tiêu, {pathwayEvidence.matches.length} chương trình khớp tổ hợp có nguồn và {pathwayEvidence.schools.filter(s => s.matched > 0).length} trường có kết quả trong kho.</p>
+              <p>Điểm hai môn tự chọn: {chosen.electiveScoreSum === null ? "chưa đủ hai điểm quan sát hợp lệ" : `${chosen.electiveScoreSum.toFixed(2)}/20 từ ${scoreBasisLabel}`}. Điểm này chỉ là dữ liệu tham khảo, không thay cho điểm thi chính thức.</p>
               {chosen.completedCombinations.length > 0 && <p>Tổng điểm đủ ba môn theo nguồn hiện tại: {chosen.completedCombinations.map(item => `${item.code} ${item.score.toFixed(2)}/30`).join(" · ")}.</p>}
               {chosen.limitations.map(note => <p key={note}>{note}</p>)}
-              <p>Đây là lựa chọn đang khám phá, không phải đăng ký môn thi hay nguyện vọng chính thức.</p>
+              <p>Đây là lựa chọn đang khám phá, không phải đăng ký môn thi hay nguyện vọng chính thức, cũng không phải dự báo xác suất trúng tuyển.</p>
             </div>;
           })()}
         </div>

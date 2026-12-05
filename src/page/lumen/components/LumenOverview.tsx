@@ -19,7 +19,7 @@ export default function LumenOverview({
       <div className="lumen-overview-copy">
 
         <span className="lumen-eyebrow">
-          LUMEN · DẤU VÂN TAY TRÍ TUỆ
+          NOESIS · TRÍ TUỆ & PHÂN TÍCH NHẬN THỨC
         </span>
 
         <p className="lumen-overview-greeting">Xin chào, {fullName || "bạn"}.</p>
@@ -30,17 +30,17 @@ export default function LumenOverview({
         </h1>
 
         <p>
-          Lumen đọc thông tin bạn đã cung cấp ở Seed, hiển thị 7 chỉ báo học tập
+          NOESIS đọc thông tin học tập bạn đã lưu trong ORIGO, hiển thị 7 chỉ báo học tập
           theo quy tắc thử nghiệm và gợi ý việc có thể thử tiếp.
           Đây không phải bài kiểm tra IQ, chẩn đoán tâm lý hay dự báo chắc chắn.
         </p>
 
         <div className="lumen-overview-next">
-          <a className="lumen-overview-start" href="/lumen/indices">Hiểu 7 chỉ số của tôi <span aria-hidden="true">↗</span></a>
-          <small>Nhập dữ liệu ở SEED → LUMEN tính và giải thích → bạn chọn bước tiếp theo</small>
+          <a className="lumen-overview-start" href="/noesis/indices">Hiểu 7 chỉ số của tôi <span aria-hidden="true">↗</span></a>
+          <small>ORIGO cung cấp dữ liệu → NOESIS phân tích và giải thích → bạn chọn bước tiếp theo</small>
         </div>
 
-        <div className="lumen-overview-tags" aria-label="Định hướng hiện tại từ hồ sơ SEED">
+        <div className="lumen-overview-tags" aria-label="Định hướng hiện tại từ hồ sơ ORIGO">
           <div className="lumen-overview-tag">
             <span>Ngành quan tâm</span>
             <strong>{targetMajor || "Chưa chọn ngành"}</strong>

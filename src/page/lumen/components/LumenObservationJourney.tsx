@@ -13,30 +13,30 @@ export default function LumenObservationJourney({ cognitive, growth, historyLoad
   const hasHistory = !historyLoading && growth !== null && growth.overall.previous !== null && growth.dimensions.length > 0;
   const steps = [
     {
-      index: "01", title: "Quan sát", href: "/lumen/indices", ready: observed > 0,
+      index: "01", title: "Quan sát", href: "/noesis/indices", ready: observed > 0,
       detail: observed > 0 ? `${observed}/7 chỉ số có dữ liệu` : "Chưa có phép đo hợp lệ",
     },
     {
-      index: "02", title: "Diễn giải", href: canExplain ? "/lumen/insights" : "/student/profile", ready: canExplain,
-      detail: canExplain ? "Có thể xem nhận xét có giới hạn" : "Bổ sung dữ liệu tại Seed",
+      index: "02", title: "Diễn giải", href: canExplain ? "/noesis/insights" : "/origo/profile", ready: canExplain,
+      detail: canExplain ? "Có thể xem nhận xét có giới hạn" : "Bổ sung dữ liệu tại ORIGO",
     },
     {
-      index: "03", title: "Theo dõi", href: "/lumen/history", ready: hasHistory,
+      index: "03", title: "Theo dõi", href: "/noesis/history", ready: hasHistory,
       detail: historyLoading ? "Đang kiểm tra lịch sử" : hasHistory ? "Có dữ liệu thay đổi giữa hai lần đo" : "Chưa đủ cặp đo hợp lệ",
     },
     {
-      index: "04", title: "Hành động", href: "/lumen/roadmap", ready: canExplain,
+      index: "04", title: "Hành động", href: "/noesis/roadmap", ready: canExplain,
       detail: canExplain ? "Xem lộ trình tham khảo" : "Chưa thể cá nhân hóa từ dữ liệu thiếu",
     },
   ];
   return (
     <section className="cla-lumen-journey" aria-labelledby="cla-lumen-journey-title">
       <header className="cla-lumen-journey-head">
-        <div><span className="cla-ux-kicker">LUMEN · HÀNH TRÌNH HIỂU DỮ LIỆU</span>
-          <h2 id="cla-lumen-journey-title">Bắt đầu từ đâu trong LUMEN?</h2>
-          <p>SEED cung cấp dữ liệu → LUMEN tính và giải thích 7 chỉ báo → bạn chọn điều chỉnh → theo dõi lần ghi nhận tiếp theo. Đây là các bước sử dụng, không phải bốn cấp độ năng lực.</p>
+        <div><span className="cla-ux-kicker">NOESIS · HÀNH TRÌNH HIỂU DỮ LIỆU</span>
+          <h2 id="cla-lumen-journey-title">Bắt đầu từ đâu trong NOESIS?</h2>
+          <p>ORIGO cung cấp dữ liệu → NOESIS tính và giải thích 7 chỉ báo → bạn chọn điều chỉnh → theo dõi lần ghi nhận tiếp theo. Đây là các bước sử dụng, không phải bốn cấp độ năng lực.</p>
         </div>
-        <a href="/lumen/indices" className="cla-ux-heading-action">Xem bản đồ chỉ số <span aria-hidden="true">↗</span></a>
+        <a href="/noesis/indices" className="cla-ux-heading-action">Xem bản đồ chỉ số <span aria-hidden="true">↗</span></a>
       </header>
       <ol className="cla-lumen-journey-list">
         {steps.map((step) => <li key={step.index}>

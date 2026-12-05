@@ -1,0 +1,22 @@
+{
+  "gateVersion": "cla-prediction-outcome-gate-v1",
+  "status": "NOT_EVALUABLE",
+  "evidenceClass": "O_NOT_PRESENT",
+  "cohortCounts": null,
+  "excludedCutoffCrossings": null,
+  "sourceSha256": null,
+  "manifestSha256": null,
+  "datasetVersion": null,
+  "metrics": null,
+  "modelPromotionAllowed": false,
+  "claimScope": "NO_CLA_PREDICTION_VALIDITY_OR_EFFECTIVENESS_CLAIM",
+  "blockers": [
+    "No approved observational cohort is present in the private research intake.",
+    "Do not replace missing CLA outcomes with synthetic or external benchmark rows."
+  ],
+  "limitations": [
+    "Cohort count thresholds are engineering gates, not a statistical power calculation.",
+    "A passed intake gate is not model evaluation, independent review, or permission to deploy.",
+    "Synthetic/demo and external datasets cannot substitute for CLA learner outcomes."
+  ]
+}

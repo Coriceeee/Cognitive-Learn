@@ -15,7 +15,7 @@ const contact = read('src/page/main/ContactPage.tsx');
 const profile = read('src/page/seed/StudentProfilePage.tsx');
 const transcript = read('src/page/seed/StudentTranscriptPage.tsx');
 
-const homes = {seed:'/student',lumen:'/lumen',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
+const homes = {seed:'/origo',lumen:'/noesis',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
 
 test('CP74 removes the redundant cross-module dropdown and preserves More',()=>{
   assert.doesNotMatch(nav, /cla-guided-journey|moduleOrder\.map|Chuyển đến phân hệ khác/);
@@ -61,7 +61,7 @@ test('CP74 retry actions explicitly use the shared visible button design',()=>{
 });
 
 test('CP74 about page is honest about data maturity and covers six student modules',()=>{
-  for(const module of Object.keys(homes)) assert.match(about,new RegExp(`name: "${module[0].toUpperCase()+module.slice(1)}"`));
+  for(const [module,name] of Object.entries({seed:"ORIGO",lumen:"NOESIS",atlas:"Atlas",orion:"Orion",pulse:"Pulse",haven:"Haven"})) assert.match(about,new RegExp(`name: "${name}"`),module);
   assert.match(about,/không tự tạo điểm số/);
   assert.match(about,/kiểm định/);
   assert.doesNotMatch(about,/Nexus Core|admin@gmail\.com|Admin có thể kiểm thử/);

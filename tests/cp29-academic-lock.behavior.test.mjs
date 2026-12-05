@@ -21,6 +21,8 @@ test('CP114: one saved pair must belong to the Seed curriculum and cannot includ
   const techElectives=['Vật lý','Hóa học','Sinh học','Công nghệ'];
   const techCurriculum=example({selectedElectives:techElectives,gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...techElectives],examElectives:['technologyIndustry','technologyAgriculture']});
   assert.equal(parseAcademicIdentity(techCurriculum),null);
+  assert.deepEqual(parseAcademicIdentity(example({examElectives:['french','physics']}))?.examElectives,['french','physics']);
+  assert.equal(parseAcademicIdentity(example({examElectives:['french','english']})),null);
   assert.equal(sameExamElectives(['physics','chemistry'],['chemistry','physics']),true);
   assert.equal(sameExamElectives(['physics','chemistry'],['physics','biology']),false);
 });

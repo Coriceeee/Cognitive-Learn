@@ -9,7 +9,7 @@ const nav = read('src/components/common/ModuleSectionNav.tsx');
 const css = read('src/styles/48-cla-unified-navigation.css');
 const styles = read('src/styles.css');
 const abroad = read('src/page/study-abroad/StudyAbroadPage.tsx');
-const homes = {seed:'/student',lumen:'/lumen',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
+const homes = {seed:'/student',lumen:'/noesis',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
 
 test('CP71: all six student workspaces use the same navigation component and bar class', () => {
   assert.match(nav, /cla-guided-workspace cla-unified-bar/);

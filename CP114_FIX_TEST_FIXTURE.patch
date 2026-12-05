@@ -1,0 +1,10 @@
+diff --git a/tests/cp29-batch4-seed-transaction.test.mjs b/tests/cp29-batch4-seed-transaction.test.mjs
+--- a/tests/cp29-batch4-seed-transaction.test.mjs
++++ b/tests/cp29-batch4-seed-transaction.test.mjs
+@@ -10,3 +10,4 @@
+-const curriculum=()=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
+-  selectedElectives:electives, gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
++const curriculum=(examElectives)=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
++  selectedElectives:electives, ...(examElectives ? {examElectives} : {}),
++  gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
+   electiveSelectionLocked:true});

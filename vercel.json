@@ -31,6 +31,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/origo/data",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo/transcript",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/origo",
+      "destination": "/index.html"
+    },
+    {
       "source": "/student/profile",
       "destination": "/index.html"
     },
@@ -52,6 +68,42 @@
     },
     {
       "source": "/atlas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/indices",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/state",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/history",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/insights",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/assistant",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/forecast",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/roadmap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noesis/evidence",
       "destination": "/index.html"
     },
     {

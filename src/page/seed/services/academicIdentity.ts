@@ -8,8 +8,10 @@ export function parseExamElectives(value: unknown): string[] | null {
   const curriculum = value as Record<string, unknown>;
   if (!Object.prototype.hasOwnProperty.call(curriculum, "examElectives")) return null;
   const pair = curriculum.examElectives;
+  const foreignLanguageCodes = ["english", "russian", "french", "chinese", "german", "japanese", "korean"];
   if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(item => typeof item === "string")
-    || pair[0] === pair[1] || (pair.includes("technologyIndustry") && pair.includes("technologyAgriculture"))) return null;
+    || pair[0] === pair[1] || (pair.includes("technologyIndustry") && pair.includes("technologyAgriculture"))
+    || pair.filter(item => foreignLanguageCodes.includes(item)).length > 1) return null;
   const language = typeof curriculum.foreignLanguage === "string" ? curriculum.foreignLanguage : "";
   const electives = Array.isArray(curriculum.selectedElectives)
     ? curriculum.selectedElectives.filter((item): item is string => typeof item === "string") : [];

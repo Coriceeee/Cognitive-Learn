@@ -29,7 +29,7 @@ export function getNineGradedSubjects(foreignLanguage: string, electives: readon
   return ["Toán", "Ngữ văn", foreignLanguage, "Lịch sử", NATIONAL_DEFENSE_SUBJECT, ...electives];
 }
 
-/** Exam choices are derived only from the student's declared GDPT curriculum. */
+/** Exam choices follow the declared grade-12 electives plus the 2026 foreign-language exception. */
 const examElectivesByCurriculumSubject: Readonly<Record<string, readonly string[]>> = {
   "Vật lý": ["physics"],
   "Hóa học": ["chemistry"],
@@ -39,9 +39,10 @@ const examElectivesByCurriculumSubject: Readonly<Record<string, readonly string[
   "Tin học": ["informatics"],
   "Công nghệ": ["technologyIndustry", "technologyAgriculture"],
 };
-export function getExamElectiveCodesForCurriculum(foreignLanguage: string, electives: readonly string[]): string[] {
-  const allowed = new Set<string>(["history"]);
-  if (foreignLanguage === "Tiếng Anh") allowed.add("english");
+export function getExamElectiveCodesForCurriculum(_foreignLanguage: string, electives: readonly string[]): string[] {
+  const allowed = new Set<string>([
+    "history", "english", "russian", "french", "chinese", "german", "japanese", "korean",
+  ]);
   electives.forEach(subject => (examElectivesByCurriculumSubject[subject] ?? []).forEach(code => allowed.add(code)));
   return [...allowed];
 }

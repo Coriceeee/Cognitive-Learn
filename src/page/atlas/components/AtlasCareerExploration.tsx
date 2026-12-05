@@ -8,8 +8,8 @@ export default function AtlasCareerExploration({evidence,onExplore}:Props){
  const [combine,setCombine]=useState(false); const [weight,setWeight]=useState(50);
  const result=exploreCareer(ratings,evidence,combine?weight:null);
  return <details className="cla-major-card" id="atlas-career-exploration"><summary>Career Fit Intelligence · khám phá nghề theo hai chiều</summary>
- <p>Chọn mức yêu thích từng nhóm hoạt động (0–4). Nếu bật điểm Seed ở trên, hệ thống đối chiếu các môn tham khảo trong cùng học kỳ. Hai chiều khác nhau, không phải phép đo tâm lý.</p>
- <p>{evidence?`Nguồn học tập: ${evidence.termLabel} · ${evidence.source==='legacy'?'hồ sơ cũ đã đối soát':'Seed'}`:'Chưa bật dữ liệu Seed; vẫn có thể khám phá sở thích.'}</p>
+ <p>Chọn mức yêu thích từng nhóm hoạt động (0–4). Nếu bật điểm ORIGO ở trên, hệ thống đối chiếu các môn tham khảo trong cùng học kỳ. Hai chiều khác nhau, không phải phép đo tâm lý.</p>
+ <p>{evidence?`Nguồn học tập: ${evidence.termLabel} · ${evidence.source==='legacy'?'hồ sơ cũ đã đối soát':'ORIGO'}`:'Chưa bật dữ liệu ORIGO; vẫn có thể khám phá sở thích.'}</p>
  <label><input type="checkbox" checked={combine} onChange={e=>setCombine(e.target.checked)}/> Hiển thị chỉ số ưu tiên do tôi chọn (không phải Career Fit đã kiểm định)</label>
  {combine&&<><label>Trọng số sở thích: {weight}% · học lực: {100-weight}%<input type="range" min={0} max={100} step={5} value={weight} onChange={e=>setWeight(Number(e.target.value))}/></label><p role="status">{result.comparableCount}/9 nhóm đủ cả hai chiều; không xếp hạng các nhóm thiếu dữ liệu.</p>{result.comparableCount>=2&&<p>Ưu tiên cao nhất theo trọng số đã chọn, chỉ trong các nhóm đủ dữ liệu: {result.rows.filter(r=>result.highestPreferenceIds.includes(r.id)).map(r=>r.label).join('; ')}. Đây không phải kết luận nghề phù hợp nhất.</p>}</>}
  <div className="cla-viz-legend"><span className="is-blue">Sở thích</span><span className="is-teal">Học lực tham khảo</span>{combine&&<span className="is-violet">Ưu tiên tự chọn</span>} · thang 100</div><div className="cla-viz-rows">{result.rows.map(r=><div className="cla-viz-row" key={r.id}><div><h3>{r.label}</h3>

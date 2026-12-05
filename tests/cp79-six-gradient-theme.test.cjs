@@ -31,7 +31,7 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
 test('CP79.02 Vietnamese workspace brands, plain-language journey, routes and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  for(const [key,name] of Object.entries({seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
+  for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
     assert.ok(nav.includes(`brandName: "${name}"`),key);
     assert.ok(nav.includes('data-module={moduleKey}'));
   }
@@ -39,8 +39,8 @@ test('CP79.02 Vietnamese workspace brands, plain-language journey, routes and me
   assert.ok(map.includes('href="/pulse">Theo dõi tiến độ'));
   assert.ok(map.includes('href="/haven/scholarships">Học bổng & tài chính'));
   assert.ok(map.includes('href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath'),'profile review route stays dynamic for admin preview');
-  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"'),'Lumen route is gated by profile and GPA integrity');
-  for(const url of ['/lumen','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
+  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"'),'Lumen route is gated by profile and GPA integrity');
+  for(const url of ['/noesis','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
   assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
@@ -68,7 +68,7 @@ test('CP79.04 four-stage journey stays task-first, responsive and keeps optional
   assert.match(map,/cla-student-journey-card__secondary/);
   assert.ok(map.includes('href="/haven/scholarships"'));
   assert.match(map,/KHI CẦN/);
-  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/lumen"'));
+  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"'));
   assert.match(css,/cla-student-journey-card:before/);
   for(const index of [2,3,4]) assert.ok(css.includes(`cla-student-journey-v2__grid>li:nth-child(${index}) .cla-student-journey-card:before`),"stage palette "+index);
   assert.match(css,/cla-student-journey-card:hover/);

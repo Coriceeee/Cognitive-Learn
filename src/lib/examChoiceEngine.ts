@@ -14,7 +14,8 @@ import { getExamElectiveCodesForCurriculum } from "../page/seed/services/academi
 export type ExamElective2026 =
   | Exclude<SubjectCode, "math" | "literature" | "technology">
   | "technologyIndustry"
-  | "technologyAgriculture";
+  | "technologyAgriculture"
+  | "russian" | "french" | "chinese" | "german" | "japanese" | "korean";
 
 export type SourceVerifiedProgram = {
   id: string;
@@ -32,6 +33,12 @@ export const EXAM_POLICY_2026 = {
 
 export const EXAM_ELECTIVES_2026: ReadonlyArray<{code: ExamElective2026; label: string; scoreSubject: SubjectCode | null}> = [
   {code: "english", label: "Tiếng Anh", scoreSubject: "english"},
+  {code: "russian", label: "Tiếng Nga", scoreSubject: null},
+  {code: "french", label: "Tiếng Pháp", scoreSubject: null},
+  {code: "chinese", label: "Tiếng Trung Quốc", scoreSubject: null},
+  {code: "german", label: "Tiếng Đức", scoreSubject: null},
+  {code: "japanese", label: "Tiếng Nhật", scoreSubject: null},
+  {code: "korean", label: "Tiếng Hàn", scoreSubject: null},
   {code: "physics", label: "Vật lý", scoreSubject: "physics"},
   {code: "chemistry", label: "Hóa học", scoreSubject: "chemistry"},
   {code: "biology", label: "Sinh học", scoreSubject: "biology"},
@@ -46,6 +53,32 @@ export const EXAM_ELECTIVES_2026: ReadonlyArray<{code: ExamElective2026; label: 
 export function getExamElectiveOptionsForCurriculum(foreignLanguage: string, selectedElectives: readonly string[]) {
   const allowed = new Set(getExamElectiveCodesForCurriculum(foreignLanguage, selectedElectives));
   return EXAM_ELECTIVES_2026.filter(option => allowed.has(option.code));
+}
+
+/**
+ * Full 2026 exam-choice catalogue for the ORIGO form.
+ * Ineligible subjects stay visible but disabled so students can see the official
+ * list without accidentally choosing a subject they did not study in grade 12.
+ */
+export function getExamElectiveCatalogForCurriculum(foreignLanguage: string, selectedElectives: readonly string[]) {
+  const allowed = new Set(getExamElectiveCodesForCurriculum(foreignLanguage, selectedElectives));
+  const languageCodes = new Set(["english", "russian", "french", "chinese", "german", "japanese", "korean"]);
+  return EXAM_ELECTIVES_2026.map(option => {
+    const eligible = allowed.has(option.code);
+    const isForeignLanguage = languageCodes.has(option.code);
+    return {
+      ...option,
+      eligible,
+      eligibilityLabel: !eligible ? "Chưa khai trong 4 môn" : isForeignLanguage
+        ? "Ngoại ngữ · được phép khác môn đang học"
+        : option.code === "history" ? "Môn bắt buộc đã học" : "Đã khai trong 4 môn lớp 12",
+      eligibilityReason: eligible
+        ? isForeignLanguage
+          ? "Quy chế 2026 cho phép đăng ký môn Ngoại ngữ khác với môn đang học tại trường."
+          : "Môn này đã có trong chương trình lớp 12 đã khai."
+        : "Chỉ được chọn nếu môn này đã học ở lớp 12; hãy kiểm tra lại 4 môn lựa chọn trong hồ sơ.",
+    };
+  });
 }
 
 export type ExamChoiceOption = {
@@ -69,6 +102,9 @@ export type ExamChoiceReport = {
 };
 
 const knownElectives = new Set(EXAM_ELECTIVES_2026.map(item => item.code));
+const foreignLanguageExamCodes = new Set<ExamElective2026>([
+  "english", "russian", "french", "chinese", "german", "japanese", "korean",
+]);
 const labelFor = (code: ExamElective2026) => EXAM_ELECTIVES_2026.find(x => x.code === code)?.label ?? code;
 const scoreSubjectFor = (code: ExamElective2026) => EXAM_ELECTIVES_2026.find(x => x.code === code)?.scoreSubject ?? null;
 const observed = (value: number | undefined) => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 10;
@@ -98,6 +134,9 @@ export function optimizeExamChoices2026(input: {
   if (confirmed.includes("technologyIndustry") && confirmed.includes("technologyAgriculture")) {
     warnings.push("Đã chọn cả hai định hướng Công nghệ. Hãy kiểm tra định hướng thực tế trong hồ sơ lớp 12.");
   }
+  if (confirmed.filter(code => foreignLanguageExamCodes.has(code)).length > 1) {
+    warnings.push("Chỉ được chọn một môn Ngoại ngữ trong cặp môn thi tự chọn.");
+  }
   if (confirmed.length < 2) {
     warnings.push("Cần xác nhận ít nhất hai môn tự chọn học ở lớp 12; điểm học bạ không tự chứng minh môn đã học.");
     return {year: 2026, status: "NEED_COURSE_CONFIRMATION", options: [], warnings, verifiedTargetAvailable: false};
@@ -115,6 +154,7 @@ export function optimizeExamChoices2026(input: {
   for (let i = 0; i < confirmed.length; i++) {
     for (let j = i + 1; j < confirmed.length; j++) {
       const pair = [confirmed[i], confirmed[j]] as [ExamElective2026, ExamElective2026];
+      if (pair.filter(code => foreignLanguageExamCodes.has(code)).length > 1) continue;
       const subjects = new Set<SubjectCode>(["math", "literature"]);
       const scoreSubjects = pair.map(scoreSubjectFor);
       for (const code of scoreSubjects) if (code) subjects.add(code);
@@ -135,6 +175,7 @@ export function optimizeExamChoices2026(input: {
         ...(bothElectiveScoresObserved ? [] : ["Thiếu điểm quan sát của một hoặc cả hai môn tự chọn."]),
         ...(validCombinations.length ? [] : ["Chưa có tổ hợp phù hợp trong danh mục 9 mã thử nghiệm; không có nghĩa là không được xét tuyển."]),
         ...((pair.includes("technologyIndustry") || pair.includes("technologyAgriculture")) ? ["Chưa có điểm tách theo định hướng Công nghệ; không lấy điểm Công nghệ chung để quy đổi."] : []),
+        ...(pair.some(code => scoreSubjectFor(code) === null && !code.startsWith("technology")) ? ["Chưa có cột điểm học bạ tương ứng trong hồ sơ; không tự quy đổi điểm Ngoại ngữ khác sang Tiếng Anh."] : []),
       ];
       choices.push({
         id: makeExamPairKey(pair), electives: pair, labels: pair.map(labelFor) as [string, string],
@@ -143,6 +184,10 @@ export function optimizeExamChoices2026(input: {
         completedCombinations, sourceVerifiedMatches, limitations,
       });
     }
+  }
+  if (choices.length === 0) {
+    warnings.push("Không có cặp môn hợp lệ sau khi áp dụng quy tắc chọn môn Ngoại ngữ; hãy xác nhận lại môn dự kiến.");
+    return {year: 2026, status: "NEED_COURSE_CONFIRMATION", options: [], warnings, verifiedTargetAvailable: false};
   }
   choices.sort((a, b) =>
     b.sourceVerifiedMatches.length - a.sourceVerifiedMatches.length ||

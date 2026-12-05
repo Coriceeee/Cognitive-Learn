@@ -16,6 +16,8 @@ type AccessGateProps = {
 
 const studentAllowedRoutes = new Set([
   "/student", "/student/companion", "/student/consent", "/student/profile", "/student/transcript", "/student/modules", "/student/storage", "/student/guide",
+  "/origo", "/origo/profile", "/origo/transcript", "/origo/data",
+  "/noesis", "/noesis/indices", "/noesis/state", "/noesis/history", "/noesis/insights", "/noesis/assistant", "/noesis/forecast", "/noesis/roadmap", "/noesis/evidence",
   "/atlas", "/atlas/vietnam", "/atlas/study-abroad", "/study-abroad", "/haven/study-abroad", "/atlas/study-abroad/programs",
   "/atlas/study-abroad/requirements", "/atlas/study-abroad/sources",
   "/atlas/joint", "/atlas/recommendations", "/atlas/sources",

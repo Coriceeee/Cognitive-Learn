@@ -43,7 +43,7 @@ export default function LumenEvidencePanel({
 
 
         <p>
-          LUMEN phân biệt dữ liệu bạn đã cung cấp, kết quả do công thức tính và bằng chứng nghiên cứu. Các mức hỗ trợ hiện nay là quy tắc thử nghiệm, không phải xác suất chính xác.
+          NOESIS phân biệt dữ liệu bạn đã cung cấp, kết quả do công thức tính và bằng chứng nghiên cứu. Các mức hỗ trợ hiện nay là quy tắc thử nghiệm, không phải xác suất chính xác.
         </p>
 
       </div>

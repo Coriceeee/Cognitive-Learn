@@ -69,7 +69,7 @@ export default function StudentStorageStatusPage() {
   return (
     <main className="profile-page cla-transcript-page">
       <div className="profile-floating-header">
-        <a className="profile-home-logo" href="/student"><img src={appLogo} alt="Cognitive Learn" /></a>
+        <a className="profile-home-logo" href="/origo"><img src={appLogo} alt="Cognitive Learn" /></a>
         <UserMenu />
       </div>
       <section className="profile-shell cla-my-data-page">
@@ -96,7 +96,7 @@ export default function StudentStorageStatusPage() {
           ))}
         </div>
         {checkedAt && <p className="cla-my-data-footnote">Lần kiểm tra gần nhất: {checkedAt}. Trạng thái này chỉ xác nhận khả năng đọc dữ liệu, không thay thế việc kiểm tra nội dung hồ sơ.</p>}
-        <p><a href="/student/transcript">Bảng điểm</a> · <a href="/student/profile">Hồ sơ học tập</a> · <a href="/student">Dashboard</a></p>
+        <p><a href="/origo/transcript">Bảng điểm</a> · <a href="/origo/profile">Hồ sơ học tập</a> · <a href="/student">Dashboard</a></p>
       </section>
     </main>
   );

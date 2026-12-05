@@ -54,6 +54,12 @@ jobs:
         run: |
           npm run test:cp94:student-first-run
           npm run test:cp94:journey
+
+      - name: CP110 — first-use student guidance and compact learner journey
+        run: npm run test:cp110:student-guidance
+
+      - name: CP111 — ORIGO profile, transcript and verified-data workspace
+        run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions
         run: |
           npm run test:cp29:batch4
@@ -93,8 +99,18 @@ jobs:
         run: npm run test:cp111:admission-trace
       - name: CP112 — Six-semester transcript coverage and missingness
         run: npm run test:cp112:transcript-coverage
+      - name: CP112 — NOESIS analysis, formulas and uncertainty contract
+        run: npm run test:cp112:noesis-workspace
       - name: CP113 — Prediction model evidence and disclosure contract
         run: npm run test:prediction-safety
+      - name: CP114 — Prediction input validation and abstention gate
+        run: npm run test:prediction-safety
+      - name: CP115 — Approved longitudinal outcome readiness gate
+        run: |
+          npm run test:research:prediction-gate
+          npm run research:prediction:readiness -- --out /tmp/cla-cp115-readiness.json
+      - name: CP119 — End-to-end student decision path
+        run: npm run test:cp119:decision-path
       - name: P3 — Institution discovery and exact school crosswalk
         run: node --experimental-strip-types --test tests/cp42-institution-discovery.test.mjs
       - name: CP97 — verified cross-module data lineage and empty Seed curriculum

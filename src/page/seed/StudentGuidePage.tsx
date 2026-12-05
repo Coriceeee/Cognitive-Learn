@@ -19,20 +19,20 @@ const steps: GuideStep[] = [
   {
     number: "01",
     name: "Hồ sơ học tập",
-    role: "Bước 1 · Bản sắc học tập — tạo hồ sơ của bạn",
+    role: "Bước 1 · Hồ sơ học tập — nhập thông tin và học bạ của bạn",
     input: "Thông tin học sinh, mục tiêu ngành/trường, 4 môn lựa chọn và điểm các học kỳ bạn hiện có. Kỳ hoặc môn chưa có điểm cứ để trống.",
     output: "Hồ sơ được lưu và GPA được đối chiếu theo dữ liệu hợp lệ. CLA không tự điền điểm cho phần còn thiếu.",
     status: "ready",
-    href: "/student/profile",
+    href: "/origo/profile",
   },
   {
     number: "02",
     name: "Phân tích năng lực",
-    role: "Bước 2 · Dấu vân tay trí tuệ — phân tích năng lực sau khi lưu hồ sơ",
+    role: "Bước 2 · Phân tích năng lực — xem bảy chỉ báo và giới hạn dự báo sau khi lưu hồ sơ",
     input: "Hồ sơ học tập, thói quen tự báo cáo và lịch sử theo dõi nếu đã có nhiều lần ghi nhận.",
     output: "Các chỉ số thử nghiệm, điểm mạnh và khoảng trống; dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện. Trợ lý CLA có thể giải thích thêm khi bạn cần.",
     status: "partial",
-    href: "/lumen",
+    href: "/noesis",
   },
   {
     number: "03",
@@ -90,8 +90,8 @@ export default function StudentGuidePage() {
           <h1>Đi theo 4 chặng để tìm hướng đi phù hợp.</h1>
           <p>Bạn chỉ cần đi theo 4 chặng: tạo hồ sơ → hiểu năng lực → khám phá ngành và trường → lập kế hoạch và theo dõi. CLA sẽ chỉ rõ bạn cần làm gì ở từng bước. Học bổng và tài chính là phần bổ trợ khi bạn cần; trợ lý CLA luôn có thể hỗ trợ ngay trên màn hình.</p>
           <div className="cla-ops-hero-actions">
-            <a href="/student/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
-            <a href="/student/transcript">Mở bảng điểm ↗</a>
+            <a href="/origo/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
+            <a href="/origo/transcript">Mở bảng điểm ↗</a>
           </div>
         </section>
 
@@ -118,7 +118,7 @@ export default function StudentGuidePage() {
                   <li>Kiểm tra nội dung rồi nhấn “Lưu hồ sơ học tập”.</li>
                   <li>Dữ liệu demo được lưu dưới chính tài khoản Admin, không giả làm học sinh thật.</li>
                 </ol>
-                <a href="/student/profile?from=admin">Mở hồ sơ minh họa Admin ↗</a>
+                <a href="/origo/profile?from=admin">Mở hồ sơ minh họa Admin ↗</a>
               </>
             ) : (
               <>
@@ -192,7 +192,7 @@ export default function StudentGuidePage() {
               ? "Admin có thể nạp preset demo trong Seed để kiểm tra giao diện. Dữ liệu này là synthetic, chỉ phục vụ kiểm thử và không được dùng làm bằng chứng nghiên cứu."
               : "Tạo hồ sơ bằng thông tin bạn đang có, lưu lại rồi mở phần Phân tích năng lực để xem kết quả. Bạn có thể bổ sung dữ liệu còn thiếu sau; CLA sẽ không tự tạo điểm thay bạn."}</p>
           </div>
-          <a href={isAdmin ? "/student/profile?from=admin" : "/student/profile"}>{isAdmin ? "Mở preset demo" : "Tạo hồ sơ của tôi"} ↗</a>
+          <a href={isAdmin ? "/origo/profile?from=admin" : "/origo/profile"}>{isAdmin ? "Mở preset demo" : "Tạo hồ sơ của tôi"} ↗</a>
         </section>
         <p className="cla-ops-assistant-note">Cần trợ giúp? Mở chatbot nổi ở góc màn hình để hỏi về cách sử dụng CLA hoặc chuyển đến đúng phân hệ.</p>
       </section>

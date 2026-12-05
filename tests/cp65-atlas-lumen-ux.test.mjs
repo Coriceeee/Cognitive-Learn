@@ -74,7 +74,7 @@ describe('CP65 Lumen observation-first UX',()=>{
     assert.match(lumenPanel,/Chưa đủ cặp đo hợp lệ/);
   });
   it('routes unavailable insights to Seed completion, not a fake AI result',()=>{
-    assert.match(lumenPanel,/canExplain \? "\/lumen\/insights" : "\/student\/profile"/);
+    assert.match(lumenPanel,/canExplain \? "\/noesis\/insights" : "\/origo\/profile"/);
     assert.match(lumenPanel,/không phải điểm số AI/);
   });
   it('leaves other Lumen tabs intact',()=>{

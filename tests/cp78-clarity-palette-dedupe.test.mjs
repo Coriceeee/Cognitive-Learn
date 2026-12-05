@@ -5,7 +5,7 @@ import { studentSubmoduleDirectory } from '../src/data/moduleSubmodules.ts';
 import { planGuidedNavigation } from '../src/lib/moduleWayfinding.ts';
 const read=(path)=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const modules={
-  seed:['Bản sắc học tập','/student'],lumen:['Dấu vân tay trí tuệ','/lumen'],
+  seed:['Hồ sơ học tập','/origo'],lumen:['Phân tích năng lực','/noesis'],
   atlas:['Bản đồ tương lai','/atlas'],orion:['Kiến trúc tương lai','/orion'],
   pulse:['Đường cong tiến hóa','/pulse'],haven:['Hành trang thế giới','/haven'],
 };
@@ -54,7 +54,7 @@ test('CP78.04 Haven uses curated scholarships as primary and web search only on 
 test('CP78.05 Lumen error and empty notice do not repeat identical headings',()=>{
   const lumen=read('src/page/lumen/LumenPage.tsx');
   assert.match(lumen,/<h1>Không thể tải dữ liệu<\/h1>[\s\S]*?label="Cần kiểm tra kết nối"/);
-  assert.match(lumen,/<h1>Chưa có hồ sơ học sinh<\/h1>[\s\S]*?label="Bắt đầu từ Seed"/);
+  assert.match(lumen,/<h1>Chưa có hồ sơ học sinh<\/h1>[\s\S]*?label="Bắt đầu từ hồ sơ học tập"/);
 });
 test('CP78.06 saturation uses only the existing theme files; no extra override layer or page rearrangement',()=>{
   const imports=read('src/styles.css');

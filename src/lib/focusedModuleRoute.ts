@@ -3,9 +3,9 @@
  */
 export const legacyModuleAnchors: Readonly<Record<string,string>> = {
   '/student#cla-exam-reminders':'/student/exams',
-  '/lumen#lumen-indices':'/lumen/indices', '/lumen#lumen-growth':'/lumen/history',
-  '/lumen#lumen-insights':'/lumen/insights', '/lumen#lumen-gemini':'/lumen/assistant',
-  '/lumen#cla-closed-loop':'/lumen/evidence', '/lumen#cla-decision-evidence-studio':'/lumen/evidence',
+  '/lumen#lumen-indices':'/noesis/indices', '/lumen#lumen-growth':'/noesis/history',
+  '/lumen#lumen-insights':'/noesis/insights', '/lumen#lumen-gemini':'/noesis/assistant',
+  '/lumen#cla-closed-loop':'/noesis/evidence', '/lumen#cla-decision-evidence-studio':'/noesis/evidence',
   '/atlas#atlas-official-admissions':'/atlas/vietnam', '/atlas#atlas-public-source-search':'/atlas/sources',
   '/atlas#atlas-personalized-discovery':'/atlas/recommendations', '/atlas#atlas-decision-comparison':'/atlas/compare',
   '/atlas#atlas-joint-programs':'/atlas/joint', '/atlas#atlas-engine':'/atlas/subjects',
@@ -20,11 +20,21 @@ export const legacyModuleAnchors: Readonly<Record<string,string>> = {
   '/haven#haven-financial':'/haven/finance', '/haven#haven-support-roles':'/haven/plan',
   '/haven#haven-support-plan':'/haven/plan',
 };
+const legacyNoesisPaths: Readonly<Record<string,string>> = {
+  '/lumen':'/noesis', '/lumen/indices':'/noesis/indices', '/lumen/state':'/noesis/state',
+  '/lumen/history':'/noesis/history', '/lumen/insights':'/noesis/insights',
+  '/lumen/assistant':'/noesis/assistant', '/lumen/advanced':'/noesis/forecast',
+  '/lumen/roadmap':'/noesis/roadmap', '/lumen/evidence':'/noesis/evidence',
+};
 export function resolveFocusedPath(pathname: string, hash = ''): string {
   const path = pathname.replace(/\/+$/, '') || '/';
   const key = path + hash;
   const legacy = Object.prototype.hasOwnProperty.call(legacyModuleAnchors,key) ? legacyModuleAnchors[key] : undefined;
   if (legacy) return legacy;
+  if (legacyNoesisPaths[path]) return legacyNoesisPaths[path];
+  if (path === '/student/profile') return '/origo/profile';
+  if (path === '/student/transcript') return '/origo/transcript';
+  if (path === '/student/storage') return '/origo/data';
   if (path === '/study-abroad' || path === '/haven/study-abroad') return '/atlas/study-abroad';
   return path;
 }

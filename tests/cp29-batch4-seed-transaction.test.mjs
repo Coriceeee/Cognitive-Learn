@@ -7,8 +7,8 @@ import {
 const uid='student_001', scope='student';
 const electives=['Vật lý','Hóa học','Sinh học','Tin học'];
 const identity={foreignLanguage:'Tiếng Anh',selectedElectives:electives};
-const curriculum=()=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
-  selectedElectives:electives, gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
+const curriculum=(examElectives)=>({program:'GDPT 2018', foreignLanguage:'Tiếng Anh',
+  selectedElectives:electives, ...(examElectives ? {examElectives:[...examElectives]} : {}), gradedSubjects:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','Giáo dục quốc phòng và an ninh',...electives],
   electiveSelectionLocked:true});
 const transcript={grade10:{semester1:{'Toán':{regular:['0'],midterm:'',final:''}},semester2:{}},grade11:{semester1:{},semester2:{}},grade12:{semester1:{},semester2:{}}};
 const stamp=(s,n=0)=>({seconds:s,nanoseconds:n});
@@ -82,7 +82,7 @@ test('C5 failed transaction gets visible conflict, not false success',()=>{
   assert.match(ui,/await runTransaction/);
 });
 
-test('CP114: first explicit exam pair may be saved once, then cannot be changed or removed',()=>{
+test('CP111: saved exam-choice pair can be revised or cleared while the three-year curriculum stays immutable',()=>{
   const p=rec(),t=rec('transcript'),b=versions(p,t);
   const pair=['physics','chemistry'];
   assert.equal(verifySeedTransaction(uid,scope,b,p,t,{...identity,examElectives:pair}),null);
@@ -90,8 +90,9 @@ test('CP114: first explicit exam pair may be saved once, then cannot be changed 
   const savedT=rec('transcript',{curriculum:curriculum(pair)},stamp(1763200001,1));
   const savedBaseline=versions(savedP,savedT);
   assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['chemistry','physics']}),null);
-  assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','biology']}),/đã được khóa/);
-  assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,identity),/đã được khóa/);
+  assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','biology']}),null);
+  assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,identity),null);
+  assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','technologyIndustry']}),/không hợp lệ/);
 });
 test('CP114: mismatched saved exam pairs across profile and transcript fail closed',()=>{
   const p=rec('profile',{curriculum:curriculum(['physics','chemistry'])});

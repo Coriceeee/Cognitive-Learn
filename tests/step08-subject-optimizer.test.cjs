@@ -17,7 +17,8 @@ function load(file, stubs={}) {
   return mod.exports;
 }
 const rules = load(examRulesPath);
-const api = load(optimizerPath,{'./examMethodRules':rules});
+const curriculum = load(path.join(root,'src/page/seed/services/academicCurriculum.ts'));
+const api = load(optimizerPath,{'./examMethodRules':rules,'../page/seed/services/academicCurriculum':curriculum});
 const common = {math:8,literature:7,english:9,physics:8.5,chemistry:8,history:6,geography:6,civicEducation:9.5,informatics:9.9};
 const get = (subjects,scores=common, rest={}) => api.optimizeExamChoices2026({confirmedGrade12Subjects:subjects,subjectScores:scores,...rest});
 
@@ -40,6 +41,12 @@ test('08.04 two confirmed choices produce exactly one pair',()=>{
   assert.equal(result.options.length,1);
   assert.equal(result.options[0].id,'english+physics');
   assert.deepEqual(result.options[0].exploratoryCombinations,['A01','C01','D01']);
+});
+test('08.04A two foreign-language variants cannot form the two-subject pair',()=>{
+  const result=get(['english','french']);
+  assert.equal(result.status,'NEED_COURSE_CONFIRMATION');
+  assert.equal(result.options.length,0);
+  assert.ok(result.warnings.some(s=>s.includes('một môn Ngoại ngữ')));
 });
 test('08.05 only the confirmed grade-12 list contributes, other high scores excluded',()=>{
   const result=get(['history','geography']);
@@ -112,6 +119,12 @@ test('08.18 UI requires explicit confirmation and exposes policy/source/limits',
   for (const part of ['atlas-exam-choice','toggleConfirmedExamSubject','confirmedGrade12Subjects','aria-pressed={selectedExamPairId === option.id}','EXAM_POLICY_2026.policySource','role="status"','Seed thuộc lớp 12']) assert.ok(ui.includes(part),part);
   assert.ok(ui.includes('source.status === "verified"'));
   assert.ok(ui.includes('program.status === "verified"'));
+});
+test('08.20 selected pair explains evidence-based ordering and labels the score basis',()=>{
+  const ui=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');
+  for(const part of ['Vì sao phương án xuất hiện ở thứ tự này?','pathwayEvidence.targetMatches','pathwayEvidence.matches.length','pathwayEvidence.schools.filter','scoreBasisLabel','không phải dự báo xác suất trúng tuyển']) assert.ok(ui.includes(part),part);
+  assert.ok(ui.includes('điểm học bạ'));
+  assert.ok(ui.includes('kịch bản từ bài thi thử'));
 });
 test('08.19 previously established Seed and school-score safety gates remain untouched',()=>{
   const ui=fs.readFileSync(path.join(root,'src/page/atlas/components/AtlasAdmissionEnginePanel.tsx'),'utf8');

@@ -8,6 +8,8 @@ export const routeModules = {
   adminAudit: () => import('../page/nexus/AdminAuditPage'),
   companion: () => import('../page/companion/DailyCompanionPage'),
   student: () => import('../page/seed/StudentPage'),
+  origo: () => import('../page/origo/OrigoPage'),
+  noesis: () => import('../page/noesis/NoesisPage'),
   studentProfile: () => import('../page/seed/StudentProfilePage'),
   studentConsent: () => import('../page/seed/StudentConsentPage'),
   studentTranscript: () => import('../page/seed/StudentTranscriptPage'),
@@ -36,6 +38,11 @@ function moduleForPath(pathname: string): RouteModule | null {
   if (path === '/admin/diagnostics') return 'adminDiagnostics';
   if (path === '/admin/audit') return 'adminAudit';
   if (path === '/student/companion') return 'companion';
+  if (path === '/origo') return 'origo';
+  if (path === '/origo/profile') return 'studentProfile';
+  if (path === '/origo/transcript') return 'studentTranscript';
+  if (path === '/origo/data') return 'studentStorage';
+  if (path === '/noesis' || path.startsWith('/noesis/')) return 'noesis';
   if (path === '/student/profile') return 'studentProfile';
   if (path === '/student/consent') return 'studentConsent';
   if (path === '/student/transcript') return 'studentTranscript';
@@ -75,7 +82,9 @@ export function preloadLikelyRoutes(currentPath: string): void {
   }
   const top = currentPath.split('/')[1];
   const likely: Record<string,string[]> = {
-    student: ['/lumen','/atlas'],
+    student: ['/origo','/noesis','/atlas'],
+    origo: ['/noesis','/atlas'],
+    noesis: ['/atlas','/origo'],
     lumen: ['/student','/orion'],
     atlas: ['/student','/haven'],
     orion: ['/pulse','/student'],
