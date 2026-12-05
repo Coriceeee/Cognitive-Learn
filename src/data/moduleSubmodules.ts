@@ -35,8 +35,8 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
     ],
   },
   seed: {
-    title: "Hồ sơ học tập",
-    description: "Một nơi để quản lý thông tin cá nhân, học bạ, môn học và trạng thái đồng bộ.",
+    title: "Seed · Hồ sơ & dữ liệu nền",
+    description: "Dữ liệu học sinh được nhập, tính toán và lưu ở đây; các module khác sử dụng kết quả đã đồng bộ.",
     submodules: [
       { id: "overview", title: "Tổng quan học sinh", description: "Hồ sơ, mức độ đầy đủ và việc cần làm tiếp theo.", group: "Hồ sơ", href: "/origo", status: "available" },
       { id: "profile", title: "Hồ sơ & mục tiêu", description: "Thông tin học tập, mục tiêu, bốn môn lựa chọn và dữ liệu đầu vào.", group: "Hồ sơ", href: "/origo/profile", status: "available" },

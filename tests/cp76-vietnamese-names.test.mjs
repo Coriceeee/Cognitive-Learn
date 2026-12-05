@@ -1,23 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { studentSubmoduleDirectory } from '../src/data/moduleSubmodules.ts';
+import { moduleSubmoduleDirectory, studentSubmoduleDirectory } from '../src/data/moduleSubmodules.ts';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const brandNames = {
-  seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
+const architectureNames = {
+  seed:'Seed',lumen:'Lumen',atlas:'Atlas',orion:'Orion',pulse:'Pulse',haven:'Haven'
+};
+const navBrandNames = {
+  seed:'Hồ sơ & học bạ',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
 const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];
 const homeNames = ['Tổng quan hồ sơ','Tổng quan phân tích','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
 
-test('CP76: internal module identities remain in the architecture catalog',()=>{
-  for(const key of Object.keys(brandNames)) assert.ok(studentSubmoduleDirectory[key].title.includes(brandNames[key]),key);
+test('CP76: internal identities remain in the architecture catalog while the student-facing Seed label is plain-language',()=>{
+  for(const key of Object.keys(architectureNames)) assert.ok(moduleSubmoduleDirectory[key].title.toLowerCase().includes(architectureNames[key].toLowerCase()),key);
+  assert.ok(studentSubmoduleDirectory.seed.title.includes('Hồ sơ học tập'));
 });
 
 test('CP109: student navigation preserves Vietnamese workspace identity with plain-language shortcuts',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
-  for(const name of Object.values(brandNames)) assert.ok(nav.includes(`brandName: "${name}"`),name);
+  for(const name of Object.values(navBrandNames)) assert.ok(nav.includes(`brandName: "${name}"`),name);
   for(const name of shortNames) assert.ok(nav.includes(`short: "${name}"`),name);
   for(const name of homeNames) assert.ok(nav.includes(`"${name}"`),name);
   assert.match(nav,/homeTabLabels\[moduleKey\]/);
