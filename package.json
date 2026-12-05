@@ -247,7 +247,7 @@
     "verify:cp110": "npm run test:cp110:foundation && npm run test:cp110:astryx && npm run test:cp110:workspace && npm run test:cp109:student-experience && npm run build",
     "test:cp110:workspace": "node --test tests/cp110-astryx-workspace.test.cjs",
     "test:cp111:admission-trace": "node --experimental-strip-types --test tests/cp111-admission-decision-trace.test.mjs",
-    "test:cp112:transcript-coverage": "node --experimental-strip-types --test tests/cp112-transcript-coverage.test.mjs"
+    "test:cp112:transcript-coverage": "node --test tests/cp112-transcript-coverage.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
