@@ -9,14 +9,14 @@ const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 test('groups missing signals by identical destination, preserving all reasons',()=>{
  const signals=derivePulseLinkedSignals({}); const before=JSON.stringify(signals);
  const groups=groupPulseMissingActions(signals,false,[]);
- assert.equal(groups.length,6); assert.equal(groups.find(g=>g.href==='/student/profile').items.length,2);
- assert.equal(groups.find(g=>g.href==='/lumen').items.length,2);
+ assert.equal(groups.length,6); assert.equal(groups.find(g=>g.href==='/origo/profile').items.length,2);
+ assert.equal(groups.find(g=>g.href==='/noesis').items.length,2);
  assert.deepEqual(groups.flatMap(g=>g.items.map(i=>i.key)).sort(),signals.map(i=>i.key).sort());
  assert.equal(JSON.stringify(signals),before);
 });
 test('does not collapse different routes belonging to the same module',()=>{
  const g=groupPulseMissingActions(derivePulseLinkedSignals({}),false,[]);
- assert.ok(g.some(x=>x.href==='/lumen/history'));assert.ok(g.some(x=>x.href==='/atlas/sources'));
+ assert.ok(g.some(x=>x.href==='/noesis/history'));assert.ok(g.some(x=>x.href==='/atlas/sources'));
 });
 test('observed zero is not missing; ready inputs do not produce action',()=>{
  const rows=derivePulseLinkedSignals({seedRecord:{studyHoursPerWeek:0,planCompletionRate:0},lumenScore:0});
@@ -35,7 +35,7 @@ test('Atlas keeps its four-step journey, without two redundant start buttons',()
  assert.doesNotMatch(journey,/<a href="\/atlas\/subjects" className="cla-ux-heading-action"/);
  assert.match(journey,/name: "Chọn tổ hợp".*href: "\/atlas\/subjects"/);
  assert.match(atlas,/view === "\/atlas\/recommendations" && <AtlasProgramDiscoveryPanel/);
- assert.match(atlas,/view === "\/atlas\/recommendations" && <p.*href="\/orion\/scenarios"/);
+ assert.match(atlas,/view === "\/atlas\/recommendations" && <p.*href="\/pronoia\/scenarios"/);
  assert.match(atlas,/view === "\/atlas\/library" && isAdmin && <>/);
 });
 test('Pulse actions display verified missing groups and distinguish loading, errors, success',()=>{
@@ -48,7 +48,7 @@ test('Pulse actions display verified missing groups and distinguish loading, err
  assert.match(s,/view === "\/pulse\/checkin" && <ClosedLoopPanel/);
 });
 test('navigation remains bounded, accessible, and every implemented path is preserved',()=>{
- const homes={seed:'/student',lumen:'/lumen',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
+ const homes={seed:'/origo',lumen:'/noesis',atlas:'/atlas',orion:'/pronoia',pulse:'/praxis',haven:'/haven'};
  for(const [key,home] of Object.entries(homes)){
   const sections=getStudentSubmodules(key);const paths=sections.filter(x=>x.href&&x.href!==home&&x.status!=='planned').map(x=>x.href);
   const limit=['pulse','haven'].includes(key)?2:3;

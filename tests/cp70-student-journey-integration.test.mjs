@@ -82,7 +82,7 @@ test('CP70.13 active plan links to PRAXIS with zero observed check-ins', () => {
 test('CP70.14 check-in links to reassessment, without treating self-report as academic progress', () => {
   const cycle = appendJourneyCheckIn(mk(), { id:'check_cp70_01',week:1,actualHours:0,completedActions:0,plannedActions:3,note:'',recordedAt:NOW });
   const r = handoff({ status: 'ready', latest: cycle });
-  assert.equal(r.phase, 'reassess'); assert.equal(r.checkIns, 1); assert.equal(r.primaryHref, '/pulse/checkin');
+  assert.equal(r.phase, 'reassess'); assert.equal(r.checkIns, 1); assert.equal(r.primaryHref, '/praxis/checkin');
 });
 test('CP70.15 reviewed plan links to Lumen evidence, without making a probability claim', () => {
   const cycle = appendJourneyCheckIn(mk(), { id:'check_cp70_01',week:1,actualHours:2,completedActions:1,plannedActions:3,note:'',recordedAt:NOW });
