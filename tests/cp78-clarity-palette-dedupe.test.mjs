@@ -36,56 +36,54 @@ test('CP78.01 six core workspaces keep clear names while the student guide expla
   }
   assert.match(guide,/HÀNH TRÌNH CHÍNH · 4 CHẶNG/);
   assert.match(guide,/KHÔNG GIAN BỔ TRỢ · TÙY CHỌN/);
-
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-  for(const stage of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) {
-    assert.ok(map.includes(stage),stage);
-  }
+  for(const stage of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) assert.ok(map.includes(stage),stage);
   assert.match(map,/CLA dẫn bạn đi qua 4 bước/);
-  assert.match(map,/href="\\/praxis\\/checkin">Ghi nhận tiến độ trong tuần/);
-  assert.match(map,/href="\\/praxis">Theo dõi hành động và đo lại/);
-  assert.match(map,/href="\\/atlas\\/scholarships">Học bổng có nguồn/);
-  assert.doesNotMatch(map,/href="\\/pulse(?:\\/|")|href="\\/haven\\/scholarships"/);
-  assert.doesNotMatch(map,/cla-student-route-code|cla-student-route-card|stage\\.code/);
+  assert.ok(map.includes('href="/praxis/checkin">Ghi nhận tiến độ trong tuần'));
+  assert.ok(map.includes('href="/praxis">Theo dõi hành động và đo lại'));
+  assert.ok(map.includes('href="/atlas/scholarships">Học bổng có nguồn'));
+  assert.equal(map.includes('href="/pulse'),false,'student journey must use the PRAXIS route');
+  assert.equal(map.includes('href="/haven/scholarships'),false,'scholarships are routed through ATLAS');
+  assert.doesNotMatch(map,/cla-student-route-code|cla-student-route-card|stage\.code/);
 });
 test('CP78.02 no second six-destination strip appears on Seed dashboard',()=>{
   const bridge=read('src/page/seed/components/StudentJourneyBridge.tsx');
   const dash=read('src/page/seed/StudentPage.tsx');
-  assert.doesNotMatch(bridge,/nodes\\.map|cla-journey-handoff__route/);
-  assert.match(bridge,/handoff\\.primaryHref/);
-  assert.equal((dash.match(/<LearningCircuit\\b/g)||[]).length,1);
+  assert.doesNotMatch(bridge,/nodes\.map|cla-journey-handoff__route/);
+  assert.match(bridge,/handoff\.primaryHref/);
+  assert.equal((dash.match(/<LearningCircuit\b/g)||[]).length,1);
   assert.doesNotMatch(dash,/Bảng điểm THPT <span aria-hidden/);
 });
 test('CP78.03 no quick action duplicates the same two Atlas subnav destinations',()=>{
   const atlas=read('src/page/atlas/AtlasPage.tsx');
-  assert.doesNotMatch(atlas,/<a className="cla-study-jump" href="\\/atlas\\/(vietnam|subjects)"/);
+  assert.doesNotMatch(atlas,/<a className="cla-study-jump" href="\/atlas\/(vietnam|subjects)"/);
   assert.match(atlas,/<ModuleSectionNav moduleKey="atlas"/);
-  assert.match(atlas,/<AtlasEvidenceJourney \\/>/);
+  assert.match(atlas,/<AtlasEvidenceJourney \/>/);
 });
 test('CP78.04 Haven uses curated scholarships as primary and web search only on demand',()=>{
   const haven=read('src/page/haven/HavenPage.tsx');
-  assert.equal((haven.match(/<HavenScholarshipExplorer \\/>/g)||[]).length,1);
-  assert.equal((haven.match(/<PublicSourceSearchPanel topic="scholarship" \\/>/g)||[]).length,1);
-  assert.match(haven,/<details className="cla-focus-disclosure">[\\s\\S]*?<summary>Tìm thêm học bổng ngoài thư viện \\(nâng cao\\)<\\/summary>[\\s\\S]*?<PublicSourceSearchPanel topic="scholarship" \\/>/);
+  assert.equal((haven.match(/<HavenScholarshipExplorer \/>/g)||[]).length,1);
+  assert.equal((haven.match(/<PublicSourceSearchPanel topic="scholarship" \/>/g)||[]).length,1);
+  assert.match(haven,/<details className="cla-focus-disclosure">[\s\S]*?<summary>Tìm thêm học bổng ngoài thư viện \(nâng cao\)<\/summary>[\s\S]*?<PublicSourceSearchPanel topic="scholarship" \/>/);
 });
 test('CP78.05 Lumen error and empty notice do not repeat identical headings',()=>{
   const lumen=read('src/page/lumen/LumenPage.tsx');
-  assert.match(lumen,/<h1>Không thể tải dữ liệu<\\/h1>[\\s\\S]*?label="Cần kiểm tra kết nối"/);
-  assert.match(lumen,/<h1>Chưa có hồ sơ học sinh<\\/h1>[\\s\\S]*?label="Bắt đầu từ hồ sơ học tập"/);
+  assert.match(lumen,/<h1>Không thể tải dữ liệu<\/h1>[\s\S]*?label="Cần kiểm tra kết nối"/);
+  assert.match(lumen,/<h1>Chưa có hồ sơ học sinh<\/h1>[\s\S]*?label="Bắt đầu từ hồ sơ học tập"/);
 });
 test('CP78.06 all six core workspaces and the retained Haven workspace have accessible navigation palettes',()=>{
   const imports=read('src/styles.css');
   assert.doesNotMatch(imports,/50-cla-|cp78.*css|<<<<<<<|=======|>>>>>>>/);
-  assert.match(imports,/@import "\\.\\/styles\\/65-cla-origo-profile-refresh\\.css";/);
-  assert.match(imports,/@import "\\.\\/styles\\/66-evidentia-passport\\.css";);
+  assert.match(imports,/@import "\.\/styles\/65-cla-origo-profile-refresh\.css";/);
+  assert.match(imports,/@import "\.\/styles\/66-evidentia-passport\.css";/);
   const nav=read('src/components/common/ModuleSectionNav.tsx');
-  assert.match(nav,/data-module=\\{moduleKey\\}/);
+  assert.match(nav,/data-module=\{moduleKey\}/);
   const css=read('src/styles/48-cla-unified-navigation.css');
   for(const key of paletteKeys){
-    const found=css.match(new RegExp(`\\\\.cla-unified-bar\\\\[data-module="${key}"\\\\]\\\\s*\\\\{([^}]+)\\\\}`));
+    const found=css.match(new RegExp('\\.cla-unified-bar\\[data-module="' + key + '"\\]\\s*\\{([^}]+)\\}'));
     assert.ok(found,`missing ${key} palette`);
-    const sel=(found[1].match(/--unav-selected-ink:\\s*(#[0-9a-f]{6})/i)||[])[1];
-    const bg=(found[1].match(/--unav-hover:\\s*(#[0-9a-f]{6})/i)||[])[1];
+    const sel=(found[1].match(/--unav-selected-ink:\s*(#[0-9a-f]{6})/i)||[])[1];
+    const bg=(found[1].match(/--unav-hover:\s*(#[0-9a-f]{6})/i)||[])[1];
     assert.ok(sel && bg,`${key}: missing accessible foreground/background pair`);
     assert.ok(contrast(sel,bg)>=4.5,`${key}: selected text contrast ${contrast(sel,bg).toFixed(2)}`);
   }
@@ -98,8 +96,8 @@ test('CP78.07 interaction contracts remain and true duplicate finder does not re
   const atlas=read('src/page/atlas/AtlasPage.tsx');
   const haven=read('src/page/haven/HavenPage.tsx');
   assert.match(orion,/scenarioStep === "optimize"/);
-  assert.match(pulse,/view === "\\/pulse\\/checkin"/);
-  assert.match(atlas,/view === "\\/atlas\\/sources"/);
-  assert.match(haven,/view === "\\/haven\\/finance"/);
-  assert.match(haven,/view === "\\/haven\\/scholarships"/);
+  assert.match(pulse,/view === "\/pulse\/checkin"/);
+  assert.match(atlas,/view === "\/atlas\/sources"/);
+  assert.match(haven,/view === "\/haven\/finance"/);
+  assert.match(haven,/view === "\/haven\/scholarships"/);
 });
