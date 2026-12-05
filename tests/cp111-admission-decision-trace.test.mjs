@@ -57,5 +57,6 @@ test('CP111: Atlas UI presents provenance and subject-level explanation without 
  assert.match(ui,/pathwaySubjectLabel\(detail.subject\)/);
  assert.match(ui,/m\.scoreDetails\.map/);
  assert.match(ui,/Không phải điểm chuẩn hoặc xác suất trúng tuyển/);
- assert.doesNotMatch(ui,/probability|xác suất đỗ/);
+ assert.doesNotMatch(ui,/probability/);
+ assert.match(ui,/Không so tổng môn với điểm chuẩn đã quy đổi hoặc suy ra xác suất đỗ/);
 });
