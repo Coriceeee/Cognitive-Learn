@@ -1,9 +1,9 @@
 /*
- * CP110 — CLA × Astryx design foundation.
+ * CP110 — CLA-owned semantic tokens and Astryx compatibility refinements.
  *
- * This file establishes CLA-owned semantic tokens and opt-in primitives.
- * It intentionally does not import Astryx or reset existing application CSS.
- * Astryx package adoption is gated on a local npm install + lockfile + build.
+ * Astryx prebuilt CSS is loaded before the existing CLA stylesheet stack.
+ * This final layer adds opt-in CLA primitives and targeted integration styling;
+ * it does not re-import Astryx, change the global reset, or alter product logic.
  */
 :root {
   color-scheme: light;
