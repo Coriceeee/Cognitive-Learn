@@ -11,6 +11,10 @@ const navBrandNames = {
   seed:'Hồ sơ & học bạ',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
   orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
 };
+const aboutBrandNames = {
+  seed:'Bản sắc học tập',lumen:'Dấu vân tay trí tuệ',atlas:'Bản đồ tương lai',
+  orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'
+};
 const shortNames = ['Hồ sơ','Phân tích','Định hướng','Kế hoạch','Tiến độ','Hỗ trợ'];
 const homeNames = ['Tổng quan hồ sơ','Tổng quan phân tích','Khám phá','Tổng quan kế hoạch','Tổng quan tiến độ','Tổng quan hỗ trợ'];
 
@@ -43,7 +47,7 @@ test('CP108: the dashboard and student guide do not require students to learn mo
 test('CP76: the About page and module map can still explain the six branded workspaces',()=>{
   const map=read('src/components/common/ModuleClusterGrid.tsx');
   const about=read('src/page/main/AboutPage.tsx');
-  for(const name of Object.values(brandNames)) {
+  for(const name of Object.values(aboutBrandNames)) {
     assert.ok(map.includes(name),`module map missing ${name}`);
     assert.ok(about.includes(name),`About page missing ${name}`);
   }
