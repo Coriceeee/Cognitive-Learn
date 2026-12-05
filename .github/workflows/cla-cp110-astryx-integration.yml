@@ -12,6 +12,7 @@ on:
       - "src/page/seed/components/LearningCircuit.tsx"
       - "src/styles/59-cla-student-first-wow.css"
       - "tests/cp110-astryx-integration.test.cjs"
+      - "tests/cp79-six-gradient-theme.test.cjs"
       - "tools/cla_vercel_ignore_deploy.mjs"
       - "vercel.json"
       - ".github/workflows/cla-cp110-astryx-integration.yml"
