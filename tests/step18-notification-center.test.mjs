@@ -60,7 +60,7 @@ test('NC07 popup is below navigation and is mobile responsive',()=>{
 test('NC08 no fake analysis completed on initial page mount',()=>{
   const lumen=read('../src/page/lumen/hooks/useLumenIntelligence.ts');
   const atlas=read('../src/page/atlas/components/AtlasGeminiReaderPanel.tsx');
-  assert.ok(lumen.indexOf('Phân tích Lumen đã hoàn tất') > lumen.indexOf('await requestGeminiLumenExplanation'));
+  assert.ok(lumen.indexOf('Phân tích NOESIS đã hoàn tất') > lumen.indexOf('await requestGeminiLumenExplanation'));
   assert.ok(atlas.indexOf('Đã hoàn tất tra cứu Atlas') > atlas.indexOf('await extractAdmissionData'));
   assert.match(lumen,/if \(!controller\.signal\.aborted\)/);
 });
