@@ -3,10 +3,10 @@ import type { PipelineEvidence, StageEvidence, StageStatus } from "../../lib/pip
 type Props = { evidence: PipelineEvidence };
 
 const STAGE_LABELS: Record<StageEvidence["stage"], string> = {
-  seed: "SEED",
-  lumen: "LUMEN",
-  orion: "ORION",
-  pulse: "PULSE",
+  seed: "ORIGO",
+  lumen: "NOESIS",
+  orion: "PRONOIA",
+  pulse: "PRAXIS",
 };
 
 const STATUS_LABELS: Record<StageStatus, string> = {
@@ -31,7 +31,7 @@ export default function PulseEvidenceCircuit({ evidence }: Props) {
     <section className="pulse-evidence-circuit" aria-labelledby="pulse-circuit-title">
       <div className="pulse-circuit-heading">
         <div>
-          <span>PULSE · DATA LINEAGE DIAGNOSTIC</span>
+          <span>PRAXIS · DATA LINEAGE DIAGNOSTIC</span>
           <h3 id="pulse-circuit-title">Mạch liên thông dữ liệu CLA</h3>
           <p>Trạng thái đọc metadata của các nguồn thuộc UID hiện tại, không tải điểm hoặc hồ sơ thô.</p>
         </div>
@@ -41,7 +41,7 @@ export default function PulseEvidenceCircuit({ evidence }: Props) {
         </div>
       </div>
       <div className="pulse-circuit-visual-wrap">
-        <svg className="pulse-circuit-visual" viewBox="0 0 985 190" role="img" aria-label="Mạch kiểm tra nguồn dữ liệu từ Seed qua Lumen, Orion đến Pulse">
+        <svg className="pulse-circuit-visual" viewBox="0 0 985 190" role="img" aria-label="Mạch kiểm tra nguồn dữ liệu từ ORIGO qua NOESIS, PRONOIA đến PRAXIS">
           <defs>
             <linearGradient id="pulseCircuitLine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#22a7c7" />

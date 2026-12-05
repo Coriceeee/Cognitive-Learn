@@ -8,6 +8,7 @@ export function parseExamElectives(value: unknown): string[] | null {
   const curriculum = value as Record<string, unknown>;
   if (!Object.prototype.hasOwnProperty.call(curriculum, "examElectives")) return null;
   const pair = curriculum.examElectives;
+  if (pair === null) return null;
   const foreignLanguageCodes = ["english", "russian", "french", "chinese", "german", "japanese", "korean"];
   if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(item => typeof item === "string")
     || pair[0] === pair[1] || (pair.includes("technologyIndustry") && pair.includes("technologyAgriculture"))
@@ -40,8 +41,9 @@ export function parseAcademicIdentity(value: unknown): AcademicIdentity | null {
   const expected = getNineGradedSubjects(foreignLanguage, electives);
   if (graded.length !== expected.length || expected.some((subject, i) => graded[i] !== subject)) return null;
   const hasExamChoice = Object.prototype.hasOwnProperty.call(curriculum, "examElectives");
+  const examChoiceWasExplicitlyCleared = hasExamChoice && curriculum.examElectives === null;
   const examElectives = parseExamElectives(curriculum);
-  if (hasExamChoice && !examElectives) return null;
+  if (hasExamChoice && !examChoiceWasExplicitlyCleared && !examElectives) return null;
   return {foreignLanguage, selectedElectives: [...electives], examElectives};
 }
 

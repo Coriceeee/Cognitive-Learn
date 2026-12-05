@@ -4,17 +4,17 @@ import lumenIcon from "../../assets/modules/lumen-intelligence.png";
 import atlasIcon from "../../assets/modules/atlas-admission.png";
 import orionIcon from "../../assets/modules/orion-strategy.png";
 import pulseIcon from "../../assets/modules/pulse-monitor.png";
-import havenIcon from "../../assets/modules/haven-support.png";
+import evidentiaIcon from "../../assets/modules/nexus-core.png";
 import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 
 const modules = [
   { name: "ORIGO", title: "Hồ sơ học tập", icon: seedIcon, description: "Lưu thông tin cá nhân, mục tiêu, môn học và học bạ của bạn tại một nơi.", path: "/origo" },
   { name: "NOESIS", title: "Phân tích năng lực", icon: lumenIcon, description: "Phân tích bảy chỉ báo học tập, xu hướng và giới hạn dự báo từ hồ sơ đã lưu.", path: "/noesis" },
-  { name: "Atlas", title: "Bản đồ tương lai", icon: atlasIcon, description: "Đối chiếu phương thức xét tuyển, lịch sử tuyển sinh và nguồn công bố.", path: "/atlas" },
-  { name: "Orion", title: "Kiến trúc tương lai", icon: orionIcon, description: "Xây dựng kế hoạch học tập và xem xét những kịch bản có điều kiện.", path: "/orion" },
-  { name: "Pulse", title: "Đường cong tiến hóa", icon: pulseIcon, description: "Ghi nhận việc thực hiện kế hoạch, nhìn lại tiến độ qua các chu kỳ.", path: "/pulse" },
-  { name: "Haven", title: "Hành trang thế giới", icon: havenIcon, description: "Tìm hiểu học bổng, du học, chi phí và điều kiện hồ sơ.", path: "/haven" },
+  { name: "ATLAS", title: "Đại học và cơ hội", icon: atlasIcon, description: "Đối chiếu ngành, trường, phương thức tuyển sinh, nghề nghiệp và học bổng theo nguồn.", path: "/atlas" },
+  { name: "PRONOIA", title: "Phòng thí nghiệm quyết định", icon: orionIcon, description: "Đặt giả định, so sánh phương án học tập và kịch bản ngân sách trước khi quyết định.", path: "/pronoia" },
+  { name: "EVIDENTIA", title: "Hộ chiếu quyết định", icon: evidentiaIcon, description: "Truy xuất đầu vào, phương án, check-in, đo lại, phiên bản và giới hạn bằng chứng.", path: "/evidentia" },
+  { name: "PRAXIS", title: "Hành động và thích ứng", icon: pulseIcon, description: "Thực hiện kế hoạch, ghi check-in, đo lại và điều chỉnh chu kỳ tiếp theo.", path: "/praxis" },
 ];
 
 const principles = [
@@ -50,9 +50,9 @@ export default function GioiThieuPage() {
             <span className="cla-public-panel-label">HÀNH TRÌNH HỌC TẬP</span>
             <ol>
               <li><span>01</span><div><strong>Hiểu điểm xuất phát</strong><small>ORIGO · NOESIS</small></div></li>
-              <li><span>02</span><div><strong>Khám phá lựa chọn</strong><small>Atlas · Haven</small></div></li>
-              <li><span>03</span><div><strong>Lập kế hoạch hành động</strong><small>Orion</small></div></li>
-              <li><span>04</span><div><strong>Theo dõi và điều chỉnh</strong><small>Pulse → chu kỳ mới</small></div></li>
+              <li><span>02</span><div><strong>Khám phá lựa chọn</strong><small>ATLAS</small></div></li>
+              <li><span>03</span><div><strong>Lập kế hoạch hành động</strong><small>PRONOIA</small></div></li>
+              <li><span>04</span><div><strong>Theo dõi và điều chỉnh</strong><small>PRAXIS → chu kỳ mới</small></div></li>
             </ol>
             <p>Mỗi bước phụ thuộc dữ liệu hiện có. Không có dữ liệu thì hệ thống sẽ nêu rõ phần còn thiếu.</p>
           </aside>

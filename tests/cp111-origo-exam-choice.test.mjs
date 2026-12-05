@@ -49,3 +49,12 @@ test("CP111: ORIGO lets students revise the saved exam pair and shows unavailabl
   assert.match(ui, /option\.eligible/);
   assert.match(ui, /option\.eligibilityLabel/);
 });
+
+
+test("CP111: explicit clear is persisted so profile and transcript cannot retain a stale pair", () => {
+  const identity = readFileSync("src/page/seed/services/academicIdentity.ts", "utf8");
+  const ui = readFileSync("src/page/seed/StudentProfilePage.tsx", "utf8");
+  assert.match(identity, /examChoiceWasExplicitlyCleared/);
+  assert.match(ui, /examElectives: selectedExamElectives\.length === 2 \? \[\.\.\.selectedExamElectives\] : null/);
+  assert.doesNotMatch(ui, /lockedExamElectives/);
+});

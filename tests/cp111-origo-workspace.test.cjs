@@ -58,10 +58,14 @@ test("the student first action and profile navigation now lead into the ORIGO wo
   assert.ok(transcript.includes('href="/origo/profile"'));
 });
 
-test("ORIGO explains partial six-semester data and one-time subject choices without inventing completion", () => {
+test("ORIGO explains partial six-semester data, stable curriculum and editable exam choices", () => {
   assert.ok(page.includes("Chưa đủ 6 học kỳ cũng không sao."));
   assert.ok(page.includes("không tự chuyển thành 0"));
-  assert.ok(page.includes("không tự thay đổi cặp môn đã khóa"));
+  assert.ok(page.includes("Bạn có thể điều chỉnh trong hồ sơ ORIGO"));
+  assert.ok(profile.includes("Có thể cập nhật phương án dự kiến"));
+  assert.ok(profile.includes("đồng bộ lựa chọn mới sang ATLAS"));
+  assert.ok(profile.includes("Tổ hợp 4 môn và Ngoại ngữ 1 đã được lưu cho ba năm THPT"));
+  assert.ok(profile.includes("ORIGO → NOESIS → ATLAS → PRONOIA → EVIDENTIA → PRAXIS"));
   assert.ok(page.includes("0/6 học kỳ có dữ liệu"));
 });
 

@@ -25,8 +25,8 @@ export function prepareAdvisorMessage(value: unknown): string {
  * Domestic admissions facts use evidence-backed answers; other specialist modules
  * retain navigation. Open-ended domestic guidance can use the authenticated API.
  */
-export type AdvisorRoute = { destination: "/atlas/vietnam" | "/atlas/joint" | "/atlas/study-abroad" | "/haven/scholarships"; label: string; answer: string; source?: string };
-export const ADVISOR_ALLOWED_DESTINATIONS = ["/atlas/vietnam", "/atlas/joint", "/atlas/study-abroad", "/haven/scholarships"] as const;
+export type AdvisorRoute = { destination: "/atlas/vietnam" | "/atlas/joint" | "/atlas/study-abroad" | "/atlas/scholarships"; label: string; answer: string; source?: string };
+export const ADVISOR_ALLOWED_DESTINATIONS = ["/atlas/vietnam", "/atlas/joint", "/atlas/study-abroad", "/atlas/scholarships"] as const;
 
 function normalisedForRouting(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -36,8 +36,8 @@ export function routeAdvisorQuestion(value: string): AdvisorRoute | null {
   const text = normalisedForRouting(value);
   // Scholarship questions take precedence over general study-abroad routes.
   if (/hoc bong|scholarship|tro cap|tai tro|mien hoc phi/.test(text)) return {
-    destination: "/haven/scholarships", label: "Mở mục học bổng tại Haven",
-    answer: "Thông tin học bổng và điều kiện từng chương trình nằm trong Haven Support. Hãy mở mục Học bổng để xem nguồn, hạn và checklist; trợ lý nổi không tự cung cấp thông tin tuyển chọn.",
+    destination: "/atlas/scholarships", label: "Mở học bổng có nguồn tại ATLAS",
+    answer: "Thông tin học bổng và điều kiện từng chương trình nằm trong ATLAS. Hãy mở mục Học bổng để xem nguồn, hạn và checklist; trợ lý nổi không tự cung cấp thông tin tuyển chọn.",
   };
   if (/lien ket quoc te|chuong trinh lien ket|dao tao lien ket|hoc tai viet nam lien ket/.test(text)) return {
     destination: "/atlas/joint", label: "Mở chương trình liên kết tại Atlas",
@@ -45,7 +45,7 @@ export function routeAdvisorQuestion(value: string): AdvisorRoute | null {
   };
   if (/du hoc|truong quoc te|nus\b|mit\b|harvard|educationusa|nhap hoc quoc te|visa du hoc|jlpt|topik|eju|studienkolleg/.test(text) || (!isDomesticAdmissionQuestion(value) && /ielts|toefl|sat\b|act\b/.test(text))) return {
     destination: "/atlas/study-abroad", label: "Mở lộ trình du học",
-    answer: "Atlas phụ trách tra cứu trường, ngành và điều kiện du học theo từng quốc gia. Học bổng và phân tích khả năng chi trả nằm ở Haven; trợ lý chỉ giúp mở đúng chức năng.",
+    answer: "Atlas phụ trách tra cứu trường, ngành và điều kiện du học theo từng quốc gia. Học bổng có nguồn được tra cứu tại ATLAS; mô phỏng ngân sách và khả năng chi trả nằm ở PRONOIA; trợ lý chỉ giúp mở đúng chức năng.",
   };
   const admission = answerDomesticAdmission(value);
   if (admission) return { destination: "/atlas/vietnam", label: "Xem dữ liệu tuyển sinh tại Atlas (tùy chọn)", ...admission };
@@ -65,12 +65,17 @@ export const ADVISOR_PAGE_CONTEXTS = {
   "student-transcript": "Seed Profile · Bảng điểm THPT",
   "student-storage": "Seed Profile · Trạng thái dữ liệu",
   "student-modules": "Cognitive Path · Danh sách phân hệ",
-  lumen: "Lumen Intelligence · Phân tích năng lực",
+  origo: "ORIGO · Hồ sơ và bản sắc học tập",
+  noesis: "NOESIS · Phân tích nhận thức",
+  lumen: "NOESIS (đường dẫn cũ) · Phân tích nhận thức",
   atlas: "Atlas Admission · Tuyển sinh và ngành học",
   "study-abroad": "Atlas Admission · Du học toàn cầu",
-  orion: "Orion Strategy · Kế hoạch học tập",
-  pulse: "Pulse Monitor · Theo dõi tiến độ",
-  haven: "Haven Support · Học bổng và tài chính",
+  pronoia: "PRONOIA · Phòng thí nghiệm quyết định",
+  orion: "PRONOIA (đường dẫn cũ) · Phòng thí nghiệm quyết định",
+  evidentia: "EVIDENTIA · Hộ chiếu quyết định",
+  praxis: "PRAXIS · Hành động và thích ứng",
+  pulse: "PRAXIS (đường dẫn cũ) · Hành động và thích ứng",
+  haven: "Haven legacy · Công cụ tài chính quản trị",
   admin: "Nexus Console · Quản trị hệ thống",
   "admin-diagnostics": "Nexus Console · Chẩn đoán hệ thống",
 } as const;
@@ -94,8 +99,13 @@ export function advisorPageContextFromPath(pathname: string): AdvisorPageContext
   if (path === "/admin") return "admin";
   if (path.startsWith("/atlas/study-abroad") || path === "/study-abroad" || path === "/haven/study-abroad") return "study-abroad";
   if (path.startsWith("/atlas")) return "atlas";
+  if (path.startsWith("/origo")) return "origo";
+  if (path.startsWith("/noesis")) return "noesis";
   if (path.startsWith("/lumen")) return "lumen";
+  if (path.startsWith("/pronoia")) return "pronoia";
   if (path.startsWith("/orion")) return "orion";
+  if (path.startsWith("/evidentia")) return "evidentia";
+  if (path.startsWith("/praxis")) return "praxis";
   if (path.startsWith("/pulse")) return "pulse";
   if (path.startsWith("/haven")) return "haven";
   return "general";
@@ -109,12 +119,17 @@ export function advisorSuggestionsFor(context: AdvisorPageContext): string[] {
     "student-transcript": ["Dựa vào bảng điểm, em nên ưu tiên môn nào?", "Điểm mạnh của em là gì?", "Em cần cải thiện điều gì?"],
     "student-storage": ["Trạng thái đồng bộ có ý nghĩa gì?", "Khi nào cần thử đồng bộ lại?", "Báo lỗi lưu dữ liệu ở đâu?"],
     "student-modules": ["Mỗi phân hệ dùng để làm gì?", "Tìm chức năng bảng điểm ở đâu?", "Phân hệ nào chứa kế hoạch học tập?"],
+    origo: ["Hồ sơ của tôi còn thiếu dữ liệu gì?", "Tôi có thể đổi hai môn thi dự kiến không?", "Cách kiểm tra đồng bộ học bạ?"],
+    noesis: ["SCI, MAS và CSL là gì?", "Vì sao dự báo có giới hạn?", "Xem lịch sử phân tích ở đâu?"],
     lumen: ["SCI, MAS và CSL là gì?", "Xem lịch sử đo ở đâu?", "Vì sao chưa có phân tích?"],
     atlas: ["Điểm kịch bản của tôi?", "Điểm chuẩn là gì?", "Cách sắp xếp nguyện vọng?"],
     "study-abroad": ["Bắt đầu tra cứu quốc gia thế nào?", "Xem checklist hồ sơ ở đâu?", "Chuyển sang mục học bổng thế nào?"],
+    pronoia: ["So sánh các kịch bản tương lai thế nào?", "Còn thiếu bao nhiêu điểm theo mục tiêu?", "Thử thay đổi ngân sách ở đâu?"],
     orion: ["Lập kế hoạch học tập theo dữ liệu của tôi", "Còn thiếu bao nhiêu điểm?", "Nguyện vọng của tôi?"],
+    evidentia: ["Hộ chiếu quyết định lưu những bằng chứng nào?", "Phân biệt tự báo cáo và xác minh thế nào?", "Xem lịch sử chu kỳ ở đâu?"],
+    praxis: ["Ghi check-in cho chu kỳ hiện tại ở đâu?", "Khi nào nên đánh giá lại T0/T1?", "Bước hành động tiếp theo là gì?"],
     pulse: ["Đọc báo cáo tiến độ thế nào?", "Vì sao chưa có dữ liệu tăng trưởng?", "Tìm việc cần làm tiếp theo ở đâu?"],
-    haven: ["Cách dùng công cụ ngân sách?", "Tìm checklist học bổng ở đâu?", "Vì sao chi phí đang để trống?"],
+    haven: ["Cách dùng công cụ tài chính quản trị?", "Kiểm tra trạng thái công cụ cũ ở đâu?", "Vì sao chi phí đang để trống?"],
     admin: ["Tìm công cụ kiểm tra hệ thống ở đâu?", "Phân biệt Admin và Student thế nào?", "Xem trạng thái kiểm thử ở đâu?"],
     "admin-diagnostics": ["Ý nghĩa PASS và NOT TESTED?", "Xem lỗi chẩn đoán thế nào?", "Làm sao quay lại Nexus Console?"],
   };

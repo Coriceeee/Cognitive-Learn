@@ -92,6 +92,7 @@ test('CP111: saved exam-choice pair can be revised or cleared while the three-ye
   assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['chemistry','physics']}),null);
   assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','biology']}),null);
   assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,identity),null);
+  assert.equal(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:null}),null, 'a cleared pair remains a valid curriculum identity');
   assert.match(verifySeedTransaction(uid,scope,savedBaseline,savedP,savedT,{...identity,examElectives:['physics','technologyIndustry']}),/không hợp lệ/);
 });
 test('CP114: mismatched saved exam pairs across profile and transcript fail closed',()=>{

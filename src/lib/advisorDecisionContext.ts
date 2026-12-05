@@ -8,12 +8,12 @@ import type { SubjectCode } from './admissionTypes.ts';
 export type AdvisorDecisionData = {kind:'projection';value:ExamProjectionSnapshot}|{kind:'goal';value:AdmissionGoal}|{kind:'gap';subjects:GapSubject[];target:number};
 export type AdvisorDecisionKind = AdvisorDecisionData['kind'];
 const deps:Record<AdvisorDecisionKind,readonly DecisionInput[]>={projection:['profile','transcript','projection'],goal:['profile','transcript','goal','sources'],gap:['profile','transcript']};
-const route:Record<AdvisorDecisionKind,string>={projection:'/atlas/subjects',goal:'/orion/inputs',gap:'/orion/inputs'};
+const route:Record<AdvisorDecisionKind,string>={projection:'/atlas/subjects',goal:'/pronoia/inputs',gap:'/pronoia/inputs'};
 const TTL=5*60_000;
 export type AdvisorDecisionRecord={data:AdvisorDecisionData;pin:DecisionSnapshot;createdAt:number};
 export function captureAdvisorDecision(uid:string,data:AdvisorDecisionData,now=Date.now()):AdvisorDecisionRecord|null {
   if(!Number.isFinite(now)) return null;
-  const pin=studentDecisionLedger.capture(uid,data.kind==='projection'?'Lumen':data.kind==='goal'?'Atlas':'Orion',deps[data.kind]);
+  const pin=studentDecisionLedger.capture(uid,data.kind==='projection'?'NOESIS':data.kind==='goal'?'Atlas':'PRONOIA',deps[data.kind]);
   if(!pin)return null;
   return {data:JSON.parse(JSON.stringify(data)) as AdvisorDecisionData,pin,createdAt:now};
 }
@@ -42,12 +42,12 @@ export function advisorLocalIntent(message:string):AdvisorLocalIntent|null {
   if(/(phu hop|co hoi|xac suat|kha nang|nen chon|nen hoc|co dau|co do).*(voi (toi|em|minh)|cua (toi|em|minh))|dua (vao|tren) (ho so|diem|hoc ba)|ho so (cua )?(toi|em|minh)|diem (cua )?(toi|em|minh)|\b(toi|em|minh) co (dau|do)\b/.test(q))return 'personal';
   return null;
 }
-export type AdvisorLocalAnswer={answer:string;destination?:'/atlas/subjects'|'/orion/inputs'|'/student/profile'|'/student/transcript';linkLabel?:string};
+export type AdvisorLocalAnswer={answer:string;destination?:'/atlas/subjects'|'/pronoia/inputs'|'/origo/profile'|'/origo/transcript';linkLabel?:string};
 const missing:Record<AdvisorLocalIntent,AdvisorLocalAnswer>={
-  projection:{answer:'Chưa có kịch bản Lumen đã xác nhận còn hiệu lực trong màn hình Atlas hiện tại. Chuyển kịch bản từ Lumen và bấm “Dùng kịch bản Lumen” để kiểm tra lại. CLA không suy ra điểm từ hồ sơ thiếu.',destination:'/atlas/subjects',linkLabel:'Mở công cụ điểm thi'},
-  goal:{answer:'Chưa có nguyện vọng Atlas đã xác nhận còn hiệu lực trong Orion hiện tại. Chọn nguyện vọng tại Atlas và bấm “Dùng mục tiêu này” ở Orion. Lựa chọn không phải xác nhận đủ điều kiện xét tuyển.',destination:'/orion/inputs',linkLabel:'Mở mục tiêu Orion'},
-  gap:{answer:'Chưa có phân bổ điểm mục tiêu đã xác nhận còn hiệu lực. Tại Orion, chọn đủ ba môn, nhập tổng điểm tự đặt rồi bấm “Dùng phân bổ này”. Không dùng điểm chuẩn chưa xác minh làm mục tiêu tự động.',destination:'/orion/inputs',linkLabel:'Mở phân bổ điểm'},
-  personal:{answer:'CLA chưa có đủ bằng chứng để kết luận ngành/trường phù hợp hay khả năng đỗ cá nhân. Hãy đối chiếu tổ hợp, phương thức, năm, điều kiện và điểm trên Atlas; chọn nguyện vọng theo ưu tiên thực sự của bạn. Có thể hỏi về kịch bản điểm đã chuyển hoặc khoảng cách điểm trong Orion.',destination:'/atlas/subjects',linkLabel:'Đối chiếu tổ hợp'},
+  projection:{answer:'Chưa có kịch bản NOESIS đã xác nhận còn hiệu lực trong màn hình Atlas hiện tại. Chuyển kịch bản từ NOESIS và bấm “Dùng kịch bản NOESIS” để kiểm tra lại. CLA không suy ra điểm từ hồ sơ thiếu.',destination:'/atlas/subjects',linkLabel:'Mở công cụ điểm thi'},
+  goal:{answer:'Chưa có nguyện vọng Atlas đã xác nhận còn hiệu lực trong PRONOIA hiện tại. Chọn nguyện vọng tại Atlas và bấm “Dùng mục tiêu này” ở PRONOIA. Lựa chọn không phải xác nhận đủ điều kiện xét tuyển.',destination:'/pronoia/inputs',linkLabel:'Mở mục tiêu PRONOIA'},
+  gap:{answer:'Chưa có phân bổ điểm mục tiêu đã xác nhận còn hiệu lực. Tại PRONOIA, chọn đủ ba môn, nhập tổng điểm tự đặt rồi bấm “Dùng phân bổ này”. Không dùng điểm chuẩn chưa xác minh làm mục tiêu tự động.',destination:'/pronoia/inputs',linkLabel:'Mở phân bổ điểm'},
+  personal:{answer:'CLA chưa có đủ bằng chứng để kết luận ngành/trường phù hợp hay khả năng đỗ cá nhân. Hãy đối chiếu tổ hợp, phương thức, năm, điều kiện và điểm trên Atlas; chọn nguyện vọng theo ưu tiên thực sự của bạn. Có thể hỏi về kịch bản điểm đã chuyển hoặc khoảng cách điểm trong PRONOIA.',destination:'/atlas/subjects',linkLabel:'Đối chiếu tổ hợp'},
 };
 const label=(key:string)=>Object.prototype.hasOwnProperty.call(EXAM_SUBJECT_LABELS,key)?EXAM_SUBJECT_LABELS[key as SubjectCode]:null;
 export function answerLocalDecision(intent:AdvisorLocalIntent,uid:string,path:string,now=Date.now(),store=advisorDecisionStore):AdvisorLocalAnswer {
@@ -56,12 +56,12 @@ export function answerLocalDecision(intent:AdvisorLocalIntent,uid:string,path:st
   if(!data)return missing[intent];
   if(data.kind==='projection'&&data.value.version===EXAM_PROJECTION_VERSION){
     const rows=Object.entries(data.value.scores).filter(([k,v])=>label(k)&&typeof v==='string'&&v.trim()&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=10).map(([k,v])=>`${label(k)} ${v}`);
-    if(rows.length)return {answer:`Kịch bản bạn đã xác nhận từ Lumen: ${rows.join(' · ')}. Nguồn: trung bình hai bài thi thử (${EXAM_PROJECTION_VERSION}). Chỉ là kịch bản tham khảo tại thời điểm hỏi, không phải điểm chính thức, dự báo ML đã kiểm định hay xác suất đỗ. Môn thiếu không được tính.`,destination:'/atlas/subjects',linkLabel:'Đối chiếu tổ hợp'};
+    if(rows.length)return {answer:`Kịch bản bạn đã xác nhận từ NOESIS: ${rows.join(' · ')}. Nguồn: trung bình hai bài thi thử (${EXAM_PROJECTION_VERSION}). Chỉ là kịch bản tham khảo tại thời điểm hỏi, không phải điểm chính thức, dự báo ML đã kiểm định hay xác suất đỗ. Môn thiếu không được tính.`,destination:'/atlas/subjects',linkLabel:'Đối chiếu tổ hợp'};
   }
-  if(data.kind==='goal')return {answer:`Nguyện vọng bạn đã xác nhận: ${data.value.majorName} — ${data.value.universityName} (${data.value.majorCode}, ${data.value.year}). Đây là lựa chọn của bạn tại thời điểm hỏi, không phải kết luận đủ điều kiện hay xác nhận nguồn tuyển sinh hiện hành. Kiểm tra phương thức và điều kiện chính thức trước khi chốt điểm mục tiêu.`,destination:'/orion/inputs',linkLabel:'Xem mục tiêu học tập'};
+  if(data.kind==='goal')return {answer:`Nguyện vọng bạn đã xác nhận: ${data.value.majorName} — ${data.value.universityName} (${data.value.majorCode}, ${data.value.year}). Đây là lựa chọn của bạn tại thời điểm hỏi, không phải kết luận đủ điều kiện hay xác nhận nguồn tuyển sinh hiện hành. Kiểm tra phương thức và điều kiện chính thức trước khi chốt điểm mục tiêu.`,destination:'/pronoia/inputs',linkLabel:'Xem mục tiêu học tập'};
   if(data.kind==='gap'){
     const result=optimizeGoalGap(data.subjects,data.target);
-    if((result.status==='READY'||result.status==='ALREADY_MET')&&data.subjects.every(s=>label(s.subject)))return {answer:`Tổng hiện tại: ${result.currentTotal}/30. Tổng mục tiêu bạn tự đặt: ${data.target}/30. Còn thiếu ${result.gap} điểm. Mục tiêu từng môn: ${data.subjects.map(s=>`${label(s.subject)} ${result.targets[s.subject]}`).join(' · ')}. Đây là phân bổ số học tại thời điểm hỏi (${result.version}), không cộng ưu tiên, không phải dự báo tăng điểm hay điểm chuẩn.`,destination:'/orion/inputs',linkLabel:'Xem phân bổ'};
+    if((result.status==='READY'||result.status==='ALREADY_MET')&&data.subjects.every(s=>label(s.subject)))return {answer:`Tổng hiện tại: ${result.currentTotal}/30. Tổng mục tiêu bạn tự đặt: ${data.target}/30. Còn thiếu ${result.gap} điểm. Mục tiêu từng môn: ${data.subjects.map(s=>`${label(s.subject)} ${result.targets[s.subject]}`).join(' · ')}. Đây là phân bổ số học tại thời điểm hỏi (${result.version}), không cộng ưu tiên, không phải dự báo tăng điểm hay điểm chuẩn.`,destination:'/pronoia/inputs',linkLabel:'Xem phân bổ'};
   }
   return missing[intent];
 }
@@ -262,28 +262,28 @@ export function answerPersonalLearningAdvice(
   if (!state || state.userId !== uid) {
     return {
       answer: withAvailableProfile(profileEvidence ? 'Hồ sơ học tập đã được xác minh, nhưng bảng điểm chưa sẵn sàng để đối chiếu. Mình sẽ chỉ dùng các chỉ số đã có và không tự suy ra điểm môn học.' : 'Mình đang xác minh dữ liệu của tài khoản hiện tại nên chưa thể lập kế hoạch cá nhân. Hãy đợi hồ sơ tải xong rồi hỏi lại nhé.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Mở bảng điểm',
     };
   }
   if (state.status === 'loading' || state.status === 'syncing') {
     return {
       answer: withAvailableProfile('Bảng điểm của bạn đang được tải hoặc xác minh với máy chủ. Mình sẽ chưa xếp hạng môn học hay lập lịch từ dữ liệu chưa xác nhận; bạn thử gửi lại sau khi đồng bộ nhé.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Kiểm tra trạng thái bảng điểm',
     };
   }
   if (state.status === 'error') {
     return {
       answer: withAvailableProfile('Hiện mình chưa đọc được bảng điểm từ máy chủ nên không muốn đoán môn nào cần ưu tiên. Bạn hãy kiểm tra kết nối và trạng thái đồng bộ trong Seed rồi thử lại.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Kiểm tra bảng điểm',
     };
   }
   if (state.status !== 'ready' || !state.data) {
     return {
       answer: withAvailableProfile('Hồ sơ hiện chưa có bảng điểm đã xác minh. Bạn hãy nhập hoặc đồng bộ điểm trong Seed; khi có dữ liệu, mình sẽ xác định môn ưu tiên và xây kế hoạch theo quỹ thời gian thực tế.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Bổ sung bảng điểm',
     };
   }
@@ -301,7 +301,7 @@ export function answerPersonalLearningAdvice(
   if (termIndex < 0) {
     return {
       answer: withAvailableProfile('Bảng điểm chưa có điểm quan sát được trong học kỳ nào. Mình chưa thể xác định môn ưu tiên; hãy nhập điểm học kỳ trong Seed trước nhé.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Hoàn thiện bảng điểm',
     };
   }
@@ -314,7 +314,7 @@ export function answerPersonalLearningAdvice(
   if (!ranked.length) {
     return {
       answer: withAvailableProfile('Học kỳ mới nhất có dữ liệu là ' + gradeLabel(term.grade) + ' · ' + semesterLabel(term.semester) + ', nhưng hiện chỉ có điểm tạm tính hoặc dữ liệu chưa hoàn chỉnh. Mình sẽ không dùng điểm tạm tính để xếp hạng. Hãy hoàn thiện điểm trung bình học kỳ rồi hỏi lại nhé.'),
-      destination: '/student/transcript',
+      destination: '/origo/transcript',
       linkLabel: 'Hoàn thiện bảng điểm',
     };
   }
@@ -462,7 +462,7 @@ export function answerPersonalLearningAdvice(
 
   return {
     answer: learningQuestionLead(options.question, withTrend) + 'Mình đã đối chiếu bảng điểm đã đồng bộ ở ' + period + '.\n\nMÔN CẦN ƯU TIÊN\n' + scoreList + '. ' + focusAdvice + trendLine + '\n\nKẾ HOẠCH TUẦN ĐƯỢC TÍNH TỪ DỮ LIỆU CỦA BẠN\n' + planLines.join('\n') + '\n' + allocation.map(item => '- ' + item.subject + ': ' + item.score.toFixed(1) + '/10' + (item.change === null ? '' : ' (' + (item.change > 0 ? '+' : '') + item.change.toFixed(1) + ' so với kỳ có dữ liệu trước)') + (item.hours === null ? '' : ' · khoảng ' + hourLabel(item.hours) + ' mỗi tuần')).join('\n') + '\n\nĐIỀU CHỈNH THEO THÓI QUEN ĐÃ GHI NHẬN\n' + ([...loadReasons, ...adaptation].length ? [...loadReasons, ...adaptation].join('\n') : 'Chưa có đủ dữ liệu hành vi để điều chỉnh thêm; kế hoạch hiện chỉ dựa trên bảng điểm.') + '\n\nCÁCH TRIỂN KHAI: ưu tiên môn có điểm thấp nhất trước; với từng môn, ôn phần đã mất điểm, luyện theo chuyên đề và ghi lại lỗi để kiểm tra lại. ' + nextStep + '\n\n' + dataLimit + profileGoal + legacyNote + '\n\nGiờ phân bổ được tính theo khoảng cách điểm giữa các môn trong nhóm ưu tiên; các hệ số điều chỉnh là quy tắc lập kế hoạch thử nghiệm của CLA, không phải kết quả can thiệp đã được kiểm định.' + focusScenarioLine + additionalTimeScenarioLine,
-    destination: '/student/transcript',
+    destination: '/origo/transcript',
     linkLabel: 'Xem bảng điểm chi tiết',
   };
 }

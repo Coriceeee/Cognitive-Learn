@@ -120,7 +120,7 @@ export default function StudentDecisionCanvas({ cognitive, gpa, temporal, hasPro
     <header className="cla-canvas-head"><div><span className="cla-canvas-index">PHÂN TÍCH HỌC TẬP / DỮ LIỆU CÁ NHÂN</span><h2 id="cla-canvas-title">Không gian phân tích học tập</h2></div><span className="cla-canvas-source">{demo ? 'DỮ LIỆU DEMO' : 'HỒ SƠ CÁ NHÂN'} · {hasProfile ? 'Đã có hồ sơ' : 'Chưa có hồ sơ'}</span></header>
     <div className="cla-canvas-grid">
       <article className="cla-canvas-cognitive">
-        <div className="cla-canvas-label"><span>01 / NHẬN THỨC</span><a href="/lumen/state">Lumen ↗</a></div>
+        <div className="cla-canvas-label"><span>01 / NHẬN THỨC</span><a href="/noesis/state">NOESIS ↗</a></div>
         <h3>Trạng thái hiện tại</h3>
         <div className="cla-spectral-layout">
           <svg className="cla-spectral-dial" viewBox="0 0 320 300" role="img" aria-label={`Trạng thái nhận thức tổng hợp: ${overall===null?'chưa đo':`${fmt(overall)}/100`}; ${signals.map(s=>`${s.code}: ${s.value===null?'chưa đo':fmt(s.value)}`).join('; ')}`}>
@@ -151,9 +151,9 @@ export default function StudentDecisionCanvas({ cognitive, gpa, temporal, hasPro
         <p className="cla-canvas-note">{derived ? 'GPA tính từ bảng điểm đã nhập và đối soát; không phải xác nhận của nhà trường.' : 'Chưa có bảng điểm được đối soát. Cột nét đứt là dữ liệu thiếu, không phải điểm 0.'}</p>
       </article>
       <article className="cla-canvas-temporal">
-        <div className="cla-canvas-label"><span>03 / TIẾN TRÌNH</span><a href="/lumen/history">Lịch sử ↗</a></div>
+        <div className="cla-canvas-label"><span>03 / TIẾN TRÌNH</span><a href="/noesis/history">Lịch sử ↗</a></div>
         <div className="cla-canvas-temporal-head"><h3>Nhịp học theo thời gian</h3><div className="cla-canvas-switch" role="group" aria-label="Chọn chỉ số theo thời gian">{metrics.map(m=><button key={m.key} type="button" onClick={()=>setMetric(m.key)} aria-pressed={metric===m.key}>{m.label}</button>)}</div></div>
-        {observed ? <TemporalPlot points={series.points} max={selected.max} label={selected.label} unit={selected.unit}/> : <div className="cla-canvas-empty" role="status"><svg viewBox="0 0 660 126" aria-hidden="true" preserveAspectRatio="none">{[13,43,73,103].map(y=><line key={y} x1="0" x2="660" y1={y} y2={y} stroke="#b2c4d6" strokeDasharray="3 6"/>)}{[0,132,264,396,528,660].map(x=><line key={x} x1={x} x2={x} y1="0" y2="126" stroke="#d6e1ee"/> )}</svg><div><strong>Chưa đủ lịch sử để vẽ xu hướng</strong><span>{series?.points.length ?? 0} lần ghi nhận hợp lệ · cần ≥3 ngày đo riêng biệt trải dài ≥7 ngày</span><a href="/student/profile">Cập nhật hồ sơ →</a></div></div>}
+        {observed ? <TemporalPlot points={series.points} max={selected.max} label={selected.label} unit={selected.unit}/> : <div className="cla-canvas-empty" role="status"><svg viewBox="0 0 660 126" aria-hidden="true" preserveAspectRatio="none">{[13,43,73,103].map(y=><line key={y} x1="0" x2="660" y1={y} y2={y} stroke="#b2c4d6" strokeDasharray="3 6"/>)}{[0,132,264,396,528,660].map(x=><line key={x} x1={x} x2={x} y1="0" y2="126" stroke="#d6e1ee"/> )}</svg><div><strong>Chưa đủ lịch sử để vẽ xu hướng</strong><span>{series?.points.length ?? 0} lần ghi nhận hợp lệ · cần ≥3 ngày đo riêng biệt trải dài ≥7 ngày</span><a href="/origo/profile">Cập nhật hồ sơ →</a></div></div>}
         {temporal?.syntheticRows ? <p className="cla-canvas-demo-note" role="note">Biểu đồ đang gồm {temporal.syntheticRows} mốc mô phỏng DEMO. Đây không phải dữ liệu đo thực tế và không được dùng làm bằng chứng nghiên cứu.</p> : null}
         {!observed && demo && temporal && temporal.status !== 'BLOCKED' && <div className="cla-canvas-demo-seed">
           <button type="button" onClick={() => void createDemoTimeline()} disabled={demoSeedBusy}>
@@ -166,7 +166,7 @@ export default function StudentDecisionCanvas({ cognitive, gpa, temporal, hasPro
       </article>
     </div>
     <nav className="cla-canvas-flow" aria-label="Vòng lặp quyết định học tập">
-      <span>VÒNG LẶP CLA</span><a href="/student/profile">01. Hiểu bản thân</a><a href="/lumen">02. Phân tích</a><a href="/orion">03. Mô phỏng & chọn</a><a href="/pulse/checkin">04. Hành động & đo lại</a><a href="/orion">05. Điều chỉnh ↺</a>
+      <span>VÒNG LẶP CLA</span><a href="/origo/profile">01. Hiểu bản thân</a><a href="/noesis">02. Phân tích</a><a href="/pronoia">03. Mô phỏng & chọn</a><a href="/praxis/checkin">04. Hành động & đo lại</a><a href="/praxis/actions">05. Điều chỉnh ↺</a><a href="/evidentia">Hộ chiếu quyết định ↗</a>
     </nav>
   </section>;
 }

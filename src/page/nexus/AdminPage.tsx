@@ -130,7 +130,7 @@ export default function TrangQuanTri() {
           <p><a className="nexus-audit-link" href="/admin/audit">Kiểm toán toàn bộ 22 tác vụ · Có trang chẩn đoán ≠ PASS</a></p>
           <div className="nexus-action-grid">{primaryTasks.map(renderTask)}</div>
           {activeCluster.key === "atlas" && <p><a href="/atlas/library">Mở kho nhập nguồn Atlas →</a></p>}
-          {activeCluster.key === "pulse" && <p><a href="/pulse/audit">Mở kiểm tra liên thông Pulse →</a></p>}
+          {activeCluster.key === "pulse" && <p><a href="/praxis/audit">Mở kiểm tra liên thông PRAXIS →</a></p>}
           {secondaryTasks.length > 0 && (
             <details className="nexus-submodule-more">
               <summary>Xem thêm {secondaryTasks.length} tác vụ quản trị</summary>

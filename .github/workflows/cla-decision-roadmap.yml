@@ -101,6 +101,14 @@ jobs:
         run: npm run test:cp112:transcript-coverage
       - name: CP112 — NOESIS analysis, formulas and uncertainty contract
         run: npm run test:cp112:noesis-workspace
+      - name: Handover CP113 — ATLAS scholarship source workspace
+        run: npm run test:handover:cp113:atlas
+      - name: Handover CP114 — PRONOIA decision and financial scenarios
+        run: npm run test:handover:cp114:pronoia
+      - name: Handover CP115 — EVIDENTIA decision passport
+        run: npm run test:handover:cp115:evidentia
+      - name: Handover CP116 — PRAXIS action and adaptation workspace
+        run: npm run test:handover:cp116:praxis
       - name: CP113 — Prediction model evidence and disclosure contract
         run: npm run test:prediction-safety
       - name: CP114 — Prediction input validation and abstention gate

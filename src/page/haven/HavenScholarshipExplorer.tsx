@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { officialScholarships, searchScholarships } from "../../data/officialScholarships";
 
 /** Sourced opportunities only; does not imply eligibility, admission or award probabilities. */
-export default function HavenScholarshipExplorer() {
+type HavenScholarshipExplorerProps = { moduleLabel?: "HAVEN" | "ATLAS" };
+
+export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN" }: HavenScholarshipExplorerProps) {
   const [query, setQuery] = useState("");
   const [countryCode, setCountryCode] = useState("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -12,7 +14,7 @@ export default function HavenScholarshipExplorer() {
     <section className="cla-scholarship-explorer" aria-labelledby="cla-scholarship-title">
       <header className="cla-scholarship-heading">
         <div>
-          <span>HAVEN · HỌC BỔNG CÓ NGUỒN</span>
+          <span>{moduleLabel} · HỌC BỔNG CÓ NGUỒN</span>
           <h2 id="cla-scholarship-title">Thư viện học bổng bậc đại học</h2>
           <p>Mỗi học bổng có đơn vị cấp, đường dẫn nguồn, điều kiện cần kiểm tra và tình trạng kỳ tuyển. Đây là danh mục cơ hội, <strong>không phải kết quả xét đủ điều kiện hoặc xác suất nhận học bổng.</strong></p>
         </div>

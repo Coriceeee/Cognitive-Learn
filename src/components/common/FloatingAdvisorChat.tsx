@@ -118,7 +118,7 @@ export default function FloatingAdvisorChat() {
         <button type="button" aria-label="Đóng trò chuyện" onClick={() => setOpen(false)}>×</button>
       </header>
       <div className="cla-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
-        <p className="cla-chat-intro">Bạn có thể hỏi tự nhiên về điểm mạnh, điều cần cải thiện, phương pháp học, kế hoạch cá nhân, ngành học và tuyển sinh. Với câu hỏi cá nhân, CLA đối chiếu hồ sơ Seed đã xác minh; dữ liệu học tập được xử lý trên máy và không gửi sang Gemini. Kiến thức học tập thông thường được AI giải thích trực tiếp; thông tin tuyển sinh theo năm phải đối chiếu nguồn tuyển sinh chính thức. Bạn cũng có thể hỏi về kịch bản đã xác nhận tại Atlas/Orion.</p>
+        <p className="cla-chat-intro">Bạn có thể hỏi tự nhiên về điểm mạnh, điều cần cải thiện, phương pháp học, kế hoạch cá nhân, ngành học và tuyển sinh. Với câu hỏi cá nhân, CLA đối chiếu hồ sơ ORIGO đã xác minh; dữ liệu học tập được xử lý trên máy và không gửi sang Gemini. Kiến thức học tập thông thường được AI giải thích trực tiếp; thông tin tuyển sinh theo năm phải đối chiếu nguồn tuyển sinh chính thức. Bạn cũng có thể hỏi về kịch bản đã xác nhận tại ATLAS/PRONOIA.</p>
         {(authenticated ? turns : []).map((turn, index) => <div key={index} className={`cla-chat-message ${turn.role === "user" ? "is-user" : "is-model"}`}><span>{turn.role === "user" ? "Bạn" : "CLA"}</span><p>{turn.text}</p>{turn.source && <a className="cla-chat-context-link" href={turn.source} target="_blank" rel="noopener noreferrer">Nguồn công bố chính thức ↗</a>}{turn.destination && <a className="cla-chat-context-link" href={turn.destination}>{turn.linkLabel || "Mở chức năng liên quan"} ↗</a>}</div>)}
         {loading && <p className="cla-chat-thinking" role="status">Đang tạo câu trả lời…</p>}
         <div ref={scrollAnchor} />
@@ -131,7 +131,7 @@ export default function FloatingAdvisorChat() {
         <textarea id="cla-chat-input" ref={inputRef} rows={2} maxLength={1500} value={question} onChange={e => setQuestion(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }} placeholder={authenticated ? "Hỏi về ngành, trường, tuyển sinh…" : "Đăng nhập để trò chuyện"} disabled={loading || !authenticated} />
         <button type="submit" disabled={loading || !authenticated || question.trim().length < 2}>{loading ? "Đang gửi" : "Gửi"}</button>
       </form>
-      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/haven/scholarships">Học bổng</a><button type="button" onClick={() => { controllerRef.current?.abort(); controllerRef.current = null; setLoading(false); setQuestion(""); setTurns([]); setNotice(""); }}>Xóa hội thoại</button></div>
+      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/atlas/scholarships">Học bổng</a><button type="button" onClick={() => { controllerRef.current?.abort(); controllerRef.current = null; setLoading(false); setQuestion(""); setTurns([]); setNotice(""); }}>Xóa hội thoại</button></div>
     </section>}
     <button
       className={`cla-chat-launcher${open ? " is-open" : ""}`}

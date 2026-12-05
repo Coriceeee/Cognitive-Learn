@@ -18,7 +18,7 @@ export default function PulseMetricOrbit({ metrics, overallScore }: Props) {
     <section className="pulse-metric-orbit" aria-labelledby="pulse-orbit-title">
       <div className="pulse-orbit-heading">
         <div>
-          <span>PULSE · MULTI-DIMENSIONAL FIELD</span>
+          <span>PRAXIS · MULTI-DIMENSIONAL FIELD</span>
           <h2 id="pulse-orbit-title">Quỹ đạo tiến độ sáu chiều</h2>
           <p>Mỗi vòng biểu diễn mức đạt so với mục tiêu của một chỉ số. Vòng chưa đầy không đồng nghĩa thất bại; cần đọc cùng giá trị và mục tiêu ở bảng bên cạnh.</p>
         </div>
@@ -26,7 +26,7 @@ export default function PulseMetricOrbit({ metrics, overallScore }: Props) {
       </div>
       <div className="pulse-orbit-layout">
         <div className="pulse-orbit-visual">
-          <svg viewBox={`0 0 ${width} ${width}`} role="img" aria-label="Sáu vòng tiến độ tương ứng sáu chỉ số Pulse">
+          <svg viewBox={`0 0 ${width} ${width}`} role="img" aria-label="Sáu vòng tiến độ tương ứng sáu chỉ số PRAXIS">
             <defs>
               <filter id="pulseOrbitGlow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="2.8" result="blur" />
@@ -48,7 +48,7 @@ export default function PulseMetricOrbit({ metrics, overallScore }: Props) {
             })}
             <circle cx={center} cy={center} r="30" className="pulse-orbit-core" />
             <text x={center} y="136" textAnchor="middle" className="pulse-orbit-score">{overallScore.toFixed(0)}</text>
-            <text x={center} y="151" textAnchor="middle" className="pulse-orbit-score-label">PULSE</text>
+            <text x={center} y="151" textAnchor="middle" className="pulse-orbit-score-label">PRAXIS</text>
           </svg>
           <div className="pulse-orbit-scale"><span>0%</span><span>50%</span><span>100%</span></div>
         </div>
@@ -65,7 +65,7 @@ export default function PulseMetricOrbit({ metrics, overallScore }: Props) {
           ))}
         </div>
       </div>
-      <p className="pulse-orbit-note">Điểm tổng là trung bình các mức đạt mục tiêu theo công thức Pulse hiện tại. Chỉ số nhập tay hoặc dữ liệu mô phỏng không phải outcome nghiên cứu; thiếu lần đo trước thì không thể kết luận xu hướng dài hạn.</p>
+      <p className="pulse-orbit-note">Điểm tổng là trung bình các mức đạt mục tiêu theo công thức PRAXIS hiện tại. Chỉ số nhập tay hoặc dữ liệu mô phỏng không phải outcome nghiên cứu; thiếu lần đo trước thì không thể kết luận xu hướng dài hạn.</p>
     </section>
   );
 }

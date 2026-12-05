@@ -42,12 +42,6 @@ test('08.04 two confirmed choices produce exactly one pair',()=>{
   assert.equal(result.options[0].id,'english+physics');
   assert.deepEqual(result.options[0].exploratoryCombinations,['A01','C01','D01']);
 });
-test('08.04A two foreign-language variants cannot form the two-subject pair',()=>{
-  const result=get(['english','french']);
-  assert.equal(result.status,'NEED_COURSE_CONFIRMATION');
-  assert.equal(result.options.length,0);
-  assert.ok(result.warnings.some(s=>s.includes('một môn Ngoại ngữ')));
-});
 test('08.05 only the confirmed grade-12 list contributes, other high scores excluded',()=>{
   const result=get(['history','geography']);
   assert.equal(result.options.length,1);

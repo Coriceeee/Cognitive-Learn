@@ -19,6 +19,7 @@ import AtlasProgramDiscoveryPanel from "./components/AtlasProgramDiscoveryPanel"
 import AtlasDecisionComparisonPanel from "./components/AtlasDecisionComparisonPanel";
 import AtlasCutoffField from "./components/AtlasCutoffField";
 import AtlasEvidenceJourney from "./components/AtlasEvidenceJourney";
+import AtlasScholarshipWorkspace from "./components/AtlasScholarshipWorkspace";
 import { useAtlasKnowledge } from "./hooks/useAtlasKnowledge";
 
 export default function AtlasPage() {
@@ -64,7 +65,7 @@ export default function AtlasPage() {
             </p>
 
             <div className="atlas-hero-actions">
-              {isAdmin ? <a className="cla-study-jump" href="/atlas/library">Kho nhập nguồn · Admin</a> : <a className="cla-study-jump" href="/student/exams#cla-exam-reminders">Lịch thi &amp; đếm ngược</a>}
+              {isAdmin ? <a className="cla-study-jump" href="/atlas/library">Kho nhập nguồn · Admin</a> : <><a className="cla-study-jump" href="/student/exams#cla-exam-reminders">Lịch thi &amp; đếm ngược</a><a className="cla-study-jump" href="/atlas/scholarships">Học bổng có nguồn ↗</a></>}
             </div>
           </div>
 
@@ -99,7 +100,8 @@ export default function AtlasPage() {
         {view === "/atlas/library" && isAdmin && <p><a href="/admin/diagnostics?view=atlas">Chẩn đoán kho Atlas (Admin)</a></p>}
 
         {view === "/atlas/recommendations" && <AtlasProgramDiscoveryPanel />}
-        {view === "/atlas/recommendations" && <p className="cla-focus-notice"><a href="/atlas/subjects#atlas-nguyen-vong-nhap">Lập nguyện vọng →</a> · <a href="/orion/scenarios">Lập chiến lược đạt mục tiêu →</a></p>}
+        {view === "/atlas/scholarships" && <AtlasScholarshipWorkspace />}
+        {view === "/atlas/recommendations" && <p className="cla-focus-notice"><a href="/atlas/subjects#atlas-nguyen-vong-nhap">Lập nguyện vọng →</a> · <a href="/pronoia/scenarios">Lập chiến lược đạt mục tiêu →</a></p>}
         {view === "/atlas/compare" && <AtlasDecisionComparisonPanel />}
         {view === "/atlas/vietnam" && <OfficialAdmissionsExplorer />}
         {view === "/atlas/sources" && <><div id="atlas-public-source-search"><NationalSourceDiscoveryPanel /><details className="cla-evidence-sample"><summary>Tra cứu nguồn một năm (nâng cao)</summary><PublicSourceSearchPanel topic="admission" /></details></div><AtlasOfficialSourceRegistry /></>}
@@ -120,7 +122,7 @@ export default function AtlasPage() {
               </article>
             ))}
           </div>
-          <p>Du học quốc tế: <a href="/atlas/study-abroad">mở Atlas Du học</a>. Học bổng và khả năng chi trả: <a href="/haven/scholarships">mở Haven Support</a>.</p>
+          <p>Du học quốc tế: <a href="/atlas/study-abroad">mở Atlas Du học</a>. Học bổng có nguồn: <a href="/atlas/scholarships">mở thư viện học bổng ATLAS</a>.</p>
         </section></>}
 
         {view === "/atlas/library" && isAdmin && <>

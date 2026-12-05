@@ -6,7 +6,7 @@ const page=fs.readFileSync('src/page/orion/OrionPage.tsx','utf8');
 const curriculum=fs.readFileSync('src/page/seed/services/transcriptData.ts','utf8');
 const seedPage=fs.readFileSync('src/page/seed/StudentProfilePage.tsx','utf8');
 
-test('Orion derives its displayed subject list from the verified Seed transcript',()=>{
+test('PRONOIA derives its displayed subject list from the verified ORIGO transcript',()=>{
   assert.match(page,/buildOrionSubjectCatalog\(\{/);
   assert.match(page,/transcriptOwnerUid: transcript\.userId/);
   assert.match(page,/transcriptStatus: transcript\.status/);
@@ -18,7 +18,7 @@ test('Orion derives its displayed subject list from the verified Seed transcript
   assert.match(curriculum,/const currentSubjects = subjects;/);
 });
 
-test('Orion keeps legacy draft keys while supporting Seed subjects outside the old six-subject list',()=>{
+test('PRONOIA keeps legacy draft keys while supporting ORIGO subjects outside the old six-subject list',()=>{
   const catalog = fs.readFileSync("src/lib/orionSeedSubjectCatalog.ts","utf8");
   assert.match(catalog,/"Ngữ văn": "literature"/);
   assert.match(catalog,/"Tiếng Anh": "english"/);
@@ -31,12 +31,12 @@ test('Orion keeps legacy draft keys while supporting Seed subjects outside the o
   assert.match(validation,/typeof value !== "string" \|\| value\.trim\(\) === ""/);
 });
 
-test('Orion score prefill is mapped from Seed transcript subjects, not a fixed six-subject map',()=>{
+test('PRONOIA score prefill is mapped from ORIGO transcript subjects, not a fixed six-subject map',()=>{
   assert.match(page,/transcript\.data\?\.currentSubjects \?\? \[\]/);
   assert.match(page,/getOrionSubjectKey\(subject\)/);
 });
 
-test('Seed locks the chosen four electives and foreign language after the first saved curriculum',()=>{
+test('ORIGO locks the chosen four electives and foreign language after the first saved curriculum',()=>{
   assert.match(seedPage,/lockedElectives !== null \|\| !profileReady/);
   assert.match(seedPage,/lockedForeignLanguage !== null/);
   assert.match(seedPage,/electiveSelectionLocked:\s*true/);
@@ -44,9 +44,9 @@ test('Seed locks the chosen four electives and foreign language after the first 
   assert.match(seedPage,/setLockedForeignLanguage\(profile\.foreignLanguage\)/);
 });
 
-test("Orion explains the one-time locked Seed curriculum without implying users can change it", () => {
+test("PRONOIA explains the stable ORIGO curriculum without implying the exam pair is locked", () => {
   const page = fs.readFileSync("src/page/orion/OrionPage.tsx", "utf8");
-  assert.match(page, /môn học đã được xác minh từ hồ sơ SEED/);
+  assert.match(page, /môn học đã được xác minh từ hồ sơ ORIGO/);
   assert.match(page, /Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên/);
-  assert.doesNotMatch(page, /Khi thay đổi môn học tại SEED, danh sách này sẽ tự cập nhật/);
+  assert.doesNotMatch(page, /Khi thay đổi môn học tại ORIGO, danh sách này sẽ tự cập nhật/);
 });

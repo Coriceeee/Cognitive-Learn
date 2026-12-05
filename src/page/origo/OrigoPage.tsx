@@ -125,7 +125,7 @@ export default function OrigoPage() {
             <span>MÔN HỌC & TỔ HỢP</span>
             <h2 id="cla-origo-electives-title">Môn thi tự chọn đã xác nhận</h2>
             <p>{examLabels.length === 2 ? examLabels.join(" · ") : "Chưa có đủ thông tin về cặp môn thi tự chọn trong hồ sơ hiện tại."}</p>
-            <small>CLA chỉ hiển thị lựa chọn đã được lưu; không tự thay đổi cặp môn đã khóa.</small>
+            <small>Đây là phương án bạn đã lưu gần nhất. Bạn có thể điều chỉnh trong hồ sơ ORIGO; ATLAS nhận cặp mới sau khi bạn lưu.</small>
           </div>
           <a href="/origo/profile#cla-seed-section-curriculum">Kiểm tra thông tin môn học ↗</a>
         </section>

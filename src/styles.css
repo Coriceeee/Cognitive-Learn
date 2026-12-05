@@ -139,9 +139,8 @@
 @import "./styles/63-cla-origo-workspace.css";
 /* CP112: NOESIS provenance, uncertainty disclosure and composite-index clarity. */
 @import "./styles/64-cla-noesis-clarity.css";
-<<<<<<< HEAD
 
-/* CP111: refreshed ORIGO profile and editable graduation-exam planning choice. */
+/* CP111: ORIGO profile refresh and editable graduation-exam planning choice. */
 @import "./styles/65-cla-origo-profile-refresh.css";
-=======
->>>>>>> cf25d9ecf9b6039623c7f7660442ceb0f968ea7f
+
+@import "./styles/66-evidentia-passport.css";

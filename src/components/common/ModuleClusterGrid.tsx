@@ -45,23 +45,23 @@ const moduleOrder = [
   "lumen-intelligence",
   "atlas-admission",
   "orion-strategy",
+  "evidentia-passport",
   "pulse-monitor",
-  "haven-support",
   "nexus-core",
 ];
 
 const moduleBadgeVariants: Record<string, "green" | "yellow" | "blue" | "purple" | "pink" | "cyan" | "neutral"> = {
-  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", pulse: "pink", haven: "cyan", nexus: "neutral",
+  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", evidentia: "cyan", pulse: "pink", haven: "cyan", nexus: "neutral",
 };
 
 const roleDisplayMap: Partial<Record<UserRoleScope | "all", Partial<Record<string, ModuleDisplay>>>> = {
   student: {
-    "seed-profile": { name: "Bản sắc học tập", tagline: "Seed Profile" },
+    "seed-profile": { name: "ORIGO", tagline: "Hồ sơ học tập" },
     "lumen-intelligence": { name: "NOESIS", tagline: "Phân tích năng lực" },
-    "atlas-admission": { name: "Bản đồ tương lai", tagline: "Atlas Admission" },
-    "orion-strategy": { name: "Kiến trúc tương lai", tagline: "Orion Strategy" },
-    "pulse-monitor": { name: "Đường cong tiến hóa", tagline: "Pulse Monitor" },
-    "haven-support": { name: "Hành trang thế giới", tagline: "Haven Support" },
+    "atlas-admission": { name: "ATLAS", tagline: "Đại học và tuyển sinh" },
+    "orion-strategy": { name: "PRONOIA", tagline: "Phòng thí nghiệm quyết định" },
+    "evidentia-passport": { name: "EVIDENTIA", tagline: "Hộ chiếu quyết định" },
+    "pulse-monitor": { name: "PRAXIS", tagline: "Hành động và thích ứng" },
   },
 };
 

@@ -12,6 +12,7 @@ export type ModuleKey =
   | "lumen"
   | "atlas"
   | "orion"
+  | "evidentia"
   | "pulse"
   | "haven";
 
@@ -57,7 +58,7 @@ export const moduleClusters: ModuleCluster[] = [
     meaning:
       "Nơi admin quan sát toàn bộ hệ thống, kiểm thử vai trò và điều phối các cụm chức năng.",
     description:
-      "Điều phối, phân quyền, chẩn đoán và kiểm thử hệ thống; dữ liệu tuyển sinh được quản lý theo nghiệp vụ Atlas.",
+      "Điều phối, phân quyền, chẩn đoán và kiểm thử hệ thống; dữ liệu tuyển sinh được quản lý theo nghiệp vụ ATLAS.",
     icon: nexusIcon,
     href: "/admin",
     status: "core",
@@ -79,7 +80,7 @@ export const moduleClusters: ModuleCluster[] = [
     key: "seed",
     id: "seed-profile",
     name: "ORIGO",
-    code: "SEED",
+    code: "ORIGO",
     subtitle: "Dữ liệu nền học sinh",
     tagline: "Hồ sơ học sinh",
     meaning:
@@ -87,7 +88,7 @@ export const moduleClusters: ModuleCluster[] = [
     description:
       "Lưu hồ sơ học tập, điểm số, hành vi học tập và dữ liệu nền để các engine khác phân tích.",
     icon: seedIcon,
-    href: "/student",
+    href: "/origo",
     status: "core",
     visibleFor: ["student", "admin"],
     actions: [
@@ -95,18 +96,18 @@ export const moduleClusters: ModuleCluster[] = [
         label: "Mở dashboard học sinh",
         description:
           "Kiểm thử giao diện học sinh và dữ liệu hồ sơ học tập hiện tại.",
-        path: "/student",
+        path: "/origo",
       },
       {
         label: "Nhập hồ sơ học tập",
         description:
           "Mở form ORIGO để nhập thông tin cá nhân, môn lựa chọn, điểm số và mục tiêu.",
-        path: "/student/profile",
+        path: "/origo/profile",
       },
       {
         label: "Kiểm tra dữ liệu nền",
         description:
-          "Đánh giá dữ liệu học sinh trước khi đưa sang NOESIS, Atlas, Orion và Pulse.",
+          "Đánh giá dữ liệu học sinh trước khi đưa sang NOESIS, ATLAS, PRONOIA và PRAXIS.",
       },
     ],
   },
@@ -130,7 +131,7 @@ export const moduleClusters: ModuleCluster[] = [
         label: "Xem phân tích nhận thức",
         description:
           "Kiểm thử SCI, MAS, CSL và các cảnh báo nhận thức trên trang học sinh.",
-        path: "/student",
+        path: "/noesis",
       },
       {
         label: "Kiểm tra Cognitive Engine",
@@ -146,21 +147,21 @@ export const moduleClusters: ModuleCluster[] = [
   {
     key: "atlas",
     id: "atlas-admission",
-    name: "Atlas Admission",
+    name: "ATLAS",
     code: "ATLAS",
     subtitle: "Bản đồ tuyển sinh",
     tagline: "AI tuyển sinh",
     meaning:
       "Tuyển sinh Việt Nam, du học mọi quốc gia, chương trình liên kết và chiến lược nguyện vọng; từng nhóm có trang riêng.",
     description:
-      "Tra cứu ngành/trường trong nước và quốc tế, điều kiện nhập học theo nguồn, chương trình liên kết và nguyện vọng.",
+      "Tra cứu ngành/trường trong nước và quốc tế, chương trình, học bổng, điều kiện tuyển sinh và nguyện vọng theo nguồn.",
     icon: atlasIcon,
     href: "/atlas",
     status: "ready",
     visibleFor: ["student", "admin"],
     actions: [
       {
-        label: "Mở Atlas Admission",
+        label: "Mở ATLAS",
         description:
           "Tra cứu tuyển sinh đại học tại Việt Nam, ngành, trường và nguồn chính thức.",
         path: "/atlas",
@@ -168,7 +169,7 @@ export const moduleClusters: ModuleCluster[] = [
       {
         label: "Chạy Admission Engine",
         description:
-          "Kiểm thử gợi ý ngành/trường theo điểm mô phỏng và dữ liệu Atlas.",
+          "Kiểm thử gợi ý ngành/trường theo điểm mô phỏng và dữ liệu ATLAS.",
         path: "/atlas#atlas-engine",
       },
       {
@@ -187,69 +188,101 @@ export const moduleClusters: ModuleCluster[] = [
   {
     key: "orion",
     id: "orion-strategy",
-    name: "Orion Strategy",
-    code: "ORION",
-    subtitle: "Định hướng tương lai",
-    tagline: "Chiến lược học tập",
+    name: "PRONOIA",
+    code: "PRONOIA",
+    subtitle: "Phòng thí nghiệm quyết định",
+    tagline: "So sánh lựa chọn tương lai",
     meaning:
-      "Mô phỏng chiến lược tăng điểm, rủi ro xét tuyển, số tuần còn lại và lộ trình hành động theo từng giai đoạn.",
+      "Đặt giả định, so sánh đánh đổi về thời gian, mức áp lực, mục tiêu học tập và ngân sách trước khi chọn phương án.",
     description:
-      "Mô phỏng chiến lược tăng điểm, rủi ro xét tuyển và lộ trình hành động theo tuần.",
+      "Mô phỏng kịch bản học tập và tài chính bằng quy tắc minh bạch; không tạo xác suất trúng tuyển.",
     icon: orionIcon,
-    href: "/orion",
+    href: "/pronoia",
     status: "ready",
     visibleFor: ["student", "admin"],
     actions: [
       {
-        label: "Mở Orion Strategy",
+        label: "Mở PRONOIA",
         description:
-          "Mô phỏng chiến lược tăng điểm, mức sẵn sàng và lộ trình hành động.",
-        path: "/orion",
+          "So sánh mức tăng điểm giả định, giới hạn thời gian và lộ trình hành động.",
+        path: "/pronoia",
       },
       {
         label: "Kiểm tra kịch bản học tập",
         description: "So sánh chiến lược cân bằng, tập trung và bứt phá.",
-        path: "/orion",
+        path: "/pronoia",
       },
       {
-        label: "Theo dõi roadmap theo tuần",
+        label: "Mở kịch bản tài chính",
         description:
-          "Kiểm tra milestone học tập và hành động theo từng giai đoạn.",
-        path: "/orion",
+          "So sánh ngân sách, học phí, sinh hoạt và các khoản hỗ trợ theo giả định.",
+        path: "/pronoia/finance",
+      },
+      {
+        label: "Mở hộ chiếu quyết định",
+        description: "Truy xuất các chu kỳ, phiên bản, check-in, lần đo lại và giới hạn bằng chứng đã lưu.",
+        path: "/evidentia",
+      },
+    ],
+  },
+  {
+    key: "evidentia",
+    id: "evidentia-passport",
+    name: "EVIDENTIA",
+    code: "EVIDENTIA",
+    subtitle: "Hộ chiếu quyết định",
+    tagline: "Bằng chứng xuyên hành trình",
+    meaning:
+      "Lưu và truy xuất đầu vào, phương án, nguồn, phiên bản, check-in và kết quả đo lại trong các chu kỳ đã ghi nhận.",
+    description:
+      "Hộ chiếu quyết định dựa trên lịch sử chu kỳ đã lưu; phân biệt dữ liệu tự báo cáo, kiểm tra cấu trúc và bằng chứng khoa học.",
+    icon: nexusIcon,
+    href: "/evidentia",
+    status: "building",
+    visibleFor: ["student", "admin"],
+    actions: [
+      {
+        label: "Mở hộ chiếu quyết định",
+        description: "Truy xuất chu kỳ, check-in, lần đo lại, phiên bản nguồn và giới hạn bằng chứng.",
+        path: "/evidentia",
+      },
+      {
+        label: "Quay lại phòng quyết định",
+        description: "Xem hoặc tạo chu kỳ mới trước khi theo dõi hành động.",
+        path: "/pronoia",
       },
     ],
   },
   {
     key: "pulse",
     id: "pulse-monitor",
-    name: "Pulse Monitor",
-    code: "PULSE",
-    subtitle: "Nhịp theo dõi tiến trình",
-    tagline: "Báo cáo cá nhân",
+    name: "PRAXIS",
+    code: "PRAXIS",
+    subtitle: "Hành động và thích ứng",
+    tagline: "Kế hoạch · check-in · đo lại",
     meaning:
-      "Theo dõi tiến độ học tập, nhận thức, tuyển sinh, chiến lược và các việc nên làm tiếp theo.",
+      "Thực hiện kế hoạch, ghi nhận hành động, theo dõi check-in, đánh giá lại T0/T1 và điều chỉnh chu kỳ tiếp theo.",
     description:
-      "Tổng hợp dữ liệu từ Seed, Lumen, Atlas và Orion để tạo báo cáo tiến độ cho học sinh.",
+      "PRAXIS kết nối kế hoạch từ PRONOIA với check-in và lần đo lại; phân biệt tự báo cáo với dữ liệu đã xác minh.",
     icon: pulseIcon,
-    href: "/pulse",
+    href: "/praxis",
     status: "ready",
     visibleFor: ["student", "admin"],
     actions: [
       {
-        label: "Mở Pulse Monitor",
-        description:
-          "Xem báo cáo tiến độ học tập, nhận thức, tuyển sinh và hành động tiếp theo.",
-        path: "/pulse",
+        label: "Mở PRAXIS",
+        description: "Tiếp tục chu kỳ, ghi check-in và xem lại kết quả đo lường.",
+        path: "/praxis",
       },
       {
-        label: "Kiểm thử báo cáo học sinh",
-        description: "Xem bản tóm tắt tiến độ cá nhân dành cho học sinh.",
-        path: "/pulse",
+        label: "Ghi check-in",
+        description: "Ghi nhận thời gian và hành động do bạn tự báo cáo.",
+        path: "/praxis/checkin",
       },
       {
-        label: "Theo dõi chỉ số rủi ro",
-        description: "Kiểm tra trend, risk level, metric score và cảnh báo.",
-        path: "/pulse",
+        label: "Xem hộ chiếu quyết định",
+        description: "Đối chiếu lịch sử và phiên bản của chu kỳ đã lưu.",
+        path: "/evidentia",
       },
     ],
   },
@@ -267,10 +300,10 @@ export const moduleClusters: ModuleCluster[] = [
     icon: havenIcon,
     href: "/haven",
     status: "ready",
-    visibleFor: ["student", "admin"],
+    visibleFor: ["admin"],
     actions: [
       {
-        label: "Mở Haven Support",
+        label: "Mở công cụ Haven cũ",
         description:
           "Kiểm thử học bổng, hỗ trợ tài chính và kế hoạch giảm áp lực cho học sinh.",
         path: "/haven",

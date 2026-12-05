@@ -15,6 +15,62 @@
       "destination": "/index.html"
     },
     {
+      "source": "/praxis/audit",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis/checkin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis/inputs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis/actions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis/reports",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis/progress",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/praxis",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/evidentia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronoia/finance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronoia/roadmap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronoia/scenarios",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronoia/inputs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pronoia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/atlas/scholarships",
+      "destination": "/index.html"
+    },
+    {
       "source": "/admin/diagnostics",
       "destination": "/index.html"
     },

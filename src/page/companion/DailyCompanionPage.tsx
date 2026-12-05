@@ -123,8 +123,8 @@ export default function DailyCompanionPage() {
       <section className="cla-companion-hero">
         <span className="cla-companion-kicker">COGNITIVE LEARN AI / DAILY COMPANION · V1</span>
         <h1>Học mỗi ngày, có CLA đồng hành.</h1>
-        <p>Lập kế hoạch ở Orion, ghi hành động tại Pulse, xem tiến bộ trong Lumen. Daily Companion giúp bạn nhớ thời điểm và ghi nhận việc đã làm — không tạo áp lực bằng những thông báo liên tục.</p>
-        <div className="cla-companion-links"><a href="/orion/scenarios#cla-closed-loop">Kế hoạch Orion</a><a href="/pulse/checkin#cla-closed-loop">Theo dõi Pulse</a><a href="/lumen/evidence#cla-closed-loop">Đánh giá Lumen</a><a href="/student/exams#cla-exam-reminders">Lịch thi & đếm ngược</a></div>
+        <p>Lập kế hoạch ở Orion, ghi hành động tại Pulse, xem tiến bộ trong NOESIS. Daily Companion giúp bạn nhớ thời điểm và ghi nhận việc đã làm — không tạo áp lực bằng những thông báo liên tục.</p>
+        <div className="cla-companion-links"><a href="/pronoia#cla-closed-loop">Kịch bản PRONOIA</a><a href="/praxis#cla-closed-loop">Theo dõi PRAXIS</a><a href="/noesis/evidence#cla-closed-loop">Đánh giá NOESIS</a><a href="/student/exams#cla-exam-reminders">Lịch thi & đếm ngược</a></div>
       </section>
       {(["loading", "syncing"].includes(companion.status) || journey.status === "loading") && <p role="status">Đang đồng bộ kế hoạch và quyền dữ liệu…</p>}
       {companion.status === "preview" && <p className="cla-companion-notice" role="status">Daily Companion đang ở chế độ xem trước. Để lưu và nhắc học, cần kiểm thử Rules bằng Emulator, triển khai đúng Rules ứng viên rồi bật <code>VITE_CLA_STUDENT_CONSENT_GATE=true</code> và xác nhận quyền dữ liệu ở Seed. Không tự động bật để tránh làm gián đoạn tài khoản hiện tại.</p>}
@@ -146,7 +146,7 @@ export default function DailyCompanionPage() {
           </div>
           <button type="button" disabled={companion.busy || companion.status !== "ready" || !companion.consentAccepted || doneToday}
             onClick={() => void checkIn()}>{doneToday ? "Đã ghi nhận hôm nay" : "Tôi đã học hôm nay"}</button>
-          <p className="cla-companion-small">Lưu lịch nhắc một lần trước khi check-in. Check-in này chỉ xác nhận học sinh tự báo cáo đã học. Số giờ, nhiệm vụ và điểm đo lại tiếp tục ghi ở <a href="/pulse/checkin#cla-closed-loop">Pulse</a>.</p>
+          <p className="cla-companion-small">Lưu lịch nhắc một lần trước khi check-in. Check-in này chỉ xác nhận học sinh tự báo cáo đã học. Số giờ, nhiệm vụ và điểm đo lại tiếp tục ghi ở <a href="/praxis#cla-closed-loop">PRAXIS</a>.</p>
         </section>
         <section className="cla-companion-card">
           <span className="cla-companion-kicker">02 / NHỊP SINH HOẠT</span>
@@ -171,7 +171,7 @@ export default function DailyCompanionPage() {
       </div>
       <section className="cla-companion-explainer">
         <h2>Cùng một CLA trên website và điện thoại</h2>
-        <div><article><strong>Web · Phân tích</strong><p>Hồ sơ Seed, tổ hợp Atlas và chiến lược Orion.</p></article><article><strong>Companion · Hành động</strong><p>Lịch nhắc, check-in nhanh, cập nhật kế hoạch hằng ngày.</p></article><article><strong>Pulse & Lumen · Phản hồi</strong><p>Theo dõi tiến độ có nguồn tự báo cáo, không khẳng định tác động nhân quả.</p></article></div>
+        <div><article><strong>Web · Phân tích</strong><p>Hồ sơ Seed, tổ hợp Atlas và chiến lược Orion.</p></article><article><strong>Companion · Hành động</strong><p>Lịch nhắc, check-in nhanh, cập nhật kế hoạch hằng ngày.</p></article><article><strong>Pulse & NOESIS · Phản hồi</strong><p>Theo dõi tiến độ có nguồn tự báo cáo, không khẳng định tác động nhân quả.</p></article></div>
         <p className="cla-companion-small"><strong>Giới hạn V2:</strong> thông báo trong trang vẫn cần mở tab. Đã có mã đăng ký Web Push và dịch vụ gửi theo lịch, nhưng chưa thể khẳng định nhắc khi đóng ứng dụng trước khi Cloud Functions được triển khai, có VAPID và kiểm thử thiết bị. Chưa có APK/iOS native. Lịch và check-in chỉ đồng bộ sau khi Rules mới được kiểm thử và triển khai. Không đưa điểm số hoặc dữ liệu nhạy cảm vào màn hình khóa.</p>
         <a href="/student/consent">Quản lý quyền dữ liệu</a>
       </section>

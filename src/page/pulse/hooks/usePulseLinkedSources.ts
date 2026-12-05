@@ -11,7 +11,7 @@ import { derivePulseLinkedSignals } from '../../../lib/pulseLinkedSourceModel';
 type HistoryPoint = {overallScore:number;scoreAvailable?:boolean;createdAt?:string};
 type DataState<T> = {owner:string;value:T|null;status:'loading'|'ready'|'error';error:string};
 const empty = <T,>():DataState<T> => ({owner:'',value:null,status:'loading',error:''});
-/** PULSE reads existing, owner-scoped, server-confirmed sources. No writes or fake data. */
+/** PRAXIS reads existing, owner-scoped, server-confirmed sources. No writes or fake data. */
 export function usePulseLinkedSources() {
   const {cognitive,hasProfile,loading:profileLoading,syncing:profileSyncing,error:profileError} = useVerifiedStudentProfile();
   const atlas = useAtlasKnowledge();

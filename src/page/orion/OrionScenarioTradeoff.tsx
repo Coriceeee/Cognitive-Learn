@@ -10,7 +10,7 @@ export default function OrionScenarioTradeoff({scenarios,maxHours=null,maxRisk=n
  const x=(v:number)=>65+v/100*315, y=(v:number)=>216-v/ceiling*170;
  const names=new Map(scenarios.map(s=>[s.id,s.title]));
  const status=(id:string)=>{const r=rows.find(r=>r.scenario.id===id);return r?.reasons.length?'Ngoài ràng buộc':result.frontier.includes(id)?'Pareto':'Bị lấn át';};
- return <section className="orion-tradeoff-panel" aria-labelledby="orion-tradeoff-title"><div className="orion-tradeoff-heading"><div><span>ORION · STRATEGY TOPOLOGY</span><h2 id="orion-tradeoff-title">Bản đồ đánh đổi chiến lược</h2><p>Phân loại Pareto theo ba chiều: tăng điểm giả định, khả thi theo quy tắc và thời lượng thấp. Hai trục chỉ biểu diễn hai chiều; không nối điểm thành đường biên.</p></div></div>
+ return <section className="orion-tradeoff-panel" aria-labelledby="orion-tradeoff-title"><div className="orion-tradeoff-heading"><div><span>PRONOIA · BẢN ĐỒ ĐÁNH ĐỔI</span><h2 id="orion-tradeoff-title">Bản đồ đánh đổi chiến lược</h2><p>Phân loại Pareto theo ba chiều: tăng điểm giả định, khả thi theo quy tắc và thời lượng thấp. Hai trục chỉ biểu diễn hai chiều; không nối điểm thành đường biên.</p></div></div>
  <figure className="cla-viz-figure"><svg className="cla-viz-plot" viewBox="0 0 420 262" role="img" aria-label="So sánh kịch bản theo khả thi và điểm tăng giả định; nhãn Pareto tính cả thời lượng">
  {[0,.25,.5,.75,1].map(t=><g key={t}><line className="cla-viz-gridline" x1="65" x2="380" y1={y(t*ceiling)} y2={y(t*ceiling)}/><text x="56" y={y(t*ceiling)+4} textAnchor="end">{chartNumber(t*ceiling)}</text></g>)}
  {[0,25,50,75,100].map(t=><g key={t}><line className="cla-viz-gridline" x1={x(t)} x2={x(t)} y1="46" y2="216"/><text x={x(t)} y="233" textAnchor="middle">{t}</text></g>)}

@@ -89,7 +89,7 @@ test('CP119-02 ATLAS discovers a 2026 PTIT business pathway using explicit D01 s
  assert.equal(program.careerFitScore,null);
 });
 
-test('CP119-03 ORION freezes a descriptive T0 plan without inventing predicted outcomes',()=>{
+test('CP119-03 PRONOIA freezes a descriptive T0 plan without inventing predicted outcomes',()=>{
  const cycle=journey.createJourneyCycle({
   id:'cycle-0000001',scenarioId:'balanced',scenarioTitle:'Kế hoạch cân bằng',
   targetMajor:'Quản trị kinh doanh',
@@ -102,13 +102,13 @@ test('CP119-03 ORION freezes a descriptive T0 plan without inventing predicted o
  assert.equal(journey.auditJourneyT0Snapshot(cycle),'FROZEN_CONSISTENT');
 });
 
-test('CP119-04 student handoff starts with NOESIS, then explicitly points to Atlas and Orion without admission claims',()=>{
+test('CP119-04 student handoff starts with NOESIS, then explicitly points to ATLAS and PRONOIA without admission claims',()=>{
  const state=handoff.buildStudentJourneyHandoff({
   uid:'student-123',signedOut:false,status:'ready',fromServer:true,hasProfile:true,latest:null,
  });
  assert.equal(state.phase,'new');
  assert.equal(state.primaryHref,'/noesis/forecast');
- assert.match(state.description,/Atlas.*Orion/);
+ assert.match(state.description,/Atlas.*PRONOIA/);
  const lumen=readFileSync(path.join(root,'src/page/lumen/LumenPage.tsx'),'utf8');
  assert.ok(lumen.includes('href="/atlas/recommendations#atlas-personalized-discovery"'));
  assert.ok(lumen.includes('href="/orion/scenarios"'));

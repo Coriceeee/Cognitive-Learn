@@ -112,7 +112,7 @@ test("CP25-12: Chat supports same-origin secure deployment and optional CORS ori
 test("ROUND-01: Floating assistant answers domestic questions and routes other specialist questions", () => {
   const cases = [
     ["Điểm chuẩn Bách khoa năm 2026?", "/atlas/vietnam"],
-    ["Học bổng NUS có deadline nào?", "/haven/scholarships"],
+    ["Học bổng NUS có deadline nào?", "/atlas/scholarships"],
     ["Du học Nhật cần JLPT không?", "/atlas/study-abroad"],
     ["Diem chuan dai hoc", "/atlas/vietnam"],
     ["IELTS để nộp trường Anh?", "/atlas/study-abroad"],
@@ -212,25 +212,34 @@ test("GLOBAL-02: all-country UI abstains when programme-level evidence is unavai
   assert.ok(!study.includes('country: "Liên kết quốc tế tại Việt Nam"'));
 });
 
-test("GLOBAL-03: Atlas owns domestic and international admissions; Haven owns scholarships and finance", () => {
+test("GLOBAL-03: ATLAS owns admissions and scholarships; Haven remains a legacy finance workspace", () => {
   const atlas = readFileSync(new URL("../src/page/atlas/AtlasPage.tsx", import.meta.url), "utf8");
   const haven = readFileSync(new URL("../src/page/haven/HavenPage.tsx", import.meta.url), "utf8");
   const modules = readFileSync(new URL("../src/components/common/ModuleClusterGrid.tsx", import.meta.url), "utf8");
   const submodules = readFileSync(new URL("../src/data/moduleSubmodules.ts", import.meta.url), "utf8");
   assert.ok(atlas.includes('id="atlas-joint-programs"'));
   assert.ok(atlas.includes("domesticInternationalPrograms.map"));
+  const atlasReader = readFileSync(new URL("../src/page/atlas/components/AtlasGeminiReaderPanel.tsx", import.meta.url), "utf8");
+  assert.match(atlasReader, /học bổng có nguồn được tra cứu tại ATLAS và mô phỏng ngân sách nằm ở PRONOIA/);
+  assert.doesNotMatch(atlasReader, /học bổng.*Haven phụ trách/);
   assert.ok(haven.includes('href="/atlas/study-abroad"'));
   assert.ok(haven.includes('id="haven-scholarships"'));
+  assert.ok(readFileSync(new URL('../src/page/atlas/components/AtlasScholarshipWorkspace.tsx', import.meta.url), 'utf8').includes('HavenScholarshipExplorer'));
+  assert.ok(submodules.includes('href: "/atlas/scholarships"'));
+  assert.doesNotMatch(submodules.slice(submodules.indexOf('  haven: {'), submodules.indexOf('\n};', submodules.indexOf('  haven: {'))), /href: "\/haven\/scholarships"/);
   assert.ok(submodules.includes('href: "/atlas/joint"'));
   assert.ok(submodules.includes('href: "/atlas/study-abroad"'));
   assert.ok(modules.includes("moduleSubmoduleDirectory"));
   assert.equal(routeAdvisorQuestion("Du học Canada")?.destination, "/atlas/study-abroad");
-  assert.equal(routeAdvisorQuestion("Học bổng Canada")?.destination, "/haven/scholarships");
+  assert.equal(routeAdvisorQuestion("Học bổng Canada")?.destination, "/atlas/scholarships");
+  assert.match(routeAdvisorQuestion("Học bổng Canada")?.answer ?? "", /nằm trong ATLAS/);
+  assert.doesNotMatch(routeAdvisorQuestion("Học bổng Canada")?.answer ?? "", /Haven/);
+  assert.match(routeAdvisorQuestion("Du học Canada")?.answer ?? "", /Học bổng có nguồn.*ATLAS.*PRONOIA/);
   assert.equal(routeAdvisorQuestion("đào tạo liên kết quốc tế tại Việt Nam")?.destination, "/atlas/joint");
 });
 
 
-test("MODULE-01: 7 main modules remain while study abroad is an Atlas submodule", () => {
+test("MODULE-01: six student workspaces, admin-only NEXUS and legacy Haven remain separated", () => {
   const catalog = readFileSync(new URL("../src/data/moduleClusters.ts", import.meta.url), "utf8");
   const modules = readFileSync(new URL("../src/components/common/ModuleClusterGrid.tsx", import.meta.url), "utf8");
   const submodules = readFileSync(new URL("../src/data/moduleSubmodules.ts", import.meta.url), "utf8");
@@ -238,7 +247,10 @@ test("MODULE-01: 7 main modules remain while study abroad is an Atlas submodule"
   const haven = readFileSync(new URL("../src/page/haven/HavenPage.tsx", import.meta.url), "utf8");
   const study = readFileSync(new URL("../src/page/study-abroad/StudyAbroadPage.tsx", import.meta.url), "utf8");
   const policy = readFileSync(new URL("../src/lib/advisorChatPolicy.ts", import.meta.url), "utf8");
-  assert.equal((catalog.match(/    key: "(nexus|seed|lumen|atlas|orion|pulse|haven)",/g) || []).length, 7);
+  assert.equal((catalog.match(/    key: "(nexus|seed|lumen|atlas|orion|evidentia|pulse|haven)",/g) || []).length, 8);
+  assert.match(catalog, /key: "evidentia",[\s\S]*?visibleFor: \["student", "admin"\]/);
+  assert.match(catalog, /key: "nexus",[\s\S]*?visibleFor: \["admin"\]/);
+  assert.match(catalog, /key: "haven",[\s\S]*?visibleFor: \["admin"\]/);
   assert.ok(atlas.includes('href="/atlas/study-abroad"'));
   assert.ok(haven.includes('href="/atlas/study-abroad"'));
   assert.ok(study.includes('ATLAS ADMISSION · DU HỌC TOÀN CẦU'));
@@ -246,19 +258,31 @@ test("MODULE-01: 7 main modules remain while study abroad is an Atlas submodule"
   assert.ok(modules.includes('showAllSubmodules'));
   assert.ok(modules.includes('Xem thêm ${filteredActions.length - 3} chức năng'));
   assert.ok(!policy.includes('destination: "/haven/study-abroad"'));
-  assert.equal(routeAdvisorQuestion("Học bổng du học Canada")?.destination, "/haven/scholarships");
+  assert.equal(routeAdvisorQuestion("Học bổng du học Canada")?.destination, "/atlas/scholarships");
   assert.equal(routeAdvisorQuestion("Du học Canada")?.destination, "/atlas/study-abroad");
 });
 
 
 test("UX-V7-01: Assistant receives only allowlisted page context and page-specific prompts", () => {
   assert.equal(advisorPageContextFromPath("/student/profile"), "student-profile");
+  assert.equal(advisorPageContextFromPath("/origo/profile"), "origo");
+  assert.equal(advisorPageContextFromPath("/noesis/indices"), "noesis");
+  assert.equal(advisorPageContextFromPath("/pronoia/inputs"), "pronoia");
+  assert.equal(advisorPageContextFromPath("/evidentia"), "evidentia");
+  assert.equal(advisorPageContextFromPath("/praxis/checkin"), "praxis");
+  assert.equal(advisorPageContextFromPath("/lumen/indices"), "lumen");
+  assert.equal(advisorPageContextFromPath("/orion/inputs"), "orion");
+  assert.equal(advisorPageContextFromPath("/pulse/checkin"), "pulse");
   assert.equal(advisorPageContextFromPath("/atlas/study-abroad"), "study-abroad");
   assert.equal(advisorPageContextFromPath("/admin/diagnostics"), "admin-diagnostics");
   assert.equal(safeAdvisorPageContext("/admin?uid=private"), "general");
   assert.equal(safeAdvisorPageContext("atlas"), "atlas");
   assert.match(ADVISOR_PAGE_CONTEXTS.atlas, /Atlas Admission/);
   assert.ok(advisorSuggestionsFor("lumen").some(item => item.includes("SCI")));
+  assert.ok(advisorSuggestionsFor("origo").some(item => item.includes("môn thi dự kiến")));
+  assert.ok(advisorSuggestionsFor("noesis").some(item => item.includes("SCI")));
+  assert.ok(advisorSuggestionsFor("evidentia").some(item => item.includes("Hộ chiếu quyết định")));
+  assert.ok(advisorSuggestionsFor("praxis").some(item => item.includes("check-in")));
   const client = readFileSync(new URL("../src/components/common/FloatingAdvisorChat.tsx", import.meta.url), "utf8");
   const server = readFileSync(new URL("../api/gemini-chat.ts", import.meta.url), "utf8");
   assert.match(client, /history: past, pageContext/);

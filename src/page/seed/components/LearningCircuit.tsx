@@ -78,8 +78,8 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       studentAction: "Cân nhắc ưu và nhược điểm, chọn phương án rồi ghi nhận tiến độ.",
       claAction: "Hỗ trợ so sánh, lập kế hoạch và theo dõi; không tự quyết định thay bạn.",
       outcome: "Một lựa chọn do bạn quyết định cùng bước tiếp theo rõ ràng.",
-      href:"/orion",
-      action: "Lập kế hoạch",
+      href:"/pronoia",
+      action: "Mở phòng quyết định",
     },
   ];
 
@@ -137,7 +137,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
 
                 {stage.id === "analysis" && <a className="cla-student-journey-card__secondary" href="/noesis/evidence">Xem căn cứ của phân tích ↗</a>}
                 {stage.id === "choice" && <a className="cla-student-journey-card__secondary" href="/atlas/sources">Kiểm tra nguồn tuyển sinh ↗</a>}
-                {stage.id === "action" && <a className="cla-student-journey-card__secondary" href="/pulse/checkin">Ghi nhận tiến độ trong tuần ↗</a>}
+                {stage.id === "action" && <a className="cla-student-journey-card__secondary" href="/praxis/checkin">Ghi nhận tiến độ trong tuần ↗</a>}
               </Card>
             </li>
           );
@@ -153,7 +153,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
         <div className="cla-student-return-v2__cards">
           <a href={profilePath}><span>01 · CÓ ĐIỂM MỚI</span><strong>Cập nhật học bạ</strong><small>Để phân tích phản ánh dữ liệu mới nhất.</small></a>
           <a href="/atlas"><span>02 · ĐANG CÂN NHẮC</span><strong>So sánh ngành và trường</strong><small>Kiểm tra lại phương án trước khi quyết định.</small></a>
-          <a href="/pulse/checkin"><span>03 · SAU MỘT TUẦN</span><strong>Nhìn lại tiến độ</strong><small>Ghi nhận việc đã làm và điều chỉnh kế hoạch.</small></a>
+          <a href="/praxis/checkin"><span>03 · SAU MỘT TUẦN</span><strong>Nhìn lại tiến độ</strong><small>Ghi nhận việc đã làm và điều chỉnh kế hoạch.</small></a>
         </div>
       </section>
 
@@ -174,9 +174,10 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       <div className="cla-student-quick-tools" aria-label="Công cụ bổ trợ">
         <span>KHI CẦN</span>
         <a href="/student/exams">Lịch thi cá nhân ↗</a>
-        <a href="/pulse">Theo dõi tiến độ ↗</a>
+        <a href="/praxis">Theo dõi hành động và đo lại ↗</a>
         <a href="/student/companion">Đồng hành học tập ↗</a>
-        <a href="/haven/scholarships">Học bổng & tài chính ↗</a>
+        <a href="/atlas/scholarships">Học bổng có nguồn ↗</a>
+        <a href="/evidentia">Hộ chiếu quyết định ↗</a>
         <a href="/student/guide">Cách sử dụng chi tiết ↗</a>
       </div>
       <p className="cla-student-return-note">Không cần đăng nhập mỗi ngày cho đủ lượt. Hãy quay lại khi có điểm mới, khi cần quyết định hoặc sau một tuần học.</p>

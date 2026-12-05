@@ -30,6 +30,7 @@ import OrionScenarioTradeoff from "./OrionScenarioTradeoff";
 import { evaluateScenarioChoices } from "../../lib/scenarioDecision";
 import OrionDecisionWorkbench from "./OrionDecisionWorkbench";
 import ClosedLoopPanel from "../../components/journey/ClosedLoopPanel";
+import HavenBudgetScenario from "../haven/HavenBudgetScenario";
 
 type ScoreKey = string;
 function getOrionSubjectImportance(label: string): number {
@@ -55,12 +56,16 @@ function getRiskClass(riskLevel: OrionRiskLevel) {
 }
 
 export default function OrionPage() {
-  const view = currentFocusedPath();
+  const sourceView = currentFocusedPath();
+  const isPronoiaRoute = sourceView === "/pronoia" || sourceView.startsWith("/pronoia/");
+  const routePrefix = isPronoiaRoute ? "/pronoia" : "/orion";
+  const view = isPronoiaRoute ? sourceView.replace(/^\/pronoia(?=\/|$)/, "/orion") : sourceView;
+  const routePath = (path: string) => path.replace(/^\/orion(?=\/|$)/, routePrefix);
   const [scenarioStep, setScenarioStep] = useState<"compare" | "optimize" | "commit">(() => window.location.hash === "#cla-closed-loop" ? "commit" : window.location.hash === "#orion-optimize" ? "optimize" : "compare");
   function changeScenarioStep(next: "compare" | "optimize" | "commit") {
     setScenarioStep(next);
     const hash = next === "commit" ? "#cla-closed-loop" : next === "optimize" ? "#orion-optimize" : "#orion-scenarios";
-    window.history.replaceState(window.history.state, "", "/orion/scenarios" + window.location.search + hash);
+    window.history.replaceState(window.history.state, "", routePath("/orion/scenarios") + window.location.search + hash);
   }
   const [decisionHours,setDecisionHours]=useState('');
   const [decisionRisk,setDecisionRisk]=useState<OrionRiskLevel|''>('');
@@ -387,18 +392,18 @@ export default function OrionPage() {
               if(!window.confirm("Dùng phân bổ này và xóa mục tiêu điểm cũ ngoài tổ hợp?"))return;
               if(advisorReady&&draftOwnerUid) setAdvisorGap(captureAdvisorDecision(draftOwnerUid,{kind:"gap",subjects:gapSubjects.map(subject=>({subject,score:readNumber(scores[subject],0,10)!})),target:readNumber(gapTotal,0,30)!}));
               markLocalEdit();setTargets({...defaultTargets,...Object.fromEntries(gapSubjects.map(k=>[k,String(gapResult.targets[k])]))});
-            }}>Dùng phân bổ này</button></div>:<p>Chọn đủ ba môn và kiểm tra các điểm đầu vào. Danh sách môn được đồng bộ từ hồ sơ SEED của bạn.</p>}
+            }}>Dùng phân bổ này</button></div>:<p>Chọn đủ ba môn và kiểm tra các điểm đầu vào. Danh sách môn được đồng bộ từ hồ sơ ORIGO của bạn.</p>}
           </details>
           {activeSubjectKeys.length === 0 ? (
             <p className="cla-transcript-hint" role="status">
               {transcript.status === "loading" || transcript.status === "syncing"
-                ? "Đang đồng bộ danh sách môn học từ SEED…"
-                : "Chưa có danh sách môn học được xác minh từ SEED. Hãy hoàn thiện hồ sơ học tập trước khi mô phỏng."}
-              {" "}<a href="/student/profile">Mở hồ sơ SEED →</a>
+                ? "Đang đồng bộ danh sách môn học từ ORIGO…"
+                : "Chưa có danh sách môn học được xác minh từ ORIGO. Hãy hoàn thiện hồ sơ học tập trước khi mô phỏng."}
+              {" "}<a href="/origo/profile">Mở hồ sơ ORIGO →</a>
             </p>
           ) : (
             <p className="cla-transcript-hint" role="status">
-              Đang sử dụng {activeSubjectKeys.length} môn học đã được xác minh từ hồ sơ SEED. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.
+              Đang sử dụng {activeSubjectKeys.length} môn học đã được xác minh từ hồ sơ ORIGO. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.
             </p>
           )}
           <div className="orion-score-table">
@@ -444,17 +449,15 @@ export default function OrionPage() {
         {view === "/orion" && <>
           <section className="orion-hero">
           <div>
-            <span>ORION · KIẾN TRÚC TƯƠNG LAI</span>
-            <h1>Mô phỏng chiến lược học tập và xét tuyển</h1>
+            <span>PRONOIA · PHÒNG THÍ NGHIỆM QUYẾT ĐỊNH</span>
+            <h1>So sánh lựa chọn và xây dựng kế hoạch tương lai</h1>
             <p>
-              Orion dùng điểm hiện tại, điểm mục tiêu và thời gian còn lại để
-              tạo chiến lược tăng điểm, phân tích rủi ro và đề xuất lộ trình
-              hành động theo tuần.
+              PRONOIA giúp bạn đặt giả định, so sánh khối lượng học, mức áp lực và các phương án hành động. Kết quả là mô phỏng theo quy tắc, không phải lời hứa tăng điểm hay xác suất trúng tuyển.
             </p>
           </div>
 
           <aside>
-            <span>Mức sẵn sàng (tham khảo)</span>
+            <span>Chỉ số quy tắc (tham khảo)</span>
             <strong>{hasInputs ? `${strategy.readinessScore}/100` : "Chưa đủ dữ liệu"}</strong>
             <em className={`orion-risk ${getRiskClass(strategy.riskLevel)}`}>
               {hasInputs ? getRiskLabel(strategy.riskLevel) : "Chưa đánh giá"}
@@ -462,9 +465,22 @@ export default function OrionPage() {
           </aside>
         </section></>}
 
+        {view === "/orion" && <section className="cla-focus-notice" aria-label="Nguyên tắc mô phỏng PRONOIA">
+          <strong>Trước khi bạn so sánh phương án</strong>
+          <p>Điểm hiện tại và mục tiêu là dữ liệu đầu vào; số giờ/tuần, mức áp lực và thời hạn là giả định do bạn kiểm soát. Điểm khả thi và mức tăng hiển thị là chỉ số heuristic cố định theo kịch bản, không phải xác suất, dự báo ML đã hiệu chuẩn hay kết quả thực tế.</p>
+          <p><a href={routePath("/orion/finance")}>Mở phòng mô phỏng ngân sách và chi phí ↗</a> · <a href="/evidentia">Xem hộ chiếu quyết định ↗</a></p>
+          <details className="cla-focus-disclosure"><summary>Cách PRONOIA so sánh và giới hạn của mô phỏng</summary>
+            <ul>
+              <li>Ba phương án mẫu dùng mức tải 10, 14 và 18 giờ mỗi tuần.</li>
+              <li>Thay đổi giới hạn giờ học và mức áp lực sẽ lọc phương án hợp lệ; không tạo ra xác suất thành công.</li>
+              <li>Đường biên Pareto chỉ mô tả đánh đổi giữa mức tăng giả định, điểm khả thi heuristic và thời lượng.</li>
+              <li>Kịch bản tài chính là phép tính riêng dựa trên khoản tiền do bạn nhập; CLA không xác minh học phí hoặc học bổng.</li>
+            </ul>
+          </details>
+        </section>}
         <ModuleSectionNav moduleKey="orion" />
-        {view === "/orion" && <ModuleInputObservatory moduleName="Orion" editHref="/orion/inputs"
-          resultHref="/orion/scenarios" resultLabel="Mở mô phỏng chiến lược" canSimulate={hasInputs}
+        {view === "/orion" && <ModuleInputObservatory moduleName="PRONOIA" editHref={routePath("/orion/inputs")}
+          resultHref={routePath("/orion/scenarios")} resultLabel="Mở mô phỏng chiến lược" canSimulate={hasInputs}
           note="Cần thời hạn hợp lệ và ít nhất một môn có cả điểm hiện tại lẫn mục tiêu. Các ô còn trống không được diễn giải là điểm 0. Đây không phải thang đo năng lực."
           groups={[
             { key: "now", title: "Điểm hiện tại (0–10)", fields: (activeSubjectKeys).map(key => ({ key: `now-${key}`, label: activeSubjectLabels[key], value: scores[key] ?? "", min: 0, max: 10 })) },
@@ -476,7 +492,12 @@ export default function OrionPage() {
           ]} />}
 
 
-        {view === "/orion/inputs" && <>{inputPanel}<p className="cla-focus-notice">Lưu dữ liệu trước khi chuyển trang. <a href="/orion/scenarios">Mở mô phỏng chiến lược →</a></p></>}
+        {view === "/orion/finance" && <section className="cla-focus-notice" aria-label="Giới hạn kịch bản tài chính">
+          <strong>Kịch bản tài chính — chỉ dùng số liệu bạn nhập</strong>
+          <p>Công cụ tính toán tại phiên hiện tại, không lưu hồ sơ, không xác minh mức học phí và không dự báo bạn có nhận được học bổng hay không. Hồ sơ tài chính đã lưu trước đây vẫn được giữ ở đường dẫn Haven cũ.</p>
+          <HavenBudgetScenario moduleLabel="PRONOIA" />
+        </section>}
+        {view === "/orion/inputs" && <>{inputPanel}<p className="cla-focus-notice">Lưu dữ liệu trước khi chuyển trang. <a href={routePath("/orion/scenarios")}>Mở phòng so sánh →</a></p></>}
         {view === "/orion/scenarios" && <div className="cla-workflow-tabs" aria-label="Các bước ra quyết định">
           <button type="button" aria-pressed={scenarioStep === "compare"} onClick={() => changeScenarioStep("compare")}>1 · So sánh</button>
           <button type="button" aria-pressed={scenarioStep === "optimize"} onClick={() => changeScenarioStep("optimize")}>2 · Tối ưu</button>
@@ -489,7 +510,7 @@ export default function OrionPage() {
         {["/orion/scenarios", "/orion/roadmap"].includes(view) && (hasInputs ? (<>
 {view === "/orion/scenarios" && scenarioStep === "compare" && <details className="cla-focus-disclosure"><summary>Kết quả tổng hợp và môn cần ưu tiên</summary><section className="orion-result-grid">
           <article className="orion-summary-card">
-            <span>KẾT QUẢ ORION</span>
+            <span>KẾT QUẢ PRONOIA</span>
             <h2>{strategy.bestScenario.title} · tham khảo ban đầu</h2>
             <p>{strategy.summary}</p>
 
@@ -587,7 +608,7 @@ export default function OrionPage() {
 
         {strategy.warnings.length > 0 && (
           <section className="orion-warning">
-            <strong>Lưu ý từ Orion</strong>
+            <strong>Lưu ý từ PRONOIA</strong>
             <ul>
               {strategy.warnings.map((warning) => (
                 <li key={warning}>{warning}</li>
@@ -595,7 +616,7 @@ export default function OrionPage() {
             </ul>
           </section>
         )}
-        </>) : <section className="cla-transcript-hint" role="status"><span id="orion-scenarios" /><span id="orion-roadmap" />Chưa đủ dữ liệu hợp lệ để đưa ra kết quả. Hãy hoàn thiện các ô đầu vào và lưu hồ sơ. Đây là công cụ mô phỏng theo giả định, không phải bằng chứng hiệu quả hoặc xác suất thành công. <a href="/orion/inputs">Mở dữ liệu & mục tiêu</a>.</section>)}
+        </>) : <section className="cla-transcript-hint" role="status"><span id="orion-scenarios" /><span id="orion-roadmap" />Chưa đủ dữ liệu hợp lệ để đưa ra kết quả. Hãy hoàn thiện các ô đầu vào và lưu hồ sơ. Đây là công cụ mô phỏng theo giả định, không phải bằng chứng hiệu quả hoặc xác suất thành công. <a href={routePath("/orion/inputs")}>Mở dữ liệu & mục tiêu</a>.</section>)}
         {view === "/orion/scenarios" && scenarioStep === "commit" && <ClosedLoopPanel mode="orion" plan={hasInputs ? { targetMajor,
           weeksLeft: readNumber(weeksLeft, 1, 104, true) ?? 1,
           subjects: subjects.map(s => ({key:s.subject,label:s.label,baseline:s.currentScore,target:s.targetScore})),
@@ -605,7 +626,7 @@ export default function OrionPage() {
             markLocalEdit(); setAdvisorGap(null);
             setScores(current=>{const next={...current}; for(const row of review.rows)next[row.key as ScoreKey]=String(row.observed);return next;});
           } } : undefined} />}
-        {view === "/orion/roadmap" && <p className="cla-focus-notice"><a href="/orion/scenarios#cla-closed-loop">Mô phỏng và chốt chu kỳ học tập →</a></p>}
+        {view === "/orion/roadmap" && <p className="cla-focus-notice"><a href={routePath("/orion/scenarios#cla-closed-loop")}>Mô phỏng và chốt chu kỳ học tập →</a></p>}
       </section>
     </main>
   );

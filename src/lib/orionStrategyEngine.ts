@@ -229,10 +229,10 @@ export function runOrionStrategy({
   }
 
   if (!targetMajor?.trim()) {
-    warnings.push("Chưa nhập ngành mục tiêu, Orion đang tạo chiến lược tổng quát.");
+    warnings.push("Chưa nhập ngành mục tiêu, PRONOIA đang tạo kịch bản tổng quát theo quy tắc.");
   }
 
-  const summary = `Orion đánh giá mức sẵn sàng hiện tại là ${readinessScore}/100 (${getRiskLabel(
+  const summary = `PRONOIA tạo chỉ số quy tắc tham khảo ${readinessScore}/100 (${getRiskLabel(
     riskLevel
   )}). Chiến lược đề xuất: ${bestScenario.title}.`;
 

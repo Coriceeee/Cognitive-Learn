@@ -8,7 +8,7 @@ const nav = readFileSync(new URL('../src/components/common/ModuleSectionNav.tsx'
 const css = readFileSync(new URL('../src/styles/42-cla-guided-workspaces.css',import.meta.url),'utf8');
 const entry = readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
 const app = readFileSync(new URL('../src/App.tsx',import.meta.url),'utf8');
-const homes = {seed:'/student',lumen:'/lumen',atlas:'/atlas',orion:'/orion',pulse:'/pulse',haven:'/haven'};
+const homes = {seed:'/student',lumen:'/lumen',atlas:'/atlas',orion:'/pronoia',pulse:'/pulse',haven:'/haven'};
 
 for (const [key, home] of Object.entries(homes)) {
   describe(`CP63 student navigation ${key}`, () => {

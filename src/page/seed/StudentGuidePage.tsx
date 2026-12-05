@@ -46,24 +46,24 @@ const steps: GuideStep[] = [
   {
     number: "04",
     name: "Kế hoạch và theo dõi",
-    role: "Bước 4 · Kiến trúc tương lai — chọn chiến lược, thực hiện và nhìn lại tiến độ",
+    role: "Bước 4 · Phòng quyết định — so sánh phương án, chọn kế hoạch và nhìn lại tiến độ",
     input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
     output: "Kế hoạch theo tuần, nhật ký thực hiện và phần nhìn lại tiến độ khi có dữ liệu phù hợp. Một số thông tin vẫn do bạn tự cập nhật.",
     status: "partial",
-    href: "/orion",
-    secondaryHref: "/pulse",
-    secondaryLabel: "Mở Đường cong tiến hóa · theo dõi tiến độ",
+    href: "/pronoia",
+    secondaryHref: "/praxis",
+    secondaryLabel: "Mở PRAXIS · hành động và đo lại",
   },
 ];
 
 const supportStep: GuideStep = {
   number: "↗",
-  name: "Học bổng và tài chính",
-  role: "Hành trang thế giới · Học bổng và tài chính — không bắt buộc, mở khi cần",
+  name: "Học bổng có nguồn",
+  role: "Học bổng có nguồn — phần bổ trợ, mở khi cần",
   input: "Thư viện học bổng có nguồn; GPA và tiếng Anh có thể lấy từ bảng điểm. Các thông tin về áp lực tài chính cần học sinh nhập.",
   output: "Điều kiện, chứng từ cần kiểm tra, liên kết nguồn chính thức và công cụ mô phỏng hỗ trợ. Checklist hiện chỉ giữ trong phiên trang.",
   status: "partial",
-  href: "/haven/scholarships",
+  href: "/atlas/scholarships",
 };
 
 function StatusLabel({ status }: { status: GuideStep["status"] }) {
@@ -105,7 +105,7 @@ export default function StudentGuidePage() {
               <li>Chọn 4 môn tự chọn và kiểm tra điểm trung bình (GPA).</li>
               <li>Nhấn lưu. Khi đã cập nhật hồ sơ, mở trang Phân tích năng lực để xem kết quả.</li>
             </ol>
-            <a href="/student/profile">Mở hồ sơ ↗</a>
+            <a href="/origo/profile">Mở hồ sơ ↗</a>
           </article>
           <article className={isAdmin ? "is-admin" : ""}>
             <span className="cla-ops-kicker">NẾU CHƯA CÓ ĐỦ DỮ LIỆU</span>

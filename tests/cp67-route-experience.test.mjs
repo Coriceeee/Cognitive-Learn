@@ -44,8 +44,8 @@ describe('CP67: SPA route focus, scroll and announcements', () => {
     assert.equal(getSafeFragment('#cla-page-content'),'cla-page-content');
   });
   it('naming pages does not mislabel simulated scores or admissions predictions',()=>{
-    for(const path of ['/student','/lumen','/atlas','/orion','/pulse','/haven']) {
-      assert.match(getRouteDisplayTitle(path), /Seed|Lumen|Atlas|Orion|Pulse|Haven/);
+    for(const path of ['/student','/lumen','/atlas','/orion','/pulse','/haven','/pronoia','/evidentia']) {
+      assert.match(getRouteDisplayTitle(path), /Seed|Lumen|Atlas|ATLAS|Orion|PRONOIA|Pulse|Haven|EVIDENTIA/);
   assert.match(getRouteDisplayTitle('/noesis'), /NOESIS|Phân tích năng lực/);
       assert.doesNotMatch(getRouteDisplayTitle(path), /%|xác suất trúng tuyển/i);
     }

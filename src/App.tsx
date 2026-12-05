@@ -51,6 +51,9 @@ const AtlasPage = lazy(routeModules.atlas);
 const LumenPage = lazy(routeModules.lumen);
 
 const OrionPage = lazy(routeModules.orion);
+const PronoiaPage = lazy(routeModules.pronoia);
+const EvidentiaPage = lazy(routeModules.evidentia);
+const PraxisPage = lazy(routeModules.praxis);
 
 const PulsePage = lazy(routeModules.pulse);
 
@@ -109,7 +112,7 @@ export default function App() {
   // Preload at most two likely next module chunks on an idle connection.
   // This helps touch devices, where pointer-hover prefetch is unavailable.
   useEffect(() => {
-    if (!/^\/(student|origo|noesis|atlas|lumen|orion|pulse|haven)(?:\/|$)/.test(path)) return;
+    if (!/^\/(student|origo|noesis|atlas|lumen|orion|pronoia|evidentia|praxis|pulse|haven)(?:\/|$)/.test(path)) return;
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(() => preloadLikelyRoutes(path), { timeout: 2200 });
       return () => window.cancelIdleCallback(id);
@@ -220,12 +223,18 @@ export default function App() {
     currentPage = (
       <StudentStorageStatusPage />
     );
-  } else if (["/atlas", "/atlas/vietnam", "/atlas/joint", "/atlas/recommendations", "/atlas/sources", "/atlas/subjects", "/atlas/compare", "/atlas/library"].includes(path)) {
+  } else if (["/atlas", "/atlas/scholarships", "/atlas/vietnam", "/atlas/joint", "/atlas/recommendations", "/atlas/sources", "/atlas/subjects", "/atlas/compare", "/atlas/library"].includes(path)) {
     currentPage = <AtlasPage />;
   } else if (["/lumen", "/lumen/indices", "/lumen/history", "/lumen/insights", "/lumen/assistant", "/lumen/state", "/lumen/roadmap", "/lumen/evidence", "/lumen/advanced"].includes(path)) {
     currentPage = (
       <LumenPage />
     );
+  } else if (path === "/pronoia" || path.startsWith("/pronoia/")) {
+    currentPage = <PronoiaPage />;
+  } else if (path === "/evidentia") {
+    currentPage = <EvidentiaPage />;
+  } else if (path === "/praxis" || path.startsWith("/praxis/")) {
+    currentPage = <PraxisPage />;
   } else if (["/orion", "/orion/inputs", "/orion/scenarios", "/orion/roadmap"].includes(path)) {
     currentPage = <OrionPage />;
   } else if (["/pulse", "/pulse/progress", "/pulse/reports", "/pulse/actions", "/pulse/inputs", "/pulse/checkin", "/pulse/audit"].includes(path)) {

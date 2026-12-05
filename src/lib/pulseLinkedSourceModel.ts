@@ -1,4 +1,4 @@
-/** CP92 – explicit provenance for the PULSE live source panel.
+/** CP92 – explicit provenance for the PRAXIS live source panel.
  * Counts are record counts, not aptitude, prediction, or educational outcomes.
  * Missing measurements must remain null; zero is only valid when observed.
  */
@@ -73,13 +73,13 @@ export function derivePulseLinkedSignals(input: PulseLinkInputs): PulseLinkedSig
   const signal = (key: string,label: string,value: number|null,unit: string,source:PulseSource,href:string,
     group:string,max:number,note:string):PulseLinkedSignal => ({key,label,value,unit,source,href,group,max,note});
   return [
-    signal('lumen-current','Tổng hợp LUMEN hiện tại',between(input.lumenScore,0,100),' / 100','LUMEN','/lumen','lumen',100,'Điểm proxy thử nghiệm; chỉ hiển thị khi có đủ phép đo'),
-    signal('lumen-previous','LUMEN kỳ trước',previous,' / 100','LUMEN','/lumen/history','lumen',100,'Cần ít nhất hai bản ghi lịch sử có ngày và đủ phép đo'),
-    signal('lumen-cri','Chỉ dấu CRI',between(input.lumenCri,0,100),' / 100','LUMEN','/lumen','lumen',100,'Chỉ số quy tắc tổng hợp, không phải điểm IQ'),
+    signal('lumen-current','Tổng hợp NOESIS hiện tại',between(input.lumenScore,0,100),' / 100','LUMEN','/noesis','lumen',100,'Điểm proxy NOESIS thử nghiệm; chỉ hiển thị khi có đủ phép đo'),
+    signal('lumen-previous','NOESIS kỳ trước',previous,' / 100','LUMEN','/noesis/history','lumen',100,'Cần ít nhất hai bản ghi lịch sử có ngày và đủ phép đo'),
+    signal('lumen-cri','Chỉ dấu CRI',between(input.lumenCri,0,100),' / 100','LUMEN','/noesis','lumen',100,'Chỉ số quy tắc tổng hợp, không phải điểm IQ'),
     signal('atlas-programs','Chương trình trong Atlas',input.atlasProgramCount === null || input.atlasProgramCount === undefined ? null : between(input.atlasProgramCount,0,10000),' chương trình','ATLAS','/atlas','atlas',10,'Đếm chương trình đã lưu trong kho tài khoản; không phải số ngành phù hợp'),
     signal('atlas-sources','Nguồn đã lưu trong Atlas',input.atlasSourceCount === null || input.atlasSourceCount === undefined ? null : between(input.atlasSourceCount,0,10000),' nguồn','ATLAS','/atlas/sources','atlas',10,'Đếm bản ghi nguồn, không xác nhận độ chính xác của nguồn'),
-    signal('orion-readiness','Chỉ số chiến lược ORION',orionReadiness(input.orionDraft),' / 100','ORION','/orion/inputs','orion',100,'Tính lại bằng engine ORION từ điểm môn, mục tiêu và số tuần đã lưu'),
-    signal('seed-hours','Giờ học mỗi tuần',seedField(input.seedRecord,'studyHoursPerWeek',168),' giờ','SEED','/student/profile','seed',168,'Giờ học do học sinh khai trong hồ sơ SEED'),
-    signal('seed-plan','Hoàn thành kế hoạch',seedField(input.seedRecord,'planCompletionRate',100),'%','SEED','/student/profile','seed',100,'Tỷ lệ hoàn thành kế hoạch do học sinh khai trong SEED'),
+    signal('orion-readiness','Chỉ số chiến lược PRONOIA',orionReadiness(input.orionDraft),' / 100','ORION','/pronoia/inputs','orion',100,'Tính lại bằng engine PRONOIA từ điểm môn, mục tiêu và số tuần đã lưu'),
+    signal('seed-hours','Giờ học mỗi tuần',seedField(input.seedRecord,'studyHoursPerWeek',168),' giờ','SEED','/origo/profile','seed',168,'Giờ học do học sinh khai trong hồ sơ ORIGO'),
+    signal('seed-plan','Hoàn thành kế hoạch',seedField(input.seedRecord,'planCompletionRate',100),'%','SEED','/origo/profile','seed',100,'Tỷ lệ hoàn thành kế hoạch do học sinh khai trong ORIGO'),
   ];
 }

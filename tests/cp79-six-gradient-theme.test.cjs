@@ -28,24 +28,22 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
     assert.ok(css.includes(`--${name}-gradient: linear-gradient(135deg, var(--${name}-500), var(--${name}-300));`));
   }
 });
-test('CP79.02 Vietnamese workspace brands, plain-language journey, routes and menu topology stay aligned',()=>{
+test('CP79.02 six canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
-<<<<<<< HEAD
-  for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
-=======
-  for(const [key,name] of Object.entries({seed:'Hồ sơ & học bạ',lumen:'NOESIS',atlas:'Bản đồ tương lai',orion:'Kiến trúc tương lai',pulse:'Đường cong tiến hóa',haven:'Hành trang thế giới'})){
->>>>>>> cf25d9ecf9b6039623c7f7660442ceb0f968ea7f
-    assert.ok(nav.includes(`brandName: "${name}"`),key);
+  const catalog=read('src/data/moduleClusters.ts');
+  for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',evidentia:'EVIDENTIA',pulse:'PRAXIS'})){
+    assert.ok(nav.includes(`brandName: \"${name}\"`),key);
     assert.ok(nav.includes('data-module={moduleKey}'));
+    assert.ok(catalog.includes(`code: \"${name}\"`),key);
   }
   for(const label of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) assert.ok(map.includes(label),label);
-  assert.ok(map.includes('href="/pulse">Theo dõi tiến độ'));
-  assert.ok(map.includes('href="/haven/scholarships">Học bổng & tài chính'));
-  assert.ok(map.includes('href:hasProfile&&shouldHoldAnalysis?reviewPath:profilePath'),'profile review route stays dynamic for admin preview');
-  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"'),'Lumen route is gated by profile and GPA integrity');
-  for(const url of ['/noesis','/atlas','/orion','/pulse/checkin','/haven/scholarships']) assert.ok(map.includes(url),url);
-  assert.ok(read('src/styles.css').includes('@import "./styles/49-cla-product-polish.css"'));
+  assert.ok(map.includes('href=\"/praxis\">Theo dõi hành động và đo lại'));
+  assert.ok(map.includes('href=\"/atlas/scholarships\">Học bổng có nguồn'));
+  assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:\"/noesis\"'),'NOESIS route is gated by profile and GPA integrity');
+  for(const url of ['/noesis','/atlas','/pronoia','/praxis/checkin','/atlas/scholarships','/evidentia']) assert.ok(map.includes(url),url);
+  assert.match(catalog,/key: \"haven\",[\s\S]*?visibleFor: \[\"admin\"\]/);
+  assert.ok(read('src/styles.css').includes('@import \"./styles/49-cla-product-polish.css\"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
 test('CP79.03 selected navigation keeps sufficient readable contrast and unique theme',()=>{
@@ -64,13 +62,13 @@ test('CP79.03 selected navigation keeps sufficient readable contrast and unique 
   assert.ok(css.includes('--unav-badge-gradient: #274664;'),'dark mode badge safeguard');
   assert.ok(css.includes('--unav-gradient: #234669;'),'dark mode active tab safeguard');
 });
-test('CP79.04 four-stage journey stays task-first, responsive and keeps optional Haven support',()=>{
+test('CP79.04 four-stage journey stays task-first and links to the canonical ATLAS scholarship workspace',()=>{
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   const css=read('src/styles/59-cla-student-first-wow.css');
   assert.match(map,/className="cla-student-journey-v2"/);
   assert.match(map,/aria-current=\{current\?"step":undefined\}/);
   assert.match(map,/cla-student-journey-card__secondary/);
-  assert.ok(map.includes('href="/haven/scholarships"'));
+  assert.ok(map.includes('href="/atlas/scholarships"'));
   assert.match(map,/KHI CẦN/);
   assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"'));
   assert.match(css,/cla-student-journey-card:before/);

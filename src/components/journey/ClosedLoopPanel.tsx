@@ -130,7 +130,7 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
         await journey.start({...input,decisionTrace});
       } else await journey.start(input);
       if(auth.currentUser?.uid===journey.uid)setDecisionChoice(null);
-    }, "Đã tạo chu kỳ. Mở Pulse để ghi nhận hành động thực tế.");
+    }, "Đã tạo chu kỳ. Mở PRAXIS để ghi nhận hành động thực tế.");
   };
   const submitCheckIn = () => {
     if (!canWrite || !active) return;
@@ -163,7 +163,7 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
     }
     if (observations.length === 0) { setNotice("Cần nhập điểm đo lại của ít nhất một môn; số 0 là điểm hợp lệ."); return; }
     void perform(() => journey.reassess(active.id, {observations, note: reviewNote}),
-      "Đã tổng kết chu kỳ bằng dữ liệu tự báo cáo. Mở Lumen để xem đánh giá diễn tiến.");
+      "Đã tổng kết chu kỳ bằng dữ liệu tự báo cáo. Mở NOESIS để xem đánh giá diễn tiến.");
   };
 
   return <section id="cla-closed-loop" className="cla-journey" aria-labelledby={`cla-journey-title-${mode}`}>
@@ -184,20 +184,20 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
     {notice && <p role="status" className="cla-journey__notice">{notice}</p>}
 
     {mode === "orion" && <div className="cla-journey__card">
-      <h3>1. Chốt chiến lược trong Orion</h3>
-      {active ? <p>Đang có chu kỳ <strong>{active.scenarioTitle}</strong>. Hãy ghi tiến độ và đo lại tại <a href="/pulse/checkin#cla-closed-loop">Pulse</a> trước khi tạo chu kỳ khác.</p>
-        : !plan || !plan.subjects.length ? <p>Điền điểm hiện tại, mục tiêu và số tuần hợp lệ ở Orion để bắt đầu.</p>
-        : <>{!plan.scenarios.length && <p role="status">Không có chiến lược phù hợp giới hạn hiện tại. Điều chỉnh bộ lọc Orion trước khi tạo chu kỳ.</p>}<p>Chụp một bản giá trị đầu vào hiện tại làm mốc so sánh. Không tự đồng bộ lại khi sửa bản nháp Orion.</p>
+      <h3>1. Chốt phương án trong PRONOIA</h3>
+      {active ? <p>Đang có chu kỳ <strong>{active.scenarioTitle}</strong>. Hãy ghi tiến độ và đo lại tại <a href="/praxis/checkin#cla-closed-loop">PRAXIS</a> trước khi tạo chu kỳ khác.</p>
+        : !plan || !plan.subjects.length ? <p>Điền điểm hiện tại, mục tiêu và số tuần hợp lệ ở PRONOIA để bắt đầu.</p>
+        : <>{!plan.scenarios.length && <p role="status">Không có chiến lược phù hợp giới hạn hiện tại. Điều chỉnh bộ lọc PRONOIA trước khi tạo chu kỳ.</p>}<p>Chụp một bản giá trị đầu vào hiện tại làm mốc so sánh. Không tự đồng bộ lại khi sửa bản nháp PRONOIA.</p>
           {latest?.status === "REVIEWED" && <div className="cla-journey__comparison" aria-label="Gợi ý thích ứng cho chu kỳ tiếp">
             <h4>Adaptive Decision · Gợi ý chu kỳ tiếp theo</h4>
             <p>Chính sách thử nghiệm theo check-in tự báo cáo; không tự tăng giờ, không dự báo tác động học tập. Học sinh tự chọn kế hoạch.</p>
             {continuity.status === "READY_TO_COPY" ? <div>
-              <p>Điểm đo lại ở Pulse khác điểm hiện tại trong bản nháp Orion. Xem trước khi dùng cho chu kỳ mới:</p>
+              <p>Điểm đo lại ở PRAXIS khác điểm hiện tại trong bản nháp PRONOIA. Xem trước khi dùng cho chu kỳ mới:</p>
               <ul>{continuity.rows.map(r=><li key={r.key}>{r.label}: {r.current} → {r.observed}/10 (mục tiêu {r.target})</li>)}</ul>
-              <p>Điểm tự báo cáo ngày {continuity.recordedAt?.slice(0,10)}. Chỉ thay điểm hiện tại trong bản nháp Orion; không sửa bảng điểm Seed hoặc lịch sử Pulse. Bản nháp sẽ được lưu theo cơ chế hiện có.</p>
+              <p>Điểm tự báo cáo ngày {continuity.recordedAt?.slice(0,10)}. Chỉ thay điểm hiện tại trong bản nháp PRONOIA; không sửa bảng điểm ORIGO hoặc lịch sử PRAXIS. Bản nháp sẽ được lưu theo cơ chế hiện có.</p>
               <button type="button" disabled={!canWrite || !plan.draftReady || !plan.applyReviewedScores} onClick={()=>{
-                if(!canWrite || !plan.draftReady || !plan.applyReviewedScores || !window.confirm("Dùng các điểm đo lại đã xem ở trên cho bản nháp Orion? Chỉ thực hiện nếu đây là điểm phù hợp để lập kế hoạch tiếp theo."))return;
-                try { plan.applyReviewedScores(journey.uid,continuity); setDecisionChoice(null); setScenarioId(""); setNotice("Đã cập nhật bản nháp Orion từ điểm tự báo cáo. Hãy xem lại chiến lược trước khi tạo chu kỳ."); }
+                if(!canWrite || !plan.draftReady || !plan.applyReviewedScores || !window.confirm("Dùng các điểm đo lại đã xem ở trên cho bản nháp PRONOIA? Chỉ thực hiện nếu đây là điểm phù hợp để lập kế hoạch tiếp theo."))return;
+                try { plan.applyReviewedScores(journey.uid,continuity); setDecisionChoice(null); setScenarioId(""); setNotice("Đã cập nhật bản nháp PRONOIA từ điểm tự báo cáo. Hãy xem lại chiến lược trước khi tạo chu kỳ."); }
                 catch(error){setNotice(error instanceof Error?error.message:"Không thể cập nhật bản nháp.");}
               }}>Dùng điểm đo lại cho bản nháp</button>
             </div> : continuity.status === "ALIGNED" ? <p>Điểm hiện tại khớp lần đo lại trước (tự báo cáo). Không đồng nghĩa bài đo tương đương.</p> : <p role="status">Chưa nối được chu kỳ ({continuityReason[continuity.reason] ?? "Chưa đủ điều kiện"}). Có thể lập kế hoạch thủ công nếu mục tiêu, môn hoặc điểm đã thay đổi.</p>}
@@ -222,7 +222,7 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
           </div>}
           <label>Chiến lược
             <select value={selectedScenario ? scenarioId : ""} onChange={e => {setScenarioId(e.target.value as JourneyScenarioId | "");setDecisionChoice(null);}}>
-              <option value="">Chọn phương án đáp ứng giới hạn Orion</option>
+              <option value="">Chọn phương án đáp ứng giới hạn PRONOIA</option>
               {plan.scenarios.map(s => <option key={s.id} value={s.id}>{s.title} · {s.weeklyHours} giờ/tuần</option>)}
             </select>
           </label>
@@ -262,7 +262,7 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
         </> : <p role="status">{comparison.status === "LEGACY_NO_T0" ? "Bản ghi cũ chưa có T0 đã chốt; tạm ngừng đối chiếu." : comparison.status === "LEGACY_NO_EVIDENCE" ? "Bản ghi thiếu Evidence Record; tạm ngừng đối chiếu." : "Không đủ bằng chứng hợp lệ để đối chiếu T0/T1."}</p>}
         <p className="cla-journey__hint">KHÔNG ĐÁNH GIÁ DỰ BÁO: T0 chưa có dự báo ML được kiểm định. Chênh lệch T0/T1 và check-in không chứng minh hiệu quả nhân quả hoặc tác động từ CLA.</p>
       </section>}
-      {mode !== "pulse" && <p><a href="/pulse/checkin#cla-closed-loop">Mở Pulse để cập nhật hành động</a></p>}
+      {mode !== "pulse" && <p><a href="/praxis/checkin#cla-closed-loop">Mở PRAXIS để cập nhật hành động</a></p>}
     </div>}
 
     {journey.status === "ready" && <section className="cla-journey__card cla-journey__history" aria-label="Lịch sử nhiều chu kỳ T0 T1 T2">
@@ -353,7 +353,7 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
 
     {mode === "pulse" && <div className="cla-journey__card">
       <h3>2. Ghi check-in và 3. Đánh giá lại</h3>
-      {!active ? <p>Chưa có chu kỳ đang thực hiện. Hãy bắt đầu từ <a href="/orion/scenarios#cla-closed-loop">Orion</a>. Nếu chu kỳ trước đã tổng kết, mở Orion để tạo chu kỳ mới.</p>
+      {!active ? <p>Chưa có chu kỳ đang thực hiện. Hãy bắt đầu từ <a href="/pronoia#cla-closed-loop">PRONOIA</a>. Nếu chu kỳ trước đã tổng kết, mở PRONOIA để tạo chu kỳ mới.</p>
       : <>
         <div className="cla-journey__fields">
           <label>Tuần của kế hoạch
@@ -384,8 +384,8 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
           <button type="button" disabled={!canWrite} onClick={submitReassessment}>Chốt lần đo lại và tổng kết chu kỳ</button>
         </>}
       </>}
-      <p className="cla-journey__hint">{active?.checkIns.length ?? 0} check-in đã lưu. Sau khi tổng kết, chu kỳ trở thành chỉ-đọc và có thể bắt đầu chu kỳ mới tại Orion.</p>
-      {latest?.status === "REVIEWED" && <p><a href="/lumen/evidence">Xem kết quả và bằng chứng ở Lumen</a> · <a href="/orion/scenarios#cla-closed-loop">Xem lại kế hoạch tại Orion</a></p>}
+      <p className="cla-journey__hint">{active?.checkIns.length ?? 0} check-in đã lưu. Sau khi tổng kết, chu kỳ trở thành chỉ-đọc và có thể bắt đầu chu kỳ mới tại PRONOIA.</p>
+      {latest?.status === "REVIEWED" && <p><a href="/noesis/evidence">Xem kết quả và bằng chứng ở NOESIS</a> · <a href="/pronoia#cla-closed-loop">Xem lại kế hoạch tại PRONOIA</a></p>}
     </div>}
 
     {mode === "lumen" && shadow && <div className="cla-journey__card" id="cla-decision-evidence-studio">
@@ -406,8 +406,8 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
     </div>}
 
     {mode === "lumen" && <div className="cla-journey__card">
-      <h3>4. Lumen đọc diễn tiến và đề xuất bước sau</h3>
-      {!latest ? <p>Chưa có hành trình. Bắt đầu tại <a href="/orion/scenarios#cla-closed-loop">Orion</a>.</p>
+      <h3>4. NOESIS đọc diễn tiến và đề xuất bước sau</h3>
+      {!latest ? <p>Chưa có hành trình. Bắt đầu tại <a href="/pronoia#cla-closed-loop">PRONOIA</a>.</p>
       : <><p><strong>{analysis.suggestion === "REPLAN" ? "Cần xem lại chiến lược" : analysis.suggestion === "REASSESS" ? "Có thể ghi kết quả đo lại" : analysis.stage === "REVIEWED" ? "Có thể tạo chu kỳ tiếp theo" : "Tiếp tục thực hiện kế hoạch"}.</strong> {analysis.explanation}</p>
         {latest.status === "REVIEWED" && <p role="status">
           <strong>Đối chiếu Evidence Record:</strong>{" "}
@@ -422,12 +422,12 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
             Chưa có chứng thực kết quả, độ bất định thống kê hoặc mã phiên bản source được chốt.</p>
         </details>}
         <ol className="cla-journey__timeline">
-          <li>Orion · lựa chọn <strong>{latest.scenarioTitle}</strong> và lưu mốc điểm</li>
-          {latest.checkIns.map(c => <li key={c.id}>Pulse · tuần {c.week}: {c.actualHours} giờ, hoàn thành {c.completedActions}/{c.plannedActions} nhiệm vụ (tự báo cáo)</li>)}
+          <li>PRONOIA · lựa chọn <strong>{latest.scenarioTitle}</strong> và lưu mốc điểm</li>
+          {latest.checkIns.map(c => <li key={c.id}>PRAXIS · tuần {c.week}: {c.actualHours} giờ, hoàn thành {c.completedActions}/{c.plannedActions} nhiệm vụ (tự báo cáo)</li>)}
           <li>{latest.reassessment ? `Đo lại · ${latest.reassessment.observations.length} môn, tự báo cáo` : "Chưa có điểm đo lại; không kết luận tiến bộ"}</li>
-          <li>Lumen · {analysis.explanation}</li>
+          <li>NOESIS · {analysis.explanation}</li>
         </ol>
-        <p><a href={latest.status === "REVIEWED" ? "/orion/scenarios#cla-closed-loop" : "/pulse/checkin#cla-closed-loop"}>{latest.status === "REVIEWED" ? "Mở Orion lập kế hoạch chu kỳ tiếp" : "Mở Pulse cập nhật tiến độ"}</a></p>
+        <p><a href={latest.status === "REVIEWED" ? "/pronoia#cla-closed-loop" : "/praxis#cla-closed-loop"}>{latest.status === "REVIEWED" ? "Mở PRONOIA lập kế hoạch chu kỳ tiếp" : "Mở PRAXIS cập nhật tiến độ"}</a></p>
       </>}
     </div>}
     <p className="cla-journey__foot">Dữ liệu lưu trong Firestore của tài khoản hiện tại nếu Rules được triển khai tương ứng và có đồng ý sử dụng sản phẩm. Không sử dụng cho nghiên cứu, không suy ra tác động nhân quả. Chức năng thử nghiệm, cần nghiệm thu Emulator và trình duyệt.</p>

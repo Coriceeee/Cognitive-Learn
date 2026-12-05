@@ -18,14 +18,17 @@ const studentAllowedRoutes = new Set([
   "/student", "/student/companion", "/student/consent", "/student/profile", "/student/transcript", "/student/modules", "/student/storage", "/student/guide",
   "/origo", "/origo/profile", "/origo/transcript", "/origo/data",
   "/noesis", "/noesis/indices", "/noesis/state", "/noesis/history", "/noesis/insights", "/noesis/assistant", "/noesis/forecast", "/noesis/roadmap", "/noesis/evidence",
-  "/atlas", "/atlas/vietnam", "/atlas/study-abroad", "/study-abroad", "/haven/study-abroad", "/atlas/study-abroad/programs",
+  "/atlas", "/atlas/scholarships", "/atlas/vietnam", "/atlas/study-abroad", "/study-abroad", "/haven/study-abroad", "/atlas/study-abroad/programs",
   "/atlas/study-abroad/requirements", "/atlas/study-abroad/sources",
   "/atlas/joint", "/atlas/recommendations", "/atlas/sources",
   "/lumen", "/lumen/indices", "/lumen/history", "/lumen/insights", "/lumen/assistant",
+  "/evidentia",
+  "/pronoia", "/pronoia/inputs", "/pronoia/scenarios", "/pronoia/roadmap", "/pronoia/finance",
   "/orion", "/orion/inputs", "/orion/scenarios", "/orion/roadmap",
-  "/pulse", "/pulse/progress", "/pulse/reports", "/pulse/actions",
+  "/praxis", "/praxis/progress", "/praxis/reports", "/praxis/actions", "/praxis/inputs", "/praxis/checkin", "/praxis/audit",
+  "/pulse", "/pulse/progress", "/pulse/reports", "/pulse/actions", "/pulse/inputs", "/pulse/checkin",
   "/haven", "/haven/scholarships", "/haven/finance", "/haven/plan",
-  "/student/exams", "/atlas/subjects", "/atlas/compare", "/lumen/state", "/lumen/roadmap", "/lumen/evidence", "/lumen/advanced", "/pulse/inputs", "/pulse/checkin",
+  "/student/exams", "/atlas/subjects", "/atlas/compare", "/lumen/state", "/lumen/roadmap", "/lumen/evidence", "/lumen/advanced",
 ]);
 
 export function mayVisit(role: Role, path: string): boolean {

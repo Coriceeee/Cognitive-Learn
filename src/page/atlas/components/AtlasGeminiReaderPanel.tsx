@@ -96,7 +96,7 @@ export default function AtlasGeminiReaderPanel({
       <p>
         Nhập tên trường hoặc viết tắt như CTU, HCMUT, HUST, NEU. Gemini sẽ cố
         gắng trả về ngành, mã ngành, tổ hợp, phương thức, học phí và
-        nguồn tuyển sinh trong nước. Du học quốc tế được tra trong phân hệ Atlas Du học; học bổng và khả năng tài chính do Haven phụ trách.
+        nguồn tuyển sinh trong nước. Du học quốc tế được tra trong phân hệ ATLAS Du học; học bổng có nguồn được tra cứu tại ATLAS và mô phỏng ngân sách nằm ở PRONOIA.
       </p>
 
       <div className="atlas-gemini-search">
@@ -201,7 +201,7 @@ export default function AtlasGeminiReaderPanel({
                     <p>Tổ hợp: {getArrayText(program.combinations)}</p>
                     <p>Phương thức: {getArrayText(program.methods)}</p>
                     <p>Học phí: {getValue(program.tuitionLabel)}</p>
-                    <p>Học bổng: <a href="/haven/scholarships">Tra điều kiện và nguồn tại Haven ↗</a></p>
+                    <p>Học bổng: <a href="/atlas/scholarships">Tra điều kiện và nguồn tại ATLAS ↗</a></p>
                     {program.notes && <p>Ghi chú: {program.notes}</p>}
                   </div>
                 ))}

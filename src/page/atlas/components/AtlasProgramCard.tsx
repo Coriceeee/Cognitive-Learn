@@ -116,7 +116,7 @@ export default function AtlasProgramCard({
 
         <div>
           <span>Học bổng và hỗ trợ</span>
-          <strong><a href="/haven/scholarships">Xem trong Haven Support ↗</a></strong>
+          <strong><a href="/atlas/scholarships">Xem học bổng tại ATLAS ↗</a></strong>
         </div>
 
         <div>

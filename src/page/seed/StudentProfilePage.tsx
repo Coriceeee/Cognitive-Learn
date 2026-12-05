@@ -699,7 +699,8 @@ export default function TrangNhapHoSoHocTap() {
             selectedElectives,
             foreignLanguage: profile.foreignLanguage,
             electiveSelectionLocked: true,
-            ...(selectedExamElectives.length === 2 ? {examElectives: [...selectedExamElectives]} : {}),
+            // Explicit null clears a previously saved planning pair in both documents.
+            examElectives: selectedExamElectives.length === 2 ? [...selectedExamElectives] : null,
           },
           // Other modules read gpaSummary from learning_profiles; transcript lives separately.
           gpaSummary,
@@ -907,7 +908,7 @@ export default function TrangNhapHoSoHocTap() {
             <section className="cla-demo-prefill" aria-label="Nạp hồ sơ demo">
               <div>
                 <strong>CLA · SYNTHETIC DEMO PRESET</strong>
-                <p>Nạp hồ sơ minh họa lớp 10–12, 6 học kỳ và 9 môn để chạy thử Seed → Lumen → Orion → Atlas/Haven → Pulse. Dữ liệu chỉ điền vào biểu mẫu; không tự lưu.</p>
+                <p>Nạp hồ sơ minh họa lớp 10–12, 6 học kỳ và 9 môn để chạy thử ORIGO → NOESIS → ATLAS → PRONOIA → EVIDENTIA → PRAXIS. Dữ liệu chỉ điền vào biểu mẫu; không tự lưu.</p>
               </div>
               <button type="button" onClick={handleLoadDemoPreset} disabled={lockedElectives !== null}>
                 {lockedElectives !== null ? "Hồ sơ đã khóa môn" : "Nạp hồ sơ demo 3 năm"}

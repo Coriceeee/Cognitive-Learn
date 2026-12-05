@@ -162,7 +162,7 @@ export default function StudyAbroadPage({ navigationHref }: { navigationHref: st
           <article><strong>04 · Học bổng</strong><p>Mức tài trợ, điều kiện, giấy tờ, deadline và đường dẫn cấp học bổng chính thức.</p></article>
         </div>
       </section></>}
-      <p className="cla-source-footnote">Tra cứu học bổng và khả năng tài chính chi tiết tại <a href="/haven/scholarships">Haven Support</a>. Atlas không tự xác nhận đủ điều kiện nộp hồ sơ. Danh mục điểm đến: mã ISO 3166-1, tên hiển thị tiếng Việt. IAU WHED là nguồn tra hệ thống giáo dục và các cơ sở giáo dục được công nhận, không thay thế cổng nộp hồ sơ. Các lộ trình có nguồn minh họa được tích hợp từ ngày 08/11/2026, không tự động cập nhật; cần kiểm tra lại năm tuyển sinh khi nộp đơn.</p>
+      <p className="cla-source-footnote">Tra cứu học bổng và khả năng tài chính chi tiết tại <a href="/atlas/scholarships">ATLAS</a>. Atlas không tự xác nhận đủ điều kiện nộp hồ sơ. Danh mục điểm đến: mã ISO 3166-1, tên hiển thị tiếng Việt. IAU WHED là nguồn tra hệ thống giáo dục và các cơ sở giáo dục được công nhận, không thay thế cổng nộp hồ sơ. Các lộ trình có nguồn minh họa được tích hợp từ ngày 08/11/2026, không tự động cập nhật; cần kiểm tra lại năm tuyển sinh khi nộp đơn.</p>
     </section>
   </main>;
 }

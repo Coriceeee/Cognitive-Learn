@@ -23,6 +23,8 @@ import ClosedLoopPanel from "../../components/journey/ClosedLoopPanel";
 import PulseLinkedPanel from "./PulseLinkedPanel";
 import { usePulseLinkedSources } from "./hooks/usePulseLinkedSources";
 
+const pulseSourceLabel: Record<string, string> = { SEED: "ORIGO", LUMEN: "NOESIS", ORION: "PRONOIA", ATLAS: "ATLAS" };
+
 function toNumber(value: string) {
   const parsed = Number(value.replace(",", "."));
 
@@ -38,9 +40,14 @@ function getRiskClass(riskLevel: PulseRiskLevel) {
 }
 
 export default function PulsePage() {
-  const view = currentFocusedPath();
+  const sourceView = currentFocusedPath();
+  const isPraxisRoute = sourceView === "/praxis" || sourceView.startsWith("/praxis/");
+  const routePrefix = isPraxisRoute ? "/praxis" : "/pulse";
+  const view = isPraxisRoute ? sourceView.replace(/^\/praxis(?=\/|$)/, "/pulse") : sourceView;
+  const routePath = (path: string) => path.replace(/^\/pulse(?=\/|$)/, routePrefix);
   const isAdmin = useIsAdmin();
   const pipelineEvidence = usePipelineEvidence();
+  const pipelineStageLabel: Record<string, string> = { seed: "ORIGO", lumen: "NOESIS", orion: "PRONOIA", pulse: "PRAXIS" };
   const linked = usePulseLinkedSources();
   const [cognitiveScore, setCognitiveScore] = useState("");
   const [previousCognitiveScore, setPreviousCognitiveScore] = useState("");
@@ -191,11 +198,10 @@ export default function PulsePage() {
         {view === "/pulse" && <>
           <section className="pulse-hero">
           <div>
-            <span>PULSE · ĐƯỜNG CONG TIẾN HÓA</span>
-            <h1>Báo cáo tiến độ học tập và tuyển sinh</h1>
+            <span>PRAXIS · HÀNH ĐỘNG VÀ THÍCH ỨNG</span>
+            <h1>Thực hiện kế hoạch, ghi nhận và điều chỉnh chu kỳ</h1>
             <p>
-              PULSE tự đọc dữ liệu đã lưu từ SEED, LUMEN, ATLAS và ORION.
-              Bạn không cần nhập lại thông tin ở phân hệ này.
+              PRAXIS kết nối dữ liệu đã lưu từ ORIGO, NOESIS, ATLAS và PRONOIA. Bạn không cần nhập lại hồ sơ; hãy ghi nhận hành động thực tế và đo lại khi có dữ liệu phù hợp.
             </p>
           </div>
 
@@ -204,17 +210,19 @@ export default function PulsePage() {
             <strong>{linked.ready}/{linked.signals.length} tín hiệu</strong>
             <em className="pulse-trend stable">Tự đồng bộ từ Firebase</em>
             <em className="pulse-trend stable">Không phải điểm năng lực</em>
+            <a className="pulse-trend stable" href={routePath("/pulse/checkin")}>Mở chu kỳ &amp; check-in ↗</a>
+            <a className="pulse-trend stable" href="/evidentia">Hộ chiếu quyết định ↗</a>
           </aside>
         </section></>}
 
         <ModuleSectionNav moduleKey="pulse" />
-        {view === "/pulse" && <ModuleInputObservatory moduleName="Pulse" editHref="/pulse/inputs"
-          resultHref="/pulse/progress" resultLabel="Mở biểu đồ liên thông" canSimulate={linked.ready > 0} mode="linked"
+        {view === "/pulse" && <ModuleInputObservatory moduleName="PRAXIS" editHref={routePath("/pulse/inputs")}
+          resultHref={routePath("/pulse/progress")} resultLabel="Mở biểu đồ liên thông" canSimulate={linked.ready > 0} mode="linked"
           note="Dữ liệu được đồng bộ từ các phân hệ của chính tài khoản này. Thiếu nguồn không được tự gán 0, các chỉ số quy tắc không chứng minh năng lực học tập."
           groups={[
-            { key: "cognitive", title: "Theo dõi LUMEN", fields: linked.signals.filter(item => item.group === "lumen").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.max})) },
-            { key: "decision", title: "ATLAS & ORION", fields: linked.signals.filter(item => item.group === "atlas" || item.group === "orion").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.key.startsWith("atlas")?10000:100})) },
-            { key: "time", title: "Thói quen SEED", fields: linked.signals.filter(item => item.group === "seed").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.max})) },
+            { key: "cognitive", title: "Theo dõi NOESIS", fields: linked.signals.filter(item => item.group === "lumen").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.max})) },
+            { key: "decision", title: "ATLAS & PRONOIA", fields: linked.signals.filter(item => item.group === "atlas" || item.group === "orion").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.key.startsWith("atlas")?10000:100})) },
+            { key: "time", title: "Thói quen ORIGO", fields: linked.signals.filter(item => item.group === "seed").map(item => ({key:item.key,label:item.label,value:item.value===null?"":String(item.value),min:0,max:item.max})) },
           ]} />}
 
 
@@ -223,7 +231,7 @@ export default function PulsePage() {
           <div className="pulse-control-head">
             <div>
               <span>CP23 · DATA LINEAGE</span>
-              <h2 id="cp23-pipeline-title">Kiểm tra liên thông Seed → Lumen → Orion → Pulse</h2>
+              <h2 id="cp23-pipeline-title">Kiểm tra liên thông ORIGO → NOESIS → PRONOIA → PRAXIS</h2>
               <p>Đọc trạng thái bốn nguồn dữ liệu thuộc tài khoản đang đăng nhập. Đây là kiểm tra liên thông, không tự điền điểm và không đánh giá hiệu quả học tập.</p>
             </div>
           </div>
@@ -244,7 +252,7 @@ export default function PulsePage() {
             <div className="pulse-metric-grid" aria-label="Tình trạng các nguồn liên thông">
               {pipelineEvidence.result.stages.map(item => (
                 <article className="pulse-metric-card" key={item.stage}>
-                  <strong>{item.stage.toUpperCase()} — {item.status}</strong>
+                  <strong>{pipelineStageLabel[item.stage] ?? item.stage.toUpperCase()} — {item.status}</strong>
                   <p>{item.source}</p>
                   <p>{item.reason}</p>
                 </article>
@@ -287,7 +295,7 @@ export default function PulsePage() {
           </div>
           <div className="pulse-form-grid">
             <label>
-              <span>Lumen hiện tại</span>
+              <span>NOESIS hiện tại</span>
               <input
                 value={cognitiveScore}
                 onChange={(event) => { markLocalEdit(); setCognitiveScore(event.target.value); }}
@@ -295,7 +303,7 @@ export default function PulsePage() {
             </label>
 
             <label>
-              <span>Lumen kỳ trước</span>
+              <span>NOESIS kỳ trước</span>
               <input
                 value={previousCognitiveScore}
                 onChange={(event) => { markLocalEdit(); setPreviousCognitiveScore(event.target.value); }}
@@ -303,7 +311,7 @@ export default function PulsePage() {
             </label>
 
             <label>
-              <span>Atlas readiness</span>
+              <span>ATLAS readiness</span>
               <input
                 value={admissionReadiness}
                 onChange={(event) => { markLocalEdit(); setAdmissionReadiness(event.target.value); }}
@@ -311,7 +319,7 @@ export default function PulsePage() {
             </label>
 
             <label>
-              <span>Orion readiness</span>
+              <span>PRONOIA readiness</span>
               <input
                 value={orionReadiness}
                 onChange={(event) => { markLocalEdit(); setOrionReadiness(event.target.value); }}
@@ -378,18 +386,18 @@ export default function PulsePage() {
           ))}
         </section></details>}
 
-        {view === "/pulse/reports" && <section className="pulse-control-panel" aria-label="Báo cáo PULSE từ các phân hệ">
-          <div className="pulse-control-head"><div><span>PULSE · BÁO CÁO TỰ ĐỘNG</span><h2>Tóm tắt nguồn dữ liệu</h2>
+        {view === "/pulse/reports" && <section className="pulse-control-panel" aria-label="Báo cáo PRAXIS từ các phân hệ">
+          <div className="pulse-control-head"><div><span>PRAXIS · BÁO CÁO TỰ ĐỘNG</span><h2>Tóm tắt nguồn dữ liệu</h2>
           <p>{linked.ready}/{linked.signals.length} tín hiệu có dữ liệu xác minh từ các phân hệ. Số ô có dữ liệu không phải điểm năng lực.</p></div></div>
           <div className="pulse-metric-grid">{linked.signals.filter(item=>item.value!==null).map(item=><article className="pulse-metric-card" key={item.key}><strong>{item.label}</strong><p>{item.value}{item.unit} · {item.source}</p><p>{item.note}</p></article>)}</div>
-          {linked.ready===0 && <p role="status">Chưa có nguồn dữ liệu hợp lệ trên Firestore. Hãy hoàn thiện hồ sơ SEED trước.</p>}
+          {linked.ready===0 && <p role="status">Chưa có nguồn dữ liệu hợp lệ trên Firestore. Hãy hoàn thiện hồ sơ ORIGO trước.</p>}
         </section>}
         {view === "/pulse/actions" && <section className="pulse-control-panel" aria-label="Việc nên làm dựa trên dữ liệu còn thiếu">
-          <div className="pulse-control-head"><div><span>PULSE · GỢI Ý BỔ SUNG</span><h2>Hoàn thiện dữ liệu ở đúng phân hệ</h2>
+          <div className="pulse-control-head"><div><span>PRAXIS · GỢI Ý BỔ SUNG</span><h2>Hoàn thiện dữ liệu ở đúng phân hệ</h2>
           <p>Đề xuất dưới đây chỉ nói về tình trạng dữ liệu; không chẩn đoán năng lực và không dự báo kết quả học tập.</p></div></div>
           {linked.loading && <p role="status">Đang xác minh nguồn dữ liệu. Chưa thể xác định thông tin cần bổ sung.</p>}
-          {linked.errors.length > 0 && <div role="alert"><p>Chưa thể xác minh tất cả nguồn dữ liệu.</p><ul>{linked.errors.map((error,index)=><li key={index}>{error}</li>)}</ul><a href="/pulse/inputs">Kiểm tra nguồn dữ liệu →</a></div>}
-          <div className="pulse-action-list">{groupPulseMissingActions(linked.signals, linked.loading, linked.errors).map(group=><article className="pulse-action-card" key={JSON.stringify([group.source,group.href])}><em>{group.source}</em><h3>{group.items.length} thông tin cần kiểm tra</h3><ul>{group.items.map(item=><li key={item.key}><strong>{item.label}</strong> — {item.note}</li>)}</ul><a href={group.href}>Kiểm tra tại {group.source} ↗</a></article>)}</div>
+          {linked.errors.length > 0 && <div role="alert"><p>Chưa thể xác minh tất cả nguồn dữ liệu.</p><ul>{linked.errors.map((error,index)=><li key={index}>{error}</li>)}</ul><a href={routePath("/pulse/inputs")}>Kiểm tra nguồn dữ liệu →</a></div>}
+          <div className="pulse-action-list">{groupPulseMissingActions(linked.signals, linked.loading, linked.errors).map(group=><article className="pulse-action-card" key={JSON.stringify([group.source,group.href])}><em>{pulseSourceLabel[group.source] ?? group.source}</em><h3>{group.items.length} thông tin cần kiểm tra</h3><ul>{group.items.map(item=><li key={item.key}><strong>{item.label}</strong> — {item.note}</li>)}</ul><a href={group.href}>Kiểm tra tại {pulseSourceLabel[group.source] ?? group.source} ↗</a></article>)}</div>
           {!linked.loading && linked.errors.length === 0 && linked.ready===linked.signals.length && <p role="status">Đã có các nguồn liên thông hiện hỗ trợ. Tiếp tục cập nhật dữ liệu tại các phân hệ khi có thay đổi.</p>}
         </section>}
         {isAdmin && ["/pulse/progress", "/pulse/reports", "/pulse/actions"].includes(view) && (hasInputs ? (<>
@@ -425,7 +433,7 @@ export default function PulsePage() {
 
         {report.warnings.length > 0 && (
           <section className="pulse-warning">
-            <strong>Cảnh báo từ Pulse</strong>
+            <strong>Cảnh báo từ PRAXIS</strong>
             <ul>
               {report.warnings.map((warning) => (
                 <li key={warning}>{warning}</li>
@@ -433,9 +441,9 @@ export default function PulsePage() {
             </ul>
           </section>
         )}
-        </>) : <section className="cla-transcript-hint" role="status"><span id="pulse-risk" /><span id="pulse-report" />Chưa đủ dữ liệu thực để đưa ra kết quả. Hãy hoàn thiện các ô đầu vào và lưu hồ sơ. Đây là công cụ mô phỏng theo giả định, không phải bằng chứng hiệu quả hoặc xác suất thành công. <a href="/pulse/inputs">Mở dữ liệu báo cáo</a>.</section>)}
-        {view === "/pulse/inputs" && <p className="cla-focus-notice">PULSE đang lấy dữ liệu từ các phân hệ, không cần nhấn lưu ở đây. <a href="/pulse/progress">Xem biểu đồ liên thông →</a></p>}
-        {view === "/pulse/progress" && <p className="cla-focus-notice"><a href="/pulse/inputs">Xem nguồn dữ liệu</a> · <a href="/pulse/checkin">Mở nhật ký thực hiện</a></p>}
+        </>) : <section className="cla-transcript-hint" role="status"><span id="pulse-risk" /><span id="pulse-report" />Chưa đủ dữ liệu thực để đưa ra kết quả. Hãy hoàn thiện các ô đầu vào và lưu hồ sơ. Đây là công cụ mô phỏng theo giả định, không phải bằng chứng hiệu quả hoặc xác suất thành công. <a href={routePath("/pulse/inputs")}>Mở dữ liệu báo cáo</a>.</section>)}
+        {view === "/pulse/inputs" && <p className="cla-focus-notice">PRAXIS đang lấy dữ liệu từ các phân hệ, không cần nhập lại ở đây. <a href={routePath("/pulse/progress")}>Xem tiến độ liên thông →</a></p>}
+        {view === "/pulse/progress" && <p className="cla-focus-notice"><a href={routePath("/pulse/inputs")}>Xem nguồn dữ liệu</a> · <a href={routePath("/pulse/checkin")}>Mở nhật ký thực hiện</a></p>}
       </section>
     </main>
   );

@@ -21,7 +21,10 @@ export const routeModules = {
   atlas: () => import('../page/atlas/AtlasPage'),
   lumen: () => import('../page/lumen/LumenPage'),
   orion: () => import('../page/orion/OrionPage'),
+  pronoia: () => import('../page/pronoia/PronoiaPage'),
+  evidentia: () => import('../page/evidentia/EvidentiaPage'),
   pulse: () => import('../page/pulse/PulsePage'),
+  praxis: () => import('../page/praxis/PraxisPage'),
   studyAbroad: () => import('../page/study-abroad/StudyAbroadPage'),
   haven: () => import('../page/haven/HavenPage'),
 } as const;
@@ -53,7 +56,10 @@ function moduleForPath(pathname: string): RouteModule | null {
   if (path === '/study-abroad' || path === '/haven/study-abroad' || path === '/atlas/study-abroad' || path.startsWith('/atlas/study-abroad/')) return 'studyAbroad';
   if (path === '/atlas' || path.startsWith('/atlas/')) return 'atlas';
   if (path === '/lumen' || path.startsWith('/lumen/')) return 'lumen';
+  if (path === '/pronoia' || path.startsWith('/pronoia/')) return 'pronoia';
+  if (path === '/evidentia') return 'evidentia';
   if (path === '/orion' || path.startsWith('/orion/')) return 'orion';
+  if (path === '/praxis' || path.startsWith('/praxis/')) return 'praxis';
   if (path === '/pulse' || path.startsWith('/pulse/')) return 'pulse';
   if (path === '/haven' || path.startsWith('/haven/')) return 'haven';
   return null;
@@ -82,13 +88,16 @@ export function preloadLikelyRoutes(currentPath: string): void {
   }
   const top = currentPath.split('/')[1];
   const likely: Record<string,string[]> = {
-    student: ['/origo','/noesis','/atlas'],
-    origo: ['/noesis','/atlas'],
-    noesis: ['/atlas','/origo'],
-    lumen: ['/student','/orion'],
-    atlas: ['/student','/haven'],
-    orion: ['/pulse','/student'],
-    pulse: ['/orion','/student'],
+    student: ['/origo','/noesis','/atlas','/pronoia'],
+    origo: ['/noesis','/atlas','/pronoia'],
+    noesis: ['/atlas','/origo','/pronoia'],
+    lumen: ['/origo','/pronoia'],
+    atlas: ['/origo','/pronoia','/evidentia'],
+    orion: ['/praxis','/evidentia'],
+    pronoia: ['/atlas','/evidentia','/praxis'],
+    evidentia: ['/pronoia','/praxis'],
+    praxis: ['/pronoia','/evidentia'],
+    pulse: ['/pronoia','/evidentia'],
     haven: ['/atlas','/student'],
   };
   for (const href of likely[top] ?? []) prefetchRoute(href);

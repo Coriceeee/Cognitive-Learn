@@ -109,8 +109,8 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
             studentDecisionLedger.observe(uid,"sources",sourceRevision);
             studentDecisionLedger.observe(uid,"goal",JSON.stringify(item));
             if (!pinDecisionHandoff(uid,"goal")) { clearAdmissionGoal(); setNotice("Chưa xác minh được phiên bản hồ sơ. Hãy đợi đồng bộ và thử lại."); return; }
-            navigateTo('/orion/inputs');
-            if (window.location.pathname !== '/orion/inputs') clearAdmissionGoal();
+            navigateTo('/pronoia/inputs');
+            if (window.location.pathname !== '/pronoia/inputs') clearAdmissionGoal();
           }}>Lập chiến lược cho NV này</button>
           <button type="button" onClick={()=>setItems(current=>removeDraftChoice(current,item.id))} aria-label={`Xóa NV${index+1}`}>Xóa</button>
         </div>

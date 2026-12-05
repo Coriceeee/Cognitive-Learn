@@ -4,20 +4,17 @@ import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import { planGuidedNavigation, type GuidedSection } from "../../lib/moduleWayfinding";
 
 const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; home: string; short: string }> = {
-<<<<<<< HEAD
   seed: { name: "Hồ sơ học tập", brandName: "ORIGO", home: "/origo", short: "Hồ sơ" },
-=======
-  seed: { name: "Hồ sơ học tập", brandName: "Hồ sơ & học bạ", home: "/origo", short: "Hồ sơ" },
->>>>>>> cf25d9ecf9b6039623c7f7660442ceb0f968ea7f
   lumen: { name: "Phân tích năng lực", brandName: "NOESIS", home: "/noesis", short: "Phân tích" },
-  atlas: { name: "Ngành và trường", brandName: "Bản đồ tương lai", home: "/atlas", short: "Định hướng" },
-  orion: { name: "Kế hoạch học tập", brandName: "Kiến trúc tương lai", home: "/orion", short: "Kế hoạch" },
-  pulse: { name: "Tiến độ học tập", brandName: "Đường cong tiến hóa", home: "/pulse", short: "Tiến độ" },
+  atlas: { name: "Ngành và trường", brandName: "ATLAS", home: "/atlas", short: "Định hướng" },
+  orion: { name: "Lựa chọn tương lai", brandName: "PRONOIA", home: "/pronoia", short: "Quyết định" },
+  evidentia: { name: "Bằng chứng và lịch sử", brandName: "EVIDENTIA", home: "/evidentia", short: "Bằng chứng" },
+  pulse: { name: "Hành động và thích ứng", brandName: "PRAXIS", home: "/praxis", short: "Hành động" },
   haven: { name: "Học bổng và tài chính", brandName: "Hành trang thế giới", home: "/haven", short: "Hỗ trợ" },
 };
 
 const moduleBrandVariant: Record<StudentModuleKey, "green" | "yellow" | "blue" | "purple" | "pink" | "cyan"> = {
-  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", pulse: "pink", haven: "cyan",
+  seed: "green", lumen: "yellow", atlas: "blue", orion: "purple", evidentia: "cyan", pulse: "pink", haven: "cyan",
 };
 
 // Hide duplicate or technical destinations from the default student navigation.
@@ -32,21 +29,23 @@ const hiddenFromStudentNav: Partial<Record<StudentModuleKey, readonly string[]>>
 const focusPriority: Record<StudentModuleKey, string[]> = {
   seed: ["profile", "transcript", "exams"],
   lumen: ["indices", "insight", "advanced"],
-  atlas: ["subjects", "fit", "vietnam"],
+  atlas: ["vietnam", "fit", "scholarships"],
   orion: ["input", "scenario", "roadmap"],
+  evidentia: ["passport", "decision"],
   pulse: ["checkin", "overview"],
   haven: ["scholarships", "finance"],
 };
 const taskNames: Record<string,string> = {
   "/student/profile": "Hồ sơ học tập", "/student/transcript": "Bảng điểm", "/origo/profile": "Thông tin & mục tiêu", "/origo/transcript": "Học bạ & điểm số", "/origo/data": "Tình trạng đồng bộ",
-  "/lumen/indices": "Các chỉ số của tôi", "/lumen/advanced": "Dự báo học tập", "/lumen/insights": "Giải thích kết quả",
+  "/noesis/indices": "Các chỉ số của tôi", "/noesis/advanced": "Dự báo học tập", "/noesis/insights": "Giải thích kết quả",
   "/noesis/indices": "Bảy chỉ báo học tập", "/noesis/forecast": "Kịch bản học tập", "/noesis/insights": "Điểm mạnh & khoảng trống",
   "/noesis/state": "Tín hiệu hiện tại", "/noesis/history": "Diễn biến theo thời gian", "/noesis/roadmap": "Lộ trình rà soát",
   "/noesis/evidence": "Bằng chứng & giới hạn", "/noesis/assistant": "Giải thích kết quả",
-  "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
-  "/orion/scenarios": "Thử các kế hoạch", "/orion/roadmap": "Kế hoạch từng tuần", "/orion/inputs": "Mục tiêu học tập",
-  "/pulse/progress": "Tiến độ của tôi", "/pulse/checkin": "Ghi nhận tuần học",
-  "/pulse/inputs": "Tín hiệu tiến độ", "/pulse/reports": "Tổng kết tiến độ", "/pulse/actions": "Việc nên làm tiếp",
+  "/atlas/subjects": "Tổ hợp xét tuyển", "/atlas/scholarships": "Học bổng có nguồn", "/atlas/recommendations": "Gợi ý ngành và trường", "/atlas/vietnam": "Tuyển sinh trong nước",
+  "/pronoia/scenarios": "Thử các kế hoạch", "/pronoia/roadmap": "Kế hoạch từng tuần", "/pronoia/inputs": "Mục tiêu học tập",
+  "/pronoia/inputs": "Mục tiêu & giả định", "/pronoia/scenarios": "So sánh phương án", "/pronoia/roadmap": "Lộ trình hành động", "/pronoia/finance": "Kịch bản tài chính", "/evidentia": "Hộ chiếu quyết định",
+  "/praxis/progress": "Tiến độ của tôi", "/praxis/checkin": "Ghi nhận tuần học",
+  "/praxis/inputs": "Tín hiệu tiến độ", "/praxis/reports": "Tổng kết tiến độ", "/praxis/actions": "Việc nên làm tiếp", "/praxis/audit": "Kiểm tra liên thông",
   "/haven/scholarships": "Học bổng phù hợp", "/haven/finance": "Chi phí và khả năng chi trả",
 };
 
@@ -62,8 +61,9 @@ const homeTabLabels: Record<StudentModuleKey, string> = {
   seed: "Tổng quan hồ sơ",
   lumen: "Tổng quan năng lực",
   atlas: "Khám phá",
-  orion: "Tổng quan kế hoạch",
-  pulse: "Tổng quan tiến độ",
+  orion: "Tổng quan quyết định",
+  evidentia: "Hộ chiếu quyết định",
+  pulse: "Tổng quan hành động",
   haven: "Tổng quan hỗ trợ",
 };
 

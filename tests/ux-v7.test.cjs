@@ -20,7 +20,7 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   for (const label of ["Tạo hồ sơ học tập", "Hiểu năng lực của bạn", "Khám phá ngành và trường", "Biến mục tiêu thành kế hoạch"]) {
     assert.ok(circuit.includes(label), "missing learner stage: " + label);
   }
-  for (const href of ['profilePath', 'reviewPath', 'href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"', 'href:"/atlas"', 'href:"/orion"', 'href="/pulse/checkin"', 'href="/pulse"', 'href="/haven/scholarships"']) {
+  for (const href of ['profilePath', 'reviewPath', 'href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:"/noesis"', 'href:"/atlas"', 'href:"/pronoia"', 'href="/praxis/checkin"', 'href="/praxis"', 'href="/atlas/scholarships"']) {
     assert.ok(circuit.includes(href), "missing student destination: " + href);
   }
   assert.match(circuit, /const activeId:Stage\["id"\]\s*=\s*!hasProfile\s*\|\|\s*shouldHoldAnalysis/);
@@ -47,7 +47,7 @@ test("UX-V7-03: Student module navigator filters actions and uses real links onl
   assert.match(grid, /module-path-action-open/);
   assert.match(grid, /status === "planned"/);
   assert.match(catalog, /studentSubmoduleDirectory/);
-  assert.match(catalog, /id: "scholarships", title: "Cơ hội học bổng"/);
+  assert.match(catalog, /id: "scholarships", title: "Học bổng có nguồn"/);
   assert.match(catalog, /id: "abroad", title: "Chạm thế giới"/);
   assert.match(finder, /item.status !== "planned"/);
 });

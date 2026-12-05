@@ -2,15 +2,15 @@ import type { PulseLinkedSignal } from '../../lib/pulseLinkedSourceModel';
 import '../../styles/44-pulse-linked.css';
 
 type Props={signals:PulseLinkedSignal[];ready:number;errors:string[];loading:boolean;compact?:boolean};
-const title:Record<string,string>={lumen:'LUMEN · Phân tích học tập',atlas:'ATLAS · Tuyển sinh',orion:'ORION · Chiến lược',seed:'SEED · Hồ sơ học sinh'};
-const sourceHome:Record<string,string>={lumen:'/lumen',atlas:'/atlas',orion:'/orion',seed:'/student/profile'};
+const title:Record<string,string>={lumen:'NOESIS · Phân tích học tập',atlas:'ATLAS · Tuyển sinh',orion:'PRONOIA · Quyết định',seed:'ORIGO · Hồ sơ học tập'};
+const sourceHome:Record<string,string>={lumen:'/noesis',atlas:'/atlas',orion:'/pronoia',seed:'/origo/profile'};
 export default function PulseLinkedPanel({signals,ready,errors,loading,compact=false}:Props){
   const groups=['lumen','atlas','orion','seed'];
-  return <section className="pulse-linked-panel" aria-label="Dữ liệu PULSE được đồng bộ từ các phân hệ">
+  return <section className="pulse-linked-panel" aria-label="Dữ liệu PRAXIS được đồng bộ từ các phân hệ">
     <div className="pulse-linked-header"><div>
-      <span className="pulse-linked-eyebrow">PULSE · DỮ LIỆU LIÊN THÔNG</span>
+      <span className="pulse-linked-eyebrow">PRAXIS · DỮ LIỆU LIÊN THÔNG</span>
       <h2>{compact?'Tín hiệu mới nhất từ các phân hệ':'Tiến độ học tập từ dữ liệu đã lưu'}</h2>
-      <p>Không nhập lại tại PULSE. Mỗi số liệu được đọc từ tài khoản Firebase hiện tại; thiếu nguồn sẽ để trống, không điền số 0 giả.</p>
+      <p>Không nhập lại tại PRAXIS. Mỗi số liệu được đọc từ tài khoản Firebase hiện tại; thiếu nguồn sẽ để trống, không điền số 0 giả.</p>
     </div><div className="pulse-linked-count"><strong>{ready}<small>/{signals.length}</small></strong><span>tín hiệu có dữ liệu</span></div></div>
     {loading && <p className="pulse-linked-status" role="status">Đang xác minh các nguồn dữ liệu trên Firestore…</p>}
     {errors.length>0 && <div className="pulse-linked-errors" role="alert">{errors.map((error,index)=><p key={index}>{error}</p>)}</div>}
@@ -29,6 +29,6 @@ export default function PulseLinkedPanel({signals,ready,errors,loading,compact=f
         })}</div>
       </div>})}
     </div>
-    <p className="pulse-linked-disclaimer">Các thanh thể hiện giá trị so với mốc hiển thị (không phải xác suất thành công). Điểm LUMEN/ORION là chỉ số quy tắc thử nghiệm, không phải phép đo tâm lý đã được kiểm định. Số lượng ATLAS chỉ là số bản ghi đã lưu.</p>
+    <p className="pulse-linked-disclaimer">Các thanh thể hiện giá trị so với mốc hiển thị (không phải xác suất thành công). Điểm NOESIS/PRONOIA là chỉ số quy tắc thử nghiệm, không phải phép đo tâm lý đã được kiểm định. Số lượng ATLAS chỉ là số bản ghi đã lưu.</p>
   </section>;
 }
