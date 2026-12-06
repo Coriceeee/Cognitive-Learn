@@ -18,8 +18,8 @@ test('CP122 retries a terminal EVIDENTIA listener error by recreating the owner-
   assert.match(hook, /\}, \[retryVersion\]\);/);
   assert.match(hook, /return \{ uid, cycles, olderCycles,[\s\S]*?loadOlder, retry,/);
   assert.match(hook, /auth\.currentUser\?\.uid !== currentUid/);
-  assert.match(page, /journey\.status === "error"[\s\S]*?journey\.retry\(\)/);
-  assert.match(page, /journey\.status === "syncing"[\s\S]*?journey\.retry\(\)/);
+  assert.match(page, /journey\.status === "error"[\s\S]*?onClick={journey\.retry}/);
+  assert.match(page, /journey\.status === "syncing"[\s\S]*?onClick={journey\.retry}/);
   assert.match(page, /Tải lại lịch sử từ máy chủ/);
   assert.match(page, /Thử kết nối lại/);
 });
