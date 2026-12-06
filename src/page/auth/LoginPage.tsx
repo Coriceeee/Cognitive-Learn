@@ -17,7 +17,6 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import appLogo from "../../assets/logo cla.png";
-import brainHologramArt from "../../assets/cla-login-brain-hologram.svg";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import "../../styles.css";
 
@@ -283,12 +282,37 @@ export default function LoginPage() {
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <div className="cla-login-hero-minimal__copy">
           <span className="cla-login-hero-badge">COGNITIVE LEARN AI</span>
-          <h1 id="cla-login-journey-title">Hiểu mình. <strong>Chọn đúng.</strong></h1>
-          <p>Ở Cognitive Learn AI, hành trình bắt đầu khi bạn hiểu rõ chính mình.</p>
-          <span className="cla-login-accent-line" aria-hidden="true" />
+          <h1 id="cla-login-journey-title">
+            Mỗi con người là<br className="cla-login-desktop-break" />
+            một tiềm năng<br className="cla-login-desktop-break" />
+            chưa có giới hạn.<br className="cla-login-desktop-break" />
+            Mỗi tương lai là một<br className="cla-login-desktop-break" />
+            hành trình chưa<br className="cla-login-desktop-break" />
+            được viết nên.
+          </h1>
+          <p>CLA – Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi học sinh tìm thấy con đường của chính mình.</p>
         </div>
-        <div className="cla-login-brain-hologram" aria-hidden="true">
-          <img src={brainHologramArt} alt="" />
+        <div className="cla-login-student-preview" aria-hidden="true">
+          <span className="cla-login-preview-dot dot-cyan" />
+          <span className="cla-login-preview-dot dot-pink" />
+          <span className="cla-login-preview-dot dot-green" />
+          <span className="cla-login-preview-dot dot-yellow" />
+          <div className="cla-login-student-card">
+            <div className="cla-login-student-avatar"><span>A</span></div>
+            <strong className="cla-login-student-name">Nguyễn Minh Anh</strong>
+            <span className="cla-login-student-role">Cognitive Learner</span>
+            <span className="cla-login-student-goal">Mục tiêu: CNTT</span>
+            <div className="cla-login-student-metrics">
+              <div className="cla-login-student-metric"><strong>78</strong><span>SCI</span></div>
+              <div className="cla-login-student-metric"><strong>64</strong><span>MAS</span></div>
+              <div className="cla-login-student-metric"><strong>82</strong><span>CSL</span></div>
+              <div className="cla-login-student-metric"><strong>25.6</strong><span>Điểm dự báo</span></div>
+            </div>
+            <div className="cla-login-student-recommendation">
+              <span className="cla-login-recommendation-dot" />
+              <p>Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14 ngày tới.</p>
+            </div>
+          </div>
         </div>
       </section>
       <div className="cla-login-right-column">
@@ -297,18 +321,21 @@ export default function LoginPage() {
             <img src={appLogo} alt="Cognitive Learn AI" className="cla-login-brand__logo" />
           </a>
         </header>
-        <p className="cla-login-product-heading">Nền tảng AI hỗ trợ học tập và tuyển sinh</p>
+        <p className="cla-login-product-heading">Nền tảng AI nhận thức tối ưu học tập và tuyển sinh</p>
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
         <section className="login-card" aria-labelledby="cla-login-card-title">
           <div className="login-card-head">
             <p>{mode === "login" ? "ĐĂNG NHẬP HỆ THỐNG" : "TẠO TÀI KHOẢN"}</p>
-            <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng trở lại" : "Bắt đầu hành trình"}</h2>
+            <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng đến với Cognitive Learn" : "Bắt đầu hành trình"}</h2>
           </div>
           {mode === "login" && (
-            <div className="cla-login-verified-note">
-              <ShieldCheck aria-hidden="true" />
-              <span>Vai trò được xác minh tự động.</span>
-            </div>
+            <>
+              <p className="cla-login-intro">Đăng nhập bằng tài khoản hiện có; nếu được cấp vai trò Admin, hệ thống tự chuyển đến trang quản trị.</p>
+              <div className="cla-login-account-note">
+                <ShieldCheck aria-hidden="true" />
+                <span>Tài khoản học sinh được tạo tự động. Quản trị viên đăng nhập bằng tài khoản đã được cấp quyền.</span>
+              </div>
+            </>
           )}
           <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
             {mode === "register" && (
@@ -339,18 +366,19 @@ export default function LoginPage() {
                 <button type="button" className={passwordVisible ? "peek-toggle is-peeking" : "peek-toggle"}
                   onClick={() => setPasswordVisible((current) => !current)}
                   aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"} aria-pressed={passwordVisible}>
-                  <svg className={passwordVisible ? "cla-password-eye is-visible" : "cla-password-eye"} viewBox="0 0 24 24" aria-hidden="true">
-                    <path className="cla-password-eye__outline" d="M2.5 12s3.25-6 9.5-6 9.5 6 9.5 6-3.25 6-9.5 6-9.5-6-9.5-6Z" />
-                    <circle className="cla-password-eye__pupil" cx="12" cy="12" r="2.6" />
-                    {!passwordVisible && <path className="cla-password-eye__slash" d="m4 4 16 16" />}
-                  </svg>
+                  <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 48 22" aria-hidden="true">
+                    <path className="cla-password-eyes__outline" d="M2 11c2.5-4.2 6.3-6.5 10.5-6.5S20.5 6.8 23 11c-2.5 4.2-6.3 6.5-10.5 6.5S4.5 15.2 2 11Z" />
+                    <circle className="cla-password-eyes__pupil" cx="15" cy="11" r="3" />
+                    <path className="cla-password-eyes__outline" d="M25 11c2.5-4.2 6.3-6.5 10.5-6.5S43.5 6.8 46 11c-2.5 4.2-6.3 6.5-10.5 6.5S27.5 15.2 25 11Z" />
+                    <circle className="cla-password-eyes__pupil" cx="38" cy="11" r="3" />
+                  </svg>            </svg>
                 </button>
               </div>
             </label>
             {mode === "login" && (
               <div className="cla-login-form-options">
                 <button type="button" className="auth-reset-button" disabled={loading}
-                  onClick={() => void handlePasswordReset()}>Quên mật khẩu?</button>
+                  onClick={() => void handlePasswordReset()}>Quên mật khẩu? Gửi email khôi phục</button>
               </div>
             )}
             <button type="submit" className="cla-login-submit" disabled={loading}>
