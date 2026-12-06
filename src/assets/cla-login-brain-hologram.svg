@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Holographic brain</title>
+<desc id="desc">A luminous blue and violet brain suspended inside a clear spherical field, with subtle neural connections and orbital light rings.</desc>
+<defs>
+  <radialGradient id="field" cx="0" cy="0" r="1" gradientTransform="matrix(0 224 -224 0 450 292)" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#fff" stop-opacity=".98"/>
+    <stop offset=".42" stop-color="#d9f0ff" stop-opacity=".8"/>
+    <stop offset=".74" stop-color="#c9d8ff" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#c9d8ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="brainFill" x1="250" y1="160" x2="455" y2="440" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#e9fbff" stop-opacity=".96"/>
+    <stop offset=".42" stop-color="#9bdcff" stop-opacity=".76"/>
+    <stop offset=".78" stop-color="#9b9cf4" stop-opacity=".72"/>
+    <stop offset="1" stop-color="#6e77d9" stop-opacity=".78"/>
+  </linearGradient>
+  <linearGradient id="brainEdge" x1="245" y1="160" x2="460" y2="440" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#5ac9f4"/>
+    <stop offset=".48" stop-color="#438ee9"/>
+    <stop offset="1" stop-color="#8b72e8"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="250" y1="180" x2="450" y2="410" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#fff" stop-opacity=".96"/>
+    <stop offset=".5" stop-color="#54bce9" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#8b79e9" stop-opacity=".86"/>
+  </linearGradient>
+  <linearGradient id="orbit" x1="165" y1="280" x2="735" y2="340" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#78d8f4" stop-opacity="0"/>
+    <stop offset=".28" stop-color="#68b9f3" stop-opacity=".7"/>
+    <stop offset=".7" stop-color="#9d8bf0" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#9d8bf0" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="node" cx="0" cy="0" r="1" gradientTransform="matrix(0 9 -9 0 0 0)" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#fff"/>
+    <stop offset=".45" stop-color="#a6edff"/>
+    <stop offset="1" stop-color="#62a9f0" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="18"/>
+  </filter>
+  <filter id="brainGlow" x="-35%" y="-35%" width="170%" height="180%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+    <feFlood flood-color="#72bff5" flood-opacity=".38"/>
+    <feComposite in2="blur" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softShadow" x="-35%" y="-35%" width="170%" height="190%">
+    <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#548cc9" flood-opacity=".18"/>
+  </filter>
+</defs>
+
+<ellipse cx="450" cy="514" rx="205" ry="26" fill="#83bce9" opacity=".17" filter="url(#glow)"/>
+<circle cx="450" cy="292" r="224" fill="url(#field)" opacity=".92"/>
+<circle cx="450" cy="292" r="174" stroke="#fff" stroke-opacity=".76" stroke-width="2"/>
+<circle cx="450" cy="292" r="188" stroke="#9acdf5" stroke-opacity=".24" stroke-width="1.2"/>
+<ellipse cx="450" cy="292" rx="285" ry="156" transform="rotate(-13 450 292)" stroke="url(#orbit)" stroke-width="2.2"/>
+<ellipse cx="450" cy="292" rx="260" ry="125" transform="rotate(18 450 292)" stroke="#8d9dec" stroke-opacity=".2" stroke-width="1.4"/>
+<path d="M185 338C268 414 360 444 450 444c95 0 184-30 265-106" stroke="#fff" stroke-opacity=".42" stroke-width="1.6"/>
+
+<!-- Holographic brain silhouette: mirrored hemispheres -->
+<g filter="url(#softShadow)">
+  <g transform="translate(900 0) scale(-1 1)">
+    <path d="M450 186C432 157 397 148 370 163c-24-23-61-17-78 8-27-3-50 18-47 45-27 14-32 46-14 69-24 24-16 60 13 74-2 29 22 49 49 42 14 30 47 38 71 21 23 19 60 9 76-16l10-20V186Z" fill="url(#brainFill)" stroke="url(#brainEdge)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M435 205c-24-18-49-12-57 9-8 20 10 35 29 28 15-6 17-21 9-30M368 179c-24 8-29 31-16 47 13 16 35 11 39-8 3-15-7-26-23-27M286 197c27-7 47 10 43 32-3 20-27 28-43 14-14-13-12-35 0-46ZM247 251c20-9 39 4 37 25-2 19-23 28-39 16-15-12-13-32 2-41ZM257 328c20-17 44-8 50 10 7 20-10 39-30 35-18-3-28-28-20-45ZM331 272c-18 14-16 37 2 47 18 11 39-1 39-21 0-17-21-32-41-26ZM370 365c17-18 43-15 54 4" stroke="url(#fold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <path d="M312 166c-8 13-8 27 1 38M270 291c12-6 24-4 32 5M304 389c12-10 26-10 38-3M392 405c7-11 8-22 2-32" stroke="#fff" stroke-opacity=".66" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <path d="M450 186C432 157 397 148 370 163c-24-23-61-17-78 8-27-3-50 18-47 45-27 14-32 46-14 69-24 24-16 60 13 74-2 29 22 49 49 42 14 30 47 38 71 21 23 19 60 9 76-16l10-20V186Z" fill="url(#brainFill)" stroke="url(#brainEdge)" stroke-width="4" stroke-linejoin="round" filter="url(#brainGlow)"/>
+  <path d="M435 205c-24-18-49-12-57 9-8 20 10 35 29 28 15-6 17-21 9-30M368 179c-24 8-29 31-16 47 13 16 35 11 39-8 3-15-7-26-23-27M286 197c27-7 47 10 43 32-3 20-27 28-43 14-14-13-12-35 0-46ZM247 251c20-9 39 4 37 25-2 19-23 28-39 16-15-12-13-32 2-41ZM257 328c20-17 44-8 50 10 7 20-10 39-30 35-18-3-28-28-20-45ZM331 272c-18 14-16 37 2 47 18 11 39-1 39-21 0-17-21-32-41-26ZM370 365c17-18 43-15 54 4" stroke="url(#fold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <path d="M312 166c-8 13-8 27 1 38M270 291c12-6 24-4 32 5M304 389c12-10 26-10 38-3M392 405c7-11 8-22 2-32" stroke="#fff" stroke-opacity=".66" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+
+<!-- central fissure and neural pathways -->
+<path d="M450 185c-13 23-10 43 0 59-14 17-14 35 0 52-11 19-10 38 0 56-9 17-8 34 0 48" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
+<path d="M450 242C418 252 399 272 384 296M450 294c27 7 47 22 64 43M450 350c-25 10-39 26-52 47" stroke="#e9fbff" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+<g stroke="#b7efff" stroke-width="1.6" stroke-opacity=".78">
+  <path d="M321 225 282 208 250 226M375 298 339 316 312 349M529 224 568 207 600 225M525 335 561 350 588 380"/>
+  <path d="M340 372 320 405M560 372 580 405"/>
+</g>
+<g>
+  <circle cx="250" cy="226" r="13" fill="url(#node)"/><circle cx="250" cy="226" r="3.5" fill="#fff"/>
+  <circle cx="312" cy="349" r="12" fill="url(#node)"/><circle cx="312" cy="349" r="3" fill="#fff"/>
+  <circle cx="600" cy="225" r="13" fill="url(#node)"/><circle cx="600" cy="225" r="3.5" fill="#fff"/>
+  <circle cx="588" cy="380" r="12" fill="url(#node)"/><circle cx="588" cy="380" r="3" fill="#fff"/>
+  <circle cx="450" cy="294" r="15" fill="url(#node)"/><circle cx="450" cy="294" r="4" fill="#fff"/>
+</g>
+
+<!-- small observatory lights -->
+<g fill="#fff">
+  <circle cx="225" cy="170" r="3.2" opacity=".9"/>
+  <circle cx="674" cy="171" r="3.2" opacity=".9"/>
+  <circle cx="705" cy="348" r="2.5" opacity=".78"/>
+  <circle cx="194" cy="359" r="2.5" opacity=".78"/>
+  <circle cx="450" cy="90" r="3.5" opacity=".9"/>
+</g>
+<g stroke="#fff" stroke-opacity=".58" stroke-width="1.5" stroke-linecap="round">
+  <path d="M450 69v14M443 76h14M714 250v10M709 255h10M183 285v9M178.5 289.5h9"/>
+</g>
+</svg>
