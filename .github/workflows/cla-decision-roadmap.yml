@@ -63,6 +63,8 @@ jobs:
           npm run test:cp110:student-guidance
           npm run test:cp109:student-experience
 
+      - name: CP121 — First-use destination and recovery routing
+        run: npm run test:cp121:student-first-action
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
         run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions

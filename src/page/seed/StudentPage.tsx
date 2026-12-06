@@ -39,7 +39,7 @@ export default function StudentPage() {
 
   const profilePath = isAdminPreview
     ? "/student/profile?from=admin"
-    : "/origo";
+    : "/origo/profile";
 
   useEffect(() => {
     if (loading || syncing || !error) return;
@@ -81,7 +81,11 @@ export default function StudentPage() {
   const needsTranscriptReview = gpaIntegrity.status === "MISMATCH" || gpaIntegrity.status === "INCOMPLETE"
     || gpaIntegrity.status === "LEGACY";
   const shouldHoldAnalysis = gpaCheckPending || gpaCheckUnavailable || needsTranscriptReview;
-  const reviewHref = isAdminPreview ? profilePath : "/origo/transcript";
+  const reviewHref = isAdminPreview
+    ? profilePath
+    : gpaCheckUnavailable || gpaCheckPending
+      ? "/origo/transcript"
+      : "/origo/profile#cla-seed-section-transcript";
   const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/noesis";
   const nextActionLabel = !hasProfile ? "Tạo hồ sơ học tập"
     : gpaCheckPending ? "Đang xác minh học lực"
