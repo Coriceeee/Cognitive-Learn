@@ -48,7 +48,7 @@ test("legacy SEED deep links resolve to canonical ORIGO paths without removing b
 });
 
 test("the student first action and profile navigation now lead into the ORIGO workspace", () => {
-  assert.ok(home.includes(': "/origo";'));
+  assert.ok(home.includes(': "/origo/profile";'));
   assert.ok(home.includes('"/origo/transcript"'));
   assert.ok(nav.includes('home: "/origo"'));
   assert.ok(registry.includes('href: "/origo", status: "available"'));
