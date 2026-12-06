@@ -46,19 +46,19 @@ Kiểm thử contract cũ của ATLAS aspiration editor được cập nhật đ
 
 ## 4. Kiểm thử và bằng chứng
 
-Workflow: [CLA decision roadmap verification — run 47625469375](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47625469375)
+Workflow: [CLA decision roadmap verification — run 47625669911](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47625669911)
 
 - CP125 same-session draft continuity: **7/7 PASS**.
 - CP124 runtime admission-goal validation: **4/4 PASS**.
 - CP123 ATLAS → PRONOIA handoff: **4/4 PASS**.
 - CP122 EVIDENTIA / PRAXIS recovery: **4/4 PASS**.
 - CP121 student first-use routing: **4/4 PASS**.
-- CP119 end-to-end decision path: **8/8 PASS**.
+- CP119 end-to-end decision path: **5/5 PASS** (latest workflow run).
 - Full offline regression suite: PASS.
 - TypeScript API + production build: PASS.
 - GitHub Actions: **43 bước SUCCESS, 1 bước SKIPPED có chủ đích, 0 FAILURE**.
 - Vercel production preflight SKIPPED vì push workflow; không có deployment.
-- Artifact: `Cognitive-Learn-FULL-88e7ff5562de8536134a7e3d1ca7d581bb614525`, ID `15977009525`, 45,998,785 bytes, hết hạn 2026-12-13.
+- Artifact: `Cognitive-Learn-FULL-8611ecc479bd3a535537faa8d805d09361f29411`, ID `15977886049`, 45,998,794 bytes, hết hạn 2026-12-13.
 
 **Kết luận:** CP125 đạt automated acceptance. Browser/real-account acceptance vẫn chưa được thực hiện; unit/contract tests không thay thế thao tác trực quan bằng tài khoản QA.
 

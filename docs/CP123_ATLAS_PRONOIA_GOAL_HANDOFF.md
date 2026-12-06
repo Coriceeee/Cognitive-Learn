@@ -56,7 +56,7 @@ Trong `src/page/orion/OrionPage.tsx`:
 
 ### Sổ tay nguyện vọng
 
-Bản nháp danh sách trong ATLAS vẫn ở trạng thái tạm trên trang. Học sinh cần xuất JSON nếu muốn giữ toàn bộ thứ tự khi rời trang. CP123 không biến bản nháp này thành dữ liệu lưu máy chủ.
+Bản nháp danh sách trong ATLAS được giữ tạm trong bộ nhớ của cùng phiên SPA khi học sinh chuyển giữa các trang ATLAS/PRONOIA, theo UID và TTL 30 phút (CP125). Không có dữ liệu nào được lưu lên máy chủ; bản nháp mất khi refresh, đóng tab, đăng xuất, đổi tài khoản hoặc quá TTL. Học sinh cần xuất JSON nếu muốn giữ toàn bộ thứ tự lâu dài hoặc qua lần tải trang tiếp theo.
 
 ## 4. Kiểm thử
 
@@ -87,7 +87,7 @@ Hồi quy cùng workflow:
 - [ ] Bấm “Dùng mục tiêu này” và xác nhận PRONOIA chỉ thay mục tiêu, không tự đặt điểm.
 - [ ] Thử thay đổi profile/transcript/source revision giữa hai bước; handoff cũ phải bị từ chối.
 - [ ] Thử chuyển tài khoản trong phiên; không được mang mục tiêu của tài khoản trước sang tài khoản sau.
-- [ ] Xác nhận người học hiểu danh sách nguyện vọng nháp chưa lưu lên server và cần xuất JSON nếu muốn giữ lại.
+- [ ] Xác nhận người học hiểu danh sách nguyện vọng được giữ tạm trong cùng phiên SPA, không lưu lên server; cần xuất JSON nếu muốn giữ qua refresh/đóng tab.
 
 **Kết luận:** CP123 đạt automated acceptance và không yêu cầu thay đổi logic hiện hành. Chưa tuyên bố browser, Firebase real-account hoặc production acceptance.
 
