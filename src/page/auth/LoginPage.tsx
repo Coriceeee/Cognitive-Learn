@@ -370,7 +370,7 @@ export default function LoginPage() {
               <span><GraduationCap aria-hidden="true" /> Học sinh</span>
               <span><ShieldCheck aria-hidden="true" /> Quản trị viên</span>
             </div>
-            <p>Tài khoản học sinh được tạo tự động. Hệ thống xác định vai trò từ hồ sơ Firestore; quản trị viên sử dụng tài khoản đã được cấp quyền.</p>
+            <p>Tài khoản học sinh được tạo tự động. Quản trị viên sử dụng tài khoản đã được cấp quyền. Hệ thống xác định vai trò từ hồ sơ Firestore.</p>
           </div>
 
           <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
