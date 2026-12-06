@@ -28,5 +28,5 @@ test("CP77: password visibility uses a blue two-eye control with an accessible l
 });
 test("CP77: screenshot layout remains responsive and keyboard accessible",()=>{
  assert.ok(entry.includes("68-cla-login-minimal-daylight.css"));
- for(const selector of [".cla-login-shell.cla-login-minimal",".cla-login-hero-panel",".cla-login-student-card",".cla-login-right-column",".cla-login-product-heading","focus-visible","@media(max-width:1200px)","@media(max-width:760px)","@media(max-width:520px)"])assert.ok(styles.includes(selector),selector);
+ for(const selector of [".cla-login-shell.cla-login-minimal",".cla-login-hero-panel",".cla-login-student-card",".cla-login-right-column",".cla-login-product-heading","focus-visible","@media(max-width:1450px)","@media(max-width:760px)","@media(max-width:520px)"])assert.ok(styles.includes(selector),selector);
 });
