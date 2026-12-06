@@ -295,7 +295,7 @@ export default function LoginPage() {
 
       <section className="login-left profile-showcase-left cla-login-first-journey cla-login-hero" aria-labelledby="cla-login-journey-title">
         <div className="cla-login-first-journey__intro cla-login-hero-copy">
-          <span>COGNITIVE LEARN AI · STUDENT JOURNEY</span>
+          <span>COGNITIVE LEARN AI · HÀNH TRÌNH HỌC SINH</span>
           <h1 id="cla-login-journey-title">Hiểu bản thân.<br /><strong>Chọn đúng tương lai.</strong></h1>
           <p>Đừng chọn ngành bằng cảm tính. CLA kết nối học bạ, năng lực học tập và thông tin tuyển sinh để bạn hiểu mình, so sánh lựa chọn và biết bước tiếp theo.</p>
           <ul className="cla-login-benefits" aria-label="Những việc Cognitive Learn AI hỗ trợ">
@@ -342,10 +342,10 @@ export default function LoginPage() {
         </ol>
 
         <div className="cla-login-first-journey__prepare">
-          <article><strong>Bắt đầu từ dữ liệu đang có</strong><p>Bạn có thể bổ sung hồ sơ từng bước, không cần chuẩn bị mọi thứ ngay từ đầu.</p></article>
-          <article><strong>Bạn là người quyết định</strong><p>CLA cung cấp căn cứ và gợi ý; lựa chọn cuối cùng luôn thuộc về bạn.</p></article>
+          <article><strong>Bạn cần chuẩn bị</strong><p>Bạn có thể bổ sung hồ sơ từng bước, không cần chuẩn bị mọi thứ ngay từ đầu.</p></article>
+          <article><strong>Chưa cần quyết định ngay</strong><p>CLA cung cấp căn cứ và gợi ý; lựa chọn cuối cùng luôn thuộc về bạn.</p></article>
         </div>
-        <p className="cla-login-first-journey__trust">Dữ liệu thiếu không tự thành 0 · Không tự áp đặt nguyện vọng · Minh bạch căn cứ trước khi quyết định</p>
+        <p className="cla-login-first-journey__trust">Điểm thiếu không tự thành 0 · Không tự áp đặt nguyện vọng · Bạn là người quyết định cuối cùng</p>
       </section>
 
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
