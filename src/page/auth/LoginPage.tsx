@@ -17,6 +17,7 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import appLogo from "../../assets/logo cla.png";
+import studentJourneyArt from "../../assets/cla-login-students.svg";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import "../../styles.css";
 
@@ -306,32 +307,11 @@ export default function LoginPage() {
         </div>
 
         <div className="cla-login-visual-stage" aria-hidden="true">
-          <div className="cla-login-visual-stage__glow" />
-          <div className="cla-login-visual-stage__orbit cla-login-visual-stage__orbit--one" />
-          <div className="cla-login-visual-stage__orbit cla-login-visual-stage__orbit--two" />
-          <div className="cla-login-visual-stage__orbit cla-login-visual-stage__orbit--three" />
-          <div className="cla-login-neural-core">
-            <div className="cla-login-neural-core__icon"><BrainCircuit strokeWidth={1.45} /></div>
-            <span>COGNITIVE<br />ENGINE</span>
-          </div>
-
-          <div className="cla-login-visual-card cla-login-visual-card--north">
-            <span className="cla-login-visual-card__icon"><GraduationCap /></span>
-            <span className="cla-login-visual-card__copy"><small>03 / ATLAS</small><strong>Ngành & trường</strong></span>
-          </div>
-          <div className="cla-login-visual-card cla-login-visual-card--west">
-            <span className="cla-login-visual-card__icon"><BookOpen /></span>
-            <span className="cla-login-visual-card__copy"><small>01 / ORIGO</small><strong>Hồ sơ học tập</strong></span>
-          </div>
-          <div className="cla-login-visual-card cla-login-visual-card--east">
-            <span className="cla-login-visual-card__icon"><ChartNoAxesCombined /></span>
-            <span className="cla-login-visual-card__copy"><small>02 / NOESIS</small><strong>Hiểu năng lực</strong></span>
-          </div>
-          <div className="cla-login-visual-card cla-login-visual-card--south">
-            <span className="cla-login-visual-card__icon"><Target /></span>
-            <span className="cla-login-visual-card__copy"><small>04 / PRONOIA</small><strong>Mô phỏng lựa chọn</strong></span>
-          </div>
-          <span className="cla-login-visual-caption">DỮ LIỆU → THẤU HIỂU → LỰA CHỌN</span>
+          <div className="cla-login-visual-stage__sun" />
+          <div className="cla-login-visual-stage__spark cla-login-visual-stage__spark--one" />
+          <div className="cla-login-visual-stage__spark cla-login-visual-stage__spark--two" />
+          <img className="cla-login-student-illustration" src={studentJourneyArt} alt="" />
+          <span className="cla-login-art-caption">HỌC TẬP · KHÁM PHÁ · TƯƠNG LAI</span>
         </div>
 
         <ol className="cla-login-first-journey__steps" aria-label="Bốn bước sử dụng CLA">
@@ -350,8 +330,8 @@ export default function LoginPage() {
 
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
         <div className="cla-login-auth__eyebrow">
-          <span>SECURE STUDENT ACCESS</span>
-          <span>COGNITIVE LEARN / 01</span>
+          <span>ĐĂNG NHẬP AN TOÀN</span>
+          <span>COGNITIVE LEARN AI</span>
         </div>
         <section className="login-card" aria-labelledby="cla-login-card-title">
           <div className="cla-login-card__topline">

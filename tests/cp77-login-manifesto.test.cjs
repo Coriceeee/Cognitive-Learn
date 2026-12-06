@@ -50,5 +50,7 @@ test('CP77: pre-login journey styles are scoped, responsive and keyboard accessi
   assert.match(styles, /@media \(max-width: 760px\)/);
   assert.match(styles, /@media \(max-width: 520px\)/);
   assert.match(styles, /prefers-reduced-motion/);
+  assert.match(styles, /#f8fcff/);
+  assert.match(login, /cla-login-student-illustration/);
   assert.match(styles, /focus-visible/);
 });
