@@ -134,6 +134,7 @@ function mockLogin({profile, failReads=0, firebaseCode='unavailable'}={}) {
     'firebase/firestore':firestore,
     '../../lib/firebase':{auth,db:{}},
     '../../assets/logo cla.png':'image-placeholder',
+    '../../assets/cla-login-learning-orb.svg':'image-placeholder',
     '../../styles.css':{},
   }).default;
   const render=()=>{cursor=0;return component();};
