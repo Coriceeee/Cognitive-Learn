@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowRight, BookOpen, ChartNoAxesCombined, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Target, UserRound } from "lucide-react";
+import { ArrowRight, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -17,7 +17,7 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import appLogo from "../../assets/logo cla.png";
-import learningOrbArt from "../../assets/cla-login-learning-orb.svg";
+import brainHologramArt from "../../assets/cla-login-brain-hologram.svg";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import "../../styles.css";
 
@@ -292,17 +292,11 @@ export default function LoginPage() {
       </header>
       <section className="cla-login-hero-minimal" aria-labelledby="cla-login-journey-title">
         <div className="cla-login-hero-minimal__copy">
-          <span className="cla-login-hero-minimal__eyebrow">COGNITIVE LEARN AI</span>
           <h1 id="cla-login-journey-title">Hiểu mình. <strong>Chọn đúng.</strong></h1>
-          <p>Khám phá năng lực, ngành học và kế hoạch học tập.</p>
-          <div className="cla-login-feature-pills" aria-label="Các tính năng chính">
-            <span><BookOpen aria-hidden="true" /> Hồ sơ học tập</span>
-            <span><ChartNoAxesCombined aria-hidden="true" /> Phân tích năng lực</span>
-            <span><Target aria-hidden="true" /> Kế hoạch</span>
-          </div>
+          <p>Ở Cognitive Learn AI, hành trình bắt đầu khi bạn hiểu rõ chính mình.</p>
         </div>
-        <div className="cla-login-learning-orb" aria-hidden="true">
-          <img src={learningOrbArt} alt="" />
+        <div className="cla-login-brain-hologram" aria-hidden="true">
+          <img src={brainHologramArt} alt="" />
         </div>
       </section>
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
@@ -340,7 +334,11 @@ export default function LoginPage() {
                 <button type="button" className={passwordVisible ? "peek-toggle is-peeking" : "peek-toggle"}
                   onClick={() => setPasswordVisible((current) => !current)}
                   aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"} aria-pressed={passwordVisible}>
-                  {passwordVisible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                  <svg className={passwordVisible ? "cla-password-eye is-visible" : "cla-password-eye"} viewBox="0 0 24 24" aria-hidden="true">
+                    <path className="cla-password-eye__outline" d="M2.5 12s3.25-6 9.5-6 9.5 6 9.5 6-3.25 6-9.5 6-9.5-6-9.5-6Z" />
+                    <circle className="cla-password-eye__pupil" cx="12" cy="12" r="2.6" />
+                    {!passwordVisible && <path className="cla-password-eye__slash" d="m4 4 16 16" />}
+                  </svg>
                 </button>
               </div>
             </label>
