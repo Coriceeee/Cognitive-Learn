@@ -371,7 +371,7 @@ export default function LoginPage() {
                     <circle className="cla-password-eyes__pupil" cx="15" cy="11" r="3" />
                     <path className="cla-password-eyes__outline" d="M25 11c2.5-4.2 6.3-6.5 10.5-6.5S43.5 6.8 46 11c-2.5 4.2-6.3 6.5-10.5 6.5S27.5 15.2 25 11Z" />
                     <circle className="cla-password-eyes__pupil" cx="38" cy="11" r="3" />
-                  </svg>            </svg>
+                  </svg>
                 </button>
               </div>
             </label>
