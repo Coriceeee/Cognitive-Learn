@@ -129,6 +129,11 @@ function CyclePassport({ cycle, owner, allCycles, serverConfirmed }: {
         <p>Kiểm tra liên kết: {decisionStatus === "CONSISTENT" ? "Khớp nội bộ với nguồn đã tải" : decisionStatus === "SOURCE_REQUIRED" ? "Cần tải chu kỳ nguồn từ máy chủ" : "Không có trace hoặc không khớp"}.</p>
         <p className="cla-evidentia-note">Lựa chọn là tự báo cáo của học sinh, không phải phân nhóm thử nghiệm hay xác nhận đã thực hiện can thiệp.</p>
       </details>}
+      <div className="cla-evidentia-record__actions">
+        <a href={cycle.status === "ACTIVE" ? "/praxis/checkin#cla-closed-loop" : "/pronoia#cla-closed-loop"}>
+          {cycle.status === "ACTIVE" ? "Tiếp tục ghi nhận tại PRAXIS" : "Lập chu kỳ tiếp theo tại PRONOIA"} ↗
+        </a>
+      </div>
     </article>
   );
 }
@@ -162,9 +167,16 @@ export default function EvidentiaPage() {
           <p>Hộ chiếu hiện có ghi lại chu kỳ học tập tự báo cáo. “Cấu trúc nhất quán” không đồng nghĩa dữ liệu đã được xác minh độc lập, mô hình đã hiệu chuẩn hoặc CLA tạo ra kết quả học tập.</p>
         </section>
 
-        {journey.status === "loading" || journey.status === "syncing" ? <p className="cla-evidentia-state" role="status">Đang xác minh lịch sử chu kỳ từ máy chủ. Dữ liệu cache chưa được hiển thị như bằng chứng đã xác nhận.</p> : null}
+        {journey.status === "loading" ? <p className="cla-evidentia-state" role="status">Đang xác minh lịch sử chu kỳ từ máy chủ. Dữ liệu cache chưa được hiển thị như bằng chứng đã xác nhận.</p> : null}
+        {journey.status === "syncing" ? <div className="cla-evidentia-recovery">
+          <p className="cla-evidentia-state" role="status">Đang chờ máy chủ xác nhận lịch sử. Dữ liệu cache chưa được hiển thị như bằng chứng đã xác nhận.</p>
+          <button type="button" onClick={journey.retry}>Thử kết nối lại</button>
+        </div> : null}
         {journey.status === "signed-out" ? <p className="cla-evidentia-state" role="status">Đăng nhập bằng tài khoản học sinh để xem hộ chiếu quyết định của bạn.</p> : null}
-        {journey.status === "error" ? <p className="cla-evidentia-state is-error" role="alert">{journey.error}</p> : null}
+        {journey.status === "error" ? <div className="cla-evidentia-recovery">
+          <p className="cla-evidentia-state is-error" role="alert">{journey.error}</p>
+          <button type="button" onClick={journey.retry}>Tải lại lịch sử từ máy chủ</button>
+        </div> : null}
         {journey.status === "empty" ? <section className="cla-evidentia-empty">
           <h2>Chưa có chu kỳ quyết định được lưu.</h2>
           <p>Khi bạn tạo chu kỳ trong PRONOIA, ghi check-in và tổng kết đo lại, EVIDENTIA sẽ hiển thị dấu vết tương ứng tại đây.</p>

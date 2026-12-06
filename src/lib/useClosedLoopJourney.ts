@@ -21,6 +21,7 @@ const errorMessage = (error: unknown) => {
 };
 
 export function useClosedLoopJourney() {
+  const [retryVersion, setRetryVersion] = useState(0);
   const [uid, setUid] = useState("");
   const [cycles, setCycles] = useState<JourneyCycle[]>([]);
   const [status, setStatus] = useState<JourneyStatus>("loading");
@@ -84,7 +85,24 @@ export function useClosedLoopJourney() {
       });
     }, () => { setStatus("error"); setError("Không xác minh được phiên đăng nhập Firebase."); });
     return () => { stopFirestore?.(); stopAuth(); };
-  }, []);
+  }, [retryVersion]);
+
+  /** Recreate the server listener after a terminal Firestore/auth read error. */
+  function retry() {
+    archiveGenerationRef.current++;
+    historyCursorRef.current = null;
+    recentCursorRef.current = null;
+    loadingOlderRef.current = false;
+    setCycles([]);
+    setOlderCycles([]);
+    setHasMoreOlder(false);
+    setRecentFromServer(false);
+    setLoadingOlder(false);
+    setOlderError("");
+    setError("");
+    setStatus("loading");
+    setRetryVersion(value => value + 1);
+  }
 
   async function loadOlder() {
     if(loadingOlderRef.current)throw new Error("Đang tải trang lịch sử khác.");
@@ -231,7 +249,7 @@ export function useClosedLoopJourney() {
   }) => mutate(cycleId, cycle => reassessJourneyCycle(cycle, {
     ...input, recordedAt: new Date().toISOString(),
   }));
-  return { uid, cycles, olderCycles, hasMoreOlder, recentFromServer, loadingOlder, olderError, loadOlder,
+  return { uid, cycles, olderCycles, hasMoreOlder, recentFromServer, loadingOlder, olderError, loadOlder, retry,
     current: cycles.find(c => c.status === "ACTIVE") ?? null,
     latest: cycles[0] ?? null, status, error, busy, start, checkIn, reassess };
 }

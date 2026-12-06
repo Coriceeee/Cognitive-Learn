@@ -10,6 +10,7 @@
     "test:cp94:journey": "node --test tests/cp94-student-journey.test.cjs",
     "test:cp110:student-guidance": "node --test tests/cp110-student-guidance.test.cjs",
     "test:cp121:student-first-action": "node --test tests/cp121-student-first-action.test.cjs",
+    "test:cp122:evidentia-recovery": "node --test tests/cp122-evidentia-recovery.test.cjs",
     "test:cp111:origo-workspace": "node --test tests/cp111-origo-workspace.test.cjs",
     "test:decision-p5": "node --experimental-strip-types --test tests/decision-p5.test.mjs",
     "test:focused": "node --test tests/focused-admission.test.cjs",

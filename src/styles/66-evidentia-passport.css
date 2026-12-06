@@ -32,6 +32,21 @@
 .cla-evidentia-integrity p { margin: 6px 0 0; color: var(--cla-ds-ink-muted, var(--cla-text-secondary)); line-height: 1.6; }
 .cla-evidentia-state, .cla-evidentia-empty { padding: 20px 0; border-top: 1px solid var(--cla-ds-border, var(--cla-border-subtle)); line-height: 1.6; }
 .cla-evidentia-state.is-error { color: var(--cla-ds-danger, #b42318); }
+.cla-evidentia-recovery { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0 18px; border-top: 1px solid var(--cla-ds-border, var(--cla-border-subtle)); }
+.cla-evidentia-recovery .cla-evidentia-state { flex: 1 1 320px; margin: 0; border: 0; padding: 8px 0; }
+.cla-evidentia-recovery button,
+.cla-evidentia-record__actions a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--cla-ds-border-strong, var(--cla-border)); border-radius: var(--cla-ds-radius-md, 10px);
+  color: var(--cla-ds-ink, var(--cla-text-primary)); background: var(--cla-ds-surface, var(--cla-card));
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.cla-evidentia-record__actions { display: flex; justify-content: flex-end; padding-top: 16px; }
+.cla-evidentia-record__actions a { color: var(--cla-ds-brand-strong, var(--cla-text-link)); }
+.cla-evidentia-recovery button:focus-visible,
+.cla-evidentia-record__actions a:focus-visible { outline: 3px solid var(--cla-focus-ring, var(--cla-ds-brand)); outline-offset: 3px; }
+.cla-evidentia-recovery button:hover,
+.cla-evidentia-record__actions a:hover { border-color: var(--cla-ds-brand, var(--cla-blue)); }
 .cla-evidentia-empty h2 { margin: 0 0 8px; }
 .cla-evidentia-empty p { color: var(--cla-ds-ink-muted, var(--cla-text-secondary)); }
 .cla-evidentia-empty a { color: var(--cla-ds-brand-strong, var(--cla-text-link)); font-weight: 700; }
