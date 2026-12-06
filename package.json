@@ -12,6 +12,7 @@
     "test:cp121:student-first-action": "node --test tests/cp121-student-first-action.test.cjs",
     "test:cp122:evidentia-recovery": "node --test tests/cp122-evidentia-recovery.test.cjs",
     "test:cp123:atlas-pronoia-handoff": "node --experimental-strip-types --test tests/cp123-atlas-pronoia-handoff.test.mjs",
+    "test:cp124:admission-goal-validation": "node --experimental-strip-types --test tests/cp124-admission-goal-validation.test.mjs",
     "test:cp111:origo-workspace": "node --test tests/cp111-origo-workspace.test.cjs",
     "test:decision-p5": "node --experimental-strip-types --test tests/decision-p5.test.mjs",
     "test:focused": "node --test tests/focused-admission.test.cjs",
