@@ -343,7 +343,7 @@ export default function LoginPage() {
 
         <div className="cla-login-first-journey__prepare">
           <article><strong>Bạn cần chuẩn bị</strong><p>Bạn có thể bổ sung hồ sơ từng bước, không cần chuẩn bị mọi thứ ngay từ đầu.</p></article>
-          <article><strong>Chưa cần quyết định ngay</strong><p>CLA cung cấp căn cứ và gợi ý; lựa chọn cuối cùng luôn thuộc về bạn.</p></article>
+          <article><strong>Chưa cần quyết định ngay</strong><p>CLA cung cấp căn cứ và gợi ý. Bạn là người quyết định cuối cùng.</p></article>
         </div>
         <p className="cla-login-first-journey__trust">Điểm thiếu không tự thành 0 · Không tự áp đặt nguyện vọng · Bạn là người quyết định cuối cùng</p>
       </section>
