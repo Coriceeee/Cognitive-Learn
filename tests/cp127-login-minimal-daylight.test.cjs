@@ -24,7 +24,7 @@ test("CP127: screenshot proportions use a 900px hero, 520px login and 104px top 
  assert.match(css,/minmax\(0,900px\) minmax\(460px,520px\)/);
  assert.match(css,/gap:clamp\(40px,10vw,192px\)/);
  assert.match(css,/width:min\(calc\(100% - 72px\),1612px\)/);
- assert.match(css,/padding:104px 0 48px/);
+ assert.match(css,/padding:104px clamp\\(24px,14vw,269px\\) 48px 36px/);
  assert.match(css,/height:700px/);
  assert.match(css,/width:100%[\s\S]*max-width:520px/);
 });
