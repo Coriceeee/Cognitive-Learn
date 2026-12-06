@@ -91,7 +91,7 @@ test('CP125 editor restores, persists changes in memory, and clears the draft on
   assert.ok(ui.includes('commitItems(moveDraftChoice(items,item.id,-1))'));
   assert.ok(ui.includes('commitItems(removeDraftChoice(items,item.id))'));
   assert.ok(ui.includes('Các nguyện vọng còn lại được giữ tạm trong phiên hiện tại'));
-  assert.ok(ui.includes('Khi tải lại trang, đóng tab, đăng xuất hoặc đổi tài khoản'));
+  assert.ok(ui.includes('Khi tải lại trang, đóng tab, đăng xuất, đổi tài khoản hoặc quá 30 phút không cập nhật'));
   assert.doesNotMatch(ui, /localStorage|sessionStorage|setDoc\(|addDoc\(/);
   const bridge = read('src/lib/atlasAspirationDraftAuthBridge.ts');
   assert.ok(ui.includes("import '../../../lib/atlasAspirationDraftAuthBridge'"));
