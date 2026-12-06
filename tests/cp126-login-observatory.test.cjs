@@ -25,7 +25,7 @@ test("CP126: one central holographic brain replaces the graduation orb",()=>{
 });
 test("CP126: daylight layout, responsive behavior and password glance control remain accessible",()=>{
  assert.ok(entry.includes("68-cla-login-minimal-daylight.css"));
- for(const selector of ["cla-login-minimal","cla-login-hero-minimal","cla-login-brain-hologram","cla-password-eye","focus-visible","prefers-reduced-motion","max-width:1080px","max-width:760px","max-width:520px"])assert.ok(css.includes(selector),selector);
+ for(const selector of ["cla-login-minimal","cla-login-hero-minimal","cla-login-brain-hologram","cla-password-eye","focus-visible","prefers-reduced-motion","max-width:1100px","max-width:760px","max-width:520px"])assert.ok(css.includes(selector),selector);
  assert.match(css,/linear-gradient\(135deg,#fbfdff/);
  assert.doesNotMatch(css,/#07132f|#101c46|#1b2051/);
  assert.match(login,/Vai trò được xác minh tự động/);
