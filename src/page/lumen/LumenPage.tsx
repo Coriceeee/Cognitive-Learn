@@ -252,7 +252,7 @@ export default function LumenPage() {
             <p>NOESIS giải thích các chỉ báo học tập; ATLAS là bước khám phá riêng dựa trên sở thích, môn học và nguồn tuyển sinh. Chỉ số NOESIS không tự động trở thành điểm phù hợp ngành hoặc xác suất trúng tuyển.</p>
             <div className="noesis-next-steps__links">
               <a href="/atlas/recommendations#atlas-personalized-discovery">Khám phá ngành và trường tại ATLAS ↗</a>
-              <a href="/orion/scenarios">Lập chiến lược học tập tại ORION ↗</a>
+              <a href="/pronoia/scenarios">Lập chiến lược học tập tại PRONOIA ↗</a>
             </div>
           </section>
         </>}

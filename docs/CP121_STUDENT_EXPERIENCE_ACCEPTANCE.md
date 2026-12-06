@@ -37,7 +37,13 @@ Trong `src/page/seed/StudentPage.tsx`:
 - Trạng thái `loading`, `syncing`, `error`, `signed-out`: giữ đường dẫn `/origo/transcript` để xem trạng thái tải, đăng nhập hoặc thao tác thử đồng bộ lại.
 - Điều kiện bảo vệ phân tích không thay đổi: NOESIS chỉ được mở từ CTA chính khi hồ sơ và GPA đã vượt qua kiểm tra server-confirmed hiện hành.
 
-### 3.3. Kiểm soát phạm vi
+### 3.3. Liên thông từ NOESIS đến ATLAS và PRONOIA
+
+- Giữ đường khám phá ngành/trường qua ATLAS.
+- Chuẩn hóa liên kết chiến lược từ NOESIS sang `/pronoia/scenarios` và tên hiển thị PRONOIA; bỏ nhãn ORION cũ khỏi hành trình học sinh.
+- Các đường dẫn legacy `/orion` vẫn được giữ trong hệ thống để tương thích ngược, nhưng không tiếp tục quảng bá trong liên kết mới của học sinh.
+
+### 3.4. Kiểm soát phạm vi
 
 - Không đổi Firebase schema, Firestore Rules, collection, tài khoản hoặc dữ liệu người học.
 - Không thay đổi tên, thứ tự hay cấu trúc sáu phân hệ.
@@ -51,10 +57,11 @@ Trong `src/page/seed/StudentPage.tsx`:
 File: `tests/cp121-student-first-action.test.cjs`
 
 Kết quả trên GitHub Actions:
-- 3/3 test PASS.
+- 4/4 test PASS.
 - Kiểm tra đích biểu mẫu cho học sinh mới.
 - Kiểm tra đường sửa học bạ và đường thử đồng bộ.
 - Kiểm tra bảo toàn route của Admin preview và hành trình bốn bước.
+- Kiểm tra NOESIS chuyển sang đúng ATLAS và PRONOIA bằng tên/route chuẩn.
 
 ### Hồi quy liên quan
 

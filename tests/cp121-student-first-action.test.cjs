@@ -11,6 +11,7 @@ const circuit = read('src/page/seed/components/LearningCircuit.tsx');
 const profile = read('src/page/seed/StudentProfilePage.tsx');
 const transcript = read('src/page/seed/StudentTranscriptPage.tsx');
 const app = read('src/App.tsx');
+const noesis = read('src/page/lumen/LumenPage.tsx');
 
 test('a first-time student is sent directly to the editable ORIGO profile form', () => {
   assert.match(page, /const profilePath = isAdminPreview\s*\? "\/student\/profile\?from=admin"\s*:\s*"\/origo\/profile";/);
@@ -31,4 +32,10 @@ test('the four-step journey and admin preview keep using their existing route co
   assert.match(circuit, /href={profilePath}/);
   assert.match(page, /"\/student\/profile\?from=admin"/);
   assert.match(app, /\["\/origo\/profile", "\/student\/profile"\]\.includes\(path\)/);
+});
+
+test('NOESIS hands off to the canonical ATLAS and PRONOIA workspaces using current student-facing names', () => {
+  assert.ok(noesis.includes('href="/atlas/recommendations#atlas-personalized-discovery">Khám phá ngành và trường tại ATLAS ↗</a>'));
+  assert.ok(noesis.includes('href="/pronoia/scenarios">Lập chiến lược học tập tại PRONOIA ↗</a>'));
+  assert.ok(!noesis.includes('href="/orion/scenarios">'));
 });
