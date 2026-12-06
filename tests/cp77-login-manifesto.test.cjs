@@ -8,25 +8,32 @@ const login=read("src/page/auth/LoginPage.tsx");
 const entry=read("src/styles.css");
 const styles=read("src/styles/68-cla-login-minimal-daylight.css");
 
-test("CP77: first-use login communicates value with concise copy",()=>{
+test("CP77: login carries the CLA message with concise student-first copy",()=>{
  assert.match(login,/Hiểu mình\.\s*<strong>Chọn đúng\.<\/strong>/);
- assert.match(login,/Khám phá năng lực, ngành học và kế hoạch học tập\./);
- assert.doesNotMatch(login,/Đừng chọn ngành bằng cảm tính|CLA kết nối học bạ, năng lực học tập và thông tin tuyển sinh/);
+ assert.match(login,/Ở Cognitive Learn AI, hành trình bắt đầu khi bạn hiểu rõ chính mình\./);
+ assert.doesNotMatch(login,/Đừng chọn ngành bằng cảm tính|cla-login-feature-pills|ONE CONNECTED JOURNEY/);
 });
-test("CP77: hero uses one non-human illustration and three short cues",()=>{
- for(const piece of ["cla-login-learning-orb","Hồ sơ học tập","Phân tích năng lực","Kế hoạch","cla-login-learning-orb.svg"])assert.ok(login.includes(piece),piece);
- assert.doesNotMatch(login,/cla-login-student-illustration|cla-login-first-journey__steps|cla-login-module-strip/);
+test("CP77: hero uses one central brain hologram without people or floating feature cards",()=>{
+ assert.match(login,/cla-login-brain-hologram/);
+ assert.match(login,/cla-login-brain-hologram\.svg/);
+ assert.doesNotMatch(login,/cla-login-student-illustration|cla-login-first-journey__steps|cla-login-module-strip|cla-login-feature-pills/);
 });
 test("CP77: preserves all auth paths and Firestore authorization",()=>{
  for(const piece of ['className="auth-side cla-login-auth"','className="login-card"',"handleLogin","handleRegister","handleGoogleLogin","handlePasswordReset","handleResumeVerification","signInWithEmailAndPassword","signInWithPopup","sendPasswordResetEmail","getDocFromServer"])assert.ok(login.includes(piece),piece);
 });
-test("CP77: minimal daylight CSS is responsive and accessible",()=>{
+test("CP77: password visibility uses an accessible sideways-looking eye",()=>{
+ assert.match(login,/cla-password-eye is-visible/);
+ assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
+ assert.match(styles,/cla-password-eye\.is-visible \.cla-password-eye__pupil/);
+ assert.match(styles,/prefers-reduced-motion/);
+});
+test("CP77: daylight hero remains responsive and keyboard accessible",()=>{
  assert.ok(entry.includes("68-cla-login-minimal-daylight.css"));
  assert.match(styles,/\.cla-login-shell\.cla-login-minimal/);
  assert.match(styles,/\.cla-login-hero-minimal/);
+ assert.match(styles,/\.cla-login-brain-hologram/);
  assert.match(styles,/@media\(max-width:1080px\)/);
  assert.match(styles,/@media\(max-width:760px\)/);
  assert.match(styles,/@media\(max-width:520px\)/);
- assert.match(styles,/prefers-reduced-motion/);
  assert.match(styles,/focus-visible/);
 });
