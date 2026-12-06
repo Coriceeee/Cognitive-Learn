@@ -30,7 +30,7 @@ test('CP77: pre-login journey shows four real product stages and preparation gui
 
 test('CP77: preserves login card and every account entry path', () => {
   for (const piece of [
-    'className="auth-side"',
+    'className="auth-side cla-login-auth"',
     'className="login-card"',
     'handleLogin',
     'handleRegister',
