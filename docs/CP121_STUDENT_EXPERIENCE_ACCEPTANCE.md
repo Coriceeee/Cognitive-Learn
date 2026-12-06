@@ -3,8 +3,8 @@
 **Ngày cập nhật:** 2026-12-06  
 **Trạng thái:** AUTOMATED ACCEPTANCE PASS · VISUAL BROWSER ACCEPTANCE PENDING  
 **Nhánh:** `main`  
-**Code commit:** `0d66ab2981e4318ef3f96a8465d54dac9a242e19`  
-**Test-contract commits:** `8e12b4c1a43e6f4aad40b4160ffa8475b0950438`, `8bf8b410b570ee458b33a9ca74bb8af166b412cf`
+**Implementation commits:** `0d66ab2981e4318ef3f96a8465d54dac9a242e19`, `206ed5ccd6adf682cda716be525628e4423f2df5`  
+**Test-contract commits:** `8e12b4c1a43e6f4aad40b4160ffa8475b0950438`, `8bf8b410b570ee458b33a9ca74bb8af166b412cf` (CP119 assertion updated in the current continuation)
 
 ## 1. Mục tiêu
 
@@ -69,6 +69,7 @@ Kết quả trên GitHub Actions:
 - CP108 student-experience contract: cập nhật assertion cũ vốn khóa cứng đường dẫn `/origo/transcript`.
 - CP111 ORIGO workspace: cập nhật assertion cũ vốn yêu cầu CTA học sinh mới đi đến `/origo`.
 - CP111 ORIGO workspace và các kiểm thử liên quan: PASS.
+- CP119 end-to-end handoff contract: cập nhật assertion từ route legacy ORION sang route chuẩn PRONOIA; các bằng chứng admission và NOESIS safety vẫn được giữ nguyên.
 
 ### Full verification
 
