@@ -32,7 +32,7 @@ test("CP77: daylight hero remains responsive and keyboard accessible",()=>{
  assert.match(styles,/\.cla-login-shell\.cla-login-minimal/);
  assert.match(styles,/\.cla-login-hero-minimal/);
  assert.match(styles,/\.cla-login-brain-hologram/);
- assert.match(styles,/@media\(max-width:1080px\)/);
+ assert.match(styles,/@media\(max-width:1100px\)/);
  assert.match(styles,/@media\(max-width:760px\)/);
  assert.match(styles,/@media\(max-width:520px\)/);
  assert.match(styles,/focus-visible/);
