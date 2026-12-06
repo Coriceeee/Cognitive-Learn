@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Activity, ArrowRight, BookOpen, BrainCircuit, ChartNoAxesCombined, Check, Compass, Eye, EyeOff, FileText, GraduationCap, Layers, LockKeyhole, Mail, ShieldCheck, Sparkles, Target, UserRound } from "lucide-react";
+import { ArrowRight, BookOpen, ChartNoAxesCombined, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Target, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -17,7 +17,7 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import appLogo from "../../assets/logo cla.png";
-import studentJourneyArt from "../../assets/cla-login-students.svg";
+import learningOrbArt from "../../assets/cla-login-learning-orb.svg";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import "../../styles.css";
 
@@ -277,10 +277,11 @@ export default function LoginPage() {
     }
   }
 
+
   return (
-    <main className="login-page cla-login-shell">
+    <main className="login-page cla-login-shell cla-login-minimal">
       <header className="cla-login-topbar">
-        <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI - Trang đăng nhập">
+        <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
           <img src={appLogo} alt="Cognitive Learn AI" className="cla-login-brand__logo" />
           <span className="cla-login-brand__divider" aria-hidden="true" />
           <span className="cla-login-brand__copy">
@@ -288,71 +289,28 @@ export default function LoginPage() {
             <small>HỌC TẬP · ĐỊNH HƯỚNG · PHÁT TRIỂN</small>
           </span>
         </a>
-        <div className="cla-login-topbar__badge">
-          <span className="cla-login-live-dot" />
-          NỀN TẢNG DÀNH CHO HỌC SINH THPT
-        </div>
       </header>
-
-      <section className="login-left profile-showcase-left cla-login-first-journey cla-login-hero" aria-labelledby="cla-login-journey-title">
-        <div className="cla-login-first-journey__intro cla-login-hero-copy">
-          <span>COGNITIVE LEARN AI · HÀNH TRÌNH HỌC SINH</span>
-          <h1 id="cla-login-journey-title">Hiểu bản thân.<br /><strong>Chọn đúng tương lai.</strong></h1>
-          <p>Đừng chọn ngành bằng cảm tính. CLA kết nối học bạ, năng lực học tập và thông tin tuyển sinh để bạn hiểu mình, so sánh lựa chọn và biết bước tiếp theo.</p>
-          <ul className="cla-login-benefits" aria-label="Những việc Cognitive Learn AI hỗ trợ">
-            <li><span><Check aria-hidden="true" /></span>Phân tích năng lực từ dữ liệu học tập</li>
-            <li><span><Check aria-hidden="true" /></span>Khám phá ngành và trường có căn cứ</li>
-            <li><span><Check aria-hidden="true" /></span>Lập kế hoạch và theo dõi tiến bộ</li>
-          </ul>
+      <section className="cla-login-hero-minimal" aria-labelledby="cla-login-journey-title">
+        <div className="cla-login-hero-minimal__copy">
+          <span className="cla-login-hero-minimal__eyebrow">COGNITIVE LEARN AI</span>
+          <h1 id="cla-login-journey-title">Hiểu mình. <strong>Chọn đúng.</strong></h1>
+          <p>Khám phá năng lực, ngành học và kế hoạch học tập.</p>
+          <div className="cla-login-feature-pills" aria-label="Các tính năng chính">
+            <span><BookOpen aria-hidden="true" /> Hồ sơ học tập</span>
+            <span><ChartNoAxesCombined aria-hidden="true" /> Phân tích năng lực</span>
+            <span><Target aria-hidden="true" /> Kế hoạch</span>
+          </div>
         </div>
-
-        <div className="cla-login-visual-stage" aria-hidden="true">
-          <div className="cla-login-visual-stage__sun" />
-          <div className="cla-login-visual-stage__spark cla-login-visual-stage__spark--one" />
-          <div className="cla-login-visual-stage__spark cla-login-visual-stage__spark--two" />
-          <img className="cla-login-student-illustration" src={studentJourneyArt} alt="" />
-          <span className="cla-login-art-caption">HỌC TẬP · KHÁM PHÁ · TƯƠNG LAI</span>
+        <div className="cla-login-learning-orb" aria-hidden="true">
+          <img src={learningOrbArt} alt="" />
         </div>
-
-        <ol className="cla-login-first-journey__steps" aria-label="Bốn bước sử dụng CLA">
-          <li><span>01</span><div><strong>Tạo hồ sơ học tập</strong><small>Nhập thông tin và điểm số bạn đang có.</small></div></li>
-          <li><span>02</span><div><strong>Hiểu năng lực</strong><small>Xem điểm mạnh, khoảng trống và dự báo khi đủ dữ liệu.</small></div></li>
-          <li><span>03</span><div><strong>Khám phá ngành và trường</strong><small>So sánh tổ hợp, phương thức và thông tin tuyển sinh.</small></div></li>
-          <li><span>04</span><div><strong>Lập kế hoạch học tập</strong><small>Chọn việc cần làm và nhìn lại tiến độ theo tuần.</small></div></li>
-        </ol>
-
-        <div className="cla-login-first-journey__prepare">
-          <article><strong>Bạn cần chuẩn bị</strong><p>Bạn có thể bổ sung hồ sơ từng bước, không cần chuẩn bị mọi thứ ngay từ đầu.</p></article>
-          <article><strong>Chưa cần quyết định ngay</strong><p>CLA cung cấp căn cứ và gợi ý. Bạn là người quyết định cuối cùng.</p></article>
-        </div>
-        <p className="cla-login-first-journey__trust">Điểm thiếu không tự thành 0 · Không tự áp đặt nguyện vọng · Bạn là người quyết định cuối cùng</p>
       </section>
-
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
-        <div className="cla-login-auth__eyebrow">
-          <span>ĐĂNG NHẬP AN TOÀN</span>
-          <span>COGNITIVE LEARN AI</span>
-        </div>
         <section className="login-card" aria-labelledby="cla-login-card-title">
-          <div className="cla-login-card__topline">
-            <span className="cla-login-card__access"><span className="cla-login-live-dot" /> CỔNG TRUY CẬP</span>
-            <span className="cla-login-card__security"><ShieldCheck aria-hidden="true" /> Xác minh bảo mật</span>
-          </div>
-
           <div className="login-card-head">
-            <p>{mode === "login" ? "ĐĂNG NHẬP ĐỂ TIẾP TỤC" : "BẮT ĐẦU HÀNH TRÌNH CỦA BẠN"}</p>
-            <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng bạn trở lại." : "Tạo tài khoản học sinh."}</h2>
-            <span>{mode === "login" ? "Đăng nhập để xem hồ sơ, tiếp tục phân tích và cập nhật kế hoạch học tập." : "Tạo tài khoản để bắt đầu. Bạn có thể bổ sung học bạ và mục tiêu sau khi đăng nhập."}</span>
+            <p>{mode === "login" ? "ĐĂNG NHẬP" : "TẠO TÀI KHOẢN"}</p>
+            <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng trở lại" : "Bắt đầu hành trình"}</h2>
           </div>
-
-          <div className="login-role-hint cla-login-role-note">
-            <div className="cla-login-role-note__badges">
-              <span><GraduationCap aria-hidden="true" /> Học sinh</span>
-              <span><ShieldCheck aria-hidden="true" /> Quản trị viên</span>
-            </div>
-            <p>Tài khoản học sinh được tạo tự động. Quản trị viên sử dụng tài khoản đã được cấp quyền. Hệ thống xác định vai trò từ hồ sơ Firestore.</p>
-          </div>
-
           <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
             {mode === "register" && (
               <label className="cla-login-field">
@@ -364,7 +322,6 @@ export default function LoginPage() {
                 </div>
               </label>
             )}
-
             <label className="cla-login-field">
               <span>Email</span>
               <div className="cla-login-input-shell">
@@ -373,7 +330,6 @@ export default function LoginPage() {
                   onChange={(event) => setEmail(event.target.value)} required autoComplete="email" inputMode="email" />
               </div>
             </label>
-
             <label className="cla-login-field">
               <span>Mật khẩu</span>
               <div className="password-field cla-login-input-shell cla-login-password-field">
@@ -388,29 +344,22 @@ export default function LoginPage() {
                 </button>
               </div>
             </label>
-
             {mode === "login" && (
               <div className="cla-login-form-options">
-                <span><ShieldCheck aria-hidden="true" /> Phiên đăng nhập được bảo vệ</span>
                 <button type="button" className="auth-reset-button" disabled={loading}
-                  onClick={() => void handlePasswordReset()}>
-                  Quên mật khẩu? Gửi email khôi phục
-                </button>
+                  onClick={() => void handlePasswordReset()}>Quên mật khẩu?</button>
               </div>
             )}
-
             <button type="submit" className="cla-login-submit" disabled={loading}>
               <span>{loading ? (mode === "login" ? "Đang đăng nhập..." : "Đang tạo tài khoản...") : (mode === "login" ? "Đăng nhập" : "Tạo tài khoản")}</span>
               {!loading && <ArrowRight aria-hidden="true" />}
             </button>
-
-            <div className="cla-login-divider"><span>HOẶC TIẾP TỤC VỚI</span></div>
+            <div className="cla-login-divider"><span>HOẶC</span></div>
             <button type="button" className="google-button cla-login-google-button"
               onClick={handleGoogleLogin} disabled={loading}>
               <span className="cla-login-google-mark" aria-hidden="true">G</span>
               <span>Đăng nhập bằng Google</span>
             </button>
-
             <p className="auth-switch cla-login-auth-switch">
               {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
               <button type="button" onClick={() => {
@@ -418,45 +367,25 @@ export default function LoginPage() {
                 setMessage("");
                 setAuthNetworkError(false);
                 setAuthProbeMessage("");
-              }}>
-                {mode === "login" ? "Tạo tài khoản" : "Đăng nhập"}
-              </button>
+              }}>{mode === "login" ? "Tạo tài khoản" : "Đăng nhập"}</button>
             </p>
-
             {hasAuthenticatedSession && mode === "login" && (
               <button type="button" className="cla-login-resume-button"
-                onClick={handleResumeVerification} disabled={loading}>
-                Thử lại xác minh quyền (không cần nhập mật khẩu)
-              </button>
+                onClick={handleResumeVerification} disabled={loading}>Thử lại xác minh quyền</button>
             )}
             {message && <p className="login-message" role="status" aria-live="polite">{message}</p>}
             {authNetworkError && (
               <div className="cla-auth-network-help">
                 <button type="button" onClick={() => void handleAuthNetworkProbe()} disabled={authProbeLoading}>
-                  {authProbeLoading ? "Đang kiểm tra Firebase..." : "Kiểm tra kết nối Firebase (không gửi mật khẩu)"}
+                  {authProbeLoading ? "Đang kiểm tra Firebase..." : "Kiểm tra kết nối Firebase"}
                 </button>
                 {authProbeMessage && <p role="status" aria-live="polite">{authProbeMessage}</p>}
               </div>
             )}
           </form>
-          <p className="cla-login-card-footnote"><ShieldCheck aria-hidden="true" /> Vai trò tài khoản được xác minh từ dữ liệu hệ thống, không chọn thủ công trên màn hình này.</p>
+          <p className="cla-login-card-footnote"><ShieldCheck aria-hidden="true" /> Vai trò được xác minh tự động.</p>
         </section>
       </section>
-
-      <nav className="cla-login-module-strip" aria-label="Sáu phân hệ Cognitive Learn AI">
-        <div className="cla-login-module-strip__intro">
-          <span>ONE CONNECTED JOURNEY</span>
-          <strong>Sáu phân hệ.<br />Một hành trình.</strong>
-        </div>
-        <ul>
-          <li><span><BookOpen aria-hidden="true" /></span><div><strong>ORIGO</strong><small>Hồ sơ & học tập</small></div></li>
-          <li><span><ChartNoAxesCombined aria-hidden="true" /></span><div><strong>NOESIS</strong><small>Phân tích & dự báo</small></div></li>
-          <li><span><GraduationCap aria-hidden="true" /></span><div><strong>ATLAS</strong><small>Ngành & tuyển sinh</small></div></li>
-          <li><span><Layers aria-hidden="true" /></span><div><strong>PRONOIA</strong><small>Mô phỏng & quyết định</small></div></li>
-          <li><span><FileText aria-hidden="true" /></span><div><strong>EVIDENTIA</strong><small>Bằng chứng & hành trình</small></div></li>
-          <li><span><Activity aria-hidden="true" /></span><div><strong>PRAXIS</strong><small>Hành động & thích ứng</small></div></li>
-        </ul>
-      </nav>
     </main>
   );
 }

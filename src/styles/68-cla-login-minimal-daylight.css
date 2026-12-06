@@ -1,0 +1,107 @@
+/* CP127 — Minimal daylight login. */
+.cla-login-shell.cla-login-minimal{--cla-ink:#142f62;position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(390px,.85fr);grid-template-rows:62px minmax(0,1fr);align-items:stretch;gap:0 clamp(28px,4.8vw,76px);width:100%;min-height:100svh;padding:24px clamp(24px,5.5vw,88px);overflow-x:clip;color:var(--cla-ink);background:radial-gradient(ellipse at 9% 8%,rgba(118,199,255,.2),transparent 31rem),radial-gradient(ellipse at 63% 55%,rgba(103,221,237,.18),transparent 30rem),radial-gradient(ellipse at 100% 0%,rgba(175,198,255,.2),transparent 27rem),linear-gradient(135deg,#f9fcff 0%,#edf8ff 48%,#f8fbff 100%)}
+.cla-login-shell.cla-login-minimal:before,.cla-login-shell.cla-login-minimal:after{position:absolute;z-index:-1;pointer-events:none;content:""}
+.cla-login-shell.cla-login-minimal:before{inset:0;opacity:.28;background-image:radial-gradient(rgba(68,143,206,.2) .6px,transparent .6px);background-size:25px 25px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent)}
+.cla-login-shell.cla-login-minimal:after{width:520px;height:520px;right:-330px;bottom:-360px;border:1px solid rgba(90,171,224,.14);border-radius:50%;box-shadow:0 0 0 34px rgba(90,171,224,.035),0 0 0 78px rgba(90,171,224,.025)}
+.cla-login-shell.cla-login-minimal~.app-footer,.app-root:has(.cla-login-minimal)>.app-footer{display:none!important}
+.cla-login-minimal .cla-login-topbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;min-width:0;padding:0}
+.cla-login-minimal .cla-login-brand{display:inline-flex;align-items:center;gap:15px;color:#173d75;text-decoration:none}
+.cla-login-minimal .cla-login-brand__logo{display:block;width:118px;max-height:46px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 12px rgba(50,126,207,.12))}
+.cla-login-minimal .cla-login-brand__divider{width:1px;height:35px;background:#c9deef}
+.cla-login-minimal .cla-login-brand__copy{display:grid;gap:4px}
+.cla-login-minimal .cla-login-brand__copy strong{color:#183c70;font-size:11px;font-weight:950;letter-spacing:.1em}
+.cla-login-minimal .cla-login-brand__copy small{color:#7187a5;font-size:8px;font-weight:750;letter-spacing:.08em}
+.cla-login-hero-minimal{grid-column:1;grid-row:2;display:flex;min-width:0;min-height:0;flex-direction:column;justify-content:center;padding:8px 0 0}
+.cla-login-hero-minimal__copy{position:relative;z-index:2}
+.cla-login-hero-minimal__eyebrow{display:inline-flex;align-items:center;gap:8px;color:#5d91bc;font-size:9px;font-weight:950;letter-spacing:.16em}
+.cla-login-hero-minimal__eyebrow:before{width:7px;height:7px;border-radius:50%;background:#3cc3ad;box-shadow:0 0 0 4px rgba(60,195,173,.12);content:""}
+.cla-login-hero-minimal h1{margin:19px 0 0;color:#1c3975;font-size:clamp(43px,4.35vw,66px);font-weight:950;line-height:1.06;letter-spacing:-.065em;text-wrap:balance}
+.cla-login-hero-minimal h1 strong{background:linear-gradient(100deg,#2875ed 0%,#2c9fe9 55%,#27bfd0 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cla-login-hero-minimal__copy>p{margin:17px 0 0;color:#647997;font-size:clamp(14px,1.25vw,18px);font-weight:550;line-height:1.6}
+.cla-login-feature-pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.cla-login-feature-pills>span{display:inline-flex;min-height:45px;align-items:center;gap:9px;padding:0 16px;border:1px solid rgba(209,231,248,.95);border-radius:999px;background:rgba(255,255,255,.72);color:#34577f;font-size:11px;font-weight:850;box-shadow:0 7px 18px rgba(50,111,167,.045),inset 0 1px 0 #fff;backdrop-filter:blur(10px)}
+.cla-login-feature-pills>span svg{width:19px;height:19px;color:#2788df;stroke-width:2.1}
+.cla-login-feature-pills>span:nth-child(2) svg{color:#4e8eea}.cla-login-feature-pills>span:nth-child(3) svg{color:#25a9bd}
+.cla-login-learning-orb{position:relative;display:grid;flex:1 1 auto;min-width:0;min-height:280px;max-height:460px;place-items:center;margin:4px -3% -2% -4%;overflow:visible;isolation:isolate}
+.cla-login-learning-orb:before{position:absolute;z-index:-1;width:min(76%,490px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.94) 0%,rgba(198,232,255,.55) 44%,rgba(198,232,255,0) 72%);content:""}
+.cla-login-learning-orb img{display:block;width:min(100%,720px);max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(56,131,190,.11))}
+.cla-login-minimal .cla-login-auth{grid-column:2;grid-row:2;align-self:center;justify-self:center;display:block;width:min(100%,510px);min-width:0;margin:0}
+.cla-login-minimal .login-card{position:relative;width:100%;padding:clamp(29px,3vw,45px);overflow:hidden;border:1px solid rgba(215,232,247,.95);border-radius:28px;background:radial-gradient(circle at 100% 0%,rgba(126,198,255,.12),transparent 42%),linear-gradient(150deg,rgba(255,255,255,.98),rgba(250,253,255,.96));box-shadow:0 28px 75px -48px rgba(35,91,151,.3),0 3px 14px rgba(76,137,190,.045),inset 0 1px 0 #fff}
+.cla-login-minimal .login-card-head{margin:0 0 29px}
+.cla-login-minimal .login-card-head p{margin:0 0 12px;color:#2b83d8;font-size:9px;font-weight:950;letter-spacing:.16em}
+.cla-login-minimal .login-card-head h2{margin:0;color:#172f5d;font-size:clamp(27px,2.5vw,35px);font-weight:950;line-height:1.12;letter-spacing:-.05em}
+.cla-login-minimal .cla-login-form{display:grid;gap:17px}
+.cla-login-minimal .cla-login-field{display:grid;gap:8px;color:#294a73;font-size:12px;font-weight:900}
+.cla-login-minimal .cla-login-input-shell{display:flex;min-width:0;min-height:55px;align-items:center;gap:12px;padding:0 15px;border:1px solid #d3e1ef;border-radius:14px;background:rgba(251,253,255,.94);color:#7993af;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.cla-login-minimal .cla-login-input-shell:focus-within{border-color:#7bb8ee;background:#fff;box-shadow:0 0 0 4px rgba(51,143,222,.11)}
+.cla-login-minimal .cla-login-input-shell>svg{width:19px;height:19px;flex:0 0 auto;color:#7996b5}
+.cla-login-minimal .cla-login-input-shell input{width:100%;min-width:0;height:52px;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#1b3e6c;font-size:13px;font-weight:600}
+.cla-login-minimal .cla-login-input-shell input::placeholder{color:#9bacc0}
+.cla-login-minimal .cla-login-password-field{padding-right:8px}
+.cla-login-minimal .cla-login-password-field .peek-toggle{position:static;display:grid;width:36px;height:36px;flex:0 0 auto;place-items:center;border:0;border-radius:10px;background:transparent;color:#7792ae}
+.cla-login-minimal .cla-login-password-field .peek-toggle:hover{background:#edf6ff}
+.cla-login-minimal .cla-login-password-field .peek-toggle svg{width:18px;height:18px}
+.cla-login-minimal .cla-login-form-options{display:flex;justify-content:flex-end;margin-top:-8px}
+.cla-login-minimal .auth-reset-button{padding:3px 0;border:0;background:transparent;color:#2378cf;font-size:11px;font-weight:900;cursor:pointer}
+.cla-login-minimal .cla-login-submit{display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;gap:12px;margin-top:1px;border:0;border-radius:15px;background:linear-gradient(100deg,#287cf0 0%,#278fe9 56%,#27b9d8 100%);color:#fff;font-size:14px;font-weight:950;box-shadow:0 13px 26px rgba(38,128,225,.19);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.cla-login-minimal .cla-login-submit:hover:not(:disabled){transform:translateY(-1px);filter:saturate(1.06);box-shadow:0 16px 30px rgba(38,128,225,.24)}
+.cla-login-minimal .cla-login-submit:disabled{opacity:.68;cursor:wait}
+.cla-login-minimal .cla-login-submit svg{width:18px;height:18px}
+.cla-login-minimal .cla-login-divider{display:flex;align-items:center;gap:13px;color:#8295ac;font-size:10px;font-weight:800;letter-spacing:.08em}
+.cla-login-minimal .cla-login-divider:before,.cla-login-minimal .cla-login-divider:after{height:1px;flex:1;background:#e1ebf4;content:""}
+.cla-login-minimal .google-button{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;gap:11px;border:1px solid #d7e4f0;border-radius:15px;background:#fff;color:#23456f;font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(35,90,143,.045);cursor:pointer}
+.cla-login-minimal .cla-login-google-mark{display:inline-grid;width:20px;height:20px;place-items:center;border-radius:50%;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72% 100%);color:#fff;font-size:11px;font-weight:950}
+.cla-login-minimal .cla-login-auth-switch{margin:2px 0 0;color:#71859e;font-size:11px;text-align:center}
+.cla-login-minimal .cla-login-auth-switch button{padding:0 0 1px;border:0;border-bottom:1px solid rgba(35,120,207,.3);background:transparent;color:#2177cc;font-size:inherit;font-weight:950;cursor:pointer}
+.cla-login-minimal .cla-login-resume-button{width:100%;min-height:40px;border:1px solid #d8e8f6;border-radius:11px;background:#f3f8fd;color:#557795;font-size:10px;font-weight:850;cursor:pointer}
+.cla-login-minimal .cla-login-card-footnote{display:flex;align-items:center;justify-content:center;gap:7px;margin:22px 0 0;padding-top:16px;border-top:1px solid #e8eff6;color:#8093a8;font-size:10px}
+.cla-login-minimal .cla-login-card-footnote svg{width:14px;height:14px;flex:0 0 auto;color:#29a98e}
+.cla-login-minimal .cla-login-auth button:focus-visible,.cla-login-minimal .cla-login-auth input:focus-visible,.cla-login-minimal .cla-login-brand:focus-visible{outline:3px solid rgba(41,137,225,.48);outline-offset:3px}
+.cla-login-minimal .login-message{margin:0;padding:11px 12px;border:1px solid #dce8f4;border-radius:11px;background:#f4f9ff;color:#315c83;font-size:11px;line-height:1.55}
+.cla-login-minimal .cla-auth-network-help{display:grid;gap:7px;color:#587694;font-size:11px}
+.cla-login-minimal .cla-auth-network-help button{border:0;background:transparent;color:#2177cc;font-weight:850;text-align:left;cursor:pointer}
+.cla-login-minimal .cla-auth-network-help p{margin:0;line-height:1.5}
+@media(max-width:1080px){
+ .cla-login-shell.cla-login-minimal{grid-template-columns:minmax(0,1fr);grid-template-rows:58px auto auto;gap:18px;padding:20px clamp(20px,6vw,64px) 34px}
+ .cla-login-minimal .cla-login-topbar{grid-column:1;grid-row:1}
+ .cla-login-hero-minimal{grid-column:1;grid-row:2;align-items:center;text-align:center;padding:12px 0 0}
+ .cla-login-hero-minimal h1{font-size:clamp(40px,6vw,58px)}
+ .cla-login-feature-pills{justify-content:center;margin-top:20px}
+ .cla-login-learning-orb{width:min(100%,650px);min-height:240px;max-height:350px;margin:0}
+ .cla-login-minimal .cla-login-auth{grid-column:1;grid-row:3;width:min(100%,520px)}
+}
+@media(max-width:760px){
+ .cla-login-shell.cla-login-minimal{padding:16px 18px 28px;gap:14px}
+ .cla-login-minimal .cla-login-brand{gap:10px}
+ .cla-login-minimal .cla-login-brand__logo{width:100px;max-height:40px}
+ .cla-login-minimal .cla-login-brand__divider{height:29px}
+ .cla-login-minimal .cla-login-brand__copy strong{font-size:9px}
+ .cla-login-minimal .cla-login-brand__copy small{font-size:7px}
+ .cla-login-hero-minimal h1{margin-top:13px;font-size:clamp(35px,8vw,48px)}
+ .cla-login-hero-minimal__copy>p{margin-top:11px;font-size:13px}
+ .cla-login-feature-pills{gap:7px;margin-top:16px}
+ .cla-login-feature-pills>span{min-height:38px;gap:7px;padding:0 11px;font-size:9px}
+ .cla-login-feature-pills>span svg{width:16px;height:16px}
+ .cla-login-learning-orb{min-height:210px;max-height:270px}
+ .cla-login-minimal .login-card{padding:26px 22px;border-radius:22px}
+ .cla-login-minimal .login-card-head{margin-bottom:22px}
+}
+@media(max-width:520px){
+ .cla-login-shell.cla-login-minimal{padding:13px 13px 24px}
+ .cla-login-minimal .cla-login-brand__logo{width:86px}
+ .cla-login-minimal .cla-login-brand__copy strong{font-size:8px}
+ .cla-login-minimal .cla-login-brand__copy small{font-size:6px}
+ .cla-login-hero-minimal h1{font-size:clamp(31px,9vw,40px)}
+ .cla-login-feature-pills{gap:6px}
+ .cla-login-feature-pills>span{min-height:35px;padding-inline:9px;font-size:8px}
+ .cla-login-learning-orb{min-height:175px;max-height:220px}
+ .cla-login-minimal .login-card{padding:23px 17px}
+ .cla-login-minimal .cla-login-form{gap:14px}
+ .cla-login-minimal .cla-login-input-shell{min-height:51px}
+ .cla-login-minimal .cla-login-input-shell input{height:49px}
+ .cla-login-minimal .cla-login-submit{min-height:51px}
+ .cla-login-minimal .google-button{min-height:49px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cla-login-minimal *, .cla-login-minimal *:before, .cla-login-minimal *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

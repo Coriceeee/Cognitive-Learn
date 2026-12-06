@@ -148,3 +148,5 @@
 
 /* CP126: premium, accessible pre-login experience; Firebase auth behavior remains unchanged. */
 @import "./styles/67-cla-login-observatory.css";
+/* CP127: concise daylight login with a single learning illustration. */
+@import "./styles/68-cla-login-minimal-daylight.css";
