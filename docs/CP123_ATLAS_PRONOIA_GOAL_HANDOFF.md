@@ -3,7 +3,8 @@
 **Ngày:** 2026-12-06  
 **Trạng thái:** AUTOMATED ACCEPTANCE PASS · BROWSER / REAL-ACCOUNT ACCEPTANCE PENDING  
 **Branch:** `main`  
-**Test commit:** `b9cc82fdd8461dccb10c84e164338519e794d31b`
+**Test commit:** `b9cc82fdd8461dccb10c84e164338519e794d31b`  
+**UI consistency fix:** `c15b9219efc3ea7afcbad7db0cbced4a9431c82f`
 
 ## 1. Mục tiêu
 
@@ -22,6 +23,7 @@ Trong `src/page/atlas/components/AtlasAspirationDraftEditor.tsx`:
 4. Hệ thống ghi nhận phiên bản nguồn và lựa chọn trong session-local decision ledger.
 5. `pinDecisionHandoff(uid, "goal")` chỉ thành công khi các dependency cần thiết còn hiện hành.
 6. Điều hướng đến `/pronoia/inputs`; nếu navigation không hoàn tất thì pending goal được xóa.
+- Hộp thoại xác nhận dùng tên phân hệ chuẩn PRONOIA; không còn hiển thị tên legacy ORION cho học sinh.
 
 ### 2.2. Tại PRONOIA
 
@@ -58,7 +60,7 @@ Bản nháp danh sách trong ATLAS vẫn ở trạng thái tạm trên trang. H�
 
 ## 4. Kiểm thử
 
-Workflow: [CLA decision roadmap verification — run 47623209348](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47623209348)
+Workflow: [CLA decision roadmap verification — run 47623519256](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47623519256)
 
 CP123:
 - 4/4 PASS.
@@ -76,7 +78,7 @@ Hồi quy cùng workflow:
 - Full offline regression: PASS.
 - TypeScript / API / production build: PASS.
 - GitHub Actions: 41 bước SUCCESS, 1 bước SKIPPED có chủ đích (Vercel production status/API preflight), 0 FAILURE.
-- Artifact: `Cognitive-Learn-FULL-b9cc82fdd8461dccb10c84e164338519e794d31b`, ID `15976436917`, 45,986,227 bytes, hết hạn 2026-12-13.
+- Artifact: `Cognitive-Learn-FULL-c15b9219efc3ea7afcbad7db0cbced4a9431c82f`, ID `15976393119`, 45,989,055 bytes, hết hạn 2026-12-13.
 
 ## 5. Chưa nghiệm thu bằng trình duyệt
 
