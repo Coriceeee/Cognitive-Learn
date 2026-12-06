@@ -20,11 +20,23 @@ test("CP127: sample student card is complete and explicitly decorative to assist
  assert.match(css,/\.cla-login-student-metrics/);
  assert.match(css,/\.cla-login-student-recommendation/);
 });
-test("CP127: screenshot proportions use a 900px hero, 520px login and 104px top offset",()=>{
+test("CP127: header uses the official CLA brain mark and readable wordmark",()=>{
+ assert.match(login,/<img src="\/cla-icon-512\.png" alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
+ assert.match(login,/<span className="cla-login-brand__wordmark" aria-hidden="true">/);
+ assert.match(login,/<span>COGNITIVE<\/span>/);
+ assert.match(login,/<strong>LEARN<\/strong>/);
+ assert.doesNotMatch(login,/logo cla\.png|appLogo/);
+ assert.match(css,/\.cla-login-minimal \.cla-login-brand__mark/);
+ assert.match(css,/\.cla-login-brand__wordmark strong/);
+});
+test("CP127: screenshot proportions use the full hero width and a visible brand header",()=>{
  assert.match(css,/minmax\(0,900px\) minmax\(460px,520px\)/);
  assert.match(css,/gap:clamp\(40px,10vw,192px\)/);
  assert.match(css,/width:100%/);
- assert.match(css,/padding:104px clamp\(24px,14vw,269px\) 48px 36px/);
+ assert.match(css,/grid-template-rows:minmax\(0,1fr\)/);
+ assert.match(css,/padding:32px 36px 48px/);
+ assert.match(css,/\.cla-login-minimal \.cla-login-topbar\{[\s\S]*?position:relative/);
+ assert.match(css,/\.cla-login-product-heading\{[\s\S]*?width:100%/);
  assert.match(css,/height:700px/);
  assert.match(css,/width:100%[\s\S]*max-width:520px/);
 });
