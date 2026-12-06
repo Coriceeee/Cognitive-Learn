@@ -280,31 +280,36 @@ export default function LoginPage() {
 
   return (
     <main className="login-page cla-login-shell cla-login-minimal">
-      <header className="cla-login-topbar">
-        <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
-          <img src={appLogo} alt="Cognitive Learn AI" className="cla-login-brand__logo" />
-          <span className="cla-login-brand__divider" aria-hidden="true" />
-          <span className="cla-login-brand__copy">
-            <strong>COGNITIVE LEARN AI</strong>
-            <small>HỌC TẬP · ĐỊNH HƯỚNG · PHÁT TRIỂN</small>
-          </span>
-        </a>
-      </header>
-      <section className="cla-login-hero-minimal" aria-labelledby="cla-login-journey-title">
+      <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <div className="cla-login-hero-minimal__copy">
+          <span className="cla-login-hero-badge">COGNITIVE LEARN AI</span>
           <h1 id="cla-login-journey-title">Hiểu mình. <strong>Chọn đúng.</strong></h1>
           <p>Ở Cognitive Learn AI, hành trình bắt đầu khi bạn hiểu rõ chính mình.</p>
+          <span className="cla-login-accent-line" aria-hidden="true" />
         </div>
         <div className="cla-login-brain-hologram" aria-hidden="true">
           <img src={brainHologramArt} alt="" />
         </div>
       </section>
+      <div className="cla-login-right-column">
+        <header className="cla-login-topbar">
+          <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
+            <img src={appLogo} alt="Cognitive Learn AI" className="cla-login-brand__logo" />
+          </a>
+        </header>
+        <p className="cla-login-product-heading">Nền tảng AI hỗ trợ học tập và tuyển sinh</p>
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
         <section className="login-card" aria-labelledby="cla-login-card-title">
           <div className="login-card-head">
             <p>{mode === "login" ? "ĐĂNG NHẬP" : "TẠO TÀI KHOẢN"}</p>
             <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng trở lại" : "Bắt đầu hành trình"}</h2>
           </div>
+          {mode === "login" && (
+            <div className="cla-login-verified-note">
+              <ShieldCheck aria-hidden="true" />
+              <span>Vai trò được xác minh tự động.</span>
+            </div>
+          )}
           <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
             {mode === "register" && (
               <label className="cla-login-field">
@@ -352,10 +357,16 @@ export default function LoginPage() {
               <span>{loading ? (mode === "login" ? "Đang đăng nhập..." : "Đang tạo tài khoản...") : (mode === "login" ? "Đăng nhập" : "Tạo tài khoản")}</span>
               {!loading && <ArrowRight aria-hidden="true" />}
             </button>
-            <div className="cla-login-divider"><span>HOẶC</span></div>
             <button type="button" className="google-button cla-login-google-button"
               onClick={handleGoogleLogin} disabled={loading}>
-              <span className="cla-login-google-mark" aria-hidden="true">G</span>
+              <span className="cla-login-google-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path fill="#4285F4" d="M21.35 12.2c0-.72-.06-1.42-.18-2.1H12v3.98h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.7 2.91-4.2 2.91-7.27Z"/>
+                  <path fill="#34A853" d="M12 22c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.3v2.53A9.74 9.74 0 0 0 12 22Z"/>
+                  <path fill="#FBBC05" d="M6.54 14.08A5.85 5.85 0 0 1 6.24 12c0-.72.12-1.42.3-2.08V7.39H3.3A9.96 9.96 0 0 0 2.25 12c0 1.65.4 3.21 1.05 4.61l3.24-2.53Z"/>
+                  <path fill="#EA4335" d="M12 5.89c1.43 0 2.72.49 3.73 1.47l2.8-2.8C16.83 2.97 14.63 2 12 2a9.74 9.74 0 0 0-8.7 5.39l3.24 2.53C7.31 7.61 9.46 5.89 12 5.89Z"/>
+                </svg>
+              </span>
               <span>Đăng nhập bằng Google</span>
             </button>
             <p className="auth-switch cla-login-auth-switch">
@@ -381,9 +392,9 @@ export default function LoginPage() {
               </div>
             )}
           </form>
-          <p className="cla-login-card-footnote"><ShieldCheck aria-hidden="true" /> Vai trò được xác minh tự động.</p>
         </section>
       </section>
+      </div>
     </main>
   );
 }
