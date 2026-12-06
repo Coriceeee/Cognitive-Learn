@@ -301,7 +301,7 @@ export default function LoginPage() {
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
         <section className="login-card" aria-labelledby="cla-login-card-title">
           <div className="login-card-head">
-            <p>{mode === "login" ? "ĐĂNG NHẬP" : "TẠO TÀI KHOẢN"}</p>
+            <p>{mode === "login" ? "ĐĂNG NHẬP HỆ THỐNG" : "TẠO TÀI KHOẢN"}</p>
             <h2 id="cla-login-card-title">{mode === "login" ? "Chào mừng trở lại" : "Bắt đầu hành trình"}</h2>
           </div>
           {mode === "login" && (
