@@ -414,7 +414,7 @@ export default function LoginPage() {
                 <span><ShieldCheck aria-hidden="true" /> Phiên đăng nhập được bảo vệ</span>
                 <button type="button" className="auth-reset-button" disabled={loading}
                   onClick={() => void handlePasswordReset()}>
-                  Quên mật khẩu?
+                  Quên mật khẩu? Gửi email khôi phục
                 </button>
               </div>
             )}
