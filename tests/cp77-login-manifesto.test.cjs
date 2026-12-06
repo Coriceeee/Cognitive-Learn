@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const login = read('src/page/auth/LoginPage.tsx');
 const entry = read('src/styles.css');
-const styles = read('src/styles/60-cla-login-first-journey.css');
+const styles = read('src/styles/67-cla-login-observatory.css');
 
 test('CP77: first-use login heading explains the student journey in plain language', () => {
   assert.match(login, /<h1 id="cla-login-journey-title">Đừng chọn ngành bằng cảm tính\.<br\/><strong>Hãy bắt đầu từ chính bạn\.<\/strong><\/h1>/);
@@ -43,8 +43,11 @@ test('CP77: preserves login card and every account entry path', () => {
 
 test('CP77: pre-login journey styles are scoped, responsive and keyboard accessible', () => {
   assert.ok(entry.includes('60-cla-login-first-journey.css'));
+  assert.ok(entry.includes('67-cla-login-observatory.css'));
   assert.match(styles, /\.profile-showcase-left\.cla-login-first-journey/);
-  assert.match(styles, /@media\(max-width:1100px\)/);
-  assert.match(styles, /@media\(max-width:600px\)/);
+  assert.match(styles, /@media\(max-width:1180px\)/);
+  assert.match(styles, /@media\(max-width:760px\)/);
+  assert.match(styles, /@media\(max-width:520px\)/);
+  assert.match(styles, /prefers-reduced-motion/);
   assert.match(styles, /focus-visible/);
 });

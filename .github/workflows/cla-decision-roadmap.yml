@@ -73,6 +73,8 @@ jobs:
         run: npm run test:cp124:admission-goal-validation
       - name: CP125 — Same-session ATLAS aspiration draft continuity
         run: npm run test:cp125:atlas-draft-continuity
+      - name: CP126 — Cognitive Observatory login experience and auth invariants
+        run: npm run test:cp126:login-observatory
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
         run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions

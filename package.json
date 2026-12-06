@@ -229,7 +229,7 @@
     "test:cp74:product-polish": "node --experimental-strip-types --test tests/cp74-product-polish.test.mjs",
     "test:cp75:ux-audit": "node --test tests/cp75-ux-audit.test.cjs",
     "test:cp76:names": "node --experimental-strip-types --test tests/cp76-vietnamese-names.test.mjs",
-    "test:cp77:login-copy": "node --test tests/cp77-login-manifesto.test.cjs",
+    "test:cp77:login-copy": "node --test tests/cp77-login-manifesto.test.cjs && npm run test:cp126:login-observatory",
     "test:cp78:clarity": "node --experimental-strip-types --test tests/cp78-clarity-palette-dedupe.test.mjs",
     "test:cp79:theme": "node --test tests/cp79-six-gradient-theme.test.cjs",
     "test:cp82:ops": "node --experimental-strip-types --test tests/cp82-synthetic-replay.test.mjs tests/cp82-ops-contract.test.cjs",
@@ -265,7 +265,8 @@
     "test:handover:cp114:pronoia": "node --test tests/handover-cp114-pronoia-workspace.test.cjs",
     "test:handover:cp115:evidentia": "node --test tests/handover-cp115-evidentia.test.cjs",
     "test:handover:cp116:praxis": "node --test tests/handover-cp116-praxis-workspace.test.cjs",
-    "test:cp111:origo-exam-choice": "node --experimental-strip-types --test tests/cp111-origo-exam-choice.test.mjs"
+    "test:cp111:origo-exam-choice": "node --experimental-strip-types --test tests/cp111-origo-exam-choice.test.mjs",
+    "test:cp126:login-observatory": "node --test tests/cp126-login-observatory.test.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",

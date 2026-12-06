@@ -145,3 +145,6 @@
 
 /* CP115: EVIDENTIA decision passport workspace. */
 @import "./styles/66-evidentia-passport.css";
+
+/* CP126: premium, accessible pre-login experience; Firebase auth behavior remains unchanged. */
+@import "./styles/67-cla-login-observatory.css";
