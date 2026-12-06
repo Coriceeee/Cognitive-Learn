@@ -12,7 +12,7 @@ test("CP126: premium first-screen communicates the real student journey", () => 
   for (const copy of [
     "Hiểu bản thân.", "Chọn đúng tương lai.", "Đừng chọn ngành bằng cảm tính",
     "Phân tích năng lực từ dữ liệu học tập", "Khám phá ngành và trường có căn cứ",
-    "Lập kế hoạch và theo dõi tiến bộ", "Dữ liệu thiếu không tự thành 0",
+    "Lập kế hoạch và theo dõi tiến bộ", "Điểm thiếu không tự thành 0",
     "Bạn là người quyết định", "ONE CONNECTED JOURNEY",
   ]) assert.ok(login.includes(copy), copy);
   for (const moduleName of ["ORIGO", "NOESIS", "ATLAS", "PRONOIA", "EVIDENTIA", "PRAXIS"]) {
