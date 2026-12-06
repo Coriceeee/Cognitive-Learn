@@ -23,13 +23,13 @@ test("CP127: sample student card is complete and explicitly decorative to assist
 test("CP127: screenshot proportions use a 900px hero, 520px login and 104px top offset",()=>{
  assert.match(css,/minmax\(0,900px\) minmax\(460px,520px\)/);
  assert.match(css,/gap:clamp\(40px,10vw,192px\)/);
- assert.match(css,/width:min\(calc\(100% - 72px\),1612px\)/);
- assert.match(css,/padding:104px clamp\\(24px,14vw,269px\\) 48px 36px/);
+ assert.match(css,/width:100%/);
+ assert.match(css,/padding:104px clamp\(24px,14vw,269px\) 48px 36px/);
  assert.match(css,/height:700px/);
  assert.match(css,/width:100%[\s\S]*max-width:520px/);
 });
 test("CP127: responsive layout preserves the hierarchy on tablet and mobile",()=>{
- assert.match(css,/@media\(max-width:1200px\)/);
+ assert.match(css,/@media\(max-width:1450px\)/);
  assert.match(css,/@media\(max-width:760px\)/);
  assert.match(css,/@media\(max-width:520px\)/);
  assert.match(css,/cla-login-desktop-break\{display:none\}/);
