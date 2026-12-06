@@ -31,7 +31,7 @@ test("CP126: login card follows the reference and password toggle is an accessib
 });
 test("CP126: responsive layout remains daylight and reference-shaped",()=>{
  assert.ok(entry.includes("68-cla-login-minimal-daylight.css"));
- for(const selector of ["cla-login-minimal","cla-login-hero-panel","cla-login-student-preview","cla-login-right-column","cla-login-product-heading","cla-login-account-note","max-width:1200px","max-width:760px","max-width:520px"])assert.ok(css.includes(selector),selector);
+ for(const selector of ["cla-login-minimal","cla-login-hero-panel","cla-login-student-preview","cla-login-right-column","cla-login-product-heading","cla-login-account-note","max-width:1450px","max-width:760px","max-width:520px"])assert.ok(css.includes(selector),selector);
  assert.match(css,/linear-gradient\(118deg,#f4faff/);
  assert.doesNotMatch(css,/#07132f|#101c46|#1b2051/);
 });
