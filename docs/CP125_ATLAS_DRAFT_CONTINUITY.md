@@ -17,6 +17,7 @@ Thêm `src/lib/atlasAspirationDraftSession.ts`:
 - Chỉ lưu trong bộ nhớ JavaScript của tab; không dùng Firestore, localStorage hoặc sessionStorage.
 - Gắn với UID Firebase Auth hiện tại; tài khoản khác không đọc được bản nháp của tài khoản trước.
 - Xóa bản nháp khi đổi tài khoản hoặc đăng xuất.
+- Auth observer có vòng đời module, tiếp tục lắng nghe kể cả khi component ATLAS đã unmount; đăng xuất/đổi UID vẫn xóa bản nháp.
 - TTL 30 phút tính từ lần cập nhật gần nhất; xóa khi hết hạn hoặc đồng hồ lùi.
 - Giới hạn 15 nguyện vọng; kiểm tra cấu trúc tối thiểu và trả về defensive copy.
 - Không đưa UID hoặc điểm số vào file JSON export.

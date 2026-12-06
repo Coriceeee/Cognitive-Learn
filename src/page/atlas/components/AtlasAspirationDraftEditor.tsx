@@ -3,6 +3,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {onAuthStateChanged} from 'firebase/auth';
 import {auth} from '../../../lib/firebase';
 import {readAtlasAspirationDraft, writeAtlasAspirationDraft, clearAtlasAspirationDraft} from '../../../lib/atlasAspirationDraftSession';
+import '../../../lib/atlasAspirationDraftAuthBridge';
 import {navigateTo} from '../../../lib/clientNavigation';
 import {stageAdmissionGoal, clearAdmissionGoal} from '../../../lib/admissionGoalHandoff';
 import {filterNationalPathways,officialPathwaySchools,pathwayStatusLabel,type PathwayEntry} from '../../../lib/nationalAdmissionPathways2026';

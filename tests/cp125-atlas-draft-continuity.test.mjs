@@ -5,6 +5,7 @@ import {
   readAtlasAspirationDraft,
   writeAtlasAspirationDraft,
   clearAtlasAspirationDraft,
+  clearAtlasAspirationDraftOnOwnerChange,
 } from '../src/lib/atlasAspirationDraftSession.ts';
 
 const uid = 'cp125-student-A';
@@ -63,6 +64,15 @@ test('CP125 rejects invalid UID, clock, oversized lists and malformed choices', 
   assert.deepEqual(readAtlasAspirationDraft(uid, 101), []);
 });
 
+test('CP125 clears the previous owner on sign-out even after the ATLAS component has unmounted', () => {
+  clearAtlasAspirationDraft();
+  assert.equal(writeAtlasAspirationDraft(uid, [make()], 100), true);
+  assert.equal(clearAtlasAspirationDraftOnOwnerChange(uid, null), true);
+  assert.deepEqual(readAtlasAspirationDraft(uid, 101), []);
+  assert.equal(clearAtlasAspirationDraftOnOwnerChange(null, null), false);
+  assert.equal(clearAtlasAspirationDraftOnOwnerChange(null, otherUid), true);
+});
+
 test('CP125 owner-scoped clear cannot erase another account worksheet', () => {
   clearAtlasAspirationDraft();
   assert.equal(writeAtlasAspirationDraft(uid, [make()], 100), true);
@@ -83,7 +93,11 @@ test('CP125 editor restores, persists changes in memory, and clears the draft on
   assert.ok(ui.includes('Các nguyện vọng còn lại được giữ tạm trong phiên hiện tại'));
   assert.ok(ui.includes('Khi tải lại trang, đóng tab, đăng xuất hoặc đổi tài khoản'));
   assert.doesNotMatch(ui, /localStorage|sessionStorage|setDoc\(|addDoc\(/);
-  const store = read('src/lib/atlasAspirationDraftSession.ts');
+  const bridge = read('src/lib/atlasAspirationDraftAuthBridge.ts');
+  assert.ok(ui.includes("import '../../../lib/atlasAspirationDraftAuthBridge'"));
+  assert.ok(bridge.includes('onAuthStateChanged(auth,user=>') || bridge.includes('onAuthStateChanged(auth, user =>'));
+  assert.ok(bridge.includes('clearAtlasAspirationDraftOnOwnerChange'));
+    const store = read('src/lib/atlasAspirationDraftSession.ts');
   assert.match(store, /SESSION_TTL_MS = 30 \* 60_000/);
   assert.match(store, /active\.uid !== uid/);
 });

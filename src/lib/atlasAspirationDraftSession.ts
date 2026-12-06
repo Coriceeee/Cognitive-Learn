@@ -51,3 +51,10 @@ export function writeAtlasAspirationDraft(uid: string, items: readonly Aspiratio
 export function clearAtlasAspirationDraft(uid?: string): void {
   if (uid === undefined || active?.uid === uid) active = null;
 }
+
+/** Clear a prior owner's worksheet on auth identity changes, including sign-out. */
+export function clearAtlasAspirationDraftOnOwnerChange(previousUid: string | null, nextUid: string | null): boolean {
+  if (previousUid === nextUid) return false;
+  clearAtlasAspirationDraft(previousUid ?? undefined);
+  return true;
+}
