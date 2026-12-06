@@ -71,6 +71,8 @@ jobs:
         run: npm run test:cp123:atlas-pronoia-handoff
       - name: CP124 — Runtime validation for ATLAS admission-goal payloads
         run: npm run test:cp124:admission-goal-validation
+      - name: CP125 — Same-session ATLAS aspiration draft continuity
+        run: npm run test:cp125:atlas-draft-continuity
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
         run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions
