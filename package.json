@@ -229,7 +229,7 @@
     "test:cp74:product-polish": "node --experimental-strip-types --test tests/cp74-product-polish.test.mjs",
     "test:cp75:ux-audit": "node --test tests/cp75-ux-audit.test.cjs",
     "test:cp76:names": "node --experimental-strip-types --test tests/cp76-vietnamese-names.test.mjs",
-    "test:cp77:login-copy": "node --test tests/cp77-login-manifesto.test.cjs && npm run test:cp126:login-observatory",
+    "test:cp77:login-copy": "node --test tests/cp77-login-manifesto.test.cjs && node --test tests/cp127-login-minimal-daylight.test.cjs && npm run test:cp126:login-observatory",
     "test:cp78:clarity": "node --experimental-strip-types --test tests/cp78-clarity-palette-dedupe.test.mjs",
     "test:cp79:theme": "node --test tests/cp79-six-gradient-theme.test.cjs",
     "test:cp82:ops": "node --experimental-strip-types --test tests/cp82-synthetic-replay.test.mjs tests/cp82-ops-contract.test.cjs",
