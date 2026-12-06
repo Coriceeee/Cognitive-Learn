@@ -16,7 +16,6 @@ import {
   readAccountDocumentWithRetry,
   type AccountRole,
 } from "../../lib/accountVerification";
-import appLogo from "../../assets/logo cla.png";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import "../../styles.css";
 
@@ -318,7 +317,11 @@ export default function LoginPage() {
       <div className="cla-login-right-column">
         <header className="cla-login-topbar">
           <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
-            <img src={appLogo} alt="Cognitive Learn AI" className="cla-login-brand__logo" />
+            <img src="/cla-icon-512.png" alt="" aria-hidden="true" className="cla-login-brand__mark" />
+            <span className="cla-login-brand__wordmark" aria-hidden="true">
+              <span>COGNITIVE</span>
+              <strong>LEARN</strong>
+            </span>
           </a>
         </header>
         <p className="cla-login-product-heading">Nền tảng AI nhận thức tối ưu học tập và tuyển sinh</p>
