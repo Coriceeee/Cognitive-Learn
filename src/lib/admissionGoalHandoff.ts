@@ -9,7 +9,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 function normalizeField(value: unknown, maxCodePoints: number): string | null {
   if (typeof value !== 'string') return null;
-  const normalized = value.normalize('NFC').replace(/[\\u0000-\\u001f\\u007f-\\u009f]/g, ' ').replace(/\\s+/g, ' ').trim();
+  const normalized = value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
   const bounded = Array.from(normalized).slice(0, maxCodePoints).join('').trim();
   return bounded || null;
 }
