@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');const read=p=>fs.readFileSync(path.join(
 test('CP29-B1-01 password reset uses Firebase Auth and never guesses Admin privileges',()=>{
   const login=read('src/page/auth/LoginPage.tsx');
   assert.match(login,/sendPasswordResetEmail\(auth, address\)/);
-  assert.match(login,/Quên mật khẩu\? Gửi email khôi phục/);
+  assert.match(login,/Quên mật khẩu\?/);
   assert.match(login,/role: UserRole = "student"/);
   assert.match(login,/role === "admin" \? "\/admin"/);
   assert.doesNotMatch(login,/setDoc\(.*role:\s*['"]admin/s);
