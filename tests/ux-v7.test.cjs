@@ -75,7 +75,7 @@ test("UX-V7-05: V7 UI layer is imported and has responsive/accessibility treatme
 });
 
 
-test("CP28-01: Account role labels are restored and sourced from the Firestore profile", () => {
+test("CP28-01: account roles remain Firestore-sourced without a login role selector", () => {
   const userMenu = read("src/components/common/UserMenu.tsx");
   const login = read("src/page/auth/LoginPage.tsx");
   const admin = read("src/page/nexus/AdminPage.tsx");
@@ -86,11 +86,14 @@ test("CP28-01: Account role labels are restored and sourced from the Firestore p
   assert.match(userMenu, /Vai trò hiện tại/);
   assert.match(userMenu, /profile\?\.active === true/);
   assert.doesNotMatch(userMenu, /profile\?\.active !== false/);
-  assert.match(login, /Tài khoản học sinh được tạo tự động/);
   assert.match(login, /const role: UserRole = "student"/);
   assert.match(login, /await createUserProfile/);
   assert.match(login, /active: true/);
+  assert.match(login, /checkAccountDocument/);
+  assert.match(login, /getDocFromServer/);
+  assert.match(login, /Vai trò được xác minh tự động/);
   assert.doesNotMatch(login, /const role: UserRole = "admin"/);
+  assert.doesNotMatch(login, /role-tabs|role-selector|Chọn vai trò/);
   assert.doesNotMatch(userMenu, /Giáo viên|Phụ huynh/);
   assert.match(admin, /Không gian học sinh và quản trị/);
   assert.match(admin, /ROLE WORKSPACES · ADMIN PREVIEW/);
