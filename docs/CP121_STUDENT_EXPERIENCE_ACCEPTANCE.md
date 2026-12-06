@@ -4,7 +4,7 @@
 **Trạng thái:** AUTOMATED ACCEPTANCE PASS · VISUAL BROWSER ACCEPTANCE PENDING  
 **Nhánh:** `main`  
 **Implementation commits:** `0d66ab2981e4318ef3f96a8465d54dac9a242e19`, `206ed5ccd6adf682cda716be525628e4423f2df5`  
-**Test-contract commits:** `8e12b4c1a43e6f4aad40b4160ffa8475b0950438`, `8bf8b410b570ee458b33a9ca74bb8af166b412cf` (CP119 assertion updated in the current continuation)
+**Test-contract commits:** `8e12b4c1a43e6f4aad40b4160ffa8475b0950438`, `8bf8b410b570ee458b33a9ca74bb8af166b412cf`, `99200194abf9abe5cf7277a81418e5863a414b62`
 
 ## 1. Mục tiêu
 
@@ -69,18 +69,19 @@ Kết quả trên GitHub Actions:
 - CP108 student-experience contract: cập nhật assertion cũ vốn khóa cứng đường dẫn `/origo/transcript`.
 - CP111 ORIGO workspace: cập nhật assertion cũ vốn yêu cầu CTA học sinh mới đi đến `/origo`.
 - CP111 ORIGO workspace và các kiểm thử liên quan: PASS.
+- CP119 end-to-end handoff contract: 8/8 test PASS; NOESIS → PRONOIA dùng route chuẩn `/pronoia/scenarios`, không yêu cầu route legacy.
 - CP119 end-to-end handoff contract: cập nhật assertion từ route legacy ORION sang route chuẩn PRONOIA; các bằng chứng admission và NOESIS safety vẫn được giữ nguyên.
 
 ### Full verification
 
-Workflow: [CLA decision roadmap verification — run 47621259077](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47621259077)
+Workflow: [CLA decision roadmap verification — run 47621902272](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47621902272)
 
 - 39 bước SUCCESS.
 - 1 bước SKIPPED có chủ đích: Vercel production status/API preflight vì đây là push workflow, không phải production-authorized dispatch.
 - 0 bước FAILURE.
 - Full offline regression: PASS.
 - TypeScript, API và production build: PASS.
-- Full source artifact: `Cognitive-Learn-FULL-8bf8b410b570ee458b33a9ca74bb8af166b412cf` (45,977,303 bytes; hạn lưu 2026-12-13).
+- Full source artifact: `Cognitive-Learn-FULL-99200194abf9abe5cf7277a81418e5863a414b62` (45,980,515 bytes; artifact ID `15976051407`; hạn lưu 2026-12-13).
 
 ## 5. Những gì chưa được nghiệm thu
 
