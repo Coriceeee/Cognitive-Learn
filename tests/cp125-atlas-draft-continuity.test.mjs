@@ -43,7 +43,7 @@ test('CP125 isolates the active worksheet by Firebase UID and clears it when a d
 test('CP125 expires after 30 minutes and fails closed on a backward clock', () => {
   clearAtlasAspirationDraft();
   assert.equal(writeAtlasAspirationDraft(uid, [make()], 100), true);
-  assert.equal(readAtlasAspirationDraft(uid, 100 + 30 * 60_000), []);
+  assert.deepEqual(readAtlasAspirationDraft(uid, 100 + 30 * 60_000), []);
   assert.equal(writeAtlasAspirationDraft(uid, [make()], 200), true);
   assert.deepEqual(readAtlasAspirationDraft(uid, 199), []);
   clearAtlasAspirationDraft();
