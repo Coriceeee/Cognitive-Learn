@@ -91,7 +91,7 @@ test("CP28-01: account roles remain Firestore-sourced without a login role selec
   assert.match(login, /active: true/);
   assert.match(login, /checkAccountDocument/);
   assert.match(login, /getDocFromServer/);
-  assert.match(login, /Vai trò được xác minh tự động/);
+  assert.match(login, /Tài khoản học sinh được tạo tự động/);
   assert.doesNotMatch(login, /const role: UserRole = "admin"/);
   assert.doesNotMatch(login, /role-tabs|role-selector|Chọn vai trò/);
   assert.doesNotMatch(userMenu, /Giáo viên|Phụ huynh/);
