@@ -177,9 +177,15 @@ export default function ClosedLoopPanel({ mode, plan }: Props) {
     </div>
 
     {journey.status === "loading" && <p role="status">Đang đọc hồ sơ chu kỳ trên Firestore…</p>}
-    {journey.status === "syncing" && <p role="status">Đang chờ Firestore xác minh chu kỳ từ máy chủ. Dữ liệu cache chưa được dùng để hiển thị hoặc ghi cập nhật.</p>}
+    {journey.status === "syncing" && <div role="status">
+      <p>Đang chờ Firestore xác minh chu kỳ từ máy chủ. Dữ liệu cache chưa được dùng để hiển thị hoặc ghi cập nhật.</p>
+      <button type="button" onClick={journey.retry}>Thử kết nối lại</button>
+    </div>}
     {journey.status === "signed-out" && <p role="status">Đăng nhập tài khoản học sinh để sử dụng chu kỳ.</p>}
-    {journey.status === "error" && <p role="alert">{journey.error}</p>}
+    {journey.status === "error" && <div role="alert">
+      <p>{journey.error}</p>
+      <button type="button" onClick={journey.retry}>Tải lại chu kỳ từ máy chủ</button>
+    </div>}
     {journey.error && journey.status !== "error" && <p role="alert">{journey.error}</p>}
     {notice && <p role="status" className="cla-journey__notice">{notice}</p>}
 

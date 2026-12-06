@@ -11,6 +11,7 @@ const page = read('src/page/evidentia/EvidentiaPage.tsx');
 const css = read('src/styles/66-evidentia-passport.css');
 const app = read('src/App.tsx');
 const access = read('src/components/common/AccessGate.tsx');
+const closedLoop = read('src/components/journey/ClosedLoopPanel.tsx');
 
 test('CP122 retries a terminal EVIDENTIA listener error by recreating the owner-scoped server subscription', () => {
   assert.match(hook, /const \[retryVersion, setRetryVersion\] = useState\(0\)/);
@@ -30,6 +31,13 @@ test('EVIDENTIA routes each saved cycle to the next action instead of forcing st
   assert.ok(page.includes('Lập chu kỳ tiếp theo tại PRONOIA'));
   assert.match(css, /\.cla-evidentia-record__actions/);
   assert.match(css, /\.cla-evidentia-recovery/);
+});
+
+test('PRAXIS uses the same retry path for syncing and terminal read errors', () => {
+  assert.match(closedLoop, /journey\.status === "syncing"[\s\S]*?onClick={journey\.retry}/);
+  assert.match(closedLoop, /journey\.status === "error"[\s\S]*?onClick={journey\.retry}/);
+  assert.match(closedLoop, /Tải lại chu kỳ từ máy chủ/);
+  assert.match(closedLoop, /Thử kết nối lại/);
 });
 
 test('CP122 keeps EVIDENTIA read-only and protected by the existing student route', () => {
