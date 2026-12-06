@@ -52,7 +52,7 @@
   grid-column:1;
   grid-row:1;
   display:grid!important;
-  grid-template-columns:minmax(0,1.32fr) minmax(285px,.96fr);
+  grid-template-columns:minmax(0,1.17fr) minmax(285px,1fr);
   align-items:center;
   gap:clamp(14px,1.5vw,28px);
   width:100%;
