@@ -69,12 +69,13 @@ test('CP123 Atlas asks before transfer and PRONOIA asks again before applying th
   const atlas = read('src/page/atlas/components/AtlasAspirationDraftEditor.tsx');
   const pronoia = read('src/page/orion/OrionPage.tsx');
   const stage = atlas.indexOf('stageAdmissionGoal(uid, item)');
-  const confirm = atlas.indexOf("window.confirm('Chuyển mục tiêu sang Orion?");
+  const confirm = atlas.indexOf("window.confirm('Chuyển mục tiêu sang PRONOIA?");
   const sourcePin = atlas.indexOf('pinDecisionHandoff(uid,"goal")');
   const route = atlas.indexOf("navigateTo('/pronoia/inputs')");
   assert.ok(stage >= 0 && confirm > stage && sourcePin > confirm && route > sourcePin);
   assert.ok(atlas.includes('studentDecisionLedger.observe(uid,"sources",sourceRevision)'));
   assert.ok(atlas.includes('studentDecisionLedger.observe(uid,"goal",JSON.stringify(item))'));
+  assert.doesNotMatch(atlas, /Chuyển mục tiêu sang Orion/);
   assert.ok(atlas.includes("if (window.location.pathname !== '/pronoia/inputs') clearAdmissionGoal()"));
   assert.ok(pronoia.includes('setAdmissionGoal(readAdmissionGoal(draftOwnerUid))'));
   assert.ok(pronoia.includes('checkDecisionHandoff(draftOwnerUid,"goal") !== "CURRENT"'));

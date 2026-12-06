@@ -105,7 +105,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
           <button type="button" onClick={()=>{
             const uid = auth.currentUser?.uid;
             if (!uid || !stageAdmissionGoal(uid, item)) { setNotice('Chưa thể chuyển mục tiêu. Hãy đăng nhập lại.'); return; }
-            if (!window.confirm('Chuyển mục tiêu sang Orion? Danh sách nháp chưa xuất sẽ không được lưu khi rời Atlas.')) { clearAdmissionGoal(); return; }
+            if (!window.confirm('Chuyển mục tiêu sang PRONOIA? Danh sách nháp chưa xuất sẽ không được lưu khi rời ATLAS.')) { clearAdmissionGoal(); return; }
             studentDecisionLedger.observe(uid,"sources",sourceRevision);
             studentDecisionLedger.observe(uid,"goal",JSON.stringify(item));
             if (!pinDecisionHandoff(uid,"goal")) { clearAdmissionGoal(); setNotice("Chưa xác minh được phiên bản hồ sơ. Hãy đợi đồng bộ và thử lại."); return; }
