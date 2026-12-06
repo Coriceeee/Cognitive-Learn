@@ -47,7 +47,27 @@
   <filter id="softShadow" x="-35%" y="-35%" width="170%" height="190%">
     <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#548cc9" flood-opacity=".18"/>
   </filter>
+  <linearGradient id="panel" x1="160" y1="55" x2="740" y2="500" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#f9fdff" stop-opacity=".94"/>
+    <stop offset=".52" stop-color="#dff1ff" stop-opacity=".88"/>
+    <stop offset="1" stop-color="#c9e2ff" stop-opacity=".72"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="450" y1="390" x2="450" y2="505" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#8cecff" stop-opacity=".02"/>
+    <stop offset=".55" stop-color="#8cecff" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#62a9f0" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="platform" x1="280" y1="490" x2="620" y2="570" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ffffff"/>
+    <stop offset=".5" stop-color="#dcecff"/>
+    <stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
 </defs>
+
+<rect x="154" y="48" width="592" height="450" rx="43" fill="url(#panel)" stroke="#fff" stroke-width="3"/>
+<rect x="168" y="62" width="564" height="422" rx="32" stroke="#fff" stroke-opacity=".56" stroke-width="1.4"/>
+<rect x="154" y="48" width="592" height="450" rx="43" stroke="#9cccf4" stroke-opacity=".24" stroke-width="1.2"/>
+<ellipse cx="450" cy="514"
 
 <ellipse cx="450" cy="514" rx="205" ry="26" fill="#83bce9" opacity=".17" filter="url(#glow)"/>
 <circle cx="450" cy="292" r="224" fill="url(#field)" opacity=".92"/>
@@ -57,6 +77,39 @@
 <ellipse cx="450" cy="292" rx="260" ry="125" transform="rotate(18 450 292)" stroke="#8d9dec" stroke-opacity=".2" stroke-width="1.4"/>
 <path d="M185 338C268 414 360 444 450 444c95 0 184-30 265-106" stroke="#fff" stroke-opacity=".42" stroke-width="1.6"/>
 
+<g opacity=".96">
+  <g>
+    <rect x="180" y="146" width="104" height="92" rx="19" fill="#fff" fill-opacity=".74" stroke="#fff" stroke-width="2"/>
+    <rect x="185" y="151" width="94" height="82" rx="15" fill="#dff2ff" fill-opacity=".44"/>
+    <path d="m201 185 31-17 31 17-31 17-31-17Z" fill="#39a8ef"/>
+    <path d="M212 193v17c11 8 29 8 40 0v-17l-20 11-20-11Z" fill="#65c5f6"/>
+    <path d="M263 185v22" stroke="#2b83d9" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="263" cy="211" r="3.5" fill="#2b83d9"/>
+  </g>
+  <g>
+    <rect x="616" y="146" width="104" height="92" rx="19" fill="#fff" fill-opacity=".74" stroke="#fff" stroke-width="2"/>
+    <rect x="621" y="151" width="94" height="82" rx="15" fill="#dff2ff" fill-opacity=".44"/>
+    <path d="M640 210v-17h11v17M657 210v-29h11v29M674 210v-43h11v43" fill="#56a9ef" stroke="#3d8fe0" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M637 214h54" stroke="#6fc8f3" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="180" y="348" width="104" height="92" rx="19" fill="#fff" fill-opacity=".74" stroke="#fff" stroke-width="2"/>
+    <rect x="185" y="353" width="94" height="82" rx="15" fill="#dff2ff" fill-opacity=".44"/>
+    <path d="M202 374c12-5 22-2 30 6v39c-8-8-18-11-30-6v-39Z" fill="#fff" stroke="#3b9fe9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M262 374c-12-5-22-2-30 6v39c8-8 18-11 30-6v-39Z" fill="#d9f3ff" stroke="#3b9fe9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M232 380v39" stroke="#3b9fe9" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="616" y="348" width="104" height="92" rx="19" fill="#fff" fill-opacity=".74" stroke="#fff" stroke-width="2"/>
+    <rect x="621" y="353" width="94" height="82" rx="15" fill="#dff2ff" fill-opacity=".44"/>
+    <circle cx="668" cy="394" r="24" stroke="#4aa9ed" stroke-width="5"/>
+    <circle cx="668" cy="394" r="13" stroke="#70c6ef" stroke-width="4"/>
+    <circle cx="668" cy="394" r="4" fill="#258ce5"/>
+    <path d="m668 394 22-23m-8 0h8v8" stroke="#258ce5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</g>
+
+<path d="M370 390h160l72 112H298l72-112Z" fill="url(#beam)" opacity=".8"/>
 <!-- Holographic brain silhouette: mirrored hemispheres -->
 <g filter="url(#softShadow)">
   <g transform="translate(900 0) scale(-1 1)">
@@ -67,6 +120,15 @@
   <path d="M450 186C432 157 397 148 370 163c-24-23-61-17-78 8-27-3-50 18-47 45-27 14-32 46-14 69-24 24-16 60 13 74-2 29 22 49 49 42 14 30 47 38 71 21 23 19 60 9 76-16l10-20V186Z" fill="url(#brainFill)" stroke="url(#brainEdge)" stroke-width="4" stroke-linejoin="round" filter="url(#brainGlow)"/>
   <path d="M435 205c-24-18-49-12-57 9-8 20 10 35 29 28 15-6 17-21 9-30M368 179c-24 8-29 31-16 47 13 16 35 11 39-8 3-15-7-26-23-27M286 197c27-7 47 10 43 32-3 20-27 28-43 14-14-13-12-35 0-46ZM247 251c20-9 39 4 37 25-2 19-23 28-39 16-15-12-13-32 2-41ZM257 328c20-17 44-8 50 10 7 20-10 39-30 35-18-3-28-28-20-45ZM331 272c-18 14-16 37 2 47 18 11 39-1 39-21 0-17-21-32-41-26ZM370 365c17-18 43-15 54 4" stroke="url(#fold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
   <path d="M312 166c-8 13-8 27 1 38M270 291c12-6 24-4 32 5M304 389c12-10 26-10 38-3M392 405c7-11 8-22 2-32" stroke="#fff" stroke-opacity=".66" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+
+<g filter="url(#softShadow)">
+  <ellipse cx="450" cy="500" rx="173" ry="28" fill="#d5eaff" fill-opacity=".74" stroke="#fff" stroke-width="3"/>
+  <path d="M277 500c0 28 77 52 173 52s173-24 173-52v18c0 29-77 52-173 52s-173-23-173-52v-18Z" fill="url(#platform)" stroke="#fff" stroke-width="3"/>
+  <ellipse cx="450" cy="500" rx="173" ry="28" fill="#f8fdff" stroke="#fff" stroke-width="3"/>
+  <ellipse cx="450" cy="500" rx="133" ry="18" fill="#c8e9ff" stroke="#83cafa" stroke-width="2"/>
+  <ellipse cx="450" cy="498" rx="98" ry="12" fill="#67c7f4" fill-opacity=".45" stroke="#fff" stroke-width="2"/>
+  <path d="M320 550c65 17 195 17 260 0" stroke="#6cccf0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
 </g>
 
 <!-- central fissure and neural pathways -->
