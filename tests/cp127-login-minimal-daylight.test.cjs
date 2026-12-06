@@ -6,37 +6,38 @@ const root=path.resolve(__dirname,"..");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const login=read("src/page/auth/LoginPage.tsx");
 const css=read("src/styles/68-cla-login-minimal-daylight.css");
-const art=read("src/assets/cla-login-brain-hologram.svg");
 
-test("CP127: approved composition keeps one hero and one sign-in heading",()=>{
+test("CP127: exact approved login composition has one hero and one sign-in card",()=>{
  assert.equal((login.match(/<h1\b/g)||[]).length,1);
  assert.equal((login.match(/<h2\b/g)||[]).length,1);
- assert.match(login,/cla-login-hero-panel/);
- assert.match(login,/cla-login-right-column/);
- assert.match(login,/cla-login-product-heading/);
- assert.match(login,/Nền tảng AI hỗ trợ học tập và tuyển sinh/);
- assert.match(login,/ĐĂNG NHẬP HỆ THỐNG/);
- assert.match(login,/cla-login-verified-note/);
- assert.doesNotMatch(login,/cla-login-role-note|cla-login-first-journey__steps|cla-login-module-strip|cla-login-feature-pills/);
+ for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-product-heading","Nền tảng AI nhận thức tối ưu học tập và tuyển sinh","Chào mừng đến với Cognitive Learn","ĐĂNG NHẬP HỆ THỐNG"])assert.ok(login.includes(phrase),phrase);
 });
-test("CP127: central illustration is a non-human holographic brain",()=>{
- assert.match(login,/cla-login-brain-hologram/);
- assert.match(art,/Holographic brain silhouette/);
- assert.match(art,/neural pathways/);
- assert.doesNotMatch(art,/<text\b|graduation cap|Student|person|human/);
+test("CP127: sample student card is complete and explicitly decorative to assistive technology",()=>{
+ assert.match(login,/cla-login-student-preview" aria-hidden="true"/);
+ for(const phrase of ["Nguyễn Minh Anh","Cognitive Learner","Mục tiêu: CNTT","78","64","82","25.6","SCI","MAS","CSL","Điểm dự báo","Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14 ngày tới."])assert.ok(login.includes(phrase),phrase);
+ assert.match(css,/\.cla-login-student-card/);
+ assert.match(css,/\.cla-login-student-avatar/);
+ assert.match(css,/\.cla-login-student-metrics/);
+ assert.match(css,/\.cla-login-student-recommendation/);
 });
-test("CP127: reference layout is balanced on desktop and stacks cleanly on mobile",()=>{
- assert.match(css,/min-height:100svh/);
- assert.match(css,/overflow-x:clip/);
- assert.match(css,/grid-template-columns:minmax\(0,1fr\) minmax\(420px,min\(37vw,560px\)\)/);
- assert.match(css,/grid-template-columns:minmax\(0,1fr\)/);
- assert.match(css,/cla-login-brain-hologram/);
- assert.match(css,/cla-login-product-heading/);
- assert.match(css,/max-width:520px/);
+test("CP127: screenshot proportions use a 900px hero, 520px login and 104px top offset",()=>{
+ assert.match(css,/minmax\(0,900px\) minmax\(460px,520px\)/);
+ assert.match(css,/gap:clamp\(40px,10vw,192px\)/);
+ assert.match(css,/width:min\(calc\(100% - 72px\),1612px\)/);
+ assert.match(css,/padding:104px 0 48px/);
+ assert.match(css,/height:700px/);
+ assert.match(css,/width:100%[\s\S]*max-width:520px/);
+});
+test("CP127: responsive layout preserves the hierarchy on tablet and mobile",()=>{
+ assert.match(css,/@media\(max-width:1200px\)/);
+ assert.match(css,/@media\(max-width:760px\)/);
+ assert.match(css,/@media\(max-width:520px\)/);
+ assert.match(css,/cla-login-desktop-break\{display:none\}/);
  assert.match(css,/prefers-reduced-motion/);
+ assert.match(css,/overflow:hidden/);
 });
-test("CP127: password eye glances sideways only when the password is visible",()=>{
- assert.match(login,/cla-password-eye is-visible/);
- assert.match(login,/!passwordVisible && <path className="cla-password-eye__slash"/);
- assert.match(css,/cla-password-eye\.is-visible \.cla-password-eye__pupil\{transform:translateX\(2\.5px\)\}/);
+test("CP127: two-eye password control glances sideways and remains accessible",()=>{
+ assert.match(login,/cla-password-eyes is-visible/);
+ assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
+ assert.match(css,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil\{transform:translateX\(2px\)\}/);
 });
