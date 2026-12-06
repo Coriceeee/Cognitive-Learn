@@ -16,7 +16,7 @@ function normalizeField(value: unknown, maxCodePoints: number): string | null {
 export function stageAdmissionGoal(uid: string, goal: AdmissionGoal, now = Date.now()): boolean {
   // Fail closed: a malformed new attempt must never leave an older goal pending.
   pending = null;
-  if (typeof uid !== 'string' || !uid.trim() || uid.length > 128 || !Number.isFinite(now) || !isRecord(goal)) return false;
+  if (typeof uid !== 'string' || !uid.trim() || uid.length > 128 || !Number.isSafeInteger(now) || !isRecord(goal)) return false;
   const majorName = normalizeField(goal.majorName, 120);
   const universityName = normalizeField(goal.universityName, 120);
   const majorCode = normalizeField(goal.majorCode, 30);
