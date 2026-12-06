@@ -8,11 +8,11 @@
   grid-template-columns:minmax(0,900px) minmax(460px,520px);
   align-items:start!important;
   gap:clamp(40px,10vw,192px);
-  width:min(calc(100% - 72px),1612px);
+  width:100%;
   max-width:none;
   min-height:100svh;
-  margin:0 0 0 36px;
-  padding:104px 0 48px;
+  margin:0;
+  padding:104px clamp(24px,14vw,269px) 48px 36px;
   overflow:visible;
   color:var(--cla-ink);
   background:
@@ -605,13 +605,13 @@
 .cla-login-minimal .cla-auth-network-help p{margin:0;line-height:1.5}
 
 /* Tablet and mobile: retain the same artwork and login hierarchy. */
-@media(max-width:1200px){
+@media(max-width:1450px){
   .cla-login-shell.cla-login-minimal{
     grid-template-columns:minmax(0,1fr);
     gap:26px;
-    width:min(calc(100% - 48px),920px);
-    margin:0 auto;
-    padding:36px 0 42px;
+    width:100%;
+    margin:0;
+    padding:36px 24px 42px;
   }
   .cla-login-right-column{
     grid-column:1;
