@@ -14,6 +14,7 @@ import StudentPlanPanel from "./components/StudentPlanPanel";
 import StudentRecommendationGrid from "./components/StudentRecommendationGrid";
 import ExamHorizon from "../../components/student/ExamHorizon";
 import LearningCircuit from "./components/LearningCircuit";
+import StudentIntentStart from "./components/StudentIntentStart";
 
 import { useVerifiedStudentProfile } from "./hooks/StudentProfileProvider";
 import { useAcademicGpaIntegrity } from "./hooks/useAcademicGpaIntegrity";
@@ -100,6 +101,20 @@ export default function StudentPage() {
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
     : gpaCheckUnavailable ? "Chưa xác minh" : "Đang kiểm tra";
   const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
+  const analysisIntentAction = !hasProfile ? "Tạo hồ sơ để bắt đầu"
+    : gpaCheckPending ? "Đang xác minh học lực"
+    : needsTranscriptReview ? "Rà soát học bạ"
+    : gpaCheckUnavailable ? "Kiểm tra kết nối"
+    : "Xem phân tích năng lực";
+  const analysisIntentDescription = !hasProfile
+    ? "Bắt đầu bằng thông tin và điểm số bạn đang có. Chưa cần đủ sáu học kỳ; phần chưa có điểm cứ để trống."
+    : gpaCheckPending
+      ? "CLA đang xác minh học lực từ máy chủ. Chỉ sử dụng kết quả phân tích sau khi đối soát hoàn tất."
+      : needsTranscriptReview
+        ? "Một số dữ liệu học bạ cần được đối chiếu. Rà soát trước khi dùng kết quả phân tích."
+        : gpaCheckUnavailable
+          ? "Chưa thể xác minh học lực. Kiểm tra kết nối và thử lại trước khi dùng kết quả."
+          : "Xem bảy chỉ báo, điểm mạnh, khoảng trống và giới hạn của kết quả phân tích.";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -153,7 +168,7 @@ export default function StudentPage() {
             {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
             <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay mình bắt đầu từ một bước nhỏ nhé.</p>
             <h1 id="student-dash-title">Hiểu mình trước.<br/><span>Chọn tương lai có căn cứ.</span></h1>
-            <p className="cla-student-home-hero__description">Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có. CLA sẽ hướng dẫn từng bước: hiểu năng lực, tìm ngành và trường, so sánh lựa chọn rồi lập kế hoạch phù hợp.</p>
+            <p className="cla-student-home-hero__description">Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có. CLA giúp bạn phân tích học lực, khám phá ngành và trường, kiểm tra thông tin tuyển sinh rồi lập kế hoạch học tập. Bạn cũng có thể chọn thẳng điều mình đang cần bên dưới.</p>
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
               <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>
@@ -190,6 +205,11 @@ export default function StudentPage() {
             </div>
           </aside>
         </section>
+        <StudentIntentStart
+          analysisHref={nextActionHref}
+          analysisAction={analysisIntentAction}
+          analysisDescription={analysisIntentDescription}
+        />
         <LearningCircuit
           profilePath={profilePath}
           reviewPath={reviewHref}

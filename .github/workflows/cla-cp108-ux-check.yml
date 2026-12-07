@@ -13,6 +13,7 @@ on:
       - "tests/cp94-student-first-run.test.cjs"
       - "tests/cp94-student-journey.test.cjs"
       - "tests/cp108-student-experience.test.cjs"
+      - "tests/cp128-student-intent-entry.test.cjs"
       - "tests/ux-v7.test.cjs"
       - "tests/cp63-guided-workspaces.test.mjs"
       - "tests/cp70-student-journey-integration.test.mjs"
@@ -43,6 +44,7 @@ jobs:
       - name: Verify student UX contracts
         run: |
           npm run test:cp109:student-experience
+          npm run test:cp128:student-intent
           npm run check:cp37:guide
           npm run check:layout
       - name: Build frontend and API
