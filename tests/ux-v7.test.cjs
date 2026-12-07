@@ -49,7 +49,7 @@ test("UX-V7-03: Student module navigator filters actions and uses real links onl
   assert.match(grid, /status === "planned"/);
   assert.match(catalog, /studentSubmoduleDirectory/);
   assert.match(catalog, /id: "scholarships", title: "Học bổng có nguồn"/);
-  assert.match(catalog, /id: "abroad", title: "Chạm thế giới"/);
+  assert.match(catalog, /id: "abroad", title: "Du học toàn cầu"/);
   assert.match(finder, /item.status !== "planned"/);
 });
 

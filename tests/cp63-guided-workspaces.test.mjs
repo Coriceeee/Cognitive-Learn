@@ -42,10 +42,12 @@ for (const [key, home] of Object.entries(homes)) {
 }
 
 describe('CP63 cross-module and accessibility contracts',()=>{
-  it('handles nested study abroad country routes as the Atlas study-abroad tab',()=>{
-    const p=planGuidedNavigation(getStudentSubmodules('atlas'),'/atlas','/atlas/study-abroad/japan');
-    assert.equal(p.active?.href,'/atlas/study-abroad');
-    assert.ok(p.featured.includes(p.active));
+  it('keeps nested study-abroad routes outside the focused student Atlas navigation',()=>{
+    const items=getStudentSubmodules('atlas');
+    const p=planGuidedNavigation(items,'/atlas','/atlas/study-abroad/japan');
+    assert.equal(p.active,undefined);
+    assert.equal(p.available.some(item=>item.href==='/atlas/study-abroad'),false);
+    assert.match(app,/path === "\/atlas\/study-abroad" \|\| path\.startsWith\("\/atlas\/study-abroad\/"\)/);
   });
   it('never exposes planned-only or missing destinations',()=>{
     const data=[{id:'planned',title:'P',description:'',group:'G',href:'/test/p',status:'planned'},
