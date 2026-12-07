@@ -9,7 +9,7 @@ import { allValid, isBlankOrValid } from "../../lib/inputValidation";
 import { useModuleDraft } from "../../lib/useModuleDraft";
 import { usePipelineEvidence } from "../../lib/usePipelineEvidence";
 import { useMemo, useRef, useState } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import {
   getPulseRiskLabel,

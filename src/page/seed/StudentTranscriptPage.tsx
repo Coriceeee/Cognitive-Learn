@@ -3,7 +3,7 @@ import StudentSubjectPanel from "./components/StudentSubjectPanel";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import ModuleStateNotice from "../../components/common/ModuleStateNotice";
 import { useState } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import { useVerifiedStudentProfile } from "./hooks/StudentProfileProvider";
 import { useAcademicGpaIntegrity } from "./hooks/useAcademicGpaIntegrity";

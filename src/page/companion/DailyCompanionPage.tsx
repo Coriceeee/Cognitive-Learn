@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import { enableCompanionWebPush, disableCompanionWebPush, localPushOwner, webPushAvailable, webPushConfigured } from "../../lib/companionWebPush";
 import { useClosedLoopJourney } from "../../lib/useClosedLoopJourney";

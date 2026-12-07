@@ -11,7 +11,7 @@ import { canPrefillFromVerifiedTranscript } from "../../lib/transcriptPrefillEli
 import { useEffect } from "react";
 import { useModuleDraft } from "../../lib/useModuleDraft";
 import { useMemo, useState } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import {
   getHavenRiskLabel,

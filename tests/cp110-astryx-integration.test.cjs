@@ -62,3 +62,12 @@ test('Vercel skips main and the CP110 work branch until deployment is authorized
   assert.equal(mainSkipped.status, 0, mainSkipped.stderr);
   assert.equal(previewContinues.status, 1, previewContinues.stderr);
 });
+
+
+test('CP110 verification workflow is read-only and never pushes or rewrites the lockfile', () => {
+  const workflow = read('.github/workflows/cla-cp110-astryx-integration.yml');
+  assert.match(workflow, /permissions:\s*\n\s*contents:\s*read/);
+  assert.ok(workflow.includes('npm ci --no-audit --no-fund'), 'CI must install the committed lockfile exactly');
+  assert.doesNotMatch(workflow, /contents:\s*write|git\s+push|git\s+commit|package-lock-only/);
+  assert.doesNotMatch(workflow, /npm install/);
+});

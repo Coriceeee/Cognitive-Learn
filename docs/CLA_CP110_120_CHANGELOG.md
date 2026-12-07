@@ -104,3 +104,30 @@
 - CP118 dependency/data-flow audit and safe removal of unused components remain incomplete.
 - Full `npm ci` could not complete offline. A local production build was attempted but is BLOCKED by missing React, Firebase and Astryx packages/type declarations; Vite build, Firebase Emulator tests and browser E2E remain NOT TESTED.
 - CP120 offline demo preflight is BLOCKED by source fingerprint drift; the baseline was not overwritten and no demo backup was generated.
+
+
+## 2026-12-06 — CP110 revalidation on exact main snapshot `9172f263`
+- Retrieved the full-source GitHub Actions artifact for main commit `9172f2634ad858e2c3bbf59677d4097beb1c89f8` (artifact `Cognitive-Learn-FULL-9172f2634ad858e2c3bbf59677d4097beb1c89f8`, SHA-256 `ceebb0fb3bda6652a3bf8ecd1f14e52ee2c4634e0c5bbf8c05dfe2e7a92c5ce3`).
+- Created a local-only Git workspace `isolated/cla-cp110` with no remote configured.
+- Re-ran CP110 foundation/integration/workspace and student-guidance contracts: 17 passed, 0 failed (including the read-only workflow safety contract).
+- Re-ran CP109 student-experience regression: 41 passed, 0 failed.
+- Re-checked Astryx upstream README, package manifest and MIT license. Upstream `main` reports Core `0.7.20`; CLA remains pinned to `0.7.19`, with React `19.2.7` and StyleX `0.19.1`. No dependency bump was made because package installation/build verification could not complete in the network-restricted workspace.
+- Hardened the CP110 GitHub Actions workflow locally: removed lockfile auto-generation and the workflow's `git push`; changed repository permission from `contents: write` to `contents: read`; retained `npm ci`, CP110/CP109 tests and build gates.
+- Added a static contract preventing the CP110 workflow from gaining write permissions, pushing commits or rewriting the lockfile.
+- `npm ci --no-audit --no-fund` was attempted but blocked by DNS `EAI_AGAIN` fetching packages from `registry.npmjs.org`; production build is therefore BLOCKED/NOT RUN in this workspace.
+- Chromium is present, but headless screenshot capture hung in this container before producing a screenshot. Desktop/mobile browser visual QA remains NOT TESTED.
+- No remote writes, PR, merge, Vercel/Firebase deployment, production data or Firestore Rules changes were performed.
+
+
+## 2026-12-06 — CP111–CP117 focused revalidation on isolated source
+- CP111 ORIGO workspace/exam-choice/admission trace: 16 passed.
+- CP111 academic identity contracts: 15 passed; Seed transaction contracts: 15 passed; Firestore security-gate static contracts: 11 passed. These are deterministic/static contract tests, not a live Firebase Emulator authorization run.
+- CP112 NOESIS and transcript coverage: 13 passed.
+- CP113 ATLAS scholarship route: 3 passed; CP114 PRONOIA workspace: 3 passed; CP115 EVIDENTIA passport: 3 passed; CP116 PRAXIS workspace: 4 passed.
+- CP117 NEXUS audit: 9 passed; Assistant personal-learning: 23 passed; chat launcher/readability: 6 passed; admissions/chat + assistant fallback: 46 passed.
+- CP119 decision-path: 5 passed after linking the globally installed TypeScript compiler into the local ignored `node_modules` for this test only.
+- CP97 lineage: 10 passed; CP98 Spark/Vercel API contract: 13 passed.
+- Prediction semantics/safety: 25 passed; closed-loop journey: 18 passed; prediction evidence gate: 5 passed; external UCI/XGBoost evidence contracts and Python comparison tests: 13 passed.
+- CP118 static dependency audit: 318 configured TS source files; 281 reachable from `src/main.tsx`; 37 candidates for human review. A repo-wide importer scan found 26 non-root files with no TS/JS importer; all 19 declared dependencies had static references in scanned project files. No source file or package was deleted.
+- The selected focused batches across CP110, CP109, CP111–CP119, CP97/98, Assistant/NEXUS and research gates total 314 passing test executions. This is not 314 unique tests and does not replace build, browser, emulator or production validation.
+- Research gates preserve `NOT_EVALUABLE` for CLA model readiness and `BLOCKED` for synthetic-only intake; no scientific claim or model promotion was enabled.

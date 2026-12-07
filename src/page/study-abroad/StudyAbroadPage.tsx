@@ -1,7 +1,7 @@
 import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import PublicSourceSearchPanel from "../../components/common/PublicSourceSearchPanel";
 import { useEffect, useMemo, useState } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import { countryCatalog, findCountry, searchCountries } from "../../data/globalCountryCatalog";

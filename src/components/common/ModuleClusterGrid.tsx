@@ -176,7 +176,7 @@ export default function ModuleClusterGrid({ variant, role, title, subtitle }: Mo
                 onClick={() => setActiveId(module.id)}
                 aria-pressed={isActive}
               >
-                <span className="module-path-tab-icon"><img src={module.icon} alt="" aria-hidden="true" /></span>
+                <span className="module-path-tab-icon"><img src={module.icon} alt="" aria-hidden="true" decoding="async" /></span>
                 <span className="module-path-tab-copy">
                   <strong>{display.name}</strong>
                   <em>{display.tagline}</em>
@@ -189,7 +189,7 @@ export default function ModuleClusterGrid({ variant, role, title, subtitle }: Mo
 
         <article className="module-path-detail" data-module={activeModule.key}>
           <div className="module-path-detail-hero">
-            <div className="module-path-detail-icon"><img src={activeModule.icon} alt="" aria-hidden="true" /></div>
+            <div className="module-path-detail-icon"><img src={activeModule.icon} alt="" aria-hidden="true" decoding="async" /></div>
             <div>
               <Badge className="module-path-detail-eyebrow" variant={moduleBadgeVariants[activeModule.key] ?? "neutral"} label={activeDetail.eyebrow} />
               <h3>{activeDetail.title}</h3>

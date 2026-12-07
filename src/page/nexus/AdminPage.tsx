@@ -1,5 +1,5 @@
 import { navigateTo } from "../../lib/clientNavigation";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import { adminConsoleDirectory } from "../../data/adminConsoleDirectory";
 import { moduleClusters, type ModuleCluster } from "../../data/moduleClusters";

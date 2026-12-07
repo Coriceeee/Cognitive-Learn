@@ -1,6 +1,6 @@
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import StudentLoading from "../seed/components/StudentLoading";

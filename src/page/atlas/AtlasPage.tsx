@@ -7,7 +7,7 @@ import { useIsAdmin } from "../../lib/useIsAdmin";
 import { domesticInternationalPrograms } from "../../data/domesticInternationalPrograms";
 import OfficialAdmissionsExplorer from "./components/OfficialAdmissionsExplorer";
 import AtlasOfficialSourceRegistry from "./components/AtlasOfficialSourceRegistry";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 

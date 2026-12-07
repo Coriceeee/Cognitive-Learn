@@ -123,7 +123,7 @@ test('CP33-04: Haven and Pulse scientific visuals have responsive and reduced-mo
 
 test('CP34-01: Admin synthetic preset only fills local form state and cannot write Firestore', () => {
   const source = read('src/page/seed/StudentProfilePage.tsx');
-  const handler = source.match(/function handleLoadDemoPreset\(\) \{([\s\S]*?)\n  \}\n\n  async function handleSubmit/);
+  const handler = source.match(/function handleLoadDemoPreset\(\) \{([\s\S]*?)\r?\n  \}\r?\n\r?\n  async function handleSubmit/);
   assert.ok(handler, 'Admin demo handler exists');
   assert.match(handler[1], /if \(!isAdminDemo \|\| !profileReady\) return/);
   assert.match(handler[1], /lockedElectives !== null/);

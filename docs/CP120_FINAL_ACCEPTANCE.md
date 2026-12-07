@@ -111,3 +111,20 @@ Dùng tài khoản demo và dữ liệu giả lập đã gắn nhãn; không nh�
 ---
 
 **Kết luận CP120:** đã có technical release candidate và source package tái lập được. Chưa có cơ sở để tuyên bố nghiệm thu phát hành cuối cùng hoặc triển khai production.
+
+
+## 2026-12-06 — Current main snapshot and isolated revalidation addendum
+
+The historical CP120 main-verification SHA and status table above predate the current source snapshot. This addendum is the controlling status for the 2026-12-06 snapshot. The latest inspected repository state is:
+
+- Branch: `main`.
+- Commit: `9172f2634ad858e2c3bbf59677d4097beb1c89f8`.
+- GitHub Actions: [run #47639172721](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47639172721) — **SUCCESS** for `CLA decision roadmap verification`.
+- The job includes CP121–CP126 checks, CP111–CP119 contracts, full offline regression, TypeScript API + production build, and CP98 Spark/Vercel API contract. The optional Vercel production preflight was skipped.
+- Vercel status contexts on this commit reported `build-rate-limit`; this is separate from the successful GitHub Actions job and does not prove production deployment.
+- Exact-main source artifact was retrieved into a local-only workspace. CP110/CP109 and selected CP111–CP119, CP97/98, Assistant/NEXUS and research test batches produced 314 passing test executions. Full local dependency install/build could not be repeated because npm registry DNS returned `EAI_AGAIN`.
+- CP110 workflow safety was hardened only in the isolated local copy: read-only GitHub token permission, no CI lockfile writeback and no `git push` step. No remote file was modified.
+- CP118 static dependency inventory is recorded in `docs/CP118_STATIC_DEPENDENCY_AUDIT_20261206.md`; 37 source files are candidates for review only, none were deleted.
+- CLA prediction readiness remains `NOT_EVALUABLE`; the data-scope gate remains `BLOCKED` because all 40 fixture rows are synthetic and eligible_n is zero.
+
+**Current release decision remains BLOCKED / NOT AUTHORIZED.** Browser visual acceptance, Firebase Emulator and real-account isolation, live Gemini/API preflight, independent external-ML publication review, and CP120 demo evidence replay remain outstanding. No Vercel/Firebase deployment, push, PR, merge or production data mutation was performed.

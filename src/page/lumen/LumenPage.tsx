@@ -10,7 +10,7 @@ import { useLearningIntelligence } from "../seed/hooks/useLearningIntelligence";
 import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import ModuleStateNotice from "../../components/common/ModuleStateNotice";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 
 

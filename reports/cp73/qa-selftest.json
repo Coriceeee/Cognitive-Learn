@@ -1,13 +1,13 @@
 {
   "schema": "cla-cp73-mvp-gate-v1",
-  "atUtc": "2026-11-26T14:20:52+00:00",
+  "atUtc": "2026-12-06T15:59:39+00:00",
   "qaProject": "demo-cla-mvp",
   "scope": "LOCAL_SYNTHETIC_ONLY",
   "status": "BLOCKED",
   "mvpAccepted": false,
   "qaTechnicalPassed": false,
   "checks": {
-    "qaConfiguration": "PASS",
+    "qaConfiguration": "BLOCKED",
     "dependencies": "PASS",
     "firebaseCli": "PASS",
     "emulatorPorts": "BLOCKED",

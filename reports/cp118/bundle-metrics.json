@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-12-06T16:01:58.888Z",
+  "css_source": {
+    "local_import_count": 67,
+    "raw_gzip_brotli": {
+      "bytes": 810932,
+      "gzip_bytes": 146504,
+      "brotli_bytes": 111691
+    }
+  },
+  "route_lazy_import_count": 25,
+  "vite_vendor_groups": [
+    "firebase",
+    "charts",
+    "icons"
+  ],
+  "final_build": {
+    "by_extension": {
+      ".js": {
+        "bytes": 2380713,
+        "gzip_bytes": 698361,
+        "brotli_bytes": 608080,
+        "files": 77
+      },
+      ".css": {
+        "bytes": 1016557,
+        "gzip_bytes": 171345,
+        "brotli_bytes": 133771,
+        "files": 5
+      },
+      ".png": {
+        "bytes": 192494,
+        "gzip_bytes": 191620,
+        "brotli_bytes": 191478,
+        "files": 3
+      },
+      ".webp": {
+        "bytes": 1066248,
+        "gzip_bytes": 1066108,
+        "brotli_bytes": 1066292,
+        "files": 9
+      }
+    },
+    "entry": {
+      "key": "index.html",
+      "js": {
+        "bytes": 1220756,
+        "gzip_bytes": 331701,
+        "brotli_bytes": 285364
+      },
+      "css": {
+        "bytes": 1004502,
+        "gzip_bytes": 167251,
+        "brotli_bytes": 130361
+      },
+      "files": 17
+    },
+    "top_assets": [
+      {
+        "name": "assets/index-zQ2lSOEY.css",
+        "bytes": 1004502,
+        "gzip_bytes": 167251,
+        "brotli_bytes": 130361
+      },
+      {
+        "name": "assets/index-S0HhZGNM.js",
+        "bytes": 641416,
+        "gzip_bytes": 157869,
+        "brotli_bytes": 132963
+      },
+      {
+        "name": "assets/firebase~index~AtlasPage~LumenPage~AdminPage~NoesisPage~StudentProfilePage~StudentTranscrip~gxf71et1-B0XxST_e.js",
+        "bytes": 244205,
+        "gzip_bytes": 66693,
+        "brotli_bytes": 57284
+      },
+      {
+        "name": "assets/StudentPage-BidGP44z.js",
+        "bytes": 211597,
+        "gzip_bytes": 66160,
+        "brotli_bytes": 58617
+      },
+      {
+        "name": "assets/AtlasPage-t3ntSKxK.js",
+        "bytes": 177117,
+        "gzip_bytes": 49458,
+        "brotli_bytes": 41569
+      },
+      {
+        "name": "assets/atlas-admission-CjTYc5p6.webp",
+        "bytes": 149672,
+        "gzip_bytes": 149712,
+        "brotli_bytes": 149677
+      },
+      {
+        "name": "assets/firebase~index~AtlasPage~LumenPage~AdminPage~NoesisPage~StudentProfilePage~StudentTranscrip~gxf71et1-Dx0WHbjU.js",
+        "bytes": 148859,
+        "gzip_bytes": 44782,
+        "brotli_bytes": 39925
+      },
+      {
+        "name": "assets/nexus-core-C-Pl8lO8.webp",
+        "bytes": 145720,
+        "gzip_bytes": 145566,
+        "brotli_bytes": 145725
+      },
+      {
+        "name": "assets/LumenPage-BnAwBYrx.js",
+        "bytes": 137305,
+        "gzip_bytes": 37622,
+        "brotli_bytes": 32168
+      },
+      {
+        "name": "assets/lumen-intelligence-B4U35L5T.webp",
+        "bytes": 134166,
+        "gzip_bytes": 134017,
+        "brotli_bytes": 134171
+      },
+      {
+        "name": "assets/seed-profile-IfxnCeQJ.webp",
+        "bytes": 133466,
+        "gzip_bytes": 133506,
+        "brotli_bytes": 133471
+      },
+      {
+        "name": "assets/pulse-monitor-BjIRAv9y.webp",
+        "bytes": 129254,
+        "gzip_bytes": 129258,
+        "brotli_bytes": 129259
+      },
+      {
+        "name": "assets/haven-support-DctLaEC_.webp",
+        "bytes": 124778,
+        "gzip_bytes": 124798,
+        "brotli_bytes": 124783
+      },
+      {
+        "name": "assets/orion-strategy-DvJSeNgb.webp",
+        "bytes": 112788,
+        "gzip_bytes": 112807,
+        "brotli_bytes": 112793
+      },
+      {
+        "name": "assets/logo cla-DVJBE_6W.webp",
+        "bytes": 102136,
+        "gzip_bytes": 102143,
+        "brotli_bytes": 102141
+      }
+    ]
+  },
+  "baseline_build": {
+    "by_extension": {
+      ".js": {
+        "bytes": 2380656,
+        "gzip_bytes": 698399,
+        "brotli_bytes": 607921,
+        "files": 77
+      },
+      ".css": {
+        "bytes": 1016557,
+        "gzip_bytes": 171345,
+        "brotli_bytes": 133771,
+        "files": 5
+      },
+      ".png": {
+        "bytes": 13849159,
+        "gzip_bytes": 13838143,
+        "brotli_bytes": 13832872,
+        "files": 11
+      },
+      ".webp": {
+        "bytes": 34268,
+        "gzip_bytes": 34301,
+        "brotli_bytes": 34272,
+        "files": 1
+      }
+    },
+    "entry": {
+      "key": "index.html",
+      "js": {
+        "bytes": 1220756,
+        "gzip_bytes": 331709,
+        "brotli_bytes": 285234
+      },
+      "css": {
+        "bytes": 1004502,
+        "gzip_bytes": 167251,
+        "brotli_bytes": 130361
+      },
+      "files": 17
+    },
+    "top_assets": [
+      {
+        "name": "assets/logo cla-CUQJQeGu.png",
+        "bytes": 2020882,
+        "gzip_bytes": 2007202,
+        "brotli_bytes": 2005555
+      },
+      {
+        "name": "assets/atlas-admission-CCKvpqWb.png",
+        "bytes": 1862286,
+        "gzip_bytes": 1862789,
+        "brotli_bytes": 1862294
+      },
+      {
+        "name": "assets/seed-profile-BgfS1SJj.png",
+        "bytes": 1786785,
+        "gzip_bytes": 1787280,
+        "brotli_bytes": 1786793
+      },
+      {
+        "name": "assets/pulse-monitor-DqVG71L9.png",
+        "bytes": 1731170,
+        "gzip_bytes": 1731718,
+        "brotli_bytes": 1731178
+      },
+      {
+        "name": "assets/nexus-core-fOf-Y4QW.png",
+        "bytes": 1592947,
+        "gzip_bytes": 1593455,
+        "brotli_bytes": 1592955
+      },
+      {
+        "name": "assets/lumen-intelligence-CfVnozkn.png",
+        "bytes": 1571355,
+        "gzip_bytes": 1571853,
+        "brotli_bytes": 1571363
+      },
+      {
+        "name": "assets/orion-strategy-BBwSFdZr.png",
+        "bytes": 1546664,
+        "gzip_bytes": 1547157,
+        "brotli_bytes": 1546672
+      },
+      {
+        "name": "assets/haven-support-Cti1WwEp.png",
+        "bytes": 1544576,
+        "gzip_bytes": 1545069,
+        "brotli_bytes": 1544584
+      },
+      {
+        "name": "assets/index-zQ2lSOEY.css",
+        "bytes": 1004502,
+        "gzip_bytes": 167251,
+        "brotli_bytes": 130361
+      },
+      {
+        "name": "assets/index-7NgIRWkG.js",
+        "bytes": 641416,
+        "gzip_bytes": 157877,
+        "brotli_bytes": 132833
+      },
+      {
+        "name": "assets/firebase~index~AtlasPage~LumenPage~AdminPage~NoesisPage~StudentProfilePage~StudentTranscrip~gxf71et1-B0XxST_e.js",
+        "bytes": 244205,
+        "gzip_bytes": 66693,
+        "brotli_bytes": 57284
+      },
+      {
+        "name": "assets/StudentPage-B1BKWD6X.js",
+        "bytes": 211597,
+        "gzip_bytes": 66155,
+        "brotli_bytes": 58647
+      },
+      {
+        "name": "assets/AtlasPage-CcZ3v2VO.js",
+        "bytes": 177117,
+        "gzip_bytes": 49460,
+        "brotli_bytes": 41574
+      },
+      {
+        "name": "assets/firebase~index~AtlasPage~LumenPage~AdminPage~NoesisPage~StudentProfilePage~StudentTranscrip~gxf71et1-Dx0WHbjU.js",
+        "bytes": 148859,
+        "gzip_bytes": 44782,
+        "brotli_bytes": 39925
+      },
+      {
+        "name": "assets/LumenPage-C39lRHAe.js",
+        "bytes": 137305,
+        "gzip_bytes": 37622,
+        "brotli_bytes": 32177
+      }
+    ]
+  }
+}

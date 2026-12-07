@@ -30,7 +30,7 @@ Roadmap này khóa phạm vi CP109–CP120 theo mục tiêu sản phẩm. Các t
 - Không thay đổi Firebase schema/Rules, quyền, dữ liệu production hoặc mô hình live nếu CP đó không có yêu cầu và kiểm thử riêng.
 - Không gán xác suất trúng tuyển cho chỉ số heuristic hoặc dữ liệu chưa hiệu chuẩn.
 - Không dùng dữ liệu synthetic hoặc external làm bằng chứng kết quả thực tế của học sinh CLA.
-- Mọi thay đổi tiếp tục thực hiện trực tiếp trên `main`; không tự merge nhánh trung gian.
+- Theo Master Handover hiện hành, mọi thay đổi chỉ ở workspace cô lập; tuyệt đối không push, tạo PR, merge hoặc fast-forward lên `main`.
 - Vercel production luôn bị khóa cho đến khi người dùng cho phép triển khai rõ ràng.
 
 ## Current checkpoint — verified 2026-12-06
@@ -54,3 +54,13 @@ The core product roadmap uses CP117 for Admission Fit & Aspiration Strategy and 
 4. Do not promote a prediction model or make CLA effectiveness claims until an approved observational cohort and research protocol are available.
 5. Run the optional production API preflight only after the user explicitly authorizes it and supplies the approved endpoint configuration.
 6. Deploy only after a separate, explicit user instruction.
+
+
+## Current execution override — 2026-12-06 17:34 ICT
+- Latest inspected main commit: `9172f2634ad858e2c3bbf59677d4097beb1c89f8`.
+- GitHub Actions run [47639172721](https://github.com/Coriceeee/Cognitive-Learn/actions/runs/47639172721): SUCCESS; optional Vercel preflight skipped. Vercel status contexts separately report build-rate-limit.
+- Local isolated focused validation: 314 passing test executions across CP110/CP109, CP111–CP119, CP97/98, Assistant/NEXUS and research safety gates; not a substitute for full build, browser E2E, Firebase Emulator or production validation.
+- CP110 remains PARTIAL until browser visual/accessibility acceptance and clean dependency install/build are completed.
+- CP118 remains PARTIAL: static graph identified 37 unreachable candidates; none were removed pending owner/runtime review.
+- CP120 remains BLOCKED / NOT AUTHORIZED. CLA prediction readiness remains NOT_EVALUABLE and synthetic-only intake remains BLOCKED.
+- Active safety override: local isolated workspace only. No push, PR, merge, fast-forward, Vercel deploy, Firebase deploy, production Rules/schema/data change.

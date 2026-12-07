@@ -10,7 +10,7 @@ import { auditReleaseEvidence, auditRulesGateEvidence, auditModelEvidence } from
 import { auditAtlasApprovals, auditOrionPolicy, auditOrionScenarios, auditPulseEvidence, auditPulseTrends, auditHavenFinance } from "../../lib/nexusGovernanceAudits";
 import { cp31ReleaseSourceSha256, cp31RulesCandidateSha256 } from "../../lib/nexusEvidenceBaseline";
 import { getNineGradedSubjects, isValidElectiveSelection } from "../seed/services/academicCurriculum";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import AdminAccountPanel from "./AdminAccountPanel";
 import "../../styles.css";

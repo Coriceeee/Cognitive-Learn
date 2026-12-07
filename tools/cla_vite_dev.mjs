@@ -6,7 +6,7 @@ if (qa) process.env.CLA_FIREBASE_QA = 'true';
 
 const server = await createServer({
   mode: qa ? 'development' : 'live',
-  server: { open: true },
+  server: { host: '127.0.0.1', port: 5173, strictPort: true, open: true },
 });
 
 await server.listen();

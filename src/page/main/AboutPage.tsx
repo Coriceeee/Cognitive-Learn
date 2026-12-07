@@ -1,10 +1,10 @@
-import appLogo from "../../assets/logo cla.png";
-import seedIcon from "../../assets/modules/seed-profile.png";
-import lumenIcon from "../../assets/modules/lumen-intelligence.png";
-import atlasIcon from "../../assets/modules/atlas-admission.png";
-import orionIcon from "../../assets/modules/orion-strategy.png";
-import pulseIcon from "../../assets/modules/pulse-monitor.png";
-import evidentiaIcon from "../../assets/modules/nexus-core.png";
+import appLogo from "../../assets/logo cla.webp";
+import seedIcon from "../../assets/modules/seed-profile.webp";
+import lumenIcon from "../../assets/modules/lumen-intelligence.webp";
+import atlasIcon from "../../assets/modules/atlas-admission.webp";
+import orionIcon from "../../assets/modules/orion-strategy.webp";
+import pulseIcon from "../../assets/modules/pulse-monitor.webp";
+import evidentiaIcon from "../../assets/modules/nexus-core.webp";
 import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 
@@ -30,7 +30,7 @@ export default function GioiThieuPage() {
     <main className="cla-public-page cla-about-page">
       <header className="cla-public-header">
         <a className="cla-public-logo" href="/student" aria-label="Cognitive Learn AI – trở về trang học sinh">
-          <img src={appLogo} alt="Cognitive Learn AI" />
+          <img src={appLogo} alt="Cognitive Learn AI" decoding="async" />
         </a>
         <UserMenu />
       </header>
@@ -66,7 +66,7 @@ export default function GioiThieuPage() {
           <div className="cla-public-module-grid">
             {modules.map((module) => (
               <article className="cla-public-module" data-module={module.name.toLowerCase()} key={module.name}>
-                <img src={module.icon} alt="" aria-hidden="true" />
+                <img src={module.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 <span>{module.name}</span>
                 <h3>{module.title}</h3>
                 <p>{module.description}</p>

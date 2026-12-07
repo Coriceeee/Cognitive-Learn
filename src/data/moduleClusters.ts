@@ -1,10 +1,10 @@
-import atlasIcon from "../assets/modules/atlas-admission.png";
-import havenIcon from "../assets/modules/haven-support.png";
-import lumenIcon from "../assets/modules/lumen-intelligence.png";
-import nexusIcon from "../assets/modules/nexus-core.png";
-import orionIcon from "../assets/modules/orion-strategy.png";
-import pulseIcon from "../assets/modules/pulse-monitor.png";
-import seedIcon from "../assets/modules/seed-profile.png";
+import atlasIcon from "../assets/modules/atlas-admission.webp";
+import havenIcon from "../assets/modules/haven-support.webp";
+import lumenIcon from "../assets/modules/lumen-intelligence.webp";
+import nexusIcon from "../assets/modules/nexus-core.webp";
+import orionIcon from "../assets/modules/orion-strategy.webp";
+import pulseIcon from "../assets/modules/pulse-monitor.webp";
+import seedIcon from "../assets/modules/seed-profile.webp";
 
 export type ModuleKey =
   | "nexus"

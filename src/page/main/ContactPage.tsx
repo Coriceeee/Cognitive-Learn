@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import appLogo from "../../assets/logo cla.png";
+import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import { buildSupportMailto, SUPPORT_EMAIL } from "../../lib/supportMailto";
 import "../../styles.css";

@@ -1,4 +1,4 @@
-import appLogo from "../../../assets/logo cla.png";
+import appLogo from "../../../assets/logo cla.webp";
 import UserMenu from "../../../components/common/UserMenu";
 type StudentHeaderProps={isAdminPreview:boolean};
 export default function StudentHeader({isAdminPreview}:StudentHeaderProps){
