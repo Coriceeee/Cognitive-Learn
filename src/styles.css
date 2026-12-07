@@ -150,3 +150,6 @@
 @import "./styles/67-cla-login-observatory.css";
 /* CP127: concise daylight login with a single learning illustration. */
 @import "./styles/68-cla-login-minimal-daylight.css";
+
+/* CP128: first-use intent routing and concrete student outcomes. */
+@import "./styles/69-cla-student-intent-start.css";

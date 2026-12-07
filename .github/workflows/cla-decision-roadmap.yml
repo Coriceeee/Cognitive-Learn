@@ -75,6 +75,8 @@ jobs:
         run: npm run test:cp125:atlas-draft-continuity
       - name: CP126 — Cognitive Observatory login experience and auth invariants
         run: npm run test:cp77:login-copy
+      - name: CP128 — User-first student dashboard and intent routing
+        run: npm run test:cp128:student-first-use
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
         run: npm run test:cp111:origo-workspace
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions

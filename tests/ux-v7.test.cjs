@@ -10,9 +10,10 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
   assert.match(page, /<LearningCircuit/);
+  assert.match(page, /<StudentIntentGuide \/>/);
   assert.match(page, /hasProfile=\{hasProfile\}/);
   assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
-  assert.match(page, /Hiểu mình trước\.<br\/><span>Chọn tương lai có căn cứ\./);
+  assert.match(page, /Hiểu năng lực\.<br\/><span>Chọn ngành, trường có căn cứ\./);
   assert.match(page, /academicSummary/);
   assert.match(page, /gpaIntegrity\.status === "VERIFIED"/);
   assert.match(page, /nextActionHref/);

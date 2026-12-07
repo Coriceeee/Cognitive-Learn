@@ -29,11 +29,11 @@ test('pending or failed sync never generates missing-input recommendations',()=>
  assert.deepEqual(groupPulseMissingActions(rows,false,['permission-denied']),[]);
  assert.deepEqual(groupPulseMissingActions(rows,true,['offline']),[]);
 });
-test('Atlas keeps its four-step journey, without two redundant start buttons',()=>{
+test('Atlas keeps its three-step journey, without two redundant start buttons',()=>{
  const atlas=read('src/page/atlas/AtlasPage.tsx'),journey=read('src/page/atlas/components/AtlasEvidenceJourney.tsx');
  assert.doesNotMatch(atlas,/<a className="cla-study-jump" href="\/atlas\/subjects"/);
  assert.doesNotMatch(journey,/<a href="\/atlas\/subjects" className="cla-ux-heading-action"/);
- assert.match(journey,/name: "Chọn tổ hợp".*href: "\/atlas\/subjects"/);
+ assert.match(journey,/name: "Chọn tổ hợp và nguyện vọng".*href: "\/atlas\/subjects#atlas-nguyen-vong-nhap"/);
  assert.match(atlas,/view === "\/atlas\/recommendations" && <AtlasProgramDiscoveryPanel/);
  assert.match(atlas,/view === "\/atlas\/recommendations" && <p.*href="\/pronoia\/scenarios"/);
  assert.match(atlas,/view === "\/atlas\/library" && isAdmin && <>/);
