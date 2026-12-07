@@ -1893,6 +1893,6 @@
 }
 @media (max-width: 760px) {
   .lumen-research-evidence .lumen-evidence-list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 }

@@ -16,7 +16,7 @@ const required=[
  '/lumen','/lumen/history','/noesis/advanced','/orion','/orion/scenarios','/pulse','/pulse/reports',
  '/haven','/haven/scholarships',
 ];
-test('CP29-A4-01 all 20 current critical paths are registered by the root app',()=>{
+test('CP29-A4-01 all current critical paths are registered by the root app',()=>{
  for(const route of required) {
   const prefixRoute=route.startsWith("/atlas/study-abroad/") && app.includes('path.startsWith("/atlas/study-abroad/")');
   const noesisPrefixRoute=route.startsWith("/noesis/") && app.includes('path === "/noesis" || path.startsWith("/noesis/")');
