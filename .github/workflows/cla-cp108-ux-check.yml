@@ -43,6 +43,8 @@ jobs:
       - name: Verify student UX contracts
         run: |
           npm run test:cp109:student-experience
+          npm run test:cp128:student-first-use
+          npm run test:decision-p5
           npm run check:cp37:guide
           npm run check:layout
       - name: Build frontend and API
