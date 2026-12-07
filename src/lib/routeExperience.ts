@@ -34,6 +34,7 @@ const routeTitles: Readonly<Record<string, string>> = {
   '/noesis/insights': 'Điểm mạnh và khoảng trống · NOESIS',
   '/noesis/assistant': 'Giải thích kết quả · NOESIS',
   '/noesis/forecast': 'Kịch bản học tập · NOESIS',
+  '/noesis/advanced': 'Dự báo học tập · NOESIS',
   '/noesis/roadmap': 'Lộ trình rà soát · NOESIS',
   '/noesis/evidence': 'Bằng chứng và giới hạn · NOESIS',
   '/student/companion': 'Nhật ký học tập · Seed',

@@ -13,13 +13,14 @@ const required=[
  '/admin','/admin/diagnostics','/student','/student/profile','/student/transcript',
  '/student/consent','/student/companion','/student/guide',
  '/atlas','/atlas/vietnam','/atlas/study-abroad','/atlas/study-abroad/programs',
- '/lumen','/lumen/history','/orion','/orion/scenarios','/pulse','/pulse/reports',
+ '/lumen','/lumen/history','/noesis/advanced','/orion','/orion/scenarios','/pulse','/pulse/reports',
  '/haven','/haven/scholarships',
 ];
 test('CP29-A4-01 all 20 current critical paths are registered by the root app',()=>{
  for(const route of required) {
   const prefixRoute=route.startsWith("/atlas/study-abroad/") && app.includes('path.startsWith("/atlas/study-abroad/")');
-  assert.ok(app.includes(`"${route}"`) || prefixRoute,`${route} missing from router`);
+  const noesisPrefixRoute=route.startsWith("/noesis/") && app.includes('path === "/noesis" || path.startsWith("/noesis/")');
+  assert.ok(app.includes(`"${route}"`) || prefixRoute || noesisPrefixRoute,`${route} missing from router`);
  }
 });
 test('CP29-A4-02 Vercel rewrites every critical deep link to SPA without shadowing APIs',()=>{
@@ -34,7 +35,7 @@ test('CP29-A4-03 Firebase Hosting has SPA fallback',()=>{
  assert.ok(firebase.hosting.rewrites.some(item=>item.source==='**'&&item.destination==='/index.html'));
 });
 test('CP29-A4-04 route guard enforces student-only scope and retired route denial',()=>{
- for (const route of ['/student','/student/profile','/student/transcript','/student/consent','/atlas','/lumen','/orion','/pulse','/haven']) {
+ for (const route of ['/student','/student/profile','/student/transcript','/student/consent','/atlas','/lumen','/noesis/advanced','/orion','/pulse','/haven']) {
   assert.ok(gate.includes(`"${route}"`),`missing student allowlist: ${route}`);
  }
  assert.ok(gate.includes('if (role === "student") return studentAllowedRoutes.has(normalized)'));

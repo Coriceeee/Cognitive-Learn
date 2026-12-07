@@ -155,6 +155,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/noesis/advanced",
+      "destination": "/index.html"
+    },
+    {
       "source": "/noesis/roadmap",
       "destination": "/index.html"
     },

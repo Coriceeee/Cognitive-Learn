@@ -62,3 +62,43 @@
 }
 @media(prefers-reduced-motion:reduce){.cla-atlas-journey *,.cla-lumen-journey * {animation:none !important;transition:none !important;}}
 @media print{.cla-atlas-journey,.cla-lumen-journey{break-inside:avoid;box-shadow:none;}.cla-atlas-journey-step,.cla-lumen-journey-link{break-inside:avoid;}}
+
+
+/* CP128 — Atlas now presents a short career-to-admission journey. */
+.cla-atlas-journey-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cla-atlas-secondary-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ux-border);
+}
+.cla-atlas-secondary-tools > span {
+  margin-right: 4px;
+  color: var(--ux-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.cla-atlas-secondary-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--ux-border);
+  border-radius: 8px;
+  background: var(--ux-soft);
+  color: var(--ux-accent) !important;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 650;
+}
+.cla-atlas-secondary-tools a:hover { border-color: var(--ux-accent); }
+.cla-atlas-secondary-tools a:focus-visible { outline: 3px solid #2287dc; outline-offset: 3px; }
+@media(max-width:900px) { .cla-atlas-journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width:620px) {
+  .cla-atlas-journey-steps { grid-template-columns: minmax(0, 1fr); }
+  .cla-atlas-secondary-tools { align-items: stretch; }
+}

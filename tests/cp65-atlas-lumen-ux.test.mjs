@@ -58,6 +58,39 @@ describe('CP65 source-backed Atlas overview',()=>{
   });
 });
 
+describe('CP128 focused Atlas career and admission journey',()=>{
+  it('puts career exploration before admissions and keeps secondary tools reachable',()=>{
+    assert.match(atlasPanel,/Ba bước để chọn ngành và trường/);
+    assert.match(atlasPanel,/name: "Khám phá ngành"/);
+    assert.match(atlasPanel,/name: "Kiểm tra trường và tuyển sinh"/);
+    assert.match(atlasPanel,/name: "Chọn tổ hợp và nguyện vọng"/);
+    assert.match(atlasPanel,/className="cla-atlas-secondary-tools"/);
+    for(const route of ['/atlas/compare','/atlas/sources','/atlas/scholarships','/atlas/study-abroad','/atlas/joint']) assert.ok(atlasPanel.includes(route));
+  });
+  it('limits student Atlas and PRONOIA navigation to three primary tasks',()=>{
+    const modules=source('../src/data/moduleSubmodules.ts');
+    const start=modules.indexOf('export const studentSubmoduleDirectory');
+    const atlasStart=modules.indexOf('  atlas: {',start);
+    const orionStart=modules.indexOf('  orion: {',atlasStart);
+    const block=modules.slice(atlasStart,orionStart);
+    for(const route of ['/atlas/vietnam','/atlas/recommendations','/atlas/subjects']) assert.ok(block.includes(route));
+    assert.doesNotMatch(block,/\/atlas\/study-abroad|\/atlas\/joint|\/atlas\/compare|\/atlas\/sources|\/atlas\/scholarships/);
+    const pronoia=modules.slice(orionStart,modules.indexOf('  evidentia: {',orionStart));
+    for(const route of ['/pronoia/inputs','/pronoia/scenarios','/pronoia/roadmap']) assert.ok(pronoia.includes(route));
+    assert.doesNotMatch(pronoia,/\/pronoia\/finance|\/evidentia|\/praxis\/checkin/);
+    assert.match(pronoia,/Bước 1/);
+    assert.match(pronoia,/Bước 2/);
+    assert.match(pronoia,/Bước 3/);
+  });
+  it('describes career exploration as transparent self-report, not a validated fit test',()=>{
+    const career=source('../src/page/atlas/components/AtlasCareerExploration.tsx');
+    assert.match(career,/Khám phá nhóm nghề theo sở thích và môn học/);
+    assert.match(career,/chín nhóm hoạt động/);
+    assert.match(career,/không phải trắc nghiệm tâm lý/);
+    assert.doesNotMatch(career,/Career Fit Intelligence/);
+  });
+});
+
 describe('CP65 Lumen observation-first UX',()=>{
   it('adds evidence journey and chart to the overview only',()=>{
     assert.match(lumen,/view === "\/lumen" && <>/);

@@ -104,6 +104,27 @@ test("ORIGO, student home and public directory hand off to NOESIS", () => {
   assert.match(read("src/page/main/AboutPage.tsx"),/name: "NOESIS".*path: "\/noesis"/);
 });
 
+test("NOESIS advanced forecast route is available to students and supports production refresh", () => {
+  const access = read("src/components/common/AccessGate.tsx");
+  const experience = read("src/lib/routeExperience.ts");
+  const vercel = JSON.parse(read("vercel.json"));
+  assert.ok(access.includes('"/noesis/advanced"'));
+  assert.ok(experience.includes("'/noesis/advanced': 'Dự báo học tập · NOESIS'"));
+  assert.ok(vercel.rewrites.some(rule => rule.source === "/noesis/advanced" && rule.destination === "/index.html"));
+});
+
+test("OULAD evidence layout stays full-width and preserves the research cohort limitation", () => {
+  const evidence = read("src/page/lumen/components/LumenResearchEvidence.tsx");
+  const styles = read("src/styles/12-lumen.css");
+  const release = JSON.parse(read("public/research/oulad-evidence.json"));
+  assert.match(evidence, /className="lumen-evidence-card lumen-research-evidence"/);
+  assert.match(styles, /\.lumen-research-evidence\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(styles, /\.lumen-research-evidence\s+\.lumen-evidence-list\s*\{[\s\S]*?repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(styles, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.lumen-research-evidence\s+\.lumen-evidence-list[\s\S]*?grid-template-columns:\s*1fr/);
+  assert.match(release.cohort, /UK online university courses/);
+  assert.match(release.cohort, /not Vietnamese high-school students/);
+});
+
 test("CP112 NOESIS contract is included in normal tests and CI", () => {
   assert.match(read("package.json"),/"test:cp112:noesis-workspace": "node --test tests\/cp112-noesis-workspace\.test\.cjs"/);
   assert.match(read(".github/workflows/cla-decision-roadmap.yml"),/CP112 — NOESIS analysis, formulas and uncertainty contract/);

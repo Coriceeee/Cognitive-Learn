@@ -2,10 +2,9 @@ import { nationalCutoffs } from "../../../lib/nationalAdmissionRegistry";
 import { summarizeAtlasEvidence } from "../../../lib/atlasEvidenceOverview";
 
 const steps = [
-  { step: "01", name: "Chọn tổ hợp", note: "Đối chiếu điểm môn và phương án thi", href: "/atlas/subjects" },
-  { step: "02", name: "Gợi ý ngành & trường", note: "Tìm lựa chọn theo hồ sơ và sở thích", href: "/atlas/recommendations" },
-  { step: "03", name: "Đối chiếu", note: "So sánh bản ghi có cùng thang và phương thức", href: "/atlas/compare" },
-  { step: "04", name: "Lập nguyện vọng", note: "Chuẩn bị phương án theo điểm thực tế của bạn", href: "/atlas/subjects#atlas-nguyen-vong-nhap" },
+  { step: "01", name: "Khám phá ngành", note: "Bắt đầu từ sở thích, hoạt động yêu thích và môn học", href: "/atlas/recommendations" },
+  { step: "02", name: "Kiểm tra trường và tuyển sinh", note: "Đối chiếu ngành, phương thức, năm áp dụng và nguồn chính thức", href: "/atlas/vietnam" },
+  { step: "03", name: "Chọn tổ hợp và nguyện vọng", note: "Kiểm tra môn học rồi chuẩn bị các phương án của bạn", href: "/atlas/subjects#atlas-nguyen-vong-nhap" },
 ] as const;
 
 /** Display only provenance-based inventory, not an index of every university. */
@@ -18,8 +17,8 @@ export default function AtlasEvidenceJourney() {
       <div className="cla-atlas-journey-heading">
         <div>
           <span className="cla-ux-kicker">ATLAS · ĐỌC NGUỒN TRƯỚC KHI QUYẾT ĐỊNH</span>
-          <h2 id="cla-atlas-journey-title">Bốn bước để chọn ngành và trường</h2>
-          <p>Đi từ tổ hợp và sở thích đến phương án của bạn; không suy ra xác suất đỗ từ điểm chuẩn.</p>
+          <h2 id="cla-atlas-journey-title">Ba bước để chọn ngành và trường</h2>
+          <p>Bắt đầu bằng điều bạn quan tâm, kiểm tra thông tin tuyển sinh, rồi mới lập phương án. Điểm chuẩn không tạo ra xác suất đỗ.</p>
         </div>
       </div>
       <nav aria-label="Hành trình tra cứu Atlas" className="cla-atlas-journey-steps">
@@ -31,6 +30,14 @@ export default function AtlasEvidenceJourney() {
             <span className="cla-atlas-journey-arrow" aria-hidden="true">↗</span>
           </a>
         ))}
+      </nav>
+      <nav className="cla-atlas-secondary-tools" aria-label="Công cụ bổ trợ ATLAS">
+        <span>CÔNG CỤ BỔ TRỢ</span>
+        <a href="/atlas/compare">So sánh trường và ngành</a>
+        <a href="/atlas/sources">Tra cứu nguồn chính thức</a>
+        <a href="/atlas/scholarships">Học bổng</a>
+        <a href="/atlas/study-abroad">Du học</a>
+        <a href="/atlas/joint">Liên kết quốc tế tại Việt Nam</a>
       </nav>
       <div className="cla-atlas-evidence-summary" aria-labelledby="cla-atlas-evidence-title">
         <div className="cla-atlas-evidence-intro">

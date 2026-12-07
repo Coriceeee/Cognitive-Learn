@@ -47,7 +47,7 @@ export default function LumenResearchEvidence() {
   }, []);
   const n = (v: number) => v.toFixed(4).replace('.', ',');
   return (
-    <section id="lumen-research-evidence" className="lumen-evidence-card" aria-labelledby="lumen-research-title">
+    <section id="lumen-research-evidence" className="lumen-evidence-card lumen-research-evidence" aria-labelledby="lumen-research-title">
       <span className="lumen-eyebrow">BẰNG CHỨNG NGHIÊN CỨU · OULAD</span>
       <h2 id="lumen-research-title">Kiểm định mô hình dự báo trên bộ dữ liệu nghiên cứu</h2>
       {status !== 'ready' || !result ? (
