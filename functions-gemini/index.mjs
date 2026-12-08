@@ -37,7 +37,7 @@ export const claGeminiApi = onRequest({
   res.set('X-Content-Type-Options','nosniff');
   if (shouldReturnStatus(pathname)) {
     if (req.method !== 'GET') return reply(res,405,{ok:false,message:'Chỉ hỗ trợ GET.'});
-    return reply(res,200,{ok:true,backend:'Firebase Functions Gen2',configured:Boolean(key.value() && firebaseWebKey.value()),model:process.env.GEMINI_MODEL || 'gemini-2.5-flash'});
+    return reply(res,200,{ok:true,backend:'Firebase Functions Gen2',configured:Boolean(key.value() && firebaseWebKey.value()),model:process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'});
   }
   const handler = HANDLERS[routeName(pathname)];
   if (!handler) return reply(res,404,{ok:false,message:'Không tồn tại API Gemini này.'});
