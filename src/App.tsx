@@ -18,6 +18,7 @@ import AppFooter from "./components/common/AppFooter";
 import AccessGate from "./components/common/AccessGate";
 import RouteErrorBoundary from "./components/common/RouteErrorBoundary";
 import AppNotificationCenter from "./components/common/AppNotificationCenter";
+import StudentGuidedTour from "./components/common/StudentGuidedTour";
 
 const StudentProfileProvider = lazy(() => import("./page/seed/hooks/StudentProfileProvider").then(module => ({default: module.StudentProfileProvider})));
 
@@ -289,6 +290,7 @@ export default function App() {
                       {routeView}
                     </Suspense>
                     <FloatingAdvisorChat />
+                    <StudentGuidedTour path={path} />
                   </StudentProfileProvider>
                 </Suspense>
               )}
