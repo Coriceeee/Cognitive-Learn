@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const get = rel => readFileSync(new URL('../' + rel, import.meta.url),'utf8');
 
-test('the standard npm dev launcher pins Vite to stable IPv4 localhost',()=>{
+test('npm run dev starts the reviewed LIVE Gemini adapter on stable IPv4 localhost port 3000',()=>{
+  const pkg=JSON.parse(get('package.json'));
+  assert.equal(pkg.scripts.dev,'node tools/cla_vite_dev.mjs');
+  assert.equal(pkg.scripts['dev:qa'],'node tools/cla_vite_dev.mjs --qa');
   const launcher=get('tools/cla_vite_dev.mjs');
-  assert.match(launcher,/server:\s*\{\s*host:\s*'127\.0\.0\.1',\s*port:\s*5173,\s*strictPort:\s*true,\s*open:\s*true\s*\}/);
+  assert.match(launcher,/mode:\s*qa\s*\?\s*'development'\s*:\s*'live'/);
+  assert.match(launcher,/server:\s*\{\s*host:\s*'127\.0\.0\.1',\s*port:\s*3000,\s*strictPort:\s*true,\s*open:\s*true\s*\}/);
 });
 
 test('Vite serves the three existing Gemini APIs on localhost only',()=>{
