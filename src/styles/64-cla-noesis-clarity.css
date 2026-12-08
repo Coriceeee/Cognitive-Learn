@@ -98,3 +98,24 @@
 :root[data-theme="dark"] .noesis-composite-formula ul,
 [data-theme="dark"] .noesis-composite-formula ul { color: #c1d3e0; }
 @media(max-width:760px) { .noesis-composite-explainer { grid-template-columns: 1fr; } }
+
+/* CP130: replace abstract cognitive radar with readable input/source bars. */
+.cla-core-indicator-bars { display:grid; gap:17px; padding:14px 6px 10px; }
+.cla-core-indicator-row { display:grid; gap:7px; }
+.cla-core-indicator-head { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#34566f; font-size:12px; font-weight:800; }
+.cla-core-indicator-head strong { flex:0 0 auto; color:#1f5f8b; font-size:15px; font-variant-numeric:tabular-nums; }
+.cla-core-indicator-track { height:9px; overflow:hidden; border-radius:999px; background:#e9f0f5; }
+.cla-core-indicator-track i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#69a9c8,#3987ae); }
+.cla-core-indicator-row small { color:#72889a; font-size:10px; line-height:1.5; }
+.cla-signal-bar-row > span { flex:0 0 150px; color:#516d81; font-size:10px; line-height:1.4; }
+:root[data-theme="dark"] .cla-core-indicator-head,
+[data-theme="dark"] .cla-core-indicator-head { color:#d0e2ef; }
+:root[data-theme="dark"] .cla-core-indicator-head strong,
+[data-theme="dark"] .cla-core-indicator-head strong { color:#a9d9f2; }
+:root[data-theme="dark"] .cla-core-indicator-track,
+[data-theme="dark"] .cla-core-indicator-track { background:#344e62; }
+:root[data-theme="dark"] .cla-core-indicator-row small,
+[data-theme="dark"] .cla-core-indicator-row small,
+:root[data-theme="dark"] .cla-signal-bar-row > span,
+[data-theme="dark"] .cla-signal-bar-row > span { color:#b8cbd9; }
+@media(max-width:620px) { .cla-signal-bar-row > span { flex-basis:105px; } }

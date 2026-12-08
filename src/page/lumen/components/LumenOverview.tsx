@@ -19,7 +19,7 @@ export default function LumenOverview({
       <div className="lumen-overview-copy">
 
         <span className="lumen-eyebrow">
-          NOESIS · TRÍ TUỆ & PHÂN TÍCH NHẬN THỨC
+          NOESIS · PHÂN TÍCH DỮ LIỆU HỌC TẬP
         </span>
 
         <p className="lumen-overview-greeting">Xin chào, {fullName || "bạn"}.</p>
@@ -55,14 +55,14 @@ export default function LumenOverview({
 
       <div className="lumen-score-orb">
         <small>
-          Tổng hợp thử nghiệm
+          Chỉ số tổng hợp thử nghiệm
         </small>
 
         <strong>
           {scoreAvailable ? Math.round(overallScore) : "—"}
         </strong>
 
-        <span>{scoreAvailable ? "/ 100 · Không phải IQ" : "Chưa đủ dữ liệu"}</span>
+        <span>{scoreAvailable ? "/ 100 · Không phải IQ hay xác suất" : "Chưa đủ dữ liệu"}</span>
       </div>
 
     </section>
