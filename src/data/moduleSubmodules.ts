@@ -61,7 +61,7 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
     submodules: [
       { id: "vietnam", title: "Tuyển sinh Việt Nam", description: "Ngành, trường, phương thức và điểm chuẩn 2024–2026 theo nguồn; độ phủ dữ liệu vẫn cần mở rộng.", group: "Trong nước", href: "/atlas#atlas-official-admissions", status: "partial" },
       { id: "abroad", title: "Du học toàn cầu", description: "Chọn quốc gia/vùng lãnh thổ, đối chiếu trường, ngành và điều kiện khi có nguồn.", group: "Quốc tế", href: "/atlas/study-abroad", status: "partial" },
-      { id: "joint", title: "Liên kết quốc tế tại Việt Nam", description: "Chương trình do trường tại Việt Nam tiếp nhận hồ sơ, không trộn với du học trực tiếp.", group: "Trong nước", href: "/atlas#atlas-joint-programs", status: "partial" },
+      { id: "joint", title: "Liên kết quốc tế tại Việt Nam", description: "Chương trình do trường tại Việt Nam tiếp nhận hồ sơ, không trộn với du học trực tiếp.", group: "Trong nước", href: "/atlas/joint", status: "partial" },
       { id: "fit", title: "Gợi ý ngành & trường", description: "Phân tích mức phù hợp theo hồ sơ và dữ liệu có nguồn; không bịa xác suất đậu.", group: "Cá nhân hóa", href: "/atlas#atlas-engine", status: "partial" },
       { id: "scholarships", title: "Học bổng có nguồn", description: "Tra điều kiện, đơn vị cấp, kỳ tuyển và nguồn gốc; không suy ra xác suất nhận học bổng.", group: "Cơ hội", href: "/atlas/scholarships", status: "partial" },
       { id: "sources", title: "Kiểm toán Knowledge Base (Admin)", description: "Tra chứng cứ, năm áp dụng, ngày cập nhật và các bản nháp cần kiểm chứng.", group: "Dữ liệu", href: "/atlas#atlas-programs", status: "partial" },
