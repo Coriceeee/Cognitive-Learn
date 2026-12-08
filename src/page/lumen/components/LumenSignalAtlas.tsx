@@ -28,13 +28,12 @@ function CoreIndicatorBars({ values }: { values: Array<{ code: string; value: nu
       {values.map(item => (
         <div className="cla-core-indicator-row" key={item.code}>
           <div className="cla-core-indicator-head">
-            <span>{LABELS[item.code]}</span>
+            <span>{LABELS[item.code]} <small>{item.code}</small></span>
             <strong>{Math.round(item.value)}/100</strong>
           </div>
           <div className="cla-core-indicator-track">
             <i style={{ width: `${Math.max(0, Math.min(100, item.value))}%` }} />
           </div>
-          <small>{item.code} · Proxy từ thông tin ORIGO, không phải điểm năng lực đã kiểm định</small>
         </div>
       ))}
     </div>
@@ -55,7 +54,7 @@ function CoverageRing({ coverage, observed }: { coverage: number; observed: numb
   );
 }
 
-export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Props & { mode?: "all" | "indices" | "history" }) {
+export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Props & { mode?: "all" | "indices" | "history" | "overview" }) {
   const dimensions = cognitive.dimensions ?? [];
   const coreValues = CORE_CODES.flatMap(code => {
     const item = dimensions.find(dimension => dimension.code === code);
@@ -75,6 +74,32 @@ export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Pr
   const hasGrowth = Boolean(growth && growth.overall.previous !== null && growth.dimensions.length > 0);
   const changes = hasGrowth ? growth!.dimensions : [];
 
+  if (mode === "overview") {
+    return (
+      <section className="cla-signal-atlas cla-signal-atlas--overview" aria-labelledby="cla-signal-atlas-title">
+        <div className="cla-signal-atlas-heading">
+          <div>
+            <span className="lumen-eyebrow">DỮ LIỆU TỪ HỒ SƠ ORIGO</span>
+            <h2 id="cla-signal-atlas-title">Ba dữ liệu nền tảng</h2>
+            <p>Đây là những thông tin bạn tự khai trong hồ sơ học tập.</p>
+          </div>
+        </div>
+        <article className="cla-visual-card cla-visual-card--core">
+          {coreValues.length > 0 ? <CoreIndicatorBars values={coreValues} /> : (
+            <div className="cla-chart-empty">
+              <strong>Chưa có dữ liệu nền tảng</strong>
+              <p>Hãy kiểm tra các thông tin tự đánh giá trong hồ sơ ORIGO. Dữ liệu còn thiếu không được tự thay bằng 0.</p>
+            </div>
+          )}
+          {coreValues.length < 3 && coreValues.length > 0 && (
+            <p className="cla-core-indicator-note">Đang có {coreValues.length}/3 dữ liệu nền tảng. Các mục còn thiếu sẽ được để trống, không tự đổi thành 0.</p>
+          )}
+          <p className="cla-core-indicator-note">Các giá trị này là proxy từ thông tin tự khai, không phải điểm năng lực đã được kiểm định.</p>
+        </article>
+      </section>
+    );
+  }
+
   return (
     <section className="cla-signal-atlas" aria-labelledby="cla-signal-atlas-title">
       <div className="cla-signal-atlas-heading">
@@ -92,11 +117,9 @@ export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Pr
             <div><span>01 / BA DỮ LIỆU NỀN TẢNG</span><h3>Thông tin bạn đã cung cấp</h3></div>
             <span className="cla-visual-tag">{coreValues.length}/3 chỉ báo</span>
           </div>
-          {coreValues.length >= 3 ? (
-            <CoreIndicatorBars values={coreValues} />
-          ) : (
+          {coreValues.length > 0 ? <CoreIndicatorBars values={coreValues} /> : (
             <div className="cla-chart-empty">
-              <strong>Chưa đủ ba dữ liệu nền tảng</strong>
+              <strong>Chưa có dữ liệu nền tảng</strong>
               <p>Dữ liệu thiếu không được thay bằng 0; NOESIS chỉ hiển thị chỉ báo khi có nguồn hợp lệ. Hãy kiểm tra các thông tin tự đánh giá trong ORIGO.</p>
             </div>
           )}

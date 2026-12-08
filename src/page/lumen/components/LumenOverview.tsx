@@ -14,32 +14,15 @@ export default function LumenOverview({
   scoreAvailable = true,
 }: Props) {
   return (
-    <section className="lumen-overview-card">
-
+    <section className="lumen-overview-card" aria-labelledby="noesis-overview-title">
       <div className="lumen-overview-copy">
-
-        <span className="lumen-eyebrow">
-          NOESIS · PHÂN TÍCH DỮ LIỆU HỌC TẬP
-        </span>
-
+        <span className="lumen-eyebrow">NOESIS · PHÂN TÍCH HỌC TẬP</span>
         <p className="lumen-overview-greeting">Xin chào, {fullName || "bạn"}.</p>
-        <h1>
-          Hiểu dữ liệu học tập của bạn,
-          <br />
-          biết nên làm gì tiếp theo.
-        </h1>
-
-        <p>
-          NOESIS đọc thông tin học tập bạn đã lưu trong ORIGO, hiển thị 7 chỉ báo học tập
-          theo quy tắc thử nghiệm và gợi ý việc có thể thử tiếp.
-          Đây không phải bài kiểm tra IQ, chẩn đoán tâm lý hay dự báo chắc chắn.
-        </p>
-
+        <h1 id="noesis-overview-title">Hiểu kết quả học tập. Biết bước tiếp theo.</h1>
+        <p>NOESIS dùng thông tin bạn nhập trong ORIGO để tính 7 chỉ báo thử nghiệm. Bạn có thể xem nguồn, cách tính và giới hạn của từng chỉ báo.</p>
         <div className="lumen-overview-next">
-          <a className="lumen-overview-start" href="/noesis/indices">Hiểu 7 chỉ số của tôi <span aria-hidden="true">↗</span></a>
-          <small>ORIGO cung cấp dữ liệu → NOESIS phân tích và giải thích → bạn chọn bước tiếp theo</small>
+          <a className="lumen-overview-start" href="/noesis/indices">Xem giải thích 7 chỉ báo <span aria-hidden="true">↗</span></a>
         </div>
-
         <div className="lumen-overview-tags" aria-label="Định hướng hiện tại từ hồ sơ ORIGO">
           <div className="lumen-overview-tag">
             <span>Ngành quan tâm</span>
@@ -50,21 +33,12 @@ export default function LumenOverview({
             <strong>{targetUniversity || "Chưa chọn trường"}</strong>
           </div>
         </div>
-
       </div>
-
-      <div className="lumen-score-orb">
-        <small>
-          Chỉ số tổng hợp thử nghiệm
-        </small>
-
-        <strong>
-          {scoreAvailable ? Math.round(overallScore) : "—"}
-        </strong>
-
-        <span>{scoreAvailable ? "/ 100 · Không phải IQ hay xác suất" : "Chưa đủ dữ liệu"}</span>
+      <div className="lumen-score-orb" aria-label="Chỉ số tổng hợp thử nghiệm">
+        <small>Chỉ số tổng hợp thử nghiệm</small>
+        <strong>{scoreAvailable ? Math.round(overallScore) : "—"}</strong>
+        <span>{scoreAvailable ? "Không phải IQ hay xác suất trúng tuyển" : "Chưa đủ dữ liệu"}</span>
       </div>
-
     </section>
   );
 }

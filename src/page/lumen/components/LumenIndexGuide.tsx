@@ -17,25 +17,25 @@ type IndexInfo = {
 const INDICES: IndexInfo[] = [
   {
     code: "SCI", name: "Mức hoàn thành kế hoạch", fullName: "Self Coherence Index",
-    meaning: "Cho biết tỷ lệ nhiệm vụ học tập bạn tự ghi nhận là đã hoàn thành so với kế hoạch.",
+    meaning: "Tỷ lệ nhiệm vụ học tập bạn tự ghi nhận đã hoàn thành so với kế hoạch.",
     formula: "SCI = tỷ lệ hoàn thành kế hoạch (giữ nguyên trên thang 0–100).",
-    limitation: "Code hiện tại dùng tỷ lệ hoàn thành kế hoạch làm proxy; chưa đối chiếu đầy đủ mục tiêu, kế hoạch và hành động. Biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100, nên đây chưa phải thang đo SCI chuẩn hóa.",
-    next: "Nếu muốn cải thiện, hãy chia kế hoạch tuần thành các việc nhỏ và ghi nhận việc đã hoàn thành.",
+    limitation: "Đây là proxy từ tỷ lệ hoàn thành; chưa đối chiếu đầy đủ mục tiêu, kế hoạch và hành động. Biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100, nên chưa phải thang đo chuẩn hóa.",
+    next: "Chia kế hoạch tuần thành việc nhỏ và ghi nhận việc đã hoàn thành.",
     kind: "core",
   },
   {
     code: "MAS", name: "Động lực tự đánh giá", fullName: "Meaning Alignment Score",
-    meaning: "Cho biết mức động lực học tập do chính bạn tự ước lượng trong hồ sơ.",
+    meaning: "Mức động lực học tập do chính bạn tự ước lượng trong hồ sơ.",
     formula: "MAS = mức động lực tự đánh giá (giữ nguyên trên thang 0–100).",
     limitation: "Đây là tự đánh giá; biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100. Chưa phải thang đo động lực đã chuẩn hóa và chưa đo đầy đủ sự kiên trì.",
-    next: "Hãy xem lại mục tiêu gần nhất và lý do bạn muốn theo đuổi mục tiêu đó.",
+    next: "Xem lại mục tiêu gần nhất và lý do bạn muốn theo đuổi mục tiêu đó.",
     kind: "core",
   },
   {
     code: "CSL", name: "Mức áp dụng chiến lược học", fullName: "Cognitive Stability Level",
-    meaning: "Cho biết mức độ bạn tự đánh giá mình thường áp dụng cách học có kế hoạch.",
+    meaning: "Mức độ bạn tự đánh giá mình thường áp dụng cách học có kế hoạch.",
     formula: "CSL = mức áp dụng chiến lược học tự đánh giá (giữ nguyên trên thang 0–100).",
-    limitation: "Biến hiện tại chưa đo trực tiếp độ ổn định nhận thức, khả năng tập trung hoặc dao động quyết định; biểu mẫu cũng chưa có mốc chuẩn 0/50/100 và kỳ đo cố định.",
+    limitation: "Biến hiện tại chưa đo trực tiếp độ ổn định nhận thức, khả năng tập trung hoặc dao động quyết định; biểu mẫu chưa có mốc chuẩn 0/50/100 và kỳ đo cố định.",
     next: "Chọn một phương pháp ôn tập cụ thể, thử trong một giai đoạn rồi ghi nhận kết quả.",
     kind: "core",
   },
@@ -49,7 +49,7 @@ const INDICES: IndexInfo[] = [
   },
   {
     code: "GVI", name: "Số lần thay đổi mục tiêu quy đổi", fullName: "Goal Volatility Index",
-    meaning: "Phản ánh số lần bạn thay đổi mục tiêu học tập trong một tháng.",
+    meaning: "Số lần bạn thay đổi mục tiêu học tập trong một tháng, được quy đổi về thang 0–100.",
     formula: "GVI = min(100, số lần đổi mục tiêu trong tháng × 20).",
     limitation: "Mục tiêu thay đổi không tự động là xấu; cần xem lý do và bối cảnh của từng lần đổi.",
     next: "Ghi lại lý do đổi mục tiêu và điều gì mới khiến bạn thay đổi lựa chọn.",
@@ -57,7 +57,7 @@ const INDICES: IndexInfo[] = [
   },
   {
     code: "BDI", name: "Mức chênh lệch hoàn thành kế hoạch", fullName: "Behavior Drift Index",
-    meaning: "Cho biết tỷ lệ hoàn thành kế hoạch thay đổi bao nhiêu giữa hai lần ghi nhận hợp lệ.",
+    meaning: "Mức chênh lệch tỷ lệ hoàn thành kế hoạch giữa hai lần ghi nhận hợp lệ.",
     formula: "BDI = |tỷ lệ hoàn thành hiện tại − tỷ lệ ở lần ghi nhận trước|.",
     limitation: "BDI cao chỉ nói rằng có thay đổi; không cho biết bạn tiến bộ hay sa sút. Cần hai lần ghi nhận tương thích; hiện chưa khóa khoảng thời gian giữa hai lần đo.",
     next: "Đối chiếu cả hai tỷ lệ và xem điều gì đã thay đổi trong lịch học.",
@@ -72,12 +72,6 @@ const INDICES: IndexInfo[] = [
     kind: "signal",
   },
 ];
-
-const GROUPS = [
-  { label: "03 dữ liệu nền tảng", codes: "SCI · MAS · CSL", text: "Được lấy từ thông tin học tập và tự đánh giá trong ORIGO." },
-  { label: "01 chỉ số tổng hợp", codes: "CRI", text: "Được tính từ các chỉ báo nền tảng, không độc lập với chúng." },
-  { label: "03 tín hiệu biến động", codes: "GVI · BDI · FRI", text: "Được tính khi có đủ dữ liệu theo dõi; không phải điểm năng lực." },
-] as const;
 
 const PROFILE_FALLBACK: Partial<Record<CognitiveCode, (profile: StudentProfile) => CognitiveSourceField[]>> = {
   SCI: profile => [{ key: "planCompletionRate", label: "Mức hoàn thành kế hoạch", value: profile.planCompletionRate, unit: "%" }],
@@ -126,7 +120,7 @@ function SourceDetails({ detail, available }: { detail?: CognitiveSourceDetail; 
   );
 }
 
-export default function LumenIndexGuide({ cognitive, profile, compact = false }: { cognitive: CognitiveResult; profile: StudentProfile; compact?: boolean }) {
+export default function LumenIndexGuide({ cognitive, profile }: { cognitive: CognitiveResult; profile: StudentProfile }) {
   const actual = new Map((cognitive.dimensions ?? []).filter(
     item => item.available === true && Number.isFinite(item.value)
   ).map(item => [item.code, item.value] as const));
@@ -134,85 +128,84 @@ export default function LumenIndexGuide({ cognitive, profile, compact = false }:
   const trace = explainCognitiveComposite(cognitive);
 
   return (
-    <section className={`lumen-guide noesis-explainability ${compact ? "lumen-guide--compact" : ""}`} aria-labelledby="lumen-guide-title">
+    <section className="lumen-guide noesis-explainability" aria-labelledby="lumen-guide-title">
       <header className="lumen-guide-header">
         <div>
-          <span className="lumen-eyebrow">NOESIS · GIẢI THÍCH NGUỒN DỮ LIỆU</span>
-          <h2 id="lumen-guide-title">Những con số này đến từ đâu?</h2>
-          <p><strong>NOESIS không tự đo trí thông minh.</strong> Hệ thống đọc thông tin bạn cung cấp trong ORIGO, áp dụng quy tắc tính thử nghiệm và hiển thị những gì có dữ liệu. Gemini chỉ hỗ trợ diễn giải; bộ tính nội bộ mới tạo ra các con số.</p>
-          <small className="lumen-guide-version">Phiên bản ánh xạ: {cognitive.mappingVersion ?? cognitive.vector?.mappingVersion ?? "Chưa xác định"} · {measured}/7 chỉ báo có dữ liệu</small>
+          <span className="lumen-eyebrow">NOESIS · GIẢI THÍCH 7 CHỈ BÁO</span>
+          <h2 id="lumen-guide-title">Hiểu từng chỉ số của bạn</h2>
+          <p>NOESIS dùng dữ liệu bạn nhập trong ORIGO. Mỗi mục bên dưới giải thích ý nghĩa; mở phần chi tiết để xem nguồn, cách tính và giới hạn.</p>
+          <div className="noesis-guide-summary" aria-label="Tình trạng dữ liệu chỉ báo">
+            <strong>{measured}/7</strong><span>chỉ báo có dữ liệu</span>
+            <i aria-hidden="true" />
+            <span>3 nền tảng · 1 tổng hợp · 3 theo dõi</span>
+          </div>
         </div>
       </header>
 
-      <div className="lumen-guide-groups" aria-label="Ba nhóm chỉ số NOESIS">
-        {GROUPS.map(group => <div className="lumen-guide-group" key={group.codes}>
-          <span>{group.label}</span><strong>{group.codes}</strong><p>{group.text}</p>
-        </div>)}
-      </div>
-
-      <div className="noesis-explainability-intro">
-        <strong>Đọc kết quả theo thứ tự này</strong>
-        <ol>
-          <li>Xem dữ liệu gốc bạn đã nhập trong ORIGO.</li>
-          <li>Xem NOESIS giữ nguyên hay tính toán lại dữ liệu đó.</li>
-          <li>Đọc ý nghĩa và giới hạn trước khi quyết định làm gì tiếp theo.</li>
-        </ol>
-      </div>
-
-      <h3 className="lumen-guide-subtitle">Bảy chỉ báo trong hồ sơ của bạn</h3>
+      <h3 className="lumen-guide-subtitle">Bảy chỉ báo trong hồ sơ</h3>
       <div className="lumen-guide-glossary noesis-explainability-grid">
         {INDICES.map(item => {
           const value = actual.get(item.code);
           const available = value !== undefined;
           const detail = getSourceDetail(item.code, cognitive, profile);
-          return <article key={item.code} className={`lumen-guide-metric lumen-guide-metric--${item.kind} noesis-explainability-card`}>
-            <div className="lumen-guide-metric-top">
-              <div>
-                <strong>{item.name}</strong>
-                <small>{item.code} · {item.fullName}</small>
+          return (
+            <article key={item.code} className={`lumen-guide-metric lumen-guide-metric--${item.kind} noesis-explainability-card`}>
+              <div className="lumen-guide-metric-top">
+                <div>
+                  <strong>{item.name}</strong>
+                  <small>{item.code} · {item.fullName}</small>
+                </div>
+                <span className={available ? "has-data" : "no-data"}>{available ? `${Math.round(value!)}/100` : "Chưa có dữ liệu"}</span>
               </div>
-              <span className={available ? "has-data" : "no-data"}>{available ? `${Math.round(value!)}/100` : "Chưa có dữ liệu"}</span>
-            </div>
-            <p className="lumen-guide-explain">{item.meaning}</p>
-            <div className="noesis-explainability-block">
-              <strong>Con số lấy từ đâu?</strong>
-              <SourceDetails detail={detail} available={available} />
-            </div>
-            <div className="noesis-explainability-block">
-              <strong>Điều con số này không nói lên</strong>
-              <p>{item.limitation}</p>
-            </div>
-            {!compact && <div className="noesis-explainability-next"><strong>Bạn có thể làm gì tiếp?</strong><p>{item.next}</p></div>}
-          </article>;
+              <p className="lumen-guide-explain">{item.meaning}</p>
+              <details className="noesis-metric-details">
+                <summary>Xem nguồn, cách tính và giới hạn</summary>
+                <div className="noesis-metric-detail-grid">
+                  <section>
+                    <strong>Con số lấy từ đâu?</strong>
+                    <SourceDetails detail={detail} available={available} />
+                  </section>
+                  <section>
+                    <strong>Điều con số này không nói lên</strong>
+                    <p>{item.limitation}</p>
+                  </section>
+                  <section>
+                    <strong>Bạn có thể làm gì tiếp?</strong>
+                    <p>{item.next}</p>
+                  </section>
+                </div>
+              </details>
+            </article>
+          );
         })}
       </div>
 
-      {cognitive.scoreAvailable === true && <section className="noesis-composite-explainer" aria-labelledby="noesis-composite-title">
-        <div>
-          <span className="lumen-eyebrow">ĐIỂM TỔNG HỢP THỬ NGHIỆM</span>
-          <h3 id="noesis-composite-title">{Math.round(cognitive.overallScore)}/100</h3>
-          <p>Đây là kết quả của công thức tổng hợp hiện hành, không phải điểm IQ, xác suất đỗ hay thước đo năng lực đã kiểm định.</p>
-        </div>
-        <div className="noesis-composite-formula">
-          <strong>Công thức đang chạy</strong>
-          <p>0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI</p>
-          {trace.status === "TRACE_MATCH" && <ul>{trace.factors.map(factor => <li key={factor.code}>{factor.code}: {factor.value} × {factor.weight} = {factor.contribution}</li>)}</ul>}
-          <p className="noesis-composite-caveat">CRI có thể đã được tính từ SCI, MAS và CSL. Vì vậy các thành phần không độc lập và có phần đóng góp lặp lại trong điểm tổng hợp.</p>
-        </div>
-      </section>}
+      {cognitive.scoreAvailable === true && (
+        <details className="noesis-composite-details">
+          <summary>Kiểm tra cách tính chỉ số tổng hợp</summary>
+          <section className="noesis-composite-explainer" aria-labelledby="noesis-composite-title">
+            <div>
+              <span className="lumen-eyebrow">ĐIỂM TỔNG HỢP THỬ NGHIỆM</span>
+              <h3 id="noesis-composite-title">{Math.round(cognitive.overallScore)}/100</h3>
+              <p>Đây là kết quả của công thức tổng hợp hiện hành, không phải điểm IQ, xác suất đỗ hay thước đo năng lực đã kiểm định.</p>
+            </div>
+            <div className="noesis-composite-formula">
+              <strong>Công thức đang chạy</strong>
+              <p>0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI</p>
+              {trace.status === "TRACE_MATCH" && <ul>{trace.factors.map(factor => <li key={factor.code}>{factor.code}: {factor.value} × {factor.weight} = {factor.contribution}</li>)}</ul>}
+              <p className="noesis-composite-caveat">CRI có thể đã được tính từ SCI, MAS và CSL. Vì vậy các thành phần không độc lập và có phần đóng góp lặp lại trong điểm tổng hợp.</p>
+            </div>
+          </section>
+        </details>
+      )}
 
       <div className="lumen-guide-interpretation" role="note">
-        <strong>Điều quan trọng:</strong> 7/7 chỉ có nghĩa là cả bảy ô đều có giá trị, không có nghĩa AI chính xác 100%. Giá trị 0 được ghi nhận khác với “Chưa có dữ liệu”. Các chỉ báo hiện là proxy/quy tắc thử nghiệm; chưa được xác nhận là thang đo tâm lý.
+        <strong>Nhớ:</strong> 7/7 là đủ ô dữ liệu, không phải AI chính xác 100%. Các chỉ báo hiện là proxy/quy tắc thử nghiệm, chưa phải thang đo tâm lý đã kiểm định.
       </div>
 
-      <details className="lumen-guide-details">
-        <summary>Khi nào NOESIS so sánh được sự tiến bộ?</summary>
-        <p>Cần tối thiểu hai lần ghi nhận hợp lệ và điều kiện so sánh tương thích. GVI hoặc BDI cao không đủ kết luận học tốt lên hay xấu đi; kết quả so sánh không chứng minh thay đổi do CLA gây ra.</p>
-      </details>
       <div className="lumen-guide-footer">
-        <p><strong>Muốn cập nhật dữ liệu?</strong> Mở ORIGO để kiểm tra thông tin bạn đã cung cấp. Không nhập số giả chỉ để đạt 7/7.</p>
-        <a href="/origo/profile">Kiểm tra hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
-        <a href="/noesis/indices">Xem đầy đủ cách đọc chỉ số <span aria-hidden="true">↗</span></a>
+        <p><strong>Muốn cập nhật con số?</strong> Kiểm tra lại dữ liệu bạn đã nhập trong ORIGO.</p>
+        <a href="/origo/profile">Mở hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   );
