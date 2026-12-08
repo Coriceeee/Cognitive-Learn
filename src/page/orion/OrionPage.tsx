@@ -474,6 +474,7 @@ export default function OrionPage() {
             <summary>Hiểu giới hạn của mô phỏng</summary>
             <ul>
               <li>Ba phương án mẫu dùng mức tải 10, 14 và 18 giờ mỗi tuần.</li>
+              <li>Điểm khả thi và mức tăng điểm là chỉ số heuristic theo quy tắc, không phải xác suất trúng tuyển hay kết quả được bảo đảm.</li>
               <li>Thay đổi giới hạn giờ học và mức áp lực sẽ lọc phương án hợp lệ; không tạo ra xác suất thành công.</li>
               <li>Đường biên Pareto chỉ mô tả đánh đổi giữa mức tăng giả định, điểm khả thi heuristic và thời lượng.</li>
               <li>Kịch bản tài chính là phép tính riêng dựa trên khoản tiền do bạn nhập; CLA không xác minh học phí hoặc học bổng.</li>
