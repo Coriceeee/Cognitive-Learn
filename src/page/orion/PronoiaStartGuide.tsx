@@ -65,7 +65,7 @@ export default function PronoiaStartGuide({
         ))}
       </ol>
       <p className="cla-pronoia-start__note">
-        Mức tăng điểm và điểm khả thi là kết quả mô phỏng theo quy tắc, không phải cam kết, xác suất trúng tuyển hay dự báo ML đã hiệu chuẩn.
+        Mức tăng điểm và điểm khả thi là kết quả mô phỏng theo giả định, không phải cam kết, dự báo điểm chắc chắn hoặc xác suất trúng tuyển.
         Khi đã chốt kế hoạch, bạn có thể <a href="/praxis/checkin">ghi nhận tiến độ tại PRAXIS</a>.
       </p>
     </section>
