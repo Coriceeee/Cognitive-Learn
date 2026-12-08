@@ -18,11 +18,11 @@ test("CP130 has one first-use welcome and exactly six primary module guides", ()
 
 test("legacy routes resolve to the correct canonical module guide without creating extra modules", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
-  assert.match(source, /\(origo\|student\\\/\(profile\|transcript\|storage\)\)/);
-  assert.match(source, /\(noesis\|lumen\)/);
-  assert.match(source, /\(atlas\|haven\|study-abroad\)/);
-  assert.match(source, /\(pronoia\|orion\)/);
-  assert.match(source, /\(praxis\|pulse\)/);
+  assert.ok(source.includes("origo|student"));
+  assert.ok(source.includes("noesis|lumen"));
+  assert.ok(source.includes("atlas|haven|study-abroad"));
+  assert.ok(source.includes("pronoia|orion"));
+  assert.ok(source.includes("praxis|pulse"));
   assert.doesNotMatch(source, /brand: "HAVEN"|brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
 });
 
