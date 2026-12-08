@@ -1,0 +1,297 @@
+/*
+ * CP135 — one shared visual contract across student workspaces.
+ * Preserve each module's accent color and unique content; normalize typography,
+ * site header, brand mark and content rails without changing product logic.
+ */
+:root {
+  --cla-ui-font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cla-ui-content-width: 1360px;
+  --cla-ui-page-gutter: 48px;
+  --cla-ui-logo-width: 112px;
+  --cla-ui-logo-height: 38px;
+  --cla-ui-header-height: 76px;
+}
+
+/* One font family and one readable type scale for all primary student modules. */
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) {
+  font-family: var(--cla-ui-font-family) !important;
+  font-size: 16px;
+  line-height: 1.6;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) :where(*) {
+  font-family: inherit !important;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) h1 {
+  font-size: clamp(30px, 2.4vw, 40px) !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.035em !important;
+  font-weight: 800;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) h2 {
+  font-size: clamp(22px, 1.7vw, 27px) !important;
+  line-height: 1.3 !important;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) h3 {
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) :is(p, li) {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) small {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) label {
+  font-size: 13px;
+  line-height: 1.5;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) :is(button, input, select, textarea) {
+  font-family: inherit !important;
+  font-size: 15px;
+}
+:is(.student-page, .profile-page, .lumen-page, .atlas-page, .orion-page, .pulse-page, .haven-page, .cla-evidentia-page, .cla-study-abroad-page) :is(th, td) {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* One full-width site header. Module identity stays in its own sub-navigation. */
+:is(
+  .student-floating-header,
+  .profile-floating-header,
+  .lumen-floating-header,
+  .atlas-floating-header,
+  .orion-floating-header,
+  .pulse-floating-header,
+  .haven-floating-header,
+  .cla-evidentia-header
+) {
+  box-sizing: border-box;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: var(--cla-ui-header-height) !important;
+  margin: 0 auto 16px !important;
+  padding: 10px clamp(24px, 3vw, 52px) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The same CLA logo asset always occupies the same box on every workspace. */
+:is(
+  .student-home-logo,
+  .profile-home-logo,
+  .lumen-home-logo,
+  .atlas-home-logo,
+  .orion-home-logo,
+  .pulse-home-logo,
+  .haven-home-logo,
+  .cla-evidentia-header > a
+) {
+  box-sizing: border-box;
+  display: flex !important;
+  flex: 0 0 var(--cla-ui-logo-width) !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--cla-ui-logo-width) !important;
+  min-width: var(--cla-ui-logo-width) !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none;
+  transform: none !important;
+}
+:is(
+  .student-home-logo,
+  .profile-home-logo,
+  .lumen-home-logo,
+  .atlas-home-logo,
+  .orion-home-logo,
+  .pulse-home-logo,
+  .haven-home-logo,
+  .cla-evidentia-header > a
+) img {
+  display: block !important;
+  width: var(--cla-ui-logo-width) !important;
+  max-width: var(--cla-ui-logo-width) !important;
+  height: var(--cla-ui-logo-height) !important;
+  max-height: var(--cla-ui-logo-height) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+:is(
+  .student-home-logo,
+  .profile-home-logo,
+  .lumen-home-logo,
+  .atlas-home-logo,
+  .orion-home-logo,
+  .pulse-home-logo,
+  .haven-home-logo
+):hover {
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.user-nav {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+}
+.user-nav-link small {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+.cla-student-scroll-logo img,
+.cla-consent-default-header img {
+  display: block;
+  width: var(--cla-ui-logo-width) !important;
+  max-width: var(--cla-ui-logo-width) !important;
+  height: var(--cla-ui-logo-height) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+
+/* One content rail for normal workspaces; wide data tables keep their room. */
+:is(
+  .student-page,
+  .profile-page,
+  .lumen-page,
+  .atlas-page,
+  .orion-page,
+  .pulse-page,
+  .haven-page,
+  .cla-evidentia-page,
+  .cla-study-abroad-page
+) :is(
+  .student-shell,
+  .profile-shell,
+  .cla-origo-profile-shell,
+  .lumen-shell,
+  .atlas-shell,
+  .orion-shell,
+  .pulse-shell,
+  .haven-shell,
+  .cla-evidentia-shell,
+  .cla-study-shell
+) {
+  box-sizing: border-box;
+  width: min(var(--cla-ui-content-width), calc(100% - var(--cla-ui-page-gutter))) !important;
+  max-width: var(--cla-ui-content-width) !important;
+  margin-inline: auto !important;
+}
+
+/* Preserve the previously accepted wide ORIGO overview and transcript workspace. */
+.profile-page.cla-origo-page > .cla-origo-shell {
+  width: min(100%, 1480px) !important;
+  max-width: 1480px !important;
+}
+.cla-transcript-page > .profile-shell {
+  width: min(100%, 1480px) !important;
+  max-width: 1480px !important;
+}
+
+/* Keep module navigation aligned with the shared content rail. */
+.cla-module-subnav.cla-focus-nav.cla-guided-workspace.cla-unified-bar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+}
+.cla-unified-bar .cla-module-subnav-links.cla-guided-primary.cla-unified-tabs a {
+  font-size: 14px !important;
+}
+
+/* Responsive rules change all modules together, never one logo/page at a time. */
+@media (max-width: 760px) {
+  :root {
+    --cla-ui-logo-width: 96px;
+    --cla-ui-logo-height: 34px;
+    --cla-ui-header-height: 68px;
+    --cla-ui-page-gutter: 28px;
+  }
+  :is(
+    .student-floating-header,
+    .profile-floating-header,
+    .lumen-floating-header,
+    .atlas-floating-header,
+    .orion-floating-header,
+    .pulse-floating-header,
+    .haven-floating-header,
+    .cla-evidentia-header
+  ) {
+    gap: 12px;
+    margin-bottom: 12px !important;
+    padding: 8px 18px !important;
+  }
+  .user-nav { gap: 9px; }
+  .cla-student-scroll-logo img { width: 96px !important; }
+  :is(
+    .student-page, .profile-page, .lumen-page, .atlas-page,
+    .orion-page, .pulse-page, .haven-page, .cla-evidentia-page,
+    .cla-study-abroad-page
+  ) :is(
+    .student-shell, .profile-shell, .cla-origo-profile-shell,
+    .lumen-shell, .atlas-shell, .orion-shell, .pulse-shell,
+    .haven-shell, .cla-evidentia-shell, .cla-study-shell
+  ) {
+    width: calc(100% - 28px) !important;
+  }
+  .profile-page.cla-origo-page > .cla-origo-shell,
+  .cla-transcript-page > .profile-shell {
+    width: calc(100% - 28px) !important;
+  }
+}
+@media (max-width: 520px) {
+  :root {
+    --cla-ui-logo-width: 88px;
+    --cla-ui-logo-height: 31px;
+    --cla-ui-header-height: 64px;
+    --cla-ui-page-gutter: 24px;
+  }
+  :is(
+    .student-floating-header,
+    .profile-floating-header,
+    .lumen-floating-header,
+    .atlas-floating-header,
+    .orion-floating-header,
+    .pulse-floating-header,
+    .haven-floating-header,
+    .cla-evidentia-header
+  ) {
+    gap: 8px;
+    padding-inline: 14px !important;
+  }
+  .user-nav { gap: 7px; }
+  .cla-student-scroll-logo img { width: 88px !important; }
+  :is(
+    .student-page, .profile-page, .lumen-page, .atlas-page,
+    .orion-page, .pulse-page, .haven-page, .cla-evidentia-page,
+    .cla-study-abroad-page
+  ) :is(
+    .student-shell, .profile-shell, .cla-origo-profile-shell,
+    .lumen-shell, .atlas-shell, .orion-shell, .pulse-shell,
+    .haven-shell, .cla-evidentia-shell, .cla-study-shell
+  ) {
+    width: calc(100% - 24px) !important;
+  }
+  .profile-page.cla-origo-page > .cla-origo-shell,
+  .cla-transcript-page > .profile-shell {
+    width: calc(100% - 24px) !important;
+  }
+}
