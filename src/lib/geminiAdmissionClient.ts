@@ -105,7 +105,7 @@ export async function extractAdmissionData(
 
     if (response.status === 429 || isQuotaMessage(fullMessage)) {
       throw new Error(
-        "Gemini đã hết quota hoặc project chưa được cấp quota cho model hiện tại. Hãy đổi GEMINI_MODEL sang gemini-2.5-flash, gemini-2.5-flash-lite, tạo API key/project mới hoặc bật billing rồi thử lại."
+        "Gemini đã hết quota hoặc project chưa được cấp quota cho model hiện tại. Hãy kiểm tra quyền truy cập và quota của gemini-3.5-flash-lite, API key/project và billing rồi thử lại."
       );
     }
 
