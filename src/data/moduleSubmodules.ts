@@ -153,6 +153,7 @@ export const studentSubmoduleDirectory: Record<StudentModuleKey, ModuleSubmodule
       { id: "vietnam", title: "Tuyển sinh trong nước", description: "Bước 2 · Kiểm tra ngành, trường, phương thức, năm áp dụng và nguồn chính thức trước khi quyết định.", group: "Tuyển sinh", href: "/atlas/vietnam", status: "partial" },
       { id: "fit", title: "Khám phá ngành và trường", description: "Bước 1 · Khám phá nhóm nghề theo sở thích, sau đó tìm ngành và chương trình liên quan; không phải kết luận nghề phù hợp nhất.", group: "Khám phá", href: "/atlas/recommendations", status: "partial" },
       { id: "subjects", title: "Tổ hợp và nguyện vọng", description: "Bước 3 · Đối chiếu tổ hợp theo môn học và chuẩn bị các phương án nguyện vọng.", group: "Quyết định", href: "/atlas/subjects", status: "partial" },
+      { id: "joint", title: "Chương trình liên kết tại Việt Nam", description: "Tra cứu chương trình do trường trong nước tiếp nhận hồ sơ; phân biệt với du học trực tiếp.", group: "Quốc tế", href: "/atlas/joint", status: "partial" },
     ],
   },
   orion: {
