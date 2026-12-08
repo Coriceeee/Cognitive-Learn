@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main, cp130-noesis-clarity-guided-onboarding]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -120,6 +120,8 @@ jobs:
         run: npm run test:cp112:noesis-workspace
       - name: CP130 — First-use welcome and six module-specific guides
         run: npm run test:cp130:guided-onboarding
+      - name: CP131 — Readable typography and NOESIS progressive disclosure
+        run: npm run test:cp131:visual-hierarchy
       - name: Handover CP113 — ATLAS scholarship source workspace
         run: npm run test:handover:cp113:atlas
       - name: Handover CP114 — PRONOIA decision and financial scenarios

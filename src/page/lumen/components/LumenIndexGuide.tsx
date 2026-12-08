@@ -133,7 +133,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
         <div>
           <span className="lumen-eyebrow">NOESIS · GIẢI THÍCH 7 CHỈ BÁO</span>
           <h2 id="lumen-guide-title">Hiểu từng chỉ số của bạn</h2>
-          <p>NOESIS dùng dữ liệu bạn nhập trong ORIGO. Mỗi mục bên dưới giải thích ý nghĩa; mở phần chi tiết để xem nguồn, cách tính và giới hạn.</p>
+          <p>Những con số này đến từ đâu? NOESIS dùng dữ liệu bạn nhập trong ORIGO; bộ tính nội bộ tạo ra chỉ báo, Gemini chỉ hỗ trợ diễn giải. Mở từng mục để xem nguồn, cách tính và giới hạn.</p>
           <div className="noesis-guide-summary" aria-label="Tình trạng dữ liệu chỉ báo">
             <strong>{measured}/7</strong><span>chỉ báo có dữ liệu</span>
             <i aria-hidden="true" />

@@ -153,3 +153,6 @@
 
 /* CP130 — first-use welcome and one-time guide for each primary student module. */
 @import "./styles/69-cla-guided-onboarding.css";
+
+/* CP131: larger readable type, calmer hierarchy and NOESIS progressive disclosure. */
+@import "./styles/70-cla-visual-hierarchy.css";

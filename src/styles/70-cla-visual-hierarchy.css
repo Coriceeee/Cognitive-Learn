@@ -1,0 +1,225 @@
+/* CP131 — readable type scale and calmer information hierarchy.
+   Keep every existing module and data contract; reveal technical detail on demand. */
+:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) {
+  font-size: 16px;
+  line-height: 1.6;
+}
+:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(p,li) {
+  font-size: 15px;
+  line-height: 1.7;
+}
+:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) small {
+  font-size: 12px;
+  line-height: 1.55;
+}
+:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(input,select,textarea) {
+  min-height: 44px;
+  font-size: 16px;
+}
+:where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.cla-module-subnav { gap: 12px; padding: 16px 20px; border-radius: 16px; }
+.cla-module-subnav-head strong { font-size: 18px; }
+.cla-module-subnav-head p { font-size: 14px; line-height: 1.6; }
+.cla-focus-nav .cla-module-subnav-links a { min-height: 46px; font-size: 14px; font-weight: 650; }
+.cla-guided-help-trigger { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+.cla-focus-disclosure { padding: 18px 20px; border-radius: 16px; }
+.cla-focus-disclosure > summary { font-size: 15px; line-height: 1.55; }
+.cla-focus-notice { padding: 16px 18px; font-size: 14px; line-height: 1.7; border-radius: 12px; }
+:is(.atlas-hero,.orion-hero,.pulse-hero,.cla-evidentia-hero) {
+  border-radius: 20px;
+  padding: clamp(22px, 2.8vw, 32px);
+}
+:is(.atlas-hero-copy,.orion-hero,.pulse-hero) h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+}
+:is(.atlas-hero-copy,.orion-hero,.pulse-hero) p { font-size: 15px; line-height: 1.7; }
+:is(.atlas-section-head,.orion-section-head,.pulse-section-head,.lumen-panel-heading) h2 {
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.3;
+}
+:is(.atlas-program-card,.orion-control-panel,.orion-summary-card,.orion-focus-card,.pulse-control-panel,.pulse-metric-card,.pulse-action-card,.cla-evidentia-record) {
+  border-radius: 16px;
+}
+:is(.atlas-program-card,.orion-control-panel,.orion-summary-card,.orion-focus-card,.pulse-control-panel,.pulse-metric-card,.pulse-action-card) {
+  padding: 20px;
+}
+
+/* NOESIS home: one hero, one readable data view, optional technical detail. */
+.lumen-shell { font-size: 16px; line-height: 1.65; }
+.lumen-overview-card {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 270px);
+  gap: clamp(24px, 4vw, 52px);
+  padding: clamp(24px, 3.5vw, 40px);
+  border-radius: 22px;
+  align-items: center;
+}
+.lumen-overview-copy { gap: 0; }
+.lumen-overview-copy .lumen-eyebrow { font-size: 12px; letter-spacing: .08em; }
+.lumen-overview-greeting { font-size: 15px !important; line-height: 1.5; }
+.lumen-overview-copy h1 {
+  max-width: 18ch;
+  margin: 12px 0 14px;
+  font-size: clamp(32px, 3.5vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.lumen-overview-copy > p { max-width: 62ch; font-size: 16px; line-height: 1.7; }
+.lumen-overview-next { margin-top: 20px; }
+.lumen-overview-start { min-height: 48px; padding: 12px 18px; font-size: 14px; border-radius: 12px; }
+.lumen-overview-tags { gap: 10px; margin-top: 18px; }
+.lumen-overview-tag { flex: 1 1 180px; padding: 12px 14px; border-radius: 12px; }
+.lumen-overview-tag > span { font-size: 12px; }
+.lumen-overview-tag > strong { font-size: 14px; line-height: 1.5; }
+.lumen-score-orb { min-height: 210px; border-radius: 20px; padding: 24px; }
+.lumen-score-orb small { font-size: 14px; line-height: 1.5; }
+.lumen-score-orb strong { font-size: clamp(54px, 6vw, 72px); line-height: 1; }
+.lumen-score-orb span { max-width: 20ch; font-size: 13px; line-height: 1.55; text-align: center; }
+.cla-signal-atlas--overview { margin: 24px 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.cla-signal-atlas--overview .cla-signal-atlas-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 0 0 14px; }
+.cla-signal-atlas--overview .cla-signal-atlas-heading h2 { margin: 5px 0 4px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
+.cla-signal-atlas--overview .cla-signal-atlas-heading p { margin: 0; font-size: 15px; }
+.cla-signal-atlas--overview .cla-visual-card--core { padding: clamp(20px, 3vw, 30px); border-radius: 18px; }
+.cla-core-indicator-bars { display: grid; gap: 22px; padding: 4px 0; }
+.cla-core-indicator-row { display: grid; gap: 9px; }
+.cla-core-indicator-head { align-items: baseline; font-size: 16px; line-height: 1.45; }
+.cla-core-indicator-head > span { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.cla-core-indicator-head > span small { color: #71879a; font-size: 12px; font-weight: 750; }
+.cla-core-indicator-head > strong { font-size: 18px; }
+.cla-core-indicator-track { height: 12px; }
+.cla-core-indicator-note { margin: 15px 0 0; color: #63798b; font-size: 13px !important; line-height: 1.6; }
+.noesis-home-more { margin: 22px 0; }
+.noesis-home-more > summary { font-size: 16px; font-weight: 750; }
+.noesis-home-more[open] > .noesis-method-panel { margin-top: 18px; }
+.noesis-method-panel { border-radius: 16px; }
+.noesis-method-step { padding: 18px; border-radius: 14px; }
+.noesis-method-step__index { font-size: 12px; }
+.noesis-method-step strong { font-size: 15px; }
+.noesis-method-step p { font-size: 14px; line-height: 1.65; }
+.noesis-method-footnote { font-size: 14px; line-height: 1.65; padding: 14px 16px; }
+.cla-lumen-journey { margin-top: 18px; padding: 22px; border-radius: 16px; }
+.cla-lumen-journey-head h2 { font-size: 22px; }
+.cla-lumen-journey-head p { font-size: 14px; line-height: 1.65; }
+.cla-lumen-journey-main strong { font-size: 15px; }
+.cla-lumen-journey-main small { font-size: 13px; }
+.noesis-next-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid #d7e6ef;
+  border-left: 4px solid #4286a9;
+  border-radius: 16px;
+  background: #f6fafc;
+}
+.noesis-next-steps > div { min-width: 0; }
+.noesis-next-steps > div > strong { display: block; font-size: 19px; line-height: 1.35; }
+.noesis-next-steps > div > p { margin: 6px 0 0; font-size: 14px; line-height: 1.65; }
+.noesis-next-steps > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #286b98;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+/* NOESIS index guide: short meaning first; provenance and formulas are opt-in. */
+.lumen-guide.noesis-explainability { padding: clamp(20px, 3vw, 32px); border-radius: 20px; }
+.noesis-explainability .lumen-guide-header h2 { font-size: clamp(26px, 3vw, 32px); line-height: 1.2; }
+.noesis-explainability .lumen-guide-header p { max-width: 72ch; font-size: 15px; line-height: 1.7; }
+.noesis-guide-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; color: #52697b; font-size: 13px; }
+.noesis-guide-summary strong { color: #245f83; font-size: 22px; font-variant-numeric: tabular-nums; }
+.noesis-guide-summary i { width: 4px; height: 4px; border-radius: 50%; background: #91a5b5; }
+.noesis-explainability .lumen-guide-subtitle { margin: 24px 0 14px; font-size: 20px; }
+.noesis-explainability .lumen-guide-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.noesis-explainability .lumen-guide-metric { padding: 20px; border-radius: 16px; }
+.noesis-explainability .lumen-guide-metric-top { align-items: center; gap: 14px; }
+.noesis-explainability .lumen-guide-metric-top strong { font-size: 16px; line-height: 1.45; }
+.noesis-explainability .lumen-guide-metric-top small { margin-top: 5px; font-size: 12px; line-height: 1.5; }
+.noesis-explainability .lumen-guide-metric-top > span { font-size: 13px; padding: 7px 10px; }
+.noesis-explainability .lumen-guide-explain { margin: 12px 0 0; font-size: 15px; line-height: 1.7; }
+.noesis-metric-details { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e6e0d4; }
+.noesis-metric-details > summary { color: #74501b; font-size: 14px; font-weight: 750; line-height: 1.5; cursor: pointer; }
+.noesis-metric-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.noesis-metric-detail-grid > section { min-width: 0; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.68); }
+.noesis-metric-detail-grid > section:last-child { grid-column: 1 / -1; }
+.noesis-metric-detail-grid > section > strong { display: block; margin-bottom: 8px; color: #36536a; font-size: 14px; }
+.noesis-metric-detail-grid :is(p,li) { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.noesis-metric-detail-grid ul { padding-left: 20px; }
+.noesis-composite-details { margin: 20px 0; padding: 16px 18px; border: 1px solid #e7d8b9; border-radius: 14px; background: #fffaf0; }
+.noesis-composite-details > summary { color: #6f4d1c; font-size: 15px; font-weight: 750; cursor: pointer; }
+.noesis-composite-details[open] .noesis-composite-explainer { margin-top: 14px; }
+.noesis-explainability .noesis-composite-explainer { margin: 0; padding: 20px; border-radius: 14px; }
+.noesis-explainability .noesis-composite-explainer p { font-size: 14px; line-height: 1.7; }
+.noesis-explainability .noesis-composite-formula { padding: 16px; }
+.noesis-explainability .noesis-composite-formula > strong { font-size: 14px; }
+.noesis-explainability .noesis-composite-formula ul { font-size: 14px; line-height: 1.7; }
+.noesis-explainability .lumen-guide-interpretation { margin-top: 18px; padding: 15px 16px; font-size: 14px; line-height: 1.7; }
+.noesis-explainability .lumen-guide-footer { margin-top: 18px; padding: 16px 18px; border-radius: 14px; }
+.noesis-explainability .lumen-guide-footer p { font-size: 14px; line-height: 1.6; }
+.noesis-explainability .lumen-guide-footer a { font-size: 14px; }
+
+/* Preserve keyboard visibility for disclosure controls. */
+.noesis-metric-details > summary:focus-visible,
+.noesis-composite-details > summary:focus-visible,
+.noesis-home-more > summary:focus-visible {
+  outline: 3px solid #4b8fb5;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+:root[data-theme="dark"] .noesis-metric-detail-grid > section,
+[data-theme="dark"] .noesis-metric-detail-grid > section { background: #20384d; }
+:root[data-theme="dark"] .noesis-metric-detail-grid > section > strong,
+[data-theme="dark"] .noesis-metric-detail-grid > section > strong { color: #d6eafa; }
+:root[data-theme="dark"] .noesis-next-steps,
+[data-theme="dark"] .noesis-next-steps { background: #1c3041; border-color: #39566c; }
+:root[data-theme="dark"] .noesis-next-steps > div > strong,
+[data-theme="dark"] .noesis-next-steps > div > strong { color: #e2f0fa; }
+
+/* Keep small annotations readable without turning them into competing headlines. */
+.lumen-shell :is(.cla-visual-tag,.cla-visual-stamp) { font-size: 11px; }
+.lumen-shell .cla-visual-card-head h3 { font-size: 18px; }
+.lumen-shell .cla-visual-card-head > div > span { font-size: 11px; }
+
+/* Responsive: stack rather than compress text into narrow columns. */
+@media (max-width: 900px) {
+  .lumen-overview-card { grid-template-columns: minmax(0, 1fr) 220px; }
+}
+@media (max-width: 760px) {
+  :where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
+    width: calc(100% - 28px);
+  }
+  .lumen-overview-card { grid-template-columns: 1fr; gap: 22px; }
+  .lumen-score-orb { min-height: 170px; }
+  .noesis-explainability .lumen-guide-glossary { grid-template-columns: 1fr; }
+  .noesis-metric-detail-grid { grid-template-columns: 1fr; }
+  .noesis-metric-detail-grid > section:last-child { grid-column: auto; }
+  .noesis-next-steps { align-items: stretch; flex-direction: column; }
+  .noesis-next-steps > a { width: 100%; }
+}
+@media (max-width: 520px) {
+  :where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) { width: calc(100% - 20px); }
+  .lumen-overview-card { padding: 20px; }
+  .lumen-overview-copy h1 { font-size: 30px; }
+  .noesis-explainability .lumen-guide-metric { padding: 16px; }
+  .noesis-explainability .lumen-guide-metric-top { align-items: flex-start; }
+  .noesis-guide-summary { align-items: flex-start; }
+  .noesis-guide-summary i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-signal-atlas--overview *,
+  .noesis-metric-details *,
+  .noesis-composite-details * { transition: none !important; }
+}
