@@ -19,7 +19,10 @@ for (const adminOnly of ["Sẵn sàng dữ liệu ML", "Kiểm tra dữ liệu l
  assert.ok(!student.includes(adminOnly), `${adminOnly} must not appear in student catalog`);
 }
 assert.ok(!/^  nexus: \{/m.test(student), "Nexus must stay admin-only");
-assert.match(student,/Chạm thế giới/);
+const atlasJourney = read("src/page/atlas/components/AtlasEvidenceJourney.tsx");
+assert.ok(!student.includes("Chạm thế giới"), "study-abroad must remain a secondary ATLAS task, not a primary module item");
+assert.ok(atlasJourney.includes('href="/atlas/study-abroad"'));
+assert.ok(atlasJourney.includes("CÔNG CỤ BỔ TRỢ"));
 assert.match(student,/Bức tranh tiến bộ/);
 assert.match(student,/Mảnh ghép còn thiếu/);
 assert.match(grid,/studentSubmoduleDirectory\[module\.key as StudentModuleKey\]/);
