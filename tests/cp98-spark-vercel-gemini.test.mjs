@@ -253,7 +253,7 @@ test("CP98.13 all deployed Gemini routes default to Gemini 3.5 Flash-Lite", () =
   for (const path of ["api/cla-gemini-status.ts", "api/gemini-chat.ts", "api/gemini-lumen.ts", "api/gemini-admission-reader.ts"]) {
     const source = read(path);
     assert.ok(source.includes("gemini-3.5-flash-lite"), path + " must default to Gemini 3.5 Flash-Lite");
-    assert.doesNotMatch(source, /gemini-2\\.5-flash/);
+    assert.doesNotMatch(source, /gemini-2\.5-flash/);
   }
   assert.ok(read(".env.example").includes("GEMINI_MODEL=gemini-3.5-flash-lite"));
   assert.ok(read("docs/CP98_SPARK_VERCEL_GEMINI_RELEASE.md").includes("gemini-3.5-flash-lite"));
