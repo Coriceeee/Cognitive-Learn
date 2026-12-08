@@ -242,13 +242,14 @@ export default function LumenPage() {
             <summary>Kiểm tra nguồn dữ liệu và cách NOESIS tạo kết quả</summary>
             <NoesisEvidenceLegend cognitive={cognitive} prediction={advanced.prediction} predictionAudit={advanced.predictionInputAudit} />
             <LumenObservationJourney cognitive={cognitive} growth={growthAnalytics} historyLoading={historyLoading} />
+            <p><a href="/pronoia/scenarios">Lập chiến lược học tập tại PRONOIA ↗</a></p>
           </details>
           <section className="cla-focus-notice noesis-next-steps" aria-labelledby="noesis-next-steps-title">
             <div>
               <strong id="noesis-next-steps-title">Bước tiếp theo: khám phá ngành và trường</strong>
               <p>Dùng sở thích, môn học và thông tin tuyển sinh để so sánh lựa chọn tại ATLAS. Chỉ số NOESIS không phải điểm phù hợp ngành hay xác suất trúng tuyển.</p>
             </div>
-            <a href="/atlas/recommendations#atlas-personalized-discovery">Khám phá tại ATLAS <span aria-hidden="true">↗</span></a>
+            <a href="/atlas/recommendations#atlas-personalized-discovery">Khám phá ngành và trường tại ATLAS ↗</a>
           </section>
         </>}
 
