@@ -146,6 +146,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   const [active, setActive] = useState<GuideId | null>(null);
   const [step, setStep] = useState(0);
   const [deferred, setDeferred] = useState(false);
+  const [manualOpen, setManualOpen] = useState(false);
   const currentModule = useMemo(() => moduleForPath(path), [path]);
 
   useEffect(() => onAuthStateChanged(auth, user => setUid(user?.uid ?? null)), []);
@@ -153,6 +154,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   useEffect(() => {
     setActive(null);
     setDeferred(false);
+    setManualOpen(false);
     if (!uid) {
       setState(EMPTY_STATE);
       setLoadedUid(null);
@@ -163,19 +165,16 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   }, [uid]);
 
   useEffect(() => {
-    if (!uid || loadedUid !== uid || !currentModule) return;
-    setState(previous => {
-      if (previous.visitedModules.includes(currentModule)) return previous;
-      const visitedModules = [...previous.visitedModules, currentModule];
-      const allDone = ALL_MODULES.every(module => visitedModules.includes(module) && previous.seenModuleGuides.includes(module));
-      const next = { ...previous, visitedModules, autoCompleted: previous.autoCompleted || allDone };
-      writeGuideState(uid, next);
-      return next;
-    });
-  }, [uid, loadedUid, currentModule]);
+    if (!uid || loadedUid !== uid || !currentModule || state.visitedModules.includes(currentModule)) return;
+    const visitedModules = [...state.visitedModules, currentModule];
+    const allDone = ALL_MODULES.every(module => visitedModules.includes(module) && state.seenModuleGuides.includes(module));
+    const next = { ...state, visitedModules, autoCompleted: state.autoCompleted || allDone };
+    setState(next);
+    writeGuideState(uid, next);
+  }, [uid, loadedUid, currentModule, state]);
 
   useEffect(() => {
-    if (!uid || loadedUid !== uid || deferred) return;
+    if (!uid || loadedUid !== uid || deferred || manualOpen) return;
     if (state.permanentlyDisabled || state.autoCompleted) {
       setActive(null);
       return;
@@ -191,7 +190,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
       return;
     }
     setActive(null);
-  }, [uid, loadedUid, currentModule, state, deferred]);
+  }, [uid, loadedUid, currentModule, state, deferred, manualOpen]);
 
   useEffect(() => {
     const handleManualOpen = (event: Event) => {
@@ -200,6 +199,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
       setActive(detail.module);
       setStep(0);
       setDeferred(false);
+      setManualOpen(true);
     };
     window.addEventListener("cla:open-module-guide", handleManualOpen);
     return () => window.removeEventListener("cla:open-module-guide", handleManualOpen);
@@ -223,16 +223,19 @@ export default function StudentGuidedTour({ path }: { path: string }) {
 
   const defer = () => {
     setDeferred(true);
+    setManualOpen(false);
     setActive(null);
   };
 
   const disableForever = () => {
     persist({ ...state, permanentlyDisabled: true });
+    setManualOpen(false);
     setActive(null);
   };
 
   const finishWelcome = (destination?: string) => {
     persist({ ...state, welcomeSeen: true });
+    setManualOpen(false);
     setActive(null);
     if (destination) window.location.href = destination;
   };
@@ -243,6 +246,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     const seenModuleGuides = [...new Set([...state.seenModuleGuides, module])];
     const allDone = ALL_MODULES.every(item => state.visitedModules.includes(item) && seenModuleGuides.includes(item));
     persist({ ...state, seenModuleGuides, autoCompleted: state.autoCompleted || allDone });
+    setManualOpen(false);
     setActive(null);
   };
 
@@ -275,8 +279,8 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <article><b>03</b><strong>Hành động</strong><span>Kế hoạch, tiến độ và điều chỉnh</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
-              <a className="is-primary" href="/origo/profile" onClick={() => persist({ ...state, welcomeSeen: true })}>Bắt đầu với hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
-              <a href="/atlas/recommendations" onClick={() => persist({ ...state, welcomeSeen: true })}>Tôi muốn khám phá ngành trước <span aria-hidden="true">↗</span></a>
+              <a className="is-primary" href="/origo/profile" onClick={() => finishWelcome()}>Bắt đầu với hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
+              <a href="/atlas/recommendations" onClick={() => finishWelcome()}>Tôi muốn khám phá ngành trước <span aria-hidden="true">↗</span></a>
               <button type="button" className="cla-guided-tour-text-button" onClick={() => finishWelcome()}>Tự khám phá trước</button>
             </div>
           </>
@@ -292,7 +296,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <p>{steps[step]}</p>
             </article>
             <div className="cla-guided-tour-actions">
-              <a className="is-primary" href={module.href} onClick={finishModule}>{module.action} <span aria-hidden="true">↗</span></a>
+              {isLast && <a className="is-primary" href={module.href} onClick={finishModule}>{module.action} <span aria-hidden="true">↗</span></a>}
               <div className="cla-guided-tour-step-actions">
                 <button type="button" disabled={step === 0} onClick={() => setStep(value => Math.max(0, value - 1))}>Quay lại</button>
                 {isLast
@@ -304,8 +308,8 @@ export default function StudentGuidedTour({ path }: { path: string }) {
         ) : null}
 
         <div className="cla-guided-tour-footer">
-          <button type="button" onClick={disableForever}>Tắt hướng dẫn vĩnh viễn</button>
-          <span>Hướng dẫn có thể xem lại từ nút “Hướng dẫn” trong từng phân hệ.</span>
+          <button type="button" onClick={disableForever}>Tắt hướng dẫn vĩnh viễn trên thiết bị này</button>
+          <span>Được lưu theo tài khoản trên trình duyệt này. Bạn vẫn có thể mở thủ công bằng nút “Hướng dẫn”.</span>
         </div>
       </section>
     </div>
