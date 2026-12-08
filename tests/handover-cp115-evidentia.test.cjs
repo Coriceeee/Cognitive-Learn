@@ -33,7 +33,7 @@ test("EVIDENTIA is lazy-routed, protected, direct-entry compatible and reachable
   assert.match(routes, /evidentia: \(\) => import\('\.\.\/page\/evidentia\/EvidentiaPage'\)/);
   assert.match(access, /"\/evidentia"/);
   assert.ok(vercel.rewrites.some(rule => rule.source === "/evidentia" && rule.destination === "/index.html"));
-  assert.match(pronoia, /href="\/evidentia">Xem hộ chiếu quyết định/);
+  assert.match(pronoia, /href="\/evidentia">Xem lịch sử quyết định/);
 });
 
 test("EVIDENTIA is read-only and does not add a new collection, schema or Firestore Rules change", () => {
