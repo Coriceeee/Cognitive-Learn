@@ -97,7 +97,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Pr
           ) : (
             <div className="cla-chart-empty">
               <strong>Chưa đủ ba dữ liệu nền tảng</strong>
-              <p>NOESIS không tự thay dữ liệu thiếu bằng 0. Hãy kiểm tra các thông tin tự đánh giá trong ORIGO.</p>
+              <p>Dữ liệu thiếu không được thay bằng 0; NOESIS chỉ hiển thị chỉ báo khi có nguồn hợp lệ. Hãy kiểm tra các thông tin tự đánh giá trong ORIGO.</p>
             </div>
           )}
           <div className="noesis-composite-metric" role="note">
@@ -154,7 +154,7 @@ export default function LumenSignalAtlas({ cognitive, growth, mode = "all" }: Pr
             })}
           </div>
         ) : (
-          <div className="cla-chart-empty cla-change-empty"><strong>Đang chờ lần ghi nhận tiếp theo</strong><p>Biểu đồ chỉ xuất hiện khi có hai lần ghi nhận hợp lệ theo cùng phiên bản quy tắc. Một lần ghi nhận không đủ để kết luận xu hướng.</p></div>
+          <div className="cla-chart-empty cla-change-empty"><strong>Đang chờ lần đo tiếp theo</strong><p>Biểu đồ chỉ xuất hiện khi có hai lần ghi nhận hợp lệ theo cùng phiên bản quy tắc. Một lần ghi nhận không đủ để kết luận xu hướng.</p></div>
         )}
         <p className="cla-chart-footnote">GVI, BDI và FRI cần đọc theo bối cảnh; số tăng hay giảm không tự động là tốt hoặc xấu. So sánh này mô tả biến động quan sát, không chứng minh tác động của CLA.</p>
       </article>}
