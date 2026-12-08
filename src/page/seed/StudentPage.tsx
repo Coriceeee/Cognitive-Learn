@@ -188,12 +188,18 @@ export default function StudentPage() {
           </aside>
         </section>
         <StudentIntentGuide />
-        <LearningCircuit
-          profilePath={profilePath}
-          reviewPath={reviewHref}
-          hasProfile={hasProfile}
-          gpaStatus={gpaIntegrity.status}
-        />
+        <details className="cla-student-home-method">
+          <summary>
+            <span><strong>Muốn hiểu cách CLA hoạt động?</strong><small>Xem hành trình 4 bước từ học bạ đến quyết định</small></span>
+            <span aria-hidden="true">＋</span>
+          </summary>
+          <LearningCircuit
+            profilePath={profilePath}
+            reviewPath={reviewHref}
+            hasProfile={hasProfile}
+            gpaStatus={gpaIntegrity.status}
+          />
+        </details>
         </>}
         {view !== "/student" && <ModuleSectionNav moduleKey="seed" />}
         {view === "/student" && <>
