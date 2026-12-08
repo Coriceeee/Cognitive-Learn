@@ -88,7 +88,7 @@ test("NOESIS prediction is a heuristic scenario, not a calibrated probability", 
   assert.match(result.limitations.join(" "),/không phải dự báo ML/);
 });
 
-test("NOESIS radar separates foundational indicators from composite CRI", () => {
+test("NOESIS source bars separate foundational indicators from composite CRI", () => {
   const chart = read("src/page/lumen/components/LumenSignalAtlas.tsx");
   assert.ok(chart.includes("const CORE_CODES = [\"SCI\", \"MAS\", \"CSL\"] as const;"));
   assert.ok(chart.includes("noesis-composite-metric")); assert.ok(chart.includes("/3 chỉ báo"));
