@@ -255,3 +255,59 @@
   .cla-student-header-nav { flex: 1 1 100%; }
   .cla-student-header-nav a { min-height: 40px; padding-inline: 10px; }
 }
+
+/* CP133: permanent default page header and a separate two-link scroll navigation. */
+.student-page .student-floating-header.cla-default-student-header,
+.student-page:has(.cla-student-home-hero) .student-floating-header.cla-default-student-header {
+  position: relative; inset: auto; width: 100%; margin: 0 auto 18px;
+  min-height: 76px; padding: 12px 16px;
+  border: 0 !important; border-radius: 0;
+  background: transparent !important; box-shadow: none !important;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+}
+.student-page .cla-default-student-header .student-floating-left { flex: 0 1 auto; min-width: 0; }
+.student-page:not(:has(.cla-student-home-hero)):has(.cla-default-student-header) { padding-top: 12px; }
+.app-content:has(.cla-student-scroll-nav) { scroll-margin-top: 86px; }
+:is(.lumen-floating-header,.atlas-floating-header,.orion-floating-header,.pulse-floating-header,.haven-floating-header) {
+  position: relative !important; top: auto !important;
+  background: transparent !important; border-bottom: 0 !important; box-shadow: none !important;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.cla-student-scroll-nav {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 90; width: min(1220px, calc(100% - 44px));
+  min-height: 64px; display: flex; align-items: center; gap: 24px;
+  padding: 10px 22px; box-sizing: border-box;
+  border: 1px solid #dce7f2; border-radius: 16px;
+  background: rgba(255,255,255,.97); box-shadow: 0 8px 26px rgba(29,63,100,.10);
+  backdrop-filter: blur(16px);
+}
+.cla-student-scroll-logo { flex: 0 0 auto; display: flex; align-items: center; }
+.cla-student-scroll-logo img { display: block; width: 104px; height: auto; }
+.cla-student-scroll-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.cla-student-scroll-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+  border-radius: 9px; font-size: 15px; font-weight: 700;
+  color: #344e6b; text-decoration: none; white-space: nowrap;
+}
+.cla-student-scroll-links a:hover,.cla-student-scroll-links a[aria-current="page"] { background: #eef5fc; color: #174e78; }
+.cla-student-scroll-nav a:focus-visible { outline: 3px solid #3279bf; outline-offset: 3px; }
+.cla-evidentia-workspace-links { width: min(1160px, calc(100% - 32px)); margin: 12px auto; }
+.cla-consent-default-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto 18px; max-width: 1200px; }
+.cla-consent-default-header img { width: 104px; height: auto; }
+@media (max-width: 760px) {
+  .student-page .student-floating-header.cla-default-student-header { padding: 8px 0; gap: 10px; }
+  .student-page .cla-default-student-header .user-nav { margin-left: auto; gap: 10px; }
+  .cla-student-scroll-nav { width: calc(100% - 24px); gap: 12px; padding: 8px 12px; }
+  .cla-student-scroll-logo img { width: 86px; }
+  .cla-student-scroll-links a { font-size: 14px; padding: 8px 10px; }
+}
+@media (max-width: 520px) {
+  .student-page .student-floating-header.cla-default-student-header { flex-wrap: wrap; }
+  .student-page .cla-default-student-header .user-nav { flex-wrap: wrap; gap: 10px; }
+  .cla-student-scroll-nav { gap: 6px; min-height: 56px; }
+  .cla-student-scroll-logo img { width: 70px; }
+  .cla-student-scroll-links { gap: 3px; }
+  .cla-student-scroll-links a { font-size: 13px; padding: 6px 8px; }
+}

@@ -146,8 +146,9 @@ export default function EvidentiaPage() {
     <main className="cla-evidentia-page">
       <header className="cla-evidentia-header">
         <a href="/student" aria-label="Về tổng quan học sinh"><img src={appLogo} alt="Cognitive Learn AI" /></a>
-        <div className="cla-evidentia-header__actions"><a href="/pronoia">PRONOIA ↗</a><a href="/praxis">PRAXIS ↗</a><UserMenu compact /></div>
+        <div className="cla-evidentia-header__actions"><UserMenu /></div>
       </header>
+      <nav className="cla-evidentia-header__actions cla-evidentia-workspace-links" aria-label="Liên kết phân hệ"><a href="/pronoia">PRONOIA ↗</a><a href="/praxis">PRAXIS ↗</a></nav>
       <div className="cla-evidentia-shell">
         <section className="cla-evidentia-hero">
           <div>

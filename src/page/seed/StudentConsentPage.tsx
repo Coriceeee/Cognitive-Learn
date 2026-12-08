@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import appLogo from "../../assets/logo cla.webp";
+import UserMenu from "../../components/common/UserMenu";
 import { onAuthStateChanged } from "firebase/auth";
 import { collection, deleteDoc, doc, getDocFromServer, getDocsFromServer, limit, query, serverTimestamp, setDoc, where } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
@@ -140,6 +142,7 @@ export default function StudentConsentPage() {
 
   return (
     <main className="cla-consent-page">
+      <header className="cla-consent-default-header" aria-label="Thanh điều hướng mặc định"><a href="/" aria-label="Cognitive Learn AI"><img src={appLogo} alt="Cognitive Learn AI" /></a><UserMenu /></header>
       <div className="cla-consent-shell">
         <header className="cla-consent-hero">
           <a className="cla-consent-back" href="/">COGNITIVE LEARN AI / Quyền dữ liệu</a>
