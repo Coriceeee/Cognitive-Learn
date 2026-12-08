@@ -22,6 +22,7 @@ test("CP129: Atlas presents the three decision steps first and defers secondary 
   const journey = read("src/page/atlas/components/AtlasEvidenceJourney.tsx");
   assert.match(page, /view !== "\/atlas" && <ModuleSectionNav moduleKey="atlas" \/>/);
   assert.match(page, /href="\/atlas\/recommendations">Bắt đầu khám phá ngành/);
+  assert.match(page, /Không suy đoán xác suất trúng tuyển/);
   assert.match(journey, /Ba bước để chọn ngành và trường/);
   assert.match(journey, /<details className="cla-atlas-secondary-tools">[\s\S]*?<nav aria-label="Công cụ bổ trợ ATLAS">/);
   for (const route of ['/atlas/compare', '/atlas/sources', '/atlas/scholarships', '/atlas/study-abroad', '/atlas/joint']) {
