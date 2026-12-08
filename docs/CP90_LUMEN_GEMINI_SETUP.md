@@ -13,7 +13,7 @@
     GEMINI_API_KEY=<your private Gemini API key>
     FIREBASE_WEB_API_KEY=<Firebase Web app apiKey of the live project>
     FIREBASE_PROJECT_ID=<Firebase Project ID for the two existing accounts>
-    GEMINI_MODEL=gemini-2.5-flash
+    GEMINI_MODEL=gemini-3.5-flash-lite
 
     **Do not** prefix GEMINI_API_KEY with `VITE_`. **Never** send the key in chat, screenshots or commit it to Git. The API model must be available to your key/project; quotas may apply.
 
