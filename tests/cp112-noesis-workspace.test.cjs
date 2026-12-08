@@ -43,6 +43,33 @@ test("NOESIS preserves the seven proxy formulas and approved composite weights",
   assert.equal(result.mappingVersion,"cla-cognitive-proxy-v2");
 });
 
+test("NOESIS exposes field-level source values and exact proxy derivations", () => {
+  const vector = createCognitiveVector({
+    planCompletionRate:72,
+    motivationLevel:75,
+    learningStrategy:68,
+    goalSwitchFrequency:2,
+    previousPlanCompletionRate:60,
+    taskAbandonmentRate:18,
+    contextSwitchRate:32,
+  });
+  assert.equal(vector.SCI,72);
+  assert.equal(vector.MAS,75);
+  assert.equal(vector.CSL,68);
+  assert.equal(vector.GVI,40);
+  assert.equal(vector.BDI,12);
+  assert.equal(vector.FRI,24);
+  assert.equal(vector.CRI,72);
+  assert.deepEqual(vector.sourceDetails.SCI.fields.map(x=>[x.key,x.value]),[["planCompletionRate",72]]);
+  assert.deepEqual(vector.sourceDetails.MAS.fields.map(x=>[x.key,x.value]),[["motivationLevel",75]]);
+  assert.deepEqual(vector.sourceDetails.CSL.fields.map(x=>[x.key,x.value]),[["learningStrategy",68]]);
+  assert.match(vector.sourceDetails.GVI.formula,/số lần đổi mục tiêu trong tháng × 20/);
+  assert.match(vector.sourceDetails.BDI.formula,/hiện tại.*lần ghi nhận trước/);
+  assert.match(vector.sourceDetails.FRI.formula,/0,6.*0,4/);
+  assert.match(vector.sourceDetails.CRI.formula,/0,5.*0,3.*0,2/);
+  assert.equal(vector.mappingVersion,"cla-cognitive-proxy-v2");
+});
+
 test("NOESIS preserves missingness instead of treating placeholder zeroes as observations", () => {
   const partial = createCognitiveVector({SCI:80,MAS:70,CSL:60,planCompletionRate:90});
   for (const code of ["GVI","BDI","FRI"]) { assert.ok(partial.missingDimensions.includes(code),code); assert.ok(!partial.availableDimensions.includes(code),code); }
@@ -74,7 +101,11 @@ test("NOESIS shows provenance, mapping version and prediction limitations", () =
   for (const term of ["ĐẦU VÀO","PHÉP TÍNH","DIỄN GIẢI","KỊCH BẢN","NOT_CALIBRATED","khoảng tin cậy","prediction.limitations"]) assert.ok(legend.includes(term),term);
   for (const code of ["SCI","MAS","CSL","CRI","GVI","BDI","FRI"]) assert.ok(indexGuide.includes("code: \"" + code + "\""),code);
   assert.ok(indexGuide.includes("0,5 × SCI + 0,3 × MAS + 0,2 × CSL"));
-  assert.ok(indexGuide.includes("0,3 × SCI + 0,25 × MAS + 0,2 × CSL + 0,25 × CRI"));
+  assert.ok(indexGuide.includes("0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI"));
+  assert.ok(indexGuide.includes("Những con số này đến từ đâu?"));
+  assert.ok(indexGuide.includes("Gemini chỉ hỗ trợ diễn giải"));
+  assert.ok(indexGuide.includes("profile={profile}"));
+  assert.ok(indexGuide.includes("Con số lấy từ đâu?"));
   assert.match(predictionUi,/prediction\.calibrationStatus/); assert.match(predictionUi,/prediction\.limitations\.map/);
 });
 
