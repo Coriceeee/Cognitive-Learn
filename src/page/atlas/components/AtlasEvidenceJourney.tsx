@@ -31,14 +31,16 @@ export default function AtlasEvidenceJourney() {
           </a>
         ))}
       </nav>
-      <nav className="cla-atlas-secondary-tools" aria-label="Công cụ bổ trợ ATLAS">
-        <span>CÔNG CỤ BỔ TRỢ</span>
-        <a href="/atlas/compare">So sánh trường và ngành</a>
-        <a href="/atlas/sources">Tra cứu nguồn chính thức</a>
-        <a href="/atlas/scholarships">Học bổng</a>
-        <a href="/atlas/study-abroad">Du học</a>
-        <a href="/atlas/joint">Liên kết quốc tế tại Việt Nam</a>
-      </nav>
+      <details className="cla-atlas-secondary-tools">
+        <summary><strong>Công cụ mở rộng</strong><span>So sánh · nguồn · học bổng · du học</span><span aria-hidden="true">＋</span></summary>
+        <nav aria-label="Công cụ bổ trợ ATLAS">
+          <a href="/atlas/compare">So sánh trường và ngành</a>
+          <a href="/atlas/sources">Tra cứu nguồn chính thức</a>
+          <a href="/atlas/scholarships">Học bổng</a>
+          <a href="/atlas/study-abroad">Du học</a>
+          <a href="/atlas/joint">Liên kết quốc tế tại Việt Nam</a>
+        </nav>
+      </details>
       <div className="cla-atlas-evidence-summary" aria-labelledby="cla-atlas-evidence-title">
         <div className="cla-atlas-evidence-intro">
           <span className="cla-ux-kicker">DỮ LIỆU HIỆN CÓ</span>
