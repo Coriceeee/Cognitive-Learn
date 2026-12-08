@@ -32,6 +32,24 @@ function normalisedForRouting(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 }
 
+/**
+ * Apply admission evidence restrictions to the current intent, not the open page
+ * or every prior model reply. Only genuinely dependent follow-ups inherit a topic.
+ * Also conservatively block unsolicited numeric admission claims in generated text.
+ */
+export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, history: readonly AdvisorTurn[], answer: string): boolean {
+  const cleanAnswer = answer.replace(/^\s*\d+[.)]\s+/gm, "");
+  if (!/[0-9]|https?:\/\/|www\./i.test(cleanAnswer)) return false;
+  const current = normalisedForRouting(question).trim().replace(/[?!.]+$/g, "").trim();
+  const dependent = /^(?:(?:con|vay|the)\s+)?(?:bao nhieu|la bao nhieu|nam nao|nam nay|nam sau|truong do|nganh do|cu the hon|noi ro hon|tai sao|vi sao|the nao|nhu the nao|co khong|thi sao|con nam\s+20\d{2}|nam\s+20\d{2})(?:\s+thi sao)?$/.test(current);
+  const lastUser = [...history].reverse().find(turn => turn.role === "user");
+  if (isDomesticAdmissionQuestion(question) || (dependent && lastUser && isDomesticAdmissionQuestion(lastUser.text))) return true;
+  // The response itself may introduce admissions facts despite a general prompt.
+  // Do not treat a model version, ordinary arithmetic or a page label as a fact claim.
+  const factualTerms = /\b(diem chuan|diem trung tuyen|chi tieu|hoc phi|le phi|ma nganh|ma truong|han nop|ngay nop|nguong nhan ho so|ty le trung tuyen|xac suat trung tuyen|to hop xet tuyen)\b/;
+  return cleanAnswer.split(/[\n;]+/).some(part => factualTerms.test(normalisedForRouting(part)) && /[0-9]|https?:\/\/|www\./i.test(part));
+}
+
 export function routeAdvisorQuestion(value: string): AdvisorRoute | null {
   const text = normalisedForRouting(value);
   // Scholarship questions take precedence over general study-abroad routes.
