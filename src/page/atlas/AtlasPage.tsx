@@ -75,13 +75,11 @@ export default function AtlasPage() {
             <span>{isAdmin ? "Quy trình dữ liệu" : "Quy trình tra cứu"}</span>
 
             <div className="atlas-flow">
-              <strong>{isAdmin ? "Admin nhập đề án" : "Tra cứu trường / ngành"}</strong>
+              <strong>{isAdmin ? "Nguồn tuyển sinh" : "Nguồn tuyển sinh chính thức"}</strong>
               <i></i>
-              <strong>{isAdmin ? "Gemini Admission Reader" : "Nguồn tuyển sinh chính thức"}</strong>
+              <strong>{isAdmin ? "Kiểm tra đề án theo năm" : "Đúng năm và phương thức xét tuyển"}</strong>
               <i></i>
-              <strong>{isAdmin ? "Atlas Knowledge Base" : "Thông tin theo năm và phương thức"}</strong>
-              <i></i>
-              <strong>{isAdmin ? "Admission Engine" : "Gợi ý phù hợp với hồ sơ"}</strong>
+              <strong>{isAdmin ? "Quản lý dữ liệu có kiểm soát" : "Không suy đoán xác suất trúng tuyển"}</strong>
             </div>
           </div>
         </section><AtlasEvidenceJourney /></>}
