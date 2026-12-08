@@ -80,7 +80,7 @@ async function main() {
   if (!key || key.includes('YOUR_ACTUAL_GEMINI_API_KEY')) {
     throw new Error('No valid-looking GEMINI_API_KEY loaded. No files were changed.');
   }
-  const current = (env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+  const current = (env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
   log('Configured model:', current);
   log('Fetching Gemini model catalog using the existing key (key is never displayed)...');
 
@@ -107,9 +107,9 @@ async function main() {
   // Flash-family models only: prevent automatically selecting costly Pro or specialized video/image models.
   const candidates = models.filter(m => /flash/i.test(m) && !/image|tts|audio|live|native|exp|embedding/i.test(m));
   const rank = id => {
-    if (id === current) return 100;
+    if (id === 'gemini-3.5-flash-lite') return 100;
+    if (id === current) return 95;
     if (id === 'gemini-3.8-flash') return 90;
-    if (id === 'gemini-3.5-flash-lite') return 88;
     if (id === 'gemini-3.5-flash') return 86;
     if (id === 'gemini-3.1-flash-lite') return 84;
     if (id === 'gemini-2.5-flash-lite') return 60;
