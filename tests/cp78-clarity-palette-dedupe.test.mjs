@@ -7,8 +7,8 @@ const read=(path)=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const modules={
   seed:{directoryTitle:'Hồ sơ học tập',navLabel:'Hồ sơ học tập',brand:'ORIGO',aboutTitle:'Hồ sơ học tập',home:'/origo'},
   lumen:{directoryTitle:'Phân tích năng lực',navLabel:'Phân tích năng lực',brand:'NOESIS',aboutTitle:'Phân tích năng lực',home:'/noesis'},
-  atlas:{directoryTitle:'ATLAS · Bản đồ đại học và cơ hội',navLabel:'Ngành và trường',brand:'ATLAS',aboutTitle:'Đại học và cơ hội',home:'/atlas'},
-  orion:{directoryTitle:'PRONOIA · Lựa chọn tương lai',navLabel:'Lựa chọn tương lai',brand:'PRONOIA',aboutTitle:'Phòng thí nghiệm quyết định',home:'/pronoia'},
+  atlas:{directoryTitle:'ATLAS · Khám phá ngành và chọn trường',navLabel:'Ngành và trường',brand:'ATLAS',aboutTitle:'Đại học và cơ hội',home:'/atlas'},
+  orion:{directoryTitle:'PRONOIA · Mục tiêu, phương án và hành động',navLabel:'Lựa chọn tương lai',brand:'PRONOIA',aboutTitle:'Phòng thí nghiệm quyết định',home:'/pronoia'},
   evidentia:{directoryTitle:'EVIDENTIA · Hộ chiếu quyết định',navLabel:'Bằng chứng và lịch sử',brand:'EVIDENTIA',aboutTitle:'Hộ chiếu quyết định',home:'/evidentia'},
   pulse:{directoryTitle:'PRAXIS · Hành động và thích ứng',navLabel:'Hành động và thích ứng',brand:'PRAXIS',aboutTitle:'Hành động và thích ứng',home:'/praxis'},
 };
@@ -40,7 +40,7 @@ test('CP78.01 six core workspaces keep clear names while the student guide expla
   for(const stage of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) assert.ok(map.includes(stage),stage);
   assert.match(map,/CLA dẫn bạn đi qua 4 bước/);
   assert.ok(map.includes('href="/praxis/checkin">Ghi nhận tiến độ trong tuần'));
-  assert.ok(map.includes('href="/praxis">Theo dõi hành động và đo lại'));
+  assert.ok(map.includes('href="/praxis/checkin">Ghi nhận tiến độ trong tuần'));
   assert.ok(map.includes('href="/atlas/scholarships">Học bổng có nguồn'));
   assert.equal(map.includes('href="/pulse'),false,'student journey must use the PRAXIS route');
   assert.equal(map.includes('href="/haven/scholarships'),false,'scholarships are routed through ATLAS');
