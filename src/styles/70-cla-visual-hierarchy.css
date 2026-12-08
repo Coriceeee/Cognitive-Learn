@@ -223,3 +223,35 @@
   .noesis-metric-details *,
   .noesis-composite-details * { transition: none !important; }
 }
+
+
+/* CP132 — keep the student header links visible after restoring About and Contact. */
+.student-floating-left {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: 18px;
+}
+.cla-student-header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+}
+.cla-student-header-nav a { white-space: nowrap; }
+@media (max-width: 760px) {
+  .student-page:has(.cla-student-home-hero) .student-floating-header {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .student-floating-left { flex: 1 1 100%; flex-wrap: wrap; gap: 8px 14px; }
+  .cla-student-header-nav { flex: 1 1 auto; }
+  .student-page .student-floating-header .user-nav { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .student-floating-left { align-items: flex-start; }
+  .cla-student-header-nav { flex: 1 1 100%; }
+  .cla-student-header-nav a { min-height: 40px; padding-inline: 10px; }
+}

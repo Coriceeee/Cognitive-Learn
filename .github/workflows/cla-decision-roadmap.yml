@@ -122,6 +122,8 @@ jobs:
         run: npm run test:cp130:guided-onboarding
       - name: CP131 — Readable typography and NOESIS progressive disclosure
         run: npm run test:cp131:visual-hierarchy
+      - name: CP132 — Student header About/Contact visibility and responsive navigation
+        run: npm run test:cp132:student-header
       - name: Handover CP113 — ATLAS scholarship source workspace
         run: npm run test:handover:cp113:atlas
       - name: Handover CP114 — PRONOIA decision and financial scenarios
