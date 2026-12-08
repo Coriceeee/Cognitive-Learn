@@ -1,0 +1,61 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
+
+test("CP130 has one first-use welcome and exactly six primary module guides", () => {
+  const source = read("src/components/common/StudentGuidedTour.tsx");
+  for (const id of ["origo", "noesis", "atlas", "pronoia", "evidentia", "praxis"]) {
+    assert.ok(source.includes(id), id);
+  }
+  assert.match(source, /welcomeSeen/);
+  assert.match(source, /HƯỚNG DẪN LẦN ĐẦU/);
+  assert.match(source, /Bắt đầu từ điều bạn đang cần/);
+  assert.match(source, /Không cần biết tên các phân hệ/);
+});
+
+test("legacy routes resolve to the correct canonical module guide without creating extra modules", () => {
+  const source = read("src/components/common/StudentGuidedTour.tsx");
+  assert.match(source, /\(origo\|student\\\/\(profile\|transcript\|storage\)\)/);
+  assert.match(source, /\(noesis\|lumen\)/);
+  assert.match(source, /\(atlas\|haven\|study-abroad\)/);
+  assert.match(source, /\(pronoia\|orion\)/);
+  assert.match(source, /\(praxis\|pulse\)/);
+  assert.doesNotMatch(source, /brand: "HAVEN"|brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
+});
+
+test("guide state is scoped to the signed-in UID and supports permanent opt-out", () => {
+  const source = read("src/components/common/StudentGuidedTour.tsx");
+  assert.match(source, /STORAGE_PREFIX \+ uid/);
+  assert.match(source, /localStorage\.setItem/);
+  assert.match(source, /permanentlyDisabled/);
+  assert.match(source, /Tắt hướng dẫn vĩnh viễn/);
+  assert.match(source, /Không cần biết tên các phân hệ/);
+  assert.match(source, /cla:open-module-guide/);
+});
+
+test("automatic guidance ends only after all six modules were visited and all six guides were acknowledged", () => {
+  const source = read("src/components/common/StudentGuidedTour.tsx");
+  assert.match(source, /ALL_MODULES\.every\(module => visitedModules\.includes\(module\) && previous\.seenModuleGuides\.includes\(module\)\)/);
+  assert.match(source, /ALL_MODULES\.every\(item => state\.visitedModules\.includes\(item\) && seenModuleGuides\.includes\(item\)\)/);
+  assert.match(source, /Đã hiểu, tiếp tục/);
+});
+
+test("every primary workspace exposes a manual help entry and App mounts the shared guide inside the authenticated profile provider", () => {
+  const app = read("src/App.tsx");
+  const nav = read("src/components/common/ModuleSectionNav.tsx");
+  assert.match(app, /<StudentGuidedTour path=\{path\} \/>/);
+  assert.match(nav, /cla:open-module-guide/);
+  assert.match(nav, /Hướng dẫn/);
+});
+
+test("guide supports mobile, keyboard dismissal and reduced motion", () => {
+  const source = read("src/components/common/StudentGuidedTour.tsx");
+  const css = read("src/styles/69-cla-guided-onboarding.css");
+  assert.match(source, /aria-modal="true"/);
+  assert.match(source, /event\.key === "Escape"/);
+  assert.match(css, /@media\(max-width:620px\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});

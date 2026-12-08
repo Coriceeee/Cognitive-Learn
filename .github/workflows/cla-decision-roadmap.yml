@@ -118,6 +118,8 @@ jobs:
         run: npm run test:cp112:transcript-coverage
       - name: CP112 — NOESIS analysis, formulas and uncertainty contract
         run: npm run test:cp112:noesis-workspace
+      - name: CP130 — First-use welcome and six module-specific guides
+        run: npm run test:cp130:guided-onboarding
       - name: Handover CP113 — ATLAS scholarship source workspace
         run: npm run test:handover:cp113:atlas
       - name: Handover CP114 — PRONOIA decision and financial scenarios
