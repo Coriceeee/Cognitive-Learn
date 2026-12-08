@@ -119,7 +119,7 @@ test('09.21 official-pathway exploration is discoverable from Atlas module navig
   const catalog=fs.readFileSync(path.join(root,'src/data/moduleSubmodules.ts'),'utf8');
   assert.ok(page.includes('<ModuleSectionNav moduleKey="atlas" />'), 'Atlas must show focused module navigation');
   assert.ok(catalog.includes('href: "/atlas/subjects"'), 'Subject optimizer must remain reachable');
-  assert.ok(catalog.includes('title: "Tổ hợp chiến lược"'), 'Student-facing subject pathway must be named');
+  assert.ok(catalog.includes('title: "Tổ hợp và nguyện vọng"'), 'Student-facing subject pathway must use the current plain-language label');
 });
 
 
