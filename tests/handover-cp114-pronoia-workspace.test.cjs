@@ -17,7 +17,7 @@ test("handover CP114 exposes PRONOIA as the canonical student decision workspace
   assert.match(page, /sourceView === "\/pronoia" \|\| sourceView\.startsWith\("\/pronoia\/"\)/);
   assert.match(page, /useModuleDraft<[^\n]+>\("orion"\)/);
   assert.match(page, /ClosedLoopPanel mode="orion"/);
-  assert.match(page, /PRONOIA · PHÒNG THÍ NGHIỆM QUYẾT ĐỊNH/);
+  assert.match(page, /PRONOIA · LẬP KẾ HOẠCH HỌC TẬP/);
   assert.match(nav, /brandName: "PRONOIA", home: "\/pronoia"/);
 });
 
@@ -40,8 +40,8 @@ test("PRONOIA makes assumptions, sensitivity and financial scenarios explicit wi
   const workbench = read("src/page/orion/OrionDecisionWorkbench.tsx");
   const tradeoff = read("src/page/orion/OrionScenarioTradeoff.tsx");
   const finance = read("src/page/haven/HavenBudgetScenario.tsx");
-  assert.match(page, /Điểm khả thi và mức tăng hiển thị là chỉ số heuristic cố định/);
-  assert.match(page, /Mở phòng mô phỏng ngân sách và chi phí/);
+  assert.match(page, /Điểm khả thi và mức tăng điểm là chỉ số heuristic theo quy tắc/);
+  assert.match(page, /Mở công cụ tính ngân sách/);
   assert.match(page, /HavenBudgetScenario moduleLabel="PRONOIA"/);
   assert.match(workbench, /Giờ học tối đa mỗi tuần/);
   assert.match(tradeoff, /không phải xác suất đỗ, dự báo ML đã hiệu chuẩn/);
