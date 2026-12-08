@@ -38,7 +38,8 @@ test('CP78.01 six core workspaces keep clear names while the student guide expla
   assert.match(guide,/KHÔNG GIAN BỔ TRỢ · TÙY CHỌN/);
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   for(const stage of ['Tạo hồ sơ học tập','Hiểu năng lực của bạn','Khám phá ngành và trường','Biến mục tiêu thành kế hoạch']) assert.ok(map.includes(stage),stage);
-  assert.match(map,/CLA dẫn bạn đi qua 4 bước/);
+  assert.match(map,/Cách CLA đưa bạn từ dữ liệu đến quyết định/);
+  assert.match(map,/Mỗi bước cho biết bạn cần làm gì, CLA xử lý dữ liệu nào và bạn nhận được gì/);
   assert.ok(map.includes('href="/praxis/checkin">Ghi nhận tiến độ trong tuần'));
   assert.ok(map.includes('href="/praxis">Theo dõi hành động và đo lại'));
   assert.ok(map.includes('href="/atlas/scholarships">Học bổng có nguồn'));
