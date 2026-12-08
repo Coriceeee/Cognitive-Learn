@@ -107,15 +107,18 @@ function formatValue(value: number, unit: string) {
   return `${Number.isInteger(value) ? value : Number(value.toFixed(1))}${unit === "lần/tháng" ? " lần/tháng" : unit === "%" ? "%" : ""}`;
 }
 
-function SourceDetails({ detail, available }: { detail?: CognitiveSourceDetail; available: boolean }) {
-  if (!available) return <p className="noesis-source-empty">Chưa có đủ dữ liệu nguồn hợp lệ để tính chỉ số này. Để trống nếu bạn chưa biết; không nhập 0 để thay thế dữ liệu thiếu.</p>;
-  if (!detail) return <p className="noesis-source-empty">Bản ghi cũ chưa lưu chi tiết trường đầu vào. Hãy đối chiếu hồ sơ ORIGO; không suy đoán nguồn của giá trị đã lưu.</p>;
+function SourceDetails({ detail, available, formula }: { detail?: CognitiveSourceDetail; available: boolean; formula: string }) {
+  const usableDetail = available ? detail : undefined;
+  const sourceLabel = usableDetail?.sourceLabel ?? (available
+    ? "Bản ghi cũ chưa lưu chi tiết nguồn; hãy đối chiếu ORIGO."
+    : "Chưa có dữ liệu nguồn hợp lệ để tính chỉ báo này.");
   return (
     <div className="noesis-source-details">
-      <p><b>Nguồn:</b> {detail.sourceLabel}</p>
-      {detail.fields.length > 0 && <ul>{detail.fields.map(field => <li key={field.key}>{field.label}: <strong>{formatValue(field.value, field.unit)}</strong></li>)}</ul>}
-      <p><b>Cách tính:</b> {detail.formula}</p>
-      <p><b>Ghi chú:</b> {detail.note}</p>
+      <p><b>Nguồn:</b> {sourceLabel}</p>
+      {usableDetail && usableDetail.fields.length > 0 && <ul>{usableDetail.fields.map(field => <li key={field.key}>{field.label}: <strong>{formatValue(field.value, field.unit)}</strong></li>)}</ul>}
+      <p><b>Cách tính theo quy tắc hiện hành:</b> {usableDetail?.formula ?? formula}</p>
+      {usableDetail?.note && <p><b>Ghi chú:</b> {usableDetail.note}</p>}
+      {!available && <p>Để trống nếu bạn chưa biết; không nhập 0 để thay thế dữ liệu thiếu.</p>}
     </div>
   );
 }
@@ -163,7 +166,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
                 <div className="noesis-metric-detail-grid">
                   <section>
                     <strong>Con số lấy từ đâu?</strong>
-                    <SourceDetails detail={detail} available={available} />
+                    <SourceDetails detail={detail} available={available} formula={item.formula} />
                   </section>
                   <section>
                     <strong>Điều con số này không nói lên</strong>

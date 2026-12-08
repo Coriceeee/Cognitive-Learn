@@ -1,22 +1,22 @@
 /* CP131 — readable type scale and calmer information hierarchy.
    Keep every existing module and data contract; reveal technical detail on demand. */
-:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) {
+:is(.student-page,.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) {
   font-size: 16px;
   line-height: 1.6;
 }
-:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(p,li) {
+:is(.student-page,.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) :is(p,li) {
   font-size: 15px;
   line-height: 1.7;
 }
-:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) small {
+:is(.student-page,.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) small {
   font-size: 12px;
   line-height: 1.55;
 }
-:where(.student-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(input,select,textarea) {
+:is(.student-page,.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) :is(input,select,textarea) {
   min-height: 44px;
   font-size: 16px;
 }
-:where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
+:is(.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
   width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
 }
@@ -198,7 +198,7 @@
   .lumen-overview-card { grid-template-columns: minmax(0, 1fr) 220px; }
 }
 @media (max-width: 760px) {
-  :where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
+  :is(.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) {
     width: calc(100% - 28px);
   }
   .lumen-overview-card { grid-template-columns: 1fr; gap: 22px; }
@@ -210,7 +210,7 @@
   .noesis-next-steps > a { width: 100%; }
 }
 @media (max-width: 520px) {
-  :where(.lumen-page,.atlas-page,.orion-page,.pulse-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) { width: calc(100% - 20px); }
+  :is(.profile-page,.lumen-page,.atlas-page,.orion-page,.pulse-page,.haven-page,.cla-evidentia-page) :is(.lumen-shell,.atlas-shell,.orion-shell,.pulse-shell,.cla-evidentia-shell) { width: calc(100% - 20px); }
   .lumen-overview-card { padding: 20px; }
   .lumen-overview-copy h1 { font-size: 30px; }
   .noesis-explainability .lumen-guide-metric { padding: 16px; }

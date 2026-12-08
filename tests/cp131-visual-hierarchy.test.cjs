@@ -32,6 +32,7 @@ test("each indicator shows a short meaning first and source/formula/limits only 
   assert.match(guide, /Bảy chỉ báo trong hồ sơ/);
   assert.match(guide, /0,30 × SCI \+ 0,25 × MAS \+ 0,20 × CSL \+ 0,25 × CRI/);
   assert.match(guide, /<details className="noesis-composite-details">/);
+  assert.match(guide, /formula=\{item\.formula\}/);
 });
 
 test("overview only plots available source data and preserves partial observations", () => {
