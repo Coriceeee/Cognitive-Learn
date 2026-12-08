@@ -17,8 +17,8 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   if (!(process.env.FIREBASE_WEB_API_KEY || process.env.VITE_FIREBASE_API_KEY || "").trim()) missing.push("FIREBASE_WEB_API_KEY");
   const project = (process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "").trim();
   if (project !== "cognitive-learn-ai") missing.push("FIREBASE_PROJECT_ID (expected cognitive-learn-ai)");
-  const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+  const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
   if (!/^[A-Za-z0-9._-]+$/.test(model)) missing.push("GEMINI_MODEL");
   if (!REQUIRED_FIREBASE_ORIGINS.every(origin => origins.includes(origin))) missing.push("CORS_ALLOWED_ORIGINS (Firebase Hosting origins)");
-  return res.status(200).json({ ok: true, service: "cla-gemini-api", backend: "Vercel Functions", configured: missing.length === 0, model, missing, note: "configured chỉ xác nhận biến môi trường và CORS; không xác nhận Gemini API key còn quota hoặc request thực tế thành công." });
+  return res.status(200).json({ ok: true, service: "cla-gemini-api", backend: "Vercel Functions", configured: missing.length === 0, model, recommendedModel: "gemini-3.5-flash-lite", modelIsRecommended: model === "gemini-3.5-flash-lite", missing, note: "configured chỉ xác nhận biến môi trường và CORS; không xác nhận Gemini API key còn quota hoặc request thực tế thành công." });
 }
