@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getStudentSubmodules } from '../src/data/moduleSubmodules.ts';
 import { planGuidedNavigation } from '../src/lib/moduleWayfinding.ts';
+import { resolveFocusedPath } from '../src/lib/focusedModuleRoute.ts';
 
 const nav = readFileSync(new URL('../src/components/common/ModuleSectionNav.tsx',import.meta.url),'utf8');
 const css = readFileSync(new URL('../src/styles/42-cla-guided-workspaces.css',import.meta.url),'utf8');
@@ -42,10 +43,18 @@ for (const [key, home] of Object.entries(homes)) {
 }
 
 describe('CP63 cross-module and accessibility contracts',()=>{
-  it('handles nested study abroad country routes as the Atlas study-abroad tab',()=>{
-    const p=planGuidedNavigation(getStudentSubmodules('atlas'),'/atlas','/atlas/study-abroad/japan');
-    assert.equal(p.active?.href,'/atlas/study-abroad');
-    assert.ok(p.featured.includes(p.active));
+  it('normalizes nested country URLs to the query-driven Atlas destination tab',()=>{
+    const current=resolveFocusedPath('/atlas/study-abroad/japan');
+    assert.equal(current,'/atlas/study-abroad');
+    const p=planGuidedNavigation(getStudentSubmodules('atlas'),'/atlas',current);
+    assert.equal(p.onHome,false);
+    assert.ok(nav.includes('const inStudyAbroad = moduleKey === "atlas"'));
+    assert.ok(nav.includes('const tabs = inStudyAbroad ? studyAbroadSections() : guide.featured;'));
+    assert.ok(nav.includes('active={inStudyAbroad ? currentPath === item.href?.split("?")[0] : item === guide.active}'));
+    assert.ok(nav.includes('href: `/atlas/study-abroad${suffix}`'));
+    const studyPage=readFileSync(new URL('../src/page/study-abroad/StudyAbroadPage.tsx',import.meta.url),'utf8');
+    assert.ok(studyPage.includes('new URLSearchParams(window.location.search).get("country")'));
+    assert.ok(studyPage.includes('view === "/atlas/study-abroad"'));
   });
   it('never exposes planned-only or missing destinations',()=>{
     const data=[{id:'planned',title:'P',description:'',group:'G',href:'/test/p',status:'planned'},
