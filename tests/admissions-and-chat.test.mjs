@@ -227,7 +227,8 @@ test("GLOBAL-03: ATLAS owns admissions and scholarships; Haven remains a legacy 
   assert.ok(readFileSync(new URL('../src/page/atlas/components/AtlasScholarshipWorkspace.tsx', import.meta.url), 'utf8').includes('HavenScholarshipExplorer'));
   assert.ok(submodules.includes('href: "/atlas/scholarships"'));
   assert.doesNotMatch(submodules.slice(submodules.indexOf('  haven: {'), submodules.indexOf('\n};', submodules.indexOf('  haven: {'))), /href: "\/haven\/scholarships"/);
-  assert.ok(submodules.includes('href: "/atlas/joint"'));
+  const atlasJourney = readFileSync(new URL("../src/page/atlas/components/AtlasEvidenceJourney.tsx", import.meta.url), "utf8");
+  assert.ok(atlasJourney.includes('href="/atlas/joint"'));
   assert.ok(submodules.includes('href: "/atlas/study-abroad"'));
   assert.ok(modules.includes("moduleSubmoduleDirectory"));
   assert.equal(routeAdvisorQuestion("Du học Canada")?.destination, "/atlas/study-abroad");
