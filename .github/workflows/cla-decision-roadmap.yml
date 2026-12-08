@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main]
+    branches: [main, cp130-noesis-clarity-guided-onboarding]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
