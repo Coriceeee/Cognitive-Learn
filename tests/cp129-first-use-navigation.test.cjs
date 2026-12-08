@@ -45,7 +45,7 @@ test("CP129: PRONOIA explains exactly how to use it before exposing technical in
   assert.match(page, /<details className="cla-pronoia-data-preview">[\s\S]*?<ModuleInputObservatory/);
   for (const label of ["Đặt mục tiêu", "So sánh ba cách học", "Chọn kế hoạch và theo dõi"]) assert.ok(guide.includes(label), label);
   assert.ok(guide.includes("/praxis/checkin"));
-  assert.match(guide, /không phải cam kết, xác suất trúng tuyển hay dự báo ML đã hiệu chuẩn/);
+  assert.match(guide, /không phải cam kết, dự báo điểm chắc chắn hoặc xác suất trúng tuyển/);
 });
 
 test("CP129: the new workflow layer is responsive, dark-theme aware and reduced-motion safe", () => {
