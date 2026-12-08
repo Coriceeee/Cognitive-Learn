@@ -58,10 +58,10 @@ export default function AtlasPage() {
         {view === "/atlas" && <>
           <section className="atlas-hero">
           <div className="atlas-hero-copy">
-            <span>ATLAS · BẢN ĐỒ TƯƠNG LAI</span>
+            <span>ATLAS · KHÁM PHÁ NGÀNH VÀ CHỌN TRƯỜNG</span>
             <h1>Chọn ngành, trường và nguyện vọng</h1>
             <p>
-              Bắt đầu từ điểm học tập hoặc kịch bản thi thử, đối chiếu tổ hợp, tìm ngành và trường phù hợp. Kiểm tra phương thức, năm và nguồn chính thức trước khi lập nguyện vọng.
+              Bắt đầu từ lĩnh vực bạn quan tâm hoặc môn học thế mạnh. Sau đó khám phá ngành, đối chiếu thông tin tuyển sinh theo năm và nguồn chính thức, rồi mới lập nguyện vọng.
             </p>
 
             <div className="atlas-hero-actions">
