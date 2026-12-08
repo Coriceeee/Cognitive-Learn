@@ -522,7 +522,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const firebaseProjectId = (process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "").trim();
 
-    const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+    const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
 
     if (!geminiKey || !firebaseWebKey || !firebaseProjectId) {
 
