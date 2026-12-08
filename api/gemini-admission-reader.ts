@@ -711,7 +711,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const firebaseWebKey = (process.env.FIREBASE_WEB_API_KEY || process.env.VITE_FIREBASE_API_KEY || "").trim();
   const firebaseProjectId = (process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "").trim();
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   if (!apiKey || !firebaseWebKey || !firebaseProjectId || !/^[a-zA-Z0-9-]+$/.test(firebaseProjectId)) {
     return res.status(503).json({ ok: false, message: "Server thiếu cấu hình Gemini/Firebase hợp lệ." });
   }
