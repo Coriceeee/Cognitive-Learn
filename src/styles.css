@@ -153,3 +153,6 @@
 
 /* CP128: first-use intent routing and concrete student outcomes. */
 @import "./styles/69-cla-student-intent-start.css";
+
+/* CP129: progressive disclosure and plain-language entry workflows. */
+@import "./styles/70-cla-first-use-workflows.css";
