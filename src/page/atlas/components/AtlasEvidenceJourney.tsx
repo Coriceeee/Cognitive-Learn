@@ -32,7 +32,7 @@ export default function AtlasEvidenceJourney() {
         ))}
       </nav>
       <details className="cla-atlas-secondary-tools">
-        <summary><strong>Công cụ mở rộng</strong><span>So sánh · nguồn · học bổng · du học</span><span aria-hidden="true">＋</span></summary>
+        <summary><strong>Các mục tra cứu thêm</strong><span>So sánh trường · nguồn · học bổng · du học · lịch thi</span><span aria-hidden="true">＋</span></summary>
         <nav aria-label="Công cụ bổ trợ ATLAS">
           <a href="/atlas/compare">So sánh trường và ngành</a>
           <a href="/atlas/sources">Tra cứu nguồn chính thức</a>
