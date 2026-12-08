@@ -39,6 +39,7 @@ export default function AtlasEvidenceJourney() {
           <a href="/atlas/scholarships">Học bổng</a>
           <a href="/atlas/study-abroad">Du học</a>
           <a href="/atlas/joint">Liên kết quốc tế tại Việt Nam</a>
+          <a href="/student/exams#cla-exam-reminders">Lịch thi cá nhân</a>
         </nav>
       </details>
       <div className="cla-atlas-evidence-summary" aria-labelledby="cla-atlas-evidence-title">
