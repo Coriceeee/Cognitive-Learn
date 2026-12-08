@@ -208,7 +208,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   useEffect(() => {
     if (!active) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDeferred(true);
+      if (event.key === "Escape") { setDeferred(true); setManualOpen(false); setActive(null); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
