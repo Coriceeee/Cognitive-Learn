@@ -59,10 +59,6 @@ function firstNumberEntry(source: Record<string, unknown>, names: string[], min 
   return undefined;
 }
 
-function firstNumber(source: Record<string, unknown>, names: string[], min = 0, max = 100): number | undefined {
-  return firstNumberEntry(source, names, min, max)?.value;
-}
-
 function clamp(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
