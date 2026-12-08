@@ -98,7 +98,7 @@ test("CP98.05 status endpoint returns configuration flags only and never leaks s
   process.env.GEMINI_API_KEY = "secret-test-value";
   process.env.FIREBASE_WEB_API_KEY = "firebase-test-key";
   process.env.FIREBASE_PROJECT_ID = "cognitive-learn-ai";
-  process.env.GEMINI_MODEL = "gemini-2.5-flash";
+  process.env.GEMINI_MODEL = "gemini-3.5-flash-lite";
   process.env.CORS_ALLOWED_ORIGINS = ORIGINS.join(",");
   try {
     const res = mockResponse();
@@ -107,6 +107,9 @@ test("CP98.05 status endpoint returns configuration flags only and never leaks s
     assert.equal(res.body.ok, true);
     assert.equal(res.body.configured, true);
     assert.equal(res.body.backend, "Vercel Functions");
+    assert.equal(res.body.model, "gemini-3.5-flash-lite");
+    assert.equal(res.body.recommendedModel, "gemini-3.5-flash-lite");
+    assert.equal(res.body.modelIsRecommended, true);
     assert.deepEqual(res.body.missing, []);
     assert.equal(JSON.stringify(res.body).includes("secret-test-value"), false);
     assert.equal(res.headers["access-control-allow-origin"], ORIGINS[0]);
@@ -115,6 +118,15 @@ test("CP98.05 status endpoint returns configuration flags only and never leaks s
     statusHandler({ method: "GET", headers: { host: "cla-api-example.vercel.app" } }, missing);
     assert.equal(missing.body.configured, false);
     assert.ok(missing.body.missing.includes("GEMINI_API_KEY"));
+    const oldModel = mockResponse();
+    process.env.GEMINI_MODEL = "gemini-2.5-flash";
+    statusHandler({ method: "GET", headers: { origin: ORIGINS[0], host: "cla-api-example.vercel.app" } }, oldModel);
+    assert.equal(oldModel.body.modelIsRecommended, false);
+    delete process.env.GEMINI_MODEL;
+    const fallback = mockResponse();
+    statusHandler({ method: "GET", headers: { origin: ORIGINS[0], host: "cla-api-example.vercel.app" } }, fallback);
+    assert.equal(fallback.body.model, "gemini-3.5-flash-lite");
+    assert.equal(fallback.body.modelIsRecommended, true);
   } finally {
     for (const key of keys) if (previous[key] === undefined) delete process.env[key]; else process.env[key] = previous[key];
   }
@@ -234,4 +246,15 @@ test("CP98.12 Vercel API routes load CORS from Node-native JavaScript ESM, not a
   assert.doesNotMatch(runtime, /import type|:\\s*Vercel(Request|Response)|\.ts["']/);
   assert.match(read("server/geminiCors.d.ts"), /allowGeminiOrigin/);
   assert.doesNotMatch(runtime, /:\s*boolean|:\s*string/);
+});
+
+
+test("CP98.13 all deployed Gemini routes default to Gemini 3.5 Flash-Lite", () => {
+  for (const path of ["api/cla-gemini-status.ts", "api/gemini-chat.ts", "api/gemini-lumen.ts", "api/gemini-admission-reader.ts"]) {
+    const source = read(path);
+    assert.ok(source.includes("gemini-3.5-flash-lite"), path + " must default to Gemini 3.5 Flash-Lite");
+    assert.doesNotMatch(source, /gemini-2\\.5-flash/);
+  }
+  assert.ok(read(".env.example").includes("GEMINI_MODEL=gemini-3.5-flash-lite"));
+  assert.ok(read("docs/CP98_SPARK_VERCEL_GEMINI_RELEASE.md").includes("gemini-3.5-flash-lite"));
 });
