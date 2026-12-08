@@ -19,7 +19,8 @@ for (const adminOnly of ["Sẵn sàng dữ liệu ML", "Kiểm tra dữ liệu l
  assert.ok(!student.includes(adminOnly), `${adminOnly} must not appear in student catalog`);
 }
 assert.ok(!/^  nexus: \{/m.test(student), "Nexus must stay admin-only");
-assert.match(student,/Chạm thế giới/);
+assert.match(student,/Hành trang thế giới/);
+assert.doesNotMatch(student,/Chạm thế giới/);
 assert.match(student,/Bức tranh tiến bộ/);
 assert.match(student,/Mảnh ghép còn thiếu/);
 assert.match(grid,/studentSubmoduleDirectory\[module\.key as StudentModuleKey\]/);

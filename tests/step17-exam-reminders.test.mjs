@@ -148,7 +148,7 @@ test('EX28 stylesheet included and responsive',()=>{
 });
 
 test('EX29 Atlas and Companion can navigate to the student countdown board',()=>{
-  assert.match(src('../src/page/atlas/AtlasPage.tsx'),/student\/exams#cla-exam-reminders/);
+  assert.match(src('../src/page/atlas/components/AtlasEvidenceJourney.tsx'),/student\/exams#cla-exam-reminders/);
   assert.match(src('../src/page/companion/DailyCompanionPage.tsx'),/student\/exams#cla-exam-reminders/);
   assert.match(src('../src/page/seed/StudentPage.tsx'),/scrollIntoView/);
 });

@@ -114,12 +114,13 @@ test('09.20 excludes a program without a 2026 THPT admission method',()=>{
   assert.equal(run(['physics','informatics'],base,{programs:[notThpt]}).matches.length,0);
 });
 
-test('09.21 official-pathway exploration is discoverable from Atlas module navigation',()=>{
+test('09.21 official-pathway exploration remains discoverable in the Atlas first-use journey and subpage navigation',()=>{
   const page=fs.readFileSync(path.join(root,'src/page/atlas/AtlasPage.tsx'),'utf8');
   const catalog=fs.readFileSync(path.join(root,'src/data/moduleSubmodules.ts'),'utf8');
-  assert.ok(page.includes('<ModuleSectionNav moduleKey="atlas" />'), 'Atlas must show focused module navigation');
+  assert.match(page, /view !== "\/atlas" && <ModuleSectionNav moduleKey="atlas" \/>/, 'Atlas subpages retain focused module navigation');
+  assert.ok(page.includes('<AtlasEvidenceJourney />'), 'Atlas home must expose the three-step first-use journey');
   assert.ok(catalog.includes('href: "/atlas/subjects"'), 'Subject optimizer must remain reachable');
-  assert.ok(catalog.includes('title: "Tổ hợp chiến lược"'), 'Student-facing subject pathway must be named');
+  assert.ok(catalog.includes('title: "Tổ hợp và nguyện vọng"'), 'Student-facing subject pathway must use plain language');
 });
 
 
