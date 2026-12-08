@@ -156,3 +156,6 @@
 
 /* CP131: larger readable type, calmer hierarchy and NOESIS progressive disclosure. */
 @import "./styles/70-cla-visual-hierarchy.css";
+
+/* CP135: one shared type, logo, header and workspace layout across modules. */
+@import "./styles/71-cla-cross-module-consistency.css";
