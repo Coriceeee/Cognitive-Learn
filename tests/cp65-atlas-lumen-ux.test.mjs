@@ -95,7 +95,7 @@ describe('CP65 Lumen observation-first UX',()=>{
   it('adds evidence journey and chart to the overview only',()=>{
     assert.match(lumen,/view === "\/lumen" && <>/);
     assert.match(lumen,/LumenObservationJourney cognitive=\{cognitive\} growth=\{growthAnalytics\} historyLoading=\{historyLoading\}/);
-    assert.match(lumen,/LumenSignalAtlas cognitive=\{cognitive\} growth=\{growthAnalytics\} mode="indices"/);
+    assert.match(lumen,/LumenSignalAtlas cognitive=\{cognitive\} growth=\{growthAnalytics\} mode="overview"/);
   });
   it('never treats missing dimensions as observed zeros',()=>{
     assert.match(lumenPanel,/item.available === true && Number.isFinite\(item.value\)/);
