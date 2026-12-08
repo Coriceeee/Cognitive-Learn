@@ -26,7 +26,7 @@ Trong **Project → Settings → Environment Variables**, thêm cho **Production
 | Variable | Value |
 |---|---|
 | `GEMINI_API_KEY` | Gemini API key riêng tư |
-| `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
 | `FIREBASE_WEB_API_KEY` | Firebase Web API key của project hiện tại |
 | `FIREBASE_PROJECT_ID` | `cognitive-learn-ai` |
 | `CORS_ALLOWED_ORIGINS` | `https://cognitivelearn.ai.vn,https://cognitive-learn-ai.web.app,https://cognitive-learn-ai.firebaseapp.com` |
