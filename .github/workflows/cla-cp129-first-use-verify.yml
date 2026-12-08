@@ -1,0 +1,46 @@
+name: CLA CP129 first-use UX verification
+
+on:
+  push:
+    branches: [cp129-first-use-ux]
+    paths:
+      - "src/page/seed/**"
+      - "src/page/atlas/**"
+      - "src/page/orion/**"
+      - "src/styles.css"
+      - "src/styles/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/cla-cp129-first-use-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: CP129 UX, regression, rules and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify first-use workflow contracts
+        run: |
+          npm run test:cp129:first-use-navigation
+          npm run test:cp128:student-first-use
+          npm run test:decision-p5
+          npm run test:cp109:student-experience
+      - name: Run full repository regression
+        run: npm test
+      - name: Verify repository layout and static Firestore rules
+        run: |
+          npm run check:layout
+          npm run test:rules:static
+      - name: Build frontend and API (no deployment)
+        run: npm run build
