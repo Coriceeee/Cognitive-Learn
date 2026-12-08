@@ -42,6 +42,15 @@ export function resolveFocusedPath(pathname: string, hash = ''): string {
   if (path === '/student/profile') return '/origo/profile';
   if (path === '/student/transcript') return '/origo/transcript';
   if (path === '/student/storage') return '/origo/data';
+  // Legacy country-slug URLs share the query-driven Atlas destination page.
+  // The actual selected country remains in ?country=ISO; named subpages stay distinct.
+  if (path.startsWith('/atlas/study-abroad/')) {
+    const section = path.slice('/atlas/study-abroad/'.length).split('/')[0];
+    if (section === 'programs' || section === 'requirements' || section === 'sources') {
+      return `/atlas/study-abroad/${section}`;
+    }
+    return '/atlas/study-abroad';
+  }
   if (path === '/study-abroad' || path === '/haven/study-abroad') return '/atlas/study-abroad';
   return path;
 }
