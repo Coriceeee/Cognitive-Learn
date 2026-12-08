@@ -10,41 +10,48 @@ const grid = read('src/components/common/ModuleClusterGrid.tsx');
 const admin = read('src/page/nexus/AdminPage.tsx');
 const nav = read('src/components/common/ModuleSectionNav.tsx');
 
-for (const name of ['nexus','seed','lumen','atlas','orion','evidentia','pulse','haven']) {
-  assert.match(catalog, new RegExp(`^  ${name}: \\{`, 'm'), `${name} directory missing`);
-  assert.match(moduleCatalog, new RegExp(`key: \\\"${name}\\\"`), `${name} module missing`);
+const moduleNames = ['nexus','seed','lumen','atlas','orion','evidentia','pulse','haven'];
+for (const name of moduleNames) {
+  assert.ok(catalog.includes('  ' + name + ': {'), name + ' directory missing');
+  assert.ok(moduleCatalog.includes('key: "' + name + '",'), name + ' module missing');
 }
-assert.equal((moduleCatalog.match(/    key: \\"(nexus|seed|lumen|atlas|orion|evidentia|pulse|haven)\\",/g) || []).length, 8);
-assert.match(moduleCatalog, /key: "nexus",[\\s\\S]*?visibleFor: \\["admin"\\]/);
-assert.match(moduleCatalog, /key: "haven",[\\s\\S]*?visibleFor: \\["admin"\\]/);
-assert.match(grid, /Sáu phân hệ dành cho học sinh/);
-assert.match(grid, /evidentia-passport/);
-assert.match(grid, /studentSubmoduleDirectory/);
-assert.match(admin, /adminConsoleDirectory/);
-assert.doesNotMatch(admin, /moduleSubmoduleDirectory/);
-assert.match(admin, /CHỨC NĂNG QUẢN TRỊ/);
-assert.match(nav, /cla-module-subnav-links/);
-assert.match(nav, /item\\.status === \\"partial\\"/);
+assert.equal((moduleCatalog.match(/key: "(nexus|seed|lumen|atlas|orion|evidentia|pulse|haven)",/g) || []).length, 8);
+function moduleBlock(name) {
+  const marker = 'key: "' + name + '",';
+  const start = moduleCatalog.indexOf(marker);
+  const next = moduleCatalog.indexOf('key: "', start + marker.length);
+  return moduleCatalog.slice(start, next < 0 ? undefined : next);
+}
+assert.ok(moduleBlock('nexus').includes('visibleFor: ["admin"]'));
+assert.ok(moduleBlock('haven').includes('visibleFor: ["admin"]'));
+assert.ok(grid.includes('Sáu phân hệ dành cho học sinh'));
+assert.ok(grid.includes('evidentia-passport'));
+assert.ok(grid.includes('studentSubmoduleDirectory'));
+assert.ok(admin.includes('adminConsoleDirectory'));
+assert.ok(!admin.includes('moduleSubmoduleDirectory'));
+assert.ok(admin.includes('CHỨC NĂNG QUẢN TRỊ'));
+assert.ok(nav.includes('cla-module-subnav-links'));
+assert.ok(nav.includes('item.status === "partial"'));
 
 const studentCatalog = catalog.slice(catalog.indexOf('export const studentSubmoduleDirectory:'));
 const ownedAtlas = studentCatalog.slice(studentCatalog.indexOf('  atlas: {'), studentCatalog.indexOf('  orion: {'));
-const ownedHaven = studentCatalog.slice(studentCatalog.indexOf('  haven: {'), studentCatalog.indexOf('\\n};', studentCatalog.indexOf('  haven: {')));
+const ownedHaven = studentCatalog.slice(studentCatalog.indexOf('  haven: {'));
 
 // The first-use student directory intentionally exposes only the three primary
 // admission tasks. Secondary tools remain reachable from the ATLAS journey page.
 for (const route of ['/atlas/vietnam','/atlas/recommendations','/atlas/subjects']) {
-  assert.ok(ownedAtlas.includes(`href: "${route}"`), `Primary ATLAS route missing from student directory: ${route}`);
+  assert.ok(ownedAtlas.includes('href: "' + route + '"'), 'Primary ATLAS route missing from student directory: ' + route);
 }
 for (const route of ['/atlas/scholarships','/atlas/compare','/atlas/sources','/atlas/study-abroad','/atlas/joint']) {
-  assert.ok(!ownedAtlas.includes(`href: "${route}"`), `Secondary ATLAS route should not compete with primary first-use tasks: ${route}`);
+  assert.ok(!ownedAtlas.includes('href: "' + route + '"'), 'Secondary ATLAS route should not compete with primary first-use tasks: ' + route);
 }
 const atlasJourney = read('src/page/atlas/components/AtlasEvidenceJourney.tsx');
 for (const route of ['/atlas/scholarships','/atlas/compare','/atlas/sources','/atlas/study-abroad','/atlas/joint']) {
-  assert.ok(atlasJourney.includes(`href="${route}"`), `Secondary ATLAS route is not reachable from its journey: ${route}`);
+  assert.ok(atlasJourney.includes('href="' + route + '"'), 'Secondary ATLAS route is not reachable from its journey: ' + route);
 }
-assert.doesNotMatch(ownedHaven, /href: \\"\\/haven\\/scholarships\\"/);
-assert.doesNotMatch(ownedHaven, /href: \\"\\/atlas\\/scholarships\\"/);
-assert.match(ownedHaven, /href: \\"\\/haven\\/finance\\"/);
+assert.ok(!ownedHaven.includes('href: "/haven/scholarships"'));
+assert.ok(!ownedHaven.includes('href: "/atlas/scholarships"'));
+assert.ok(ownedHaven.includes('href: "/haven/finance"'));
 
 const routes = {
   'src/page/origo/OrigoPage.tsx': ['cla-origo-page'],
@@ -58,20 +65,20 @@ const routes = {
 };
 for (const [page, markers] of Object.entries(routes)) {
   const source = read(page);
-  for (const marker of markers) assert.ok(source.includes(marker), `${page}: ${marker} missing`);
+  for (const marker of markers) assert.ok(source.includes(marker), page + ': ' + marker + ' missing');
 }
-assert.match(read('src/page/pronoia/PronoiaPage.tsx'), /\\.\\.\\/orion\\/OrionPage/);
-assert.match(read('src/page/praxis/PraxisPage.tsx'), /\\.\\.\\/pulse\\/PulsePage/);
-assert.match(read('src/lib/routeModules.ts'), /evidentia: \\(\\) => import\\('\\.\\.\\/page\\/evidentia\\/EvidentiaPage'\\)/);
-assert.match(read('src/lib/routeModules.ts'), /pronoia: \\(\\) => import\\('\\.\\.\\/page\\/pronoia\\/PronoiaPage'\\)/);
-assert.match(read('src/lib/routeModules.ts'), /praxis: \\(\\) => import\\('\\.\\.\\/page\\/praxis\\/PraxisPage'\\)/);
+assert.ok(read('src/page/pronoia/PronoiaPage.tsx').includes('../orion/OrionPage'));
+assert.ok(read('src/page/praxis/PraxisPage.tsx').includes('../pulse/PulsePage'));
+assert.ok(read('src/lib/routeModules.ts').includes("evidentia: () => import('../page/evidentia/EvidentiaPage')"));
+assert.ok(read('src/lib/routeModules.ts').includes("pronoia: () => import('../page/pronoia/PronoiaPage')"));
+assert.ok(read('src/lib/routeModules.ts').includes("praxis: () => import('../page/praxis/PraxisPage')"));
 console.log('MODULE HIERARCHY CONTRACT: six student workspaces, admin-only NEXUS and legacy Haven separated PASS');
 
 const student = read('src/page/seed/StudentModulesPage.tsx');
 const study = read('src/page/study-abroad/StudyAbroadPage.tsx');
-assert.match(student, /Bạn muốn làm việc gì/);
-assert.doesNotMatch(student, /ModuleClusterGrid/);
-assert.match(grid, /chức năng/);
-assert.match(nav, /Chức năng/);
-assert.match(study, /ModuleSectionNav moduleKey=\\"atlas\\"/);
+assert.ok(student.includes('Bạn muốn làm việc gì'));
+assert.ok(!student.includes('ModuleClusterGrid'));
+assert.ok(grid.includes('chức năng'));
+assert.ok(nav.includes('Chức năng'));
+assert.ok(study.includes('ModuleSectionNav moduleKey="atlas"'));
 console.log('STUDENT EXPERIENCE: six student workspaces and canonical ATLAS routes PASS');
