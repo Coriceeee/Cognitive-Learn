@@ -29,7 +29,7 @@ test("CP129: Atlas presents the three decision steps first and defers secondary 
   assert.match(page, /Không suy đoán xác suất trúng tuyển/);
   assert.match(journey, /Ba bước để chọn ngành và trường/);
   assert.match(journey, /<details className="cla-atlas-secondary-tools">[\s\S]*?<nav aria-label="Công cụ bổ trợ ATLAS">/);
-  for (const route of ['/atlas/compare', '/atlas/sources', '/atlas/scholarships', '/atlas/study-abroad', '/atlas/joint']) {
+  for (const route of ['/atlas/compare', '/atlas/sources', '/atlas/scholarships', '/atlas/study-abroad', '/atlas/joint', '/student/exams#cla-exam-reminders']) {
     assert.ok(journey.includes('href="' + route + '"'), route);
   }
 });
