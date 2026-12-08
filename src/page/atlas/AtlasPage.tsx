@@ -54,7 +54,7 @@ export default function AtlasPage() {
       </header>
 
       <section className="atlas-shell">
-        <ModuleSectionNav moduleKey="atlas" />
+        {view !== "/atlas" && <ModuleSectionNav moduleKey="atlas" />}
         {view === "/atlas" && <>
           <section className="atlas-hero">
           <div className="atlas-hero-copy">
@@ -65,7 +65,9 @@ export default function AtlasPage() {
             </p>
 
             <div className="atlas-hero-actions">
-              {isAdmin ? <a className="cla-study-jump" href="/atlas/library">Kho nhập nguồn · Admin</a> : <><a className="cla-study-jump" href="/student/exams#cla-exam-reminders">Lịch thi &amp; đếm ngược</a><a className="cla-study-jump" href="/atlas/scholarships">Học bổng có nguồn ↗</a></>}
+              {isAdmin
+                ? <a className="cla-study-jump" href="/atlas/library">Quản lý nguồn tuyển sinh · Admin</a>
+                : <a className="cla-study-jump" href="/atlas/recommendations">Bắt đầu khám phá ngành ↗</a>}
             </div>
           </div>
 
