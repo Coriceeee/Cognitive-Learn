@@ -33,7 +33,7 @@ test("CP129: PRONOIA explains exactly how to use it before exposing technical in
   const page = read("src/page/orion/OrionPage.tsx");
   const guide = read("src/page/orion/PronoiaStartGuide.tsx");
   assert.match(page, /view !== "\/orion" && <ModuleSectionNav moduleKey="orion" \/>/);
-  assert.match(page, /<PronoiaStartGuide inputHref=\{routePath\("\/orion\/inputs"\)\}/);
+  assert.match(page, /<PronoiaStartGuide[\s\S]*?inputHref=\{routePath\("\/orion\/inputs"\)\}/);
   assert.match(page, /<details className="cla-pronoia-data-preview">[\s\S]*?<ModuleInputObservatory/);
   for (const label of ["Đặt mục tiêu", "So sánh ba cách học", "Chọn kế hoạch và theo dõi"]) assert.ok(guide.includes(label), label);
   assert.ok(guide.includes("/praxis/checkin"));
