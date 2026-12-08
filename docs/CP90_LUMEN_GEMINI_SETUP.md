@@ -3,7 +3,7 @@
 ## What was fixed
 
 - LUMEN profile `targetMajor` and `targetUniversity` were rendered in an unstyled `div` below the button. They are now two labelled, wrapping tags below the action row. Responsive (desktop / mobile), no changes to formulas, auth, Firestore Rules or historical research.
-- The original `npm run dev` runs **Vite frontend only**. Previously `/api/gemini-*` fell through to SPA HTML, so entering `GEMINI_API_KEY` did not make Gemini work locally.
+- The standard `npm run dev` launcher starts Vite in Firebase LIVE mode and attaches the reviewed localhost-only Gemini API middleware. It uses the same port (`3000`) as the verified manual Vite command, so the frontend and Gemini endpoints share one origin.
 - CP90 runs only three **existing** reviewed API handlers through a localhost-only Vite middleware. The private Gemini key stays in the Node process. All calls still require the existing Firebase ID token and active user role. No Firebase production deployment or security Rules changes.
 
 ## Local Gemini setup (live accounts; NEVER run tests with real student data)
@@ -19,7 +19,9 @@
 
 2. Run the frontend in the *working Firebase live mode* previously used for your two real accounts (example):
 
-    npm run dev -- --mode live --host 127.0.0.1 --port 3000 --strictPort
+    npm run dev
+
+   The launcher already pins LIVE mode, `127.0.0.1`, port `3000`, and `strictPort`; do not append Vite CLI flags to this npm script.
 
    The `.env.live.local` should contain your existing **valid** `VITE_FIREBASE_*` values and `VITE_USE_FIREBASE_EMULATORS=false`. Do **not** overwrite the current working config. If you launch in demo emulator mode, Gemini returns 503 by design.
 
