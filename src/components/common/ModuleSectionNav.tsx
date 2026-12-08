@@ -22,6 +22,7 @@ const moduleBrandVariant: Record<StudentModuleKey, "green" | "yellow" | "blue" |
 const hiddenFromStudentNav: Partial<Record<StudentModuleKey, readonly string[]>> = {
   seed: ["storage", "exams"],
   lumen: ["state", "growth", "roadmap", "assistant"],
+  atlas: ["joint"],
   pulse: ["inputs"],
   haven: ["plan"],
 };
