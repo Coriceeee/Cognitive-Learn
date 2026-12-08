@@ -20,7 +20,11 @@ test("CP129: the student dashboard keeps one clear first-use choice and defers t
 test("CP129: Atlas presents the three decision steps first and defers secondary tools", () => {
   const page = read("src/page/atlas/AtlasPage.tsx");
   const journey = read("src/page/atlas/components/AtlasEvidenceJourney.tsx");
+  const nav = read("src/components/common/ModuleSectionNav.tsx");
+  const taskHub = read("src/page/seed/StudentModulesPage.tsx");
   assert.match(page, /view !== "\/atlas" && <ModuleSectionNav moduleKey="atlas" \/>/);
+  assert.match(nav, /atlas: \["joint"\]/);
+  assert.match(taskHub, /studentSubmoduleDirectory/);
   assert.match(page, /href="\/atlas\/recommendations">Bắt đầu khám phá ngành/);
   assert.match(page, /Không suy đoán xác suất trúng tuyển/);
   assert.match(journey, /Ba bước để chọn ngành và trường/);
