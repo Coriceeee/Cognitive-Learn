@@ -19,3 +19,82 @@
 @media(max-width: 980px) { .noesis-method-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 620px) { .noesis-method-steps { grid-template-columns: 1fr; } .noesis-composite-metric { align-items: flex-start; flex-direction: column; } }
 @media(prefers-reduced-motion:reduce) { .noesis-method-panel * { scroll-behavior: auto; } }
+
+/* CP130 — explain the actual proxy inputs and calculations in student language. */
+.noesis-explainability { margin-top: 18px; }
+.noesis-explainability-intro {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border: 1px solid #cfe0ef;
+  border-radius: 14px;
+  background: #f3f8fc;
+  color: #294b66;
+}
+.noesis-explainability-intro > strong { display: block; margin-bottom: 8px; }
+.noesis-explainability-intro ol { margin: 0; padding-left: 22px; line-height: 1.7; }
+.noesis-explainability-grid { align-items: stretch; }
+.noesis-explainability-card { display: flex; flex-direction: column; gap: 10px; }
+.noesis-explainability-card .lumen-guide-metric-top small { display: block; margin-top: 4px; }
+.noesis-explainability-block {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #f7fafc;
+  border: 1px solid #e1eaf1;
+}
+.noesis-explainability-block > strong,
+.noesis-explainability-next > strong { display: block; margin-bottom: 6px; color: #244d6a; font-size: 12px; }
+.noesis-source-details p,
+.noesis-source-empty,
+.noesis-explainability-block p,
+.noesis-explainability-next p { margin: 5px 0; color: #526b7e; font-size: 12px; line-height: 1.65; }
+.noesis-source-details ul { margin: 6px 0; padding-left: 18px; color: #526b7e; font-size: 12px; line-height: 1.7; }
+.noesis-source-details li strong { color: #214f71; }
+.noesis-source-empty { font-style: italic; }
+.noesis-explainability-next { padding: 10px 12px; border-left: 3px solid #61a68f; background: #f0f8f5; border-radius: 0 10px 10px 0; }
+.noesis-composite-explainer {
+  display: grid;
+  grid-template-columns: minmax(180px,.65fr) minmax(0,1.35fr);
+  gap: 16px;
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #d8e5ee;
+  border-radius: 16px;
+  background: #f7fbfe;
+}
+.noesis-composite-explainer h3 { margin: 5px 0; color: #1e4d70; font-size: 28px; }
+.noesis-composite-explainer p { margin: 6px 0; color: #50697d; font-size: 12px; line-height: 1.65; }
+.noesis-composite-formula { padding: 12px; border-radius: 11px; background: #fff; border: 1px solid #e2eaf0; }
+.noesis-composite-formula > strong { color: #254d68; font-size: 12px; }
+.noesis-composite-formula ul { margin: 8px 0; padding-left: 18px; color: #435f74; font-size: 12px; line-height: 1.7; }
+.noesis-composite-formula .noesis-composite-caveat { padding-top: 8px; border-top: 1px solid #e4ebf0; }
+:root[data-theme="dark"] .noesis-explainability-intro,
+:root[data-theme="dark"] .noesis-explainability-block,
+:root[data-theme="dark"] .noesis-composite-explainer,
+:root[data-theme="dark"] .noesis-composite-formula,
+[data-theme="dark"] .noesis-explainability-intro,
+[data-theme="dark"] .noesis-explainability-block,
+[data-theme="dark"] .noesis-composite-explainer,
+[data-theme="dark"] .noesis-composite-formula { background: #1c3041; border-color: #39566c; }
+:root[data-theme="dark"] .noesis-explainability-intro,
+[data-theme="dark"] .noesis-explainability-intro,
+:root[data-theme="dark"] .noesis-explainability-block > strong,
+[data-theme="dark"] .noesis-explainability-block > strong,
+:root[data-theme="dark"] .noesis-explainability-next > strong,
+[data-theme="dark"] .noesis-explainability-next > strong,
+:root[data-theme="dark"] .noesis-composite-explainer h3,
+[data-theme="dark"] .noesis-composite-explainer h3,
+:root[data-theme="dark"] .noesis-composite-formula > strong,
+[data-theme="dark"] .noesis-composite-formula > strong { color: #d6eafa; }
+:root[data-theme="dark"] .noesis-source-details p,
+[data-theme="dark"] .noesis-source-details p,
+:root[data-theme="dark"] .noesis-source-empty,
+[data-theme="dark"] .noesis-source-empty,
+:root[data-theme="dark"] .noesis-explainability-block p,
+[data-theme="dark"] .noesis-explainability-block p,
+:root[data-theme="dark"] .noesis-explainability-next p,
+[data-theme="dark"] .noesis-explainability-next p,
+:root[data-theme="dark"] .noesis-composite-explainer p,
+[data-theme="dark"] .noesis-composite-explainer p,
+:root[data-theme="dark"] .noesis-composite-formula ul,
+[data-theme="dark"] .noesis-composite-formula ul { color: #c1d3e0; }
+@media(max-width:760px) { .noesis-composite-explainer { grid-template-columns: 1fr; } }

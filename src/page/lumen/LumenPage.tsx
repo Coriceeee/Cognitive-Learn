@@ -245,7 +245,7 @@ export default function LumenPage() {
               /></div>
           <NoesisEvidenceLegend cognitive={cognitive} prediction={advanced.prediction} predictionAudit={advanced.predictionInputAudit} />
           <LumenObservationJourney cognitive={cognitive} growth={growthAnalytics} historyLoading={historyLoading} />
-          <LumenIndexGuide cognitive={cognitive} compact />
+          <LumenIndexGuide cognitive={cognitive} profile={profile} compact />
           <LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" />
           <section className="cla-focus-notice noesis-next-steps" aria-labelledby="noesis-next-steps-title">
             <strong id="noesis-next-steps-title">Từ hiểu năng lực đến lựa chọn tương lai</strong>
@@ -268,7 +268,7 @@ export default function LumenPage() {
                 <CognitiveGrowthPanel analytics={growthAnalytics} />
               </div></>}
 
-              {view === "/lumen/indices" && <div id="lumen-indices"><LumenIndexGuide cognitive={cognitive} /><LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" /><p className="cla-focus-notice"><a href="/noesis/forecast">Tiếp theo: xem dự báo học tập →</a></p></div>}
+              {view === "/lumen/indices" && <div id="lumen-indices"><LumenIndexGuide cognitive={cognitive} profile={profile} /><LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="indices" /><p className="cla-focus-notice"><a href="/noesis/forecast">Tiếp theo: xem dự báo học tập →</a></p></div>}
               {view === "/lumen/history" && <LumenSignalAtlas cognitive={cognitive} growth={growthAnalytics} mode="history" />}
 
         {view === "/lumen/insights" && <>
