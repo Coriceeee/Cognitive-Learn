@@ -450,19 +450,20 @@ export default function OrionPage() {
         {view === "/orion" && <>
           <section className="orion-hero">
           <div>
-            <span>PRONOIA · PHÒNG THÍ NGHIỆM QUYẾT ĐỊNH</span>
-            <h1>So sánh lựa chọn và xây dựng kế hoạch tương lai</h1>
+            <span>PRONOIA · LẬP KẾ HOẠCH HỌC TẬP</span>
+            <h1>Thử các cách học khác nhau trước khi chọn kế hoạch</h1>
             <p>
-              PRONOIA giúp bạn đặt giả định, so sánh khối lượng học, mức áp lực và các phương án hành động. Kết quả là mô phỏng theo quy tắc, không phải lời hứa tăng điểm hay xác suất trúng tuyển.
+              Nhập mục tiêu điểm và thời gian còn lại. CLA so sánh ba phương án học theo số giờ và mức áp lực để bạn cân nhắc. Đây là mô phỏng theo quy tắc; bạn tự chọn kế hoạch, không phải dự báo điểm chắc chắn hay xác suất đỗ.
             </p>
           </div>
 
           <aside>
-            <span>Chỉ số quy tắc (tham khảo)</span>
-            <strong>{hasInputs ? `${strategy.readinessScore}/100` : "Chưa đủ dữ liệu"}</strong>
+            <span>TRẠNG THÁI ĐẦU VÀO</span>
+            <strong>{hasInputs ? "Đã sẵn sàng" : "Cần bổ sung dữ liệu"}</strong>
             <em className={`orion-risk ${getRiskClass(strategy.riskLevel)}`}>
               {hasInputs ? getRiskLabel(strategy.riskLevel) : "Chưa đánh giá"}
             </em>
+            <small>Mức rủi ro là chỉ báo theo quy tắc, không phải xác suất thành công.</small>
           </aside>
         </section></>}
 
