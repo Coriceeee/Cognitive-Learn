@@ -176,8 +176,8 @@ async function main() {
     log('Note: .env.gemini may override .env.local. Create/adjust .env.gemini.local if status still shows the old model.');
   }
   log('RESULT:', selected, changed ? 'CONFIG UPDATED' : 'CONFIG ALREADY CORRECT');
-  log('Next: Stop the existing Vite terminal with Ctrl+C and start ONE server:');
-  log('  npx vite --mode live --host 127.0.0.1 --port 3000 --strictPort');
+  log('Next: Stop any existing Vite terminal with Ctrl+C, then start the standard LIVE server:');
+  log('  npm run dev');
   log('Then open http://127.0.0.1:3000/lumen/assistant and retry the button.');
   log('This proves Google model access, not necessarily the full CLA request schema.');
 }
