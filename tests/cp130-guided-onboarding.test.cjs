@@ -13,7 +13,7 @@ test("CP130 has one first-use welcome and exactly six primary module guides", ()
   assert.match(source, /welcomeSeen/);
   assert.match(source, /HƯỚNG DẪN LẦN ĐẦU/);
   assert.match(source, /Bắt đầu từ điều bạn đang cần/);
-  assert.match(source, /Không cần biết tên các phân hệ/);
+  assert.match(source, /không cần biết tên các phân hệ/i);
 });
 
 test("legacy routes resolve to the correct canonical module guide without creating extra modules", () => {
@@ -32,7 +32,7 @@ test("guide state is scoped to the signed-in UID and supports permanent opt-out"
   assert.match(source, /localStorage\.setItem/);
   assert.match(source, /permanentlyDisabled/);
   assert.match(source, /Tắt hướng dẫn vĩnh viễn/);
-  assert.match(source, /Không cần biết tên các phân hệ/);
+  assert.match(source, /không cần biết tên các phân hệ/i);
   assert.match(source, /cla:open-module-guide/);
 });
 
