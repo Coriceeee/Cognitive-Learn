@@ -12,8 +12,8 @@ test('CP36: Student Cognitive Path is task-first, no duplicate six-module select
   assert.match(dashboard, /<LearningCircuit/);
   assert.match(dashboard, /hasProfile=\{hasProfile\}/);
   assert.match(dashboard, /gpaStatus=\{gpaIntegrity\.status\}/);
-  assert.match(circuit, /CLA dẫn bạn đi qua 4 bước/);
-  assert.match(circuit, /Mỗi bước đều có việc bạn cần làm/);
+  assert.match(circuit, /Cách CLA đưa bạn từ dữ liệu đến quyết định/);
+  assert.match(circuit, /Mỗi bước cho biết bạn cần làm gì, CLA xử lý dữ liệu nào và bạn nhận được gì/);
   assert.match(circuit, /BẠN NHẬN ĐƯỢC/);
   assert.match(circuit, /Học bổng có nguồn/);
   assert.match(circuit, /KHI CẦN/);
