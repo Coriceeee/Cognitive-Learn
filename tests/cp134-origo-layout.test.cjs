@@ -5,6 +5,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const css = fs.readFileSync(path.join(root, "src/styles/63-cla-origo-workspace.css"), "utf8");
 const page = fs.readFileSync(path.join(root, "src/page/origo/OrigoPage.tsx"), "utf8");
+const sharedUi = fs.readFileSync(path.join(root, "src/styles/24-cla-subpages-ui.css"), "utf8");
 
 test("ORIGO dashboard shell is centered and uses the available desktop width", () => {
   assert.match(page, /<main className="profile-page cla-origo-page">/);
@@ -20,4 +21,10 @@ test("ORIGO dashboard retains responsive summary, next-step and status-card layo
   assert.match(css, /@media \(max-width: 680px\)/);
   assert.match(css, /\.cla-origo-summary\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
   assert.match(css, /\.cla-origo-status-grid\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/s);
+});
+
+
+test("ORIGO dashboard inherits the same Inter typography as the other CLA workspaces", () => {
+  assert.match(sharedUi, /\.atlas-page,\s*\.lumen-page,\s*\.orion-page,\s*\.pulse-page,\s*\.haven-page,\s*\.cla-study-abroad-page,\s*\.cla-origo-page\s*\{[\s\S]*?font-family:\s*Inter/);
+  assert.match(sharedUi, /\.cla-study-abroad-page button,\s*\.cla-origo-page button\s*\{\s*font-family:\s*inherit/);
 });
