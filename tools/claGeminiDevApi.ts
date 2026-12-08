@@ -37,7 +37,7 @@ export function geminiDevConfiguration(env: Record<string, string>, frontend: Re
   if (!projectMatch) missing.push('Firebase backend phải khớp frontend LIVE (không dùng Emulator/demo)');
   if (frontend.VITE_USE_FIREBASE_EMULATORS === 'true') missing.push('Tắt Firebase Emulator trong phiên Gemini LIVE');
   if (env.FIREBASE_WEB_API_KEY?.startsWith('fake-')) missing.push('FIREBASE_WEB_API_KEY phải là Web API key Firebase thật');
-  return { ready: missing.length === 0, missing, model: env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash', projectMatch };
+  return { ready: missing.length === 0, missing, model: env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite', projectMatch };
 }
 
 function json(res: ServerResponse, status: number, data: unknown) {
