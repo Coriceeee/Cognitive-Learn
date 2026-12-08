@@ -248,3 +248,12 @@
 @media (prefers-reduced-motion: reduce) {
   .cla-atlas-secondary-tools nav a { transition: none; }
 }
+
+.orion-page .orion-hero aside small {
+  display: block;
+  margin-top: 7px;
+  color: #6d8297;
+  font-size: 10px;
+  line-height: 1.5;
+}
+:root[data-theme="dark"] .orion-page .orion-hero aside small { color: #b3c7d8; }
