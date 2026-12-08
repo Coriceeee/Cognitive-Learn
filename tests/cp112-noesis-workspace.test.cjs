@@ -104,7 +104,8 @@ test("NOESIS shows provenance, mapping version and prediction limitations", () =
   assert.ok(indexGuide.includes("0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI"));
   assert.ok(indexGuide.includes("Những con số này đến từ đâu?"));
   assert.ok(indexGuide.includes("Gemini chỉ hỗ trợ diễn giải"));
-  assert.ok(indexGuide.includes("profile={profile}"));
+  const noesisPage = read("src/page/lumen/LumenPage.tsx");
+  assert.ok(noesisPage.includes("profile={profile}"));
   assert.ok(indexGuide.includes("Con số lấy từ đâu?"));
   assert.match(predictionUi,/prediction\.calibrationStatus/); assert.match(predictionUi,/prediction\.limitations\.map/);
 });
