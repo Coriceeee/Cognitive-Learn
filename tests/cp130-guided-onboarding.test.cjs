@@ -38,7 +38,7 @@ test("guide state is scoped to the signed-in UID and supports permanent opt-out"
 
 test("automatic guidance ends only after all six modules were visited and all six guides were acknowledged", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
-  assert.match(source, /ALL_MODULES\.every\(module => visitedModules\.includes\(module\) && previous\.seenModuleGuides\.includes\(module\)\)/);
+  assert.match(source, /ALL_MODULES\.every\(module => visitedModules\.includes\(module\) && state\.seenModuleGuides\.includes\(module\)\)/);
   assert.match(source, /ALL_MODULES\.every\(item => state\.visitedModules\.includes\(item\) && seenModuleGuides\.includes\(item\)\)/);
   assert.match(source, /Đã hiểu, tiếp tục/);
 });
