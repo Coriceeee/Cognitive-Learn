@@ -57,7 +57,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const key = (process.env.GEMINI_API_KEY || "").trim();
     const firebaseKey = (process.env.FIREBASE_WEB_API_KEY || process.env.VITE_FIREBASE_API_KEY || "").trim();
     const project = (process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "").trim();
-    const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+    const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
     if (!firebaseKey || !/^[A-Za-z0-9-]+$/.test(project) || !/^[A-Za-z0-9._-]+$/.test(model)) throw new ApiFault(503, "Server chưa cấu hình Gemini/Firebase đầy đủ.");
     const bearer = typeof req.headers.authorization === "string" ? /^Bearer ([\w.-]+)$/.exec(req.headers.authorization) : null;
     if (!bearer) throw new ApiFault(401, "Cần đăng nhập để dùng trợ lý.");
