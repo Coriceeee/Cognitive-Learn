@@ -221,3 +221,26 @@ test('CP114-07 prediction validation contract is part of CI', () => {
   const workflow=fs.readFileSync(path.join(root,'.github/workflows/cla-decision-roadmap.yml'),'utf8');
   assert.match(workflow,/CP114 — Prediction input validation and abstention gate/);
 });
+
+
+test('CP137-01 capped improvement matches returned score', () => {
+  const result = predict({...input,currentScore:9.8});
+  assert.equal(result.predictedScore,10);
+  assert.equal(result.improvement,0.2);
+});
+
+test('CP137-02 no improvement beyond maximum score', () => {
+  const result = predict({...input,currentScore:10});
+  assert.equal(result.predictedScore,10);
+  assert.equal(result.improvement,0);
+});
+
+test('CP137-03 uncapped improvement remains consistent', () => {
+  const result = predict(input);
+  const delta = Number(
+    (result.predictedScore-input.currentScore).toFixed(2)
+  );
+  assert.equal(result.improvement,delta);
+  assert.equal(result.resultKind,'RULE_BASED_SCENARIO');
+  assert.equal(result.calibrationStatus,'NOT_CALIBRATED');
+});

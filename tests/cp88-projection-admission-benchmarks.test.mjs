@@ -64,3 +64,76 @@ test("Atlas renders cutoff sources without comparing raw mock scores to final cu
   assert.doesNotMatch(section, /projectedScore|row\.gap|row\.relation|Chênh lệch/);
   assert.match(ui, /chưa được so sánh trực tiếp với điểm chuẩn/);
 });
+
+
+import {
+  buildExamProjectionSnapshot,
+  stageExamProjection,
+  readExamProjection,
+  consumeExamProjection,
+  clearExamProjection,
+} from '../src/lib/examProjectionHandoff.ts';
+
+test('CP139-01 malformed projection inputs fail closed', () => {
+  for (const invalid of [null,undefined,[],42,'bad']) {
+    assert.equal(
+      buildExamProjectionSnapshot(invalid,{math:8},100),
+      null
+    );
+    assert.equal(
+      buildExamProjectionSnapshot({math:8},invalid,100),
+      null
+    );
+  }
+});
+
+test('CP139-02 invalid owner cannot stage a projection', () => {
+  for (const uid of ['', '   ', null, 42, 'x'.repeat(129)]) {
+    assert.equal(
+      stageExamProjection(uid,{math:8},{math:9},100),
+      false
+    );
+  }
+});
+
+test('CP139-03 invalid replacement clears previous projection', () => {
+  clearExamProjection();
+  assert.equal(
+    stageExamProjection('student-A',{math:8},{math:9},100),
+    true
+  );
+
+  assert.equal(
+    stageExamProjection('student-A',null,{math:9},101),
+    false
+  );
+
+  assert.equal(readExamProjection('student-A',102),null);
+});
+
+test('CP139-04 projection remains account scoped and short lived', () => {
+  stageExamProjection('student-A',{math:8},{math:9},100);
+  assert.equal(readExamProjection('student-B',101),null);
+
+  stageExamProjection('student-A',{math:8},{math:9},100);
+  assert.equal(readExamProjection('student-A',300100),null);
+});
+
+test('CP139-05 observed zero and one-time consumption', () => {
+  assert.equal(
+    stageExamProjection('student-A',{math:0},{math:0},100),
+    true
+  );
+
+  const snapshot = consumeExamProjection('student-A',101);
+  assert.equal(snapshot.scores.math,'0.00');
+  assert.equal(readExamProjection('student-A',102),null);
+});
+
+test('CP139-06 inherited score fields are not observations', () => {
+  const previous = Object.create({math:8});
+  assert.equal(
+    buildExamProjectionSnapshot(previous,{math:9},100),
+    null
+  );
+});

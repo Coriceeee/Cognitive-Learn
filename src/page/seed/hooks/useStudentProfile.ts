@@ -540,7 +540,7 @@ export function useStudentProfile() {
             const storedMeasurement = rawData.cognitiveMeasurement as CognitiveResult | undefined;
             const cognitiveResult = storedMeasurement?.mappingVersion === "cla-cognitive-proxy-v2"
               && Array.isArray(storedMeasurement.dimensions)
-              ? storedMeasurement : calculateCognitive(normalizedProfile);
+              ? storedMeasurement : calculateCognitive(rawData);
             const normalizedCognitive = normalizeCognitiveResult(cognitiveResult);
             const dynamic = buildDynamicStudentState(rawData, uid, true);
             studentDecisionLedger.observe(uid,"profile",dynamic?.sourceVersion ?? null);

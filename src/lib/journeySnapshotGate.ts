@@ -18,15 +18,45 @@ export function assessJourneySnapshot(
   records: readonly JourneySnapshotDocument[],
   metadata: JourneySnapshotMetadata,
 ): JourneySnapshotDecision {
-  if (!uid || metadata.fromCache || metadata.hasPendingWrites) {
+  // CP140: strict snapshot integrity
+  if (!uid) {
     return { state: "WAITING_FOR_SERVER", cycles: [] };
   }
+
+  if (
+    typeof uid !== "string" ||
+    !uid.trim() ||
+    uid.length > 128 ||
+    !metadata ||
+    typeof metadata.fromCache !== "boolean" ||
+    typeof metadata.hasPendingWrites !== "boolean"
+  ) {
+    return { state: "INVALID", cycles: [] };
+  }
+
+  if (metadata.fromCache || metadata.hasPendingWrites) {
+    return { state: "WAITING_FOR_SERVER", cycles: [] };
+  }
+
+  if (!Array.isArray(records) || records.length > 8) {
+    return { state: "INVALID", cycles: [] };
+  }
+
   const validated: JourneyCycle[] = [];
+  const seen = new Set<string>();
+
   for (const record of records) {
+    if (!record || typeof record.id !== "string" || seen.has(record.id)) {
+      return { state: "INVALID", cycles: [] };
+    }
+
     const value = record.data;
+
     if (!isJourneyCycle(value) || value.userId !== uid || record.id !== value.id) {
       return { state: "INVALID", cycles: [] };
     }
+
+    seen.add(record.id);
     validated.push(value);
   }
   return validated.length

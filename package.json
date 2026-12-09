@@ -270,7 +270,8 @@
     "test:cp130:guided-onboarding": "node --test tests/cp130-guided-onboarding.test.cjs",
     "test:cp131:visual-hierarchy": "node --test tests/cp131-visual-hierarchy.test.cjs",
     "test:cp132:student-header": "node --test tests/cp132-student-header-links.test.cjs",
-    "test:cp134:origo-layout": "node --test tests/cp134-origo-layout.test.cjs"
+    "test:cp134:origo-layout": "node --test tests/cp134-origo-layout.test.cjs",
+    "test:cp135:design-consistency": "node --test tests/cp135-cross-module-visual-consistency.test.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",

@@ -60,4 +60,53 @@ class LongitudinalTests(unittest.TestCase):
         self.assertEqual(len(result['against_last_gpa']),8)
     def test_conformal_rank(self):self.assertEqual(m.radius(np.arange(30)),27)
 
+
+
+class CP138GateIntegrationTests(unittest.TestCase):
+
+    def test_cp138_unready_gate_prevents_training(self):
+        from unittest.mock import patch
+        import sys
+
+        for status in ("NOT_EVALUABLE", "BLOCKED"):
+            with patch.object(
+                sys, "argv",
+                ["pipeline", "--acknowledge-reviewed-source"]
+            ), patch.object(
+                m, "inspect_prediction_evidence",
+                return_value={"status": status}
+            ), patch.object(
+                m, "evaluate"
+            ) as evaluate, patch.object(
+                m.Path, "read_bytes"
+            ) as read_bytes:
+                self.assertEqual(m.main(), 2)
+                evaluate.assert_not_called()
+                read_bytes.assert_not_called()
+
+    def test_cp138_changed_source_hash_prevents_training(self):
+        from unittest.mock import patch
+        import sys
+
+        gate = {
+            "status": "READY_FOR_INDEPENDENT_REVIEW",
+            "sourceSha256": "different-hash",
+            "manifestSha256": m.sha(b"{}"),
+        }
+
+        with patch.object(
+            sys, "argv",
+            ["pipeline", "--acknowledge-reviewed-source"]
+        ), patch.object(
+            m, "inspect_prediction_evidence",
+            return_value=gate
+        ), patch.object(
+            m.Path, "read_bytes",
+            side_effect=[b"unit-test-only", b"{}"]
+        ), patch.object(
+            m, "evaluate"
+        ) as evaluate:
+            self.assertEqual(m.main(), 2)
+            evaluate.assert_not_called()
+
 if __name__=='__main__': unittest.main()

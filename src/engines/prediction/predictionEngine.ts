@@ -257,11 +257,7 @@ export function predictLearningOutcome(
 
 
 
-    improvement:
-
-      Number(
-        improvement.toFixed(2)
-      ),
+    improvement: Number((predictedScore - input.currentScore).toFixed(2)),
 
 
 
