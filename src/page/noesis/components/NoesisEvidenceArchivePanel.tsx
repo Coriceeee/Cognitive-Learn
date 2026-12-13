@@ -156,7 +156,7 @@ export default function NoesisEvidenceArchivePanel({ cognitive, uid, dataScope }
                   <span className={entry.integrity.valid ? "is-verified" : "is-invalid"}>
                     {entry.integrity.valid ? "Đã kiểm tra hash và liên kết snapshot" : "Không xác minh được: " + entry.integrity.failures.join(", ")}
                   </span>
-                  <button type="button" onClick={() => void erase(entry)} disabled={busy || !entry.integrity.valid}>
+                  <button type="button" onClick={() => void erase(entry)} disabled={busy}>
                     Yêu cầu xóa hồ sơ
                   </button>
                 </article>
