@@ -161,7 +161,10 @@ function validView(view: NoesisEvidenceRecordView): void {
     || !view.engine.mappingVersion.trim() || view.engine.mappingVersion === "UNKNOWN"
     || typeof view.engine.specificationVersion !== "string"
     || !view.engine.specificationVersion.trim()
-    || !Array.isArray(view.indices) || view.indices.length !== 7) {
+    || !Array.isArray(view.indices) || view.indices.length !== 7
+    || !Array.isArray(view.factors)
+    || !["AVAILABLE", "INSUFFICIENT_DATA"].includes(view.output?.status)
+    || !["TRACE_MATCH", "INCONSISTENT", "INSUFFICIENT_DATA"].includes(view.output?.traceStatus)) {
     throw new Error("NOESIS_ARCHIVE_INVALID_VIEW");
   }
   const codes = view.indices.map(item => item.code);
@@ -181,7 +184,9 @@ function validView(view: NoesisEvidenceRecordView): void {
       }
     }
   }
-  if (view.output.value !== null && !validNumber(view.output.value)) {
+  if ((view.output.value !== null && !validNumber(view.output.value))
+    || (view.output.status === "AVAILABLE" && view.output.value === null)
+    || (view.output.status === "INSUFFICIENT_DATA" && view.output.value !== null)) {
     throw new Error("NOESIS_ARCHIVE_INVALID_OUTPUT");
   }
   if (view.output.traceStatus === "TRACE_MATCH") {
@@ -330,6 +335,13 @@ export async function verifyNoesisImmutableEvidenceBundle(
     if (!UUID.test(snapshot.snapshotId) || !UUID.test(snapshot.recordId) || !UUID.test(record.recordId)
       || record.resultId !== record.recordId || snapshot.recordId !== record.recordId) failures.push("IDENTIFIER_INVALID");
     if (snapshot.dataScope !== record.dataScope) failures.push("DATA_SCOPE_MISMATCH");
+    if (!["student", "demo"].includes(snapshot.dataScope)
+      || snapshot.archiveVersion !== NOESIS_EVIDENCE_ARCHIVE_VERSION
+      || record.archiveVersion !== NOESIS_EVIDENCE_ARCHIVE_VERSION
+      || snapshot.recordKind !== "NOESIS_INPUT_SNAPSHOT"
+      || record.recordKind !== "NOESIS_PRODUCT_EVIDENCE"
+      || snapshot.purpose !== "PRODUCT_EXPLANATION"
+      || record.purpose !== "PRODUCT_EXPLANATION") failures.push("SCHEMA_OR_PURPOSE_MISMATCH");
     if (record.inputSnapshotId !== snapshot.snapshotId
       || record.inputSnapshotHash !== snapshot.snapshotHash) failures.push("SNAPSHOT_REFERENCE_MISMATCH");
     if (record.researchConsent !== false || snapshot.researchConsent !== false
