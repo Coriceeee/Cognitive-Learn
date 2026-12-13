@@ -112,10 +112,15 @@ async function main() {
   const previous = await readBaseline();
   const snapshots = await inspectAll(urls);
   const changes = previous
-    ? snapshots.flatMap(current => {
-        const changeType = classifySourceChange(previous.sources[current.url], current);
-        return changeType ? [{ changeType, ...current, previous: previous.sources[current.url] ?? null }] : [];
-      })
+    ? [
+        ...snapshots.flatMap(current => {
+          const changeType = classifySourceChange(previous.sources[current.url], current);
+          return changeType ? [{ changeType, ...current, previous: previous.sources[current.url] ?? null }] : [];
+        }),
+        ...Object.keys(previous.sources)
+          .filter(url => !urls.includes(url))
+          .map(url => ({ changeType: "SOURCE_REMOVED", url, previous: previous.sources[url] })),
+      ]
     : [];
 
   const failedSources = snapshots.filter(item => item.status === 0 || item.status >= 400);
