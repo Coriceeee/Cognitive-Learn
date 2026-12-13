@@ -279,3 +279,16 @@ export async function verifyResearchEvidenceRecord(record: ResearchEvidenceRecor
     return false;
   }
 }
+
+
+/** Verifies both immutable payloads and their exact participant/snapshot linkage. */
+export async function verifyResearchEvidenceBundle(
+  record: ResearchEvidenceRecord,
+  snapshot: ResearchInputSnapshot,
+): Promise<boolean> {
+  if (!(await verifyResearchEvidenceRecord(record))) return false;
+  if (!(await verifyResearchInputSnapshot(snapshot))) return false;
+  return record.inputSnapshotId === snapshot.snapshotId
+    && record.inputSnapshotDigest === snapshot.digest
+    && record.participantPseudonym === snapshot.participantPseudonym;
+}
