@@ -809,8 +809,8 @@ service cloud.firestore {
     }
 
     // CP140 — one owner-scoped immutable NOESIS document embeds its identified input snapshot.
-    // Product explanation only. Hashes are checked by the application after server read-back;
-    // Firestore Rules enforce owner, scope, field shape and create-only mutation.
+    // Product explanation only. Hashes are verified by the application after server read-back;
+    // Rules enforce ownership, schema shape, scope and create-only mutation.
     function validNoesisArchiveId(value) {
       return value is string && value.size() == 36;
     }
@@ -827,25 +827,124 @@ service cloud.firestore {
       return /databases/$(database)/documents/users/$(uid)/noesis_evidence_erasure_receipts/$(receiptId);
     }
 
+    function validNoesisInputChunk0(values) {
+      return true
+        && (values[0] == null || (values[0] is number && values[0] >= 0 && values[0] <= 100))
+        && (values[1] == null || (values[1] is number && values[1] >= 0 && values[1] <= 100))
+        && (values[2] == null || (values[2] is number && values[2] >= 0 && values[2] <= 100))
+        && (values[3] == null || (values[3] is number && values[3] >= 0 && values[3] <= 100))
+        && (values[4] == null || (values[4] is number && values[4] >= 0 && values[4] <= 100))
+        && (values[5] == null || (values[5] is number && values[5] >= 0 && values[5] <= 100));
+    }
+    function validNoesisInputChunk1(values) {
+      return true
+        && (values[6] == null || (values[6] is number && values[6] >= 0 && values[6] <= 100))
+        && (values[7] == null || (values[7] is number && values[7] >= 0 && values[7] <= 100))
+        && (values[8] == null || (values[8] is number && values[8] >= 0 && values[8] <= 100))
+        && (values[9] == null || (values[9] is number && values[9] >= 0 && values[9] <= 100))
+        && (values[10] == null || (values[10] is number && values[10] >= 0 && values[10] <= 100))
+        && (values[11] == null || (values[11] is number && values[11] >= 0 && values[11] <= 100));
+    }
+    function validNoesisInputChunk2(values) {
+      return true
+        && (values[12] == null || (values[12] is number && values[12] >= 0 && values[12] <= 100))
+        && (values[13] == null || (values[13] is number && values[13] >= 0 && values[13] <= 100))
+        && (values[14] == null || (values[14] is number && values[14] >= 0 && values[14] <= 100))
+        && (values[15] == null || (values[15] is number && values[15] >= 0 && values[15] <= 100))
+        && (values[16] == null || (values[16] is number && values[16] >= 0 && values[16] <= 100))
+        && (values[17] == null || (values[17] is number && values[17] >= 0 && values[17] <= 100));
+    }
+    function validNoesisInputChunk3(values) {
+      return true
+        && (values[18] == null || (values[18] is number && values[18] >= 0 && values[18] <= 100))
+        && (values[19] == null || (values[19] is number && values[19] >= 0 && values[19] <= 100))
+        && (values[20] == null || (values[20] is number && values[20] >= 0 && values[20] <= 100))
+        && (values[21] == null || (values[21] is number && values[21] >= 0 && values[21] <= 100))
+        && (values[22] == null || (values[22] is number && values[22] >= 0 && values[22] <= 100))
+        && (values[23] == null || (values[23] is number && values[23] >= 0 && values[23] <= 100));
+    }
+    function validNoesisInputValues(values) {
+      return values is list && values.size() == 24
+        && validNoesisInputChunk0(values)
+        && validNoesisInputChunk1(values)
+        && validNoesisInputChunk2(values)
+        && validNoesisInputChunk3(values);
+    }
+
     function validNoesisIndex(index) {
-      return index is map
-        && index.keys().size() == 4
+      return index is map && index.keys().size() == 4
         && (index.value == null || (index.value is number && index.value >= 0 && index.value <= 100))
         && index.status in ['OBSERVED_INPUT','DIRECT_VALUE','DERIVED','MISSING',
           'SOURCE_METADATA_UNAVAILABLE','INCONSISTENT_METADATA']
         && index.inputMask is int && index.inputMask >= 0 && index.inputMask <= 16777215
         && index.sourceVerification == 'NOT_INDEPENDENTLY_VERIFIED';
     }
-
-    function validNoesisIndices(indices) {
-      return indices is map && indices.keys().size() == 7
-        && validNoesisIndex(indices.SCI)
+    function validNoesisIndicesA(indices) {
+      return validNoesisIndex(indices.SCI)
         && validNoesisIndex(indices.MAS)
         && validNoesisIndex(indices.CSL)
-        && validNoesisIndex(indices.CRI)
-        && validNoesisIndex(indices.GVI)
+        && validNoesisIndex(indices.CRI);
+    }
+    function validNoesisIndicesB(indices) {
+      return validNoesisIndex(indices.GVI)
         && validNoesisIndex(indices.BDI)
         && validNoesisIndex(indices.FRI);
+    }
+    function validNoesisIndices(indices) {
+      return indices is map && indices.keys().size() == 7
+        && validNoesisIndicesA(indices)
+        && validNoesisIndicesB(indices);
+    }
+
+    function validNoesisSnapshotIdentity(snapshot, data, recordId) {
+      return snapshot is map && snapshot.keys().size() == 18
+        && snapshot.schemaVersion == 1
+        && snapshot.archiveVersion == data.archiveVersion
+        && snapshot.snapshotId == data.inputSnapshotId
+        && snapshot.recordId == recordId
+        && snapshot.recordKind == 'NOESIS_INPUT_SNAPSHOT'
+        && snapshot.dataScope == data.dataScope
+        && snapshot.purpose == 'PRODUCT_EXPLANATION'
+        && snapshot.researchConsent == false
+        && snapshot.researchUse == 'NOT_AUTHORIZED'
+        && snapshot.snapshotHash == data.inputSnapshotHash
+        && snapshot.snapshotHash is string
+        && snapshot.snapshotHash.size() == 64;
+    }
+    function validNoesisSnapshotInputs(snapshot) {
+      return snapshot.inputFieldSchemaVersion == 'cla-noesis-input-fields-v1'
+        && validNoesisInputValues(snapshot.inputValues)
+        && validNoesisIndices(snapshot.indices);
+    }
+    function validNoesisSnapshotVersion(snapshot, engine) {
+      return snapshot.mappingVersion == engine.mappingVersion
+        && snapshot.mappingVersion is string
+        && snapshot.mappingVersion.size() > 0
+        && snapshot.specificationVersion == 'cla-noesis-transparency-v1'
+        && (snapshot.get('capturedAt', 'MISSING') == null
+          || (snapshot.get('capturedAt', 'MISSING') is string
+            && snapshot.get('capturedAt', 'MISSING').size() <= 40))
+        && snapshot.capturedAtMeaning == 'VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE'
+        && snapshot.hashAlgorithm == 'SHA-256';
+    }
+    function validNoesisSnapshot(snapshot, data, recordId) {
+      return validNoesisSnapshotIdentity(snapshot, data, recordId)
+        && validNoesisSnapshotInputs(snapshot)
+        && validNoesisSnapshotVersion(snapshot, data.engine);
+    }
+
+    function validNoesisEngine(engine) {
+      return engine is map && engine.keys().size() == 7
+        && engine.name == 'CognitiveEngine'
+        && engine.mappingVersion is string && engine.mappingVersion.size() > 0
+        && engine.specificationVersion == 'cla-noesis-transparency-v1'
+        && engine.featureVersion == engine.specificationVersion
+        && engine.get('datasetVersion', 'MISSING') == null
+        && engine.get('modelVersion', 'MISSING') == null
+        && (engine.get('codeCommitHash', 'MISSING') == null
+          || (engine.get('codeCommitHash', 'MISSING') is string
+            && (engine.get('codeCommitHash', 'MISSING').size() == 40
+              || engine.get('codeCommitHash', 'MISSING').size() == 64)));
     }
 
     function validNoesisFactor(factor) {
@@ -854,7 +953,6 @@ service cloud.firestore {
         && factor.weight is number && factor.weight >= 0 && factor.weight <= 1
         && factor.contribution is number && factor.contribution >= 0 && factor.contribution <= 100;
     }
-
     function validNoesisFactors(factors, traceStatus) {
       return factors is map
         && ((traceStatus == 'TRACE_MATCH' && factors.keys().size() == 4
@@ -865,126 +963,103 @@ service cloud.firestore {
           || (traceStatus != 'TRACE_MATCH' && factors.keys().size() == 0));
     }
 
-    function validNoesisEvidenceRecord(uid, recordId) {
-      let data = request.resource.data;
-      let snapshot = data.inputSnapshot;
-      return validNoesisArchiveId(recordId)
-        && canCreateNoesisArchive(uid, data.dataScope)
-        && data.keys().size() == 22
-        && data.schemaVersion == 1
-        && data.archiveVersion == 'cla-noesis-evidence-archive-v1'
-        && data.recordId == recordId && data.resultId == recordId
-        && data.recordKind == 'NOESIS_PRODUCT_EVIDENCE'
-        && data.purpose == 'PRODUCT_EXPLANATION'
-        && data.researchConsent == false && data.researchUse == 'NOT_AUTHORIZED'
-        && validNoesisArchiveId(data.inputSnapshotId)
-        && data.inputSnapshotHash is string && data.inputSnapshotHash.size() == 64
-        && snapshot is map && snapshot.keys().size() == 18
-        && snapshot.schemaVersion == 1
-        && snapshot.archiveVersion == data.archiveVersion
-        && snapshot.snapshotId == data.inputSnapshotId
-        && snapshot.recordId == recordId
-        && snapshot.recordKind == 'NOESIS_INPUT_SNAPSHOT'
-        && snapshot.dataScope == data.dataScope
-        && snapshot.purpose == 'PRODUCT_EXPLANATION'
-        && snapshot.researchConsent == false && snapshot.researchUse == 'NOT_AUTHORIZED'
-        && snapshot.mappingVersion == data.engine.mappingVersion
-        && snapshot.specificationVersion == data.engine.specificationVersion
-        && snapshot.inputFieldSchemaVersion == 'cla-noesis-input-fields-v1'
-        && snapshot.inputValues is list && snapshot.inputValues.size() == 24
-        && (snapshot.inputValues[0] == null || (snapshot.inputValues[0] is number && snapshot.inputValues[0] >= 0 && snapshot.inputValues[0] <= 100))
-        && (snapshot.inputValues[1] == null || (snapshot.inputValues[1] is number && snapshot.inputValues[1] >= 0 && snapshot.inputValues[1] <= 100))
-        && (snapshot.inputValues[2] == null || (snapshot.inputValues[2] is number && snapshot.inputValues[2] >= 0 && snapshot.inputValues[2] <= 100))
-        && (snapshot.inputValues[3] == null || (snapshot.inputValues[3] is number && snapshot.inputValues[3] >= 0 && snapshot.inputValues[3] <= 100))
-        && (snapshot.inputValues[4] == null || (snapshot.inputValues[4] is number && snapshot.inputValues[4] >= 0 && snapshot.inputValues[4] <= 100))
-        && (snapshot.inputValues[5] == null || (snapshot.inputValues[5] is number && snapshot.inputValues[5] >= 0 && snapshot.inputValues[5] <= 100))
-        && (snapshot.inputValues[6] == null || (snapshot.inputValues[6] is number && snapshot.inputValues[6] >= 0 && snapshot.inputValues[6] <= 100))
-        && (snapshot.inputValues[7] == null || (snapshot.inputValues[7] is number && snapshot.inputValues[7] >= 0 && snapshot.inputValues[7] <= 100))
-        && (snapshot.inputValues[8] == null || (snapshot.inputValues[8] is number && snapshot.inputValues[8] >= 0 && snapshot.inputValues[8] <= 100))
-        && (snapshot.inputValues[9] == null || (snapshot.inputValues[9] is number && snapshot.inputValues[9] >= 0 && snapshot.inputValues[9] <= 100))
-        && (snapshot.inputValues[10] == null || (snapshot.inputValues[10] is number && snapshot.inputValues[10] >= 0 && snapshot.inputValues[10] <= 100))
-        && (snapshot.inputValues[11] == null || (snapshot.inputValues[11] is number && snapshot.inputValues[11] >= 0 && snapshot.inputValues[11] <= 100))
-        && (snapshot.inputValues[12] == null || (snapshot.inputValues[12] is number && snapshot.inputValues[12] >= 0 && snapshot.inputValues[12] <= 100))
-        && (snapshot.inputValues[13] == null || (snapshot.inputValues[13] is number && snapshot.inputValues[13] >= 0 && snapshot.inputValues[13] <= 100))
-        && (snapshot.inputValues[14] == null || (snapshot.inputValues[14] is number && snapshot.inputValues[14] >= 0 && snapshot.inputValues[14] <= 100))
-        && (snapshot.inputValues[15] == null || (snapshot.inputValues[15] is number && snapshot.inputValues[15] >= 0 && snapshot.inputValues[15] <= 100))
-        && (snapshot.inputValues[16] == null || (snapshot.inputValues[16] is number && snapshot.inputValues[16] >= 0 && snapshot.inputValues[16] <= 100))
-        && (snapshot.inputValues[17] == null || (snapshot.inputValues[17] is number && snapshot.inputValues[17] >= 0 && snapshot.inputValues[17] <= 100))
-        && (snapshot.inputValues[18] == null || (snapshot.inputValues[18] is number && snapshot.inputValues[18] >= 0 && snapshot.inputValues[18] <= 100))
-        && (snapshot.inputValues[19] == null || (snapshot.inputValues[19] is number && snapshot.inputValues[19] >= 0 && snapshot.inputValues[19] <= 100))
-        && (snapshot.inputValues[20] == null || (snapshot.inputValues[20] is number && snapshot.inputValues[20] >= 0 && snapshot.inputValues[20] <= 100))
-        && (snapshot.inputValues[21] == null || (snapshot.inputValues[21] is number && snapshot.inputValues[21] >= 0 && snapshot.inputValues[21] <= 100))
-        && (snapshot.inputValues[22] == null || (snapshot.inputValues[22] is number && snapshot.inputValues[22] >= 0 && snapshot.inputValues[22] <= 100))
-        && (snapshot.inputValues[23] == null || (snapshot.inputValues[23] is number && snapshot.inputValues[23] >= 0 && snapshot.inputValues[23] <= 100))
-        && validNoesisIndices(snapshot.indices)
-        && snapshot.mappingVersion is string && snapshot.mappingVersion.size() > 0
-        && snapshot.specificationVersion == 'cla-noesis-transparency-v1'
-        && (snapshot.get('capturedAt', 'MISSING') == null
-          || (snapshot.get('capturedAt', 'MISSING') is string && snapshot.get('capturedAt', 'MISSING').size() <= 40))
-        && snapshot.capturedAtMeaning == 'VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE'
-        && snapshot.hashAlgorithm == 'SHA-256'
-        && snapshot.snapshotHash == data.inputSnapshotHash
-        && snapshot.snapshotHash is string && snapshot.snapshotHash.size() == 64
-        && data.engine is map && data.engine.keys().size() == 7
-        && data.engine.name == 'CognitiveEngine'
-        && data.engine.mappingVersion is string && data.engine.mappingVersion.size() > 0
-        && data.engine.specificationVersion == 'cla-noesis-transparency-v1'
-        && data.engine.featureVersion == data.engine.specificationVersion
-        && data.engine.get('datasetVersion', 'MISSING') == null
-        && data.engine.get('modelVersion', 'MISSING') == null
-        && (data.engine.get('codeCommitHash', 'MISSING') == null
-          || (data.engine.get('codeCommitHash', 'MISSING') is string
-            && (data.engine.get('codeCommitHash', 'MISSING').size() == 40
-              || data.engine.get('codeCommitHash', 'MISSING').size() == 64)))
-        && data.output is map && data.output.keys().size() == 4
-        && (data.output.value == null
-          || (data.output.value is number && data.output.value >= 0 && data.output.value <= 100))
-        && data.output.unit == 'điểm trên thang 0–100'
-        && data.output.status in ['AVAILABLE','INSUFFICIENT_DATA']
-        && data.output.traceStatus in ['TRACE_MATCH','INCONSISTENT','INSUFFICIENT_DATA']
-        && ((data.output.status == 'AVAILABLE' && data.output.value is number)
-          || (data.output.status == 'INSUFFICIENT_DATA' && data.output.value == null))
-        && validNoesisFactors(data.factors, data.output.traceStatus)
-        && data.uncertainty is map && data.uncertainty.keys().size() == 2
-        && data.uncertainty.status == 'NOT_CALIBRATED'
-        && data.uncertainty.value == null
-        && data.evidenceRefs is list && data.evidenceRefs.size() == 3
-        && data.evidenceRefs.hasOnly(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE'])
-        && data.evidenceRefs.hasAll(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE'])
-        && data.limitations is list && (data.limitations.size() == 6 || data.limitations.size() == 7)
-        && data.limitations.hasOnly([
+    function validNoesisOutput(output) {
+      return output is map && output.keys().size() == 4
+        && (output.value == null
+          || (output.value is number && output.value >= 0 && output.value <= 100))
+        && output.unit == 'điểm trên thang 0–100'
+        && output.status in ['AVAILABLE','INSUFFICIENT_DATA']
+        && output.traceStatus in ['TRACE_MATCH','INCONSISTENT','INSUFFICIENT_DATA']
+        && ((output.status == 'AVAILABLE' && output.value is number)
+          || (output.status == 'INSUFFICIENT_DATA' && output.value == null));
+    }
+    function validNoesisUncertainty(uncertainty) {
+      return uncertainty is map && uncertainty.keys().size() == 2
+        && uncertainty.status == 'NOT_CALIBRATED'
+        && uncertainty.value == null;
+    }
+    function validNoesisEvidenceRefs(refs) {
+      return refs is list && refs.size() == 3
+        && refs.hasOnly(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE'])
+        && refs.hasAll(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE']);
+    }
+    function validNoesisLimitations(limitations) {
+      return limitations is list && (limitations.size() == 6 || limitations.size() == 7)
+        && limitations.hasOnly([
           'PROXY_NOT_VALIDATED','SOURCE_NOT_INDEPENDENTLY_VERIFIED',
           'CONFIDENCE_NOT_CALIBRATED','DATASET_VERSION_UNAVAILABLE',
           'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED',
           'CODE_COMMIT_HASH_UNAVAILABLE'])
-        && data.limitations.hasAll([
+        && limitations.hasAll([
           'PROXY_NOT_VALIDATED','SOURCE_NOT_INDEPENDENTLY_VERIFIED',
           'CONFIDENCE_NOT_CALIBRATED','DATASET_VERSION_UNAVAILABLE',
-          'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED'])
-        && data.get('humanOverride', 'MISSING') == null
-        && data.hashAlgorithm == 'SHA-256'
-        && data.recordHash is string && data.recordHash.size() == 64
-        && data.createdAt == request.time;
+          'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED']);
+    }
+    function validNoesisResult(data) {
+      return validNoesisOutput(data.output)
+        && validNoesisFactors(data.factors, data.output.traceStatus)
+        && validNoesisUncertainty(data.uncertainty)
+        && validNoesisEvidenceRefs(data.evidenceRefs)
+        && validNoesisLimitations(data.limitations);
     }
 
+    function validNoesisRecordEnvelope(data, recordId) {
+      return validNoesisArchiveId(recordId)
+        && data.keys().size() == 22
+        && data.schemaVersion == 1
+        && data.archiveVersion == 'cla-noesis-evidence-archive-v1'
+        && data.recordId == recordId
+        && data.resultId == recordId
+        && data.recordKind == 'NOESIS_PRODUCT_EVIDENCE'
+        && data.purpose == 'PRODUCT_EXPLANATION'
+        && data.researchConsent == false
+        && data.researchUse == 'NOT_AUTHORIZED'
+        && validNoesisArchiveId(data.inputSnapshotId)
+        && data.inputSnapshotHash is string
+        && data.inputSnapshotHash.size() == 64;
+    }
+    function validNoesisRecordIntegrity(data) {
+      return data.hashAlgorithm == 'SHA-256'
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.get('humanOverride', 'MISSING') == null
+        && data.createdAt == request.time;
+    }
+    function validNoesisEvidenceRecord(uid, recordId) {
+      let data = request.resource.data;
+      return canCreateNoesisArchive(uid, data.dataScope)
+        && validNoesisRecordEnvelope(data, recordId)
+        && validNoesisSnapshot(data.inputSnapshot, data, recordId)
+        && validNoesisEngine(data.engine)
+        && validNoesisResult(data)
+        && validNoesisRecordIntegrity(data);
+    }
+
+    function validNoesisErasureReceiptEnvelope(data, receiptId) {
+      return validNoesisArchiveId(receiptId)
+        && data.keys().size() == 9
+        && data.schemaVersion == 1
+        && data.receiptId == receiptId
+        && data.recordId == receiptId
+        && validNoesisArchiveId(data.recordId)
+        && validNoesisArchiveId(data.snapshotId)
+        && data.reasonCode == 'USER_REQUEST'
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.snapshotHash is string && data.snapshotHash.size() == 64
+        && data.dataScope in ['student','demo'];
+    }
+    function validNoesisErasureReceiptLink(data, recordPath) {
+      return exists(recordPath)
+        && get(recordPath).data.recordHash == data.recordHash
+        && get(recordPath).data.inputSnapshotId == data.snapshotId
+        && get(recordPath).data.inputSnapshotHash == data.snapshotHash
+        && get(recordPath).data.dataScope == data.dataScope;
+    }
     function validNoesisErasureReceipt(uid, receiptId) {
       let data = request.resource.data;
       let recordPath = noesisRecordPath(uid, data.recordId);
       return (studentOwns(uid) || adminOwnsDemo(uid))
-        && validNoesisArchiveId(receiptId)
-        && data.keys().size() == 9
-        && data.schemaVersion == 1 && data.receiptId == receiptId
-        && data.recordId == receiptId
-        && validNoesisArchiveId(data.recordId) && validNoesisArchiveId(data.snapshotId)
-        && data.reasonCode == 'USER_REQUEST'
-        && data.recordHash is string && data.recordHash.size() == 64
-        && data.snapshotHash is string && data.snapshotHash.size() == 64
-        && data.dataScope in ['student','demo']
-        && exists(recordPath)
-        && get(recordPath).data.recordHash == data.recordHash
-        && get(recordPath).data.inputSnapshotId == data.snapshotId
-        && get(recordPath).data.inputSnapshotHash == data.snapshotHash
-        && get(recordPath).data.dataScope == data.dataScope
+        && validNoesisErasureReceiptEnvelope(data, receiptId)
+        && validNoesisErasureReceiptLink(data, recordPath)
         && data.createdAt == request.time;
     }
 
