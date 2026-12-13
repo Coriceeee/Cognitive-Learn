@@ -73,7 +73,7 @@ export function calculateCognitive(profile: unknown): CognitiveResult {
   } else if ((has("FRI") && FRI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)
     || (has("BDI") && BDI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)) {
     riskLevel = "MEDIUM";
-  } else if (has("FRI") && has("BDI")) {
+  } else if (NOESIS_PRODUCTION_THRESHOLDS.overallRisk.lowRequiresBothFRIAndBDI && has("FRI") && has("BDI")) {
     riskLevel = "LOW";
   }
 
