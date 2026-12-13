@@ -206,7 +206,7 @@ export async function eraseNoesisImmutableEvidence(
     throw new Error("NOESIS_ARCHIVE_INTEGRITY_FAILED");
   }
 
-  const receiptId = globalThis.crypto.randomUUID().toLowerCase();
+  const receiptId = record.recordId;
   const receiptRef = doc(db, "users", uid, "noesis_evidence_erasure_receipts", receiptId);
   const batch = writeBatch(db);
   batch.set(receiptRef, {
