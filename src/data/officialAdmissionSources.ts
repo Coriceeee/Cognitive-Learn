@@ -43,7 +43,8 @@ export const officialAdmissionRegistryMeta = {
   version: "cla-admissions-source-registry-2026-11-11",
   lastReviewedAt: "2026-11-11",
   freshnessWindowDays: 14,
-  updateMode: "manual_primary_source_review",
+  updateMode: "weekly_source_watch_with_human_review",
+  watchCadence: "weekly",
   sourceTypes: [
     {
       name: "Cổng tuyển sinh Bộ Giáo dục và Đào tạo",
