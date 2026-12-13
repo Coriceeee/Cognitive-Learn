@@ -199,8 +199,10 @@ export default function StudentGuidePage() {
           </div>
           <p className="cla-ops-data-note">Danh mục tuyển sinh hiện là tập hợp nguồn đã chọn lọc, chưa bao phủ toàn bộ đại học Việt Nam và chưa tự đồng bộ trực tiếp theo thời gian thực. Nguồn mới phải được đối chiếu, ghi nhận năm và ngày kiểm tra trước khi đưa vào sử dụng. Nếu chưa có thông báo của năm mới, CLA phải ghi “chưa có dữ liệu xác minh”, không tự lấy phương thức năm trước làm phương thức năm nay.</p>
           <div className="cla-ops-step-links">
+            <a href="/atlas/vietnam">Tra cứu phương thức theo năm ↗</a>
             <a href="/atlas/sources">Kiểm tra nguồn tuyển sinh ↗</a>
-            <a href="/noesis/evidence">Xem căn cứ phân tích NOESIS ↗</a>
+            <a href="/noesis/indices">Xem chỉ số và cách tính NOESIS ↗</a>
+            <a href="/noesis/evidence">Xem tài liệu nghiên cứu và giới hạn ↗</a>
           </div>
         </section>
 
