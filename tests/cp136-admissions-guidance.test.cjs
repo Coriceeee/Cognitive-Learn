@@ -12,6 +12,18 @@ test("CP136-01: student dashboard states the admissions and career-guidance purp
   assert.doesNotMatch(page, /Hiểu mình trước\./);
 });
 
+test("CP136-02: login screen states the product purpose and labels its sample as illustrative", () => {
+  const login = read("src/page/auth/LoginPage.tsx");
+  assert.match(login, /Hiểu học lực\./);
+  assert.match(login, /Khám phá ngành nghề\./);
+  assert.match(login, /Chọn trường có căn cứ\./);
+  assert.match(login, /Trợ lý AI tư vấn tuyển sinh &amp; hướng nghiệp/);
+  assert.match(login, /Hồ sơ minh họa/);
+  assert.match(login, /Dữ liệu mẫu · không phải kết quả thật/);
+  assert.match(login, /Kịch bản điểm/);
+  assert.doesNotMatch(login, /Điểm dự báo/);
+});
+
 test("CP136-02: public about page explains the concrete student outcome", () => {
   const page = read("src/page/main/AboutPage.tsx");
   assert.match(page, /lựa chọn ngành, trường và chiến lược tuyển sinh có căn cứ/);
