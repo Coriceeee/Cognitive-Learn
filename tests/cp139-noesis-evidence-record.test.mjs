@@ -126,7 +126,7 @@ test("CP139-08: viewer presents the session-only boundary and complete evidence 
     "Snapshot đầu vào hiện tại",
     "Phiên bản và nguồn gốc xử lý",
     "Bất định, giới hạn và cách sử dụng an toàn",
-    "Không có snapshot ID",
+    "Snapshot ID / Record ID",
     "Chưa có bằng chứng xác minh độc lập",
   ]) assert.ok(component.includes(phrase), phrase);
   assert.ok(page.includes("<NoesisEvidenceRecord cognitive={cognitive} />"));
