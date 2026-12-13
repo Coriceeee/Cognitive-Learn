@@ -20,6 +20,10 @@ const RECORD_ID = "10000000-0000-4000-8000-000000000001";
 const SNAPSHOT_ID = "20000000-0000-4000-8000-000000000002";
 const HASH_RECORD = "b".repeat(64);
 const HASH_SNAPSHOT = "a".repeat(64);
+const INPUT_VALUES = Array(24).fill(null);
+INPUT_VALUES[0] = 75; INPUT_VALUES[4] = 75; INPUT_VALUES[5] = 60;
+INPUT_VALUES[7] = 60; INPUT_VALUES[10] = 65; INPUT_VALUES[11] = 65;
+INPUT_VALUES[16] = 1; INPUT_VALUES[19] = 60; INPUT_VALUES[22] = 20; INPUT_VALUES[23] = 30;
 let env;
 
 const account = (uid, role) => ({
@@ -31,8 +35,8 @@ const recordRef = (db, uid, id = RECORD_ID) => doc(db, "users", uid, "noesis_evi
 const receiptRef = (db, uid, id = RECORD_ID) => doc(db, "users", uid, "noesis_evidence_erasure_receipts", id);
 
 function makeSnapshot(scope = "student", overrides = {}) {
-  const index = (value, status, inputKeys = []) => ({
-    value, status, inputKeys, sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
+  const index = (value, status, inputCodes = []) => ({
+    value, status, inputCodes, sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
   });
   return {
     schemaVersion: 1,
@@ -48,19 +52,16 @@ function makeSnapshot(scope = "student", overrides = {}) {
     specificationVersion: "cla-noesis-transparency-v1",
     capturedAt: "2026-12-13T10:00:00.000Z",
     capturedAtMeaning: "VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE",
-    inputValues: {
-      planCompletionRate: 75, motivationLevel: 60, learningStrategy: 65,
-      SCI: 75, MAS: 60, CSL: 65, goalSwitchFrequency: 1,
-      previousPlanCompletionRate: 60, taskAbandonmentRate: 20, contextSwitchRate: 30,
-    },
+    inputFieldSchemaVersion: "cla-noesis-input-fields-v1",
+    inputValues: INPUT_VALUES,
     indices: {
-      SCI: index(75, "OBSERVED_INPUT", ["planCompletionRate"]),
-      MAS: index(60, "OBSERVED_INPUT", ["motivationLevel"]),
-      CSL: index(65, "OBSERVED_INPUT", ["learningStrategy"]),
-      CRI: index(68, "DERIVED", ["SCI", "MAS", "CSL"]),
-      GVI: index(20, "DERIVED", ["goalSwitchFrequency"]),
-      BDI: index(15, "DERIVED", ["planCompletionRate", "previousPlanCompletionRate"]),
-      FRI: index(24, "DERIVED", ["taskAbandonmentRate", "contextSwitchRate"]),
+      SCI: index(75, "OBSERVED_INPUT", [4]),
+      MAS: index(60, "OBSERVED_INPUT", [7]),
+      CSL: index(65, "OBSERVED_INPUT", [11]),
+      CRI: index(68, "DERIVED", [0, 5, 10]),
+      GVI: index(20, "DERIVED", [16]),
+      BDI: index(15, "DERIVED", [4, 19]),
+      FRI: index(24, "DERIVED", [22, 23]),
     },
     hashAlgorithm: "SHA-256",
     snapshotHash: HASH_SNAPSHOT,
@@ -192,7 +193,7 @@ test("CP140-E04 evidence cannot be edited or directly deleted", async () => {
   await assertSucceeds(writeRecord(db));
   const target = recordRef(db, UID.student);
   await assertFails(updateDoc(target, { "output.value": 100 }));
-  await assertFails(updateDoc(target, { "inputSnapshot.inputValues.planCompletionRate": 99 }));
+  await assertFails(updateDoc(target, { "inputSnapshot.inputValues.4": 99 }));
   await assertFails(deleteDoc(target));
 });
 
