@@ -1,6 +1,5 @@
 import { computeCognitiveComposite } from "../../lib/cognitiveCompositeFormula.ts";
-import { createCognitiveVector, type CognitiveVector, type CognitiveCode } from "../../lib/cognitiveAdapter.ts";
-import { NOESIS_PRODUCTION_THRESHOLDS } from "../../lib/noesisIndexSpecification.ts";
+import { createCognitiveVector, NOESIS_PRODUCTION_THRESHOLDS, type CognitiveVector, type CognitiveCode } from "../../lib/cognitiveAdapter.ts";
 
 export type CognitiveRisk = "LOW" | "MEDIUM" | "HIGH" | "UNKNOWN";
 export type CognitiveTrend = "IMPROVING" | "STABLE" | "DECLINING" | "UNKNOWN";
