@@ -863,7 +863,7 @@ service cloud.firestore {
         && (engine.get('codeCommitHash', 'MISSING') == null
           || (engine.get('codeCommitHash', 'MISSING') is string
             && (engine.get('codeCommitHash', 'MISSING').size() == 40
-              || engine.get('codeCommitHash', 'MISSING').size() == 64));
+              || engine.get('codeCommitHash', 'MISSING').size() == 64)));
     }
 
     function validNoesisResult(data) {
