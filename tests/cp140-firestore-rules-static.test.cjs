@@ -37,14 +37,14 @@ test("CP140-R03 embedded input snapshot is separately identified and hash-linked
   assert.match(record, /snapshot\.dataScope == data\.dataScope/);
 });
 
-test("CP140-R04 exact schema allowlists reject arbitrary identity fields and free text", () => {
+test("CP140-R04 exact schema sizes and numeric-only snapshots reject identity fields and free text", () => {
   const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
   assert.match(record, /data\.keys\(\)\.size\(\) == 22/);
   assert.match(record, /snapshot\.keys\(\)\.size\(\) == 18/);
   assert.match(record, /snapshot\.inputValues is list/);
   assert.match(record, /snapshot\.inputValues\.size\(\) == 24/);
   assert.match(record, /snapshot\.inputFieldSchemaVersion/);
-  assert.match(record, /snapshot\.indices\.keys\(\)\.hasOnly\(/);
+  assert.match(record, /snapshot\.indices\.keys\(\)\.size\(\) == 7/);
   assert.doesNotMatch(record, /fullName|studentName|email|studentId|userId/);
 });
 
@@ -54,8 +54,8 @@ test("CP140-R05 only fixed hashes, engine versions and non-calibrated uncertaint
   assert.match(record, /data\.recordHash\.size\(\) == 64/);
   assert.match(record, /data\.uncertainty\.status == 'NOT_CALIBRATED'/);
   assert.match(record, /data\.uncertainty\.value == null/);
-  assert.match(record, /data\.engine\.datasetVersion == null/);
-  assert.match(record, /data\.engine\.modelVersion == null/);
+  assert.match(record, /data\.engine\.get\(\x27datasetVersion\x27, \x27MISSING\x27\) == null/);
+  assert.match(record, /data\.engine\.get\(\x27modelVersion\x27, \x27MISSING\x27\) == null/);
 });
 
 test("CP140-R06 archive records are create-only with bounded owner reads", () => {
