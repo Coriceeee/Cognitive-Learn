@@ -77,7 +77,9 @@ export type ResearchWriteGateInput = {
   researchConsent: boolean;
   consentNoticeVersion: string | null;
   consentRevoked: boolean;
+  guardianApprovalRequired: boolean;
   guardianApprovalVerified: boolean;
+  approvedResearchNoticeVersion: string | null;
   ethicsApprovalRef: string | null;
   approvedProtocolVersion: string | null;
   dataScope: string;
@@ -179,6 +181,7 @@ export async function verifyResearchInputSnapshot(snapshot: ResearchInputSnapsho
   try {
     if (!SHA256.test(snapshot.digest)) return false;
     const { digest, ...payload } = snapshot;
+    buildResearchInputSnapshot(payload);
     const expected = await sha256ResearchJson(payload);
     return digest.toLowerCase() === expected;
   } catch {
@@ -246,9 +249,9 @@ export function evaluateResearchWriteGate(input: ResearchWriteGateInput): Resear
   if (!input.authenticated) reasons.push("AUTHENTICATION_REQUIRED");
   if (!input.activeResearchRole) reasons.push("ACTIVE_RESEARCH_ROLE_REQUIRED");
   if (!input.researchConsent) reasons.push("RESEARCH_CONSENT_REQUIRED");
-  if (!input.consentNoticeVersion) reasons.push("RESEARCH_NOTICE_VERSION_REQUIRED");
+  if (!input.consentNoticeVersion || input.consentNoticeVersion !== input.approvedResearchNoticeVersion) reasons.push("APPROVED_RESEARCH_NOTICE_REQUIRED");
   if (input.consentRevoked) reasons.push("RESEARCH_CONSENT_REVOKED");
-  if (!input.guardianApprovalVerified) reasons.push("GUARDIAN_APPROVAL_NOT_VERIFIED");
+  if (input.guardianApprovalRequired && !input.guardianApprovalVerified) reasons.push("GUARDIAN_APPROVAL_NOT_VERIFIED");
   if (!input.ethicsApprovalRef?.trim()) reasons.push("ETHICS_APPROVAL_REQUIRED");
   if (!input.approvedProtocolVersion || !isVersion(input.approvedProtocolVersion)) reasons.push("APPROVED_PROTOCOL_REQUIRED");
   if (input.dataScope !== "research") reasons.push("RESEARCH_DATA_SCOPE_REQUIRED");
