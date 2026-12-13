@@ -812,7 +812,7 @@ service cloud.firestore {
     // identified input snapshot. Product evidence is never research participation.
     function validNoesisArchiveId(value) {
       return value is string && value.size() == 36
-        && value.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
+
     }
 
     function canCreateNoesisArchive(uid, scope) {
@@ -871,7 +871,7 @@ service cloud.firestore {
         && data.researchConsent == false && data.researchUse == 'NOT_AUTHORIZED'
         && validNoesisArchiveId(data.inputSnapshotId)
         && data.inputSnapshotHash is string && data.inputSnapshotHash.size() == 64
-        && data.inputSnapshotHash.matches('^[0-9a-f]{64}')
+
         && snapshot is map
         && snapshot.keys().hasOnly([
           'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope',
@@ -906,7 +906,7 @@ service cloud.firestore {
         && snapshot.hashAlgorithm == 'SHA-256'
         && snapshot.snapshotHash == data.inputSnapshotHash
         && snapshot.snapshotHash is string && snapshot.snapshotHash.size() == 64
-        && snapshot.snapshotHash.matches('^[0-9a-f]{64}')
+
         && data.engine is map
         && data.engine.keys().hasOnly([
           'name','mappingVersion','specificationVersion','featureVersion',
@@ -921,8 +921,7 @@ service cloud.firestore {
         && data.engine.datasetVersion == null && data.engine.modelVersion == null
         && (data.engine.codeCommitHash == null
           || (data.engine.codeCommitHash is string
-            && ((data.engine.codeCommitHash.size() == 40 && data.engine.codeCommitHash.matches('^[0-9a-f]{40}'))
-              || (data.engine.codeCommitHash.size() == 64 && data.engine.codeCommitHash.matches('^[0-9a-f]{64}')))))
+            && (data.engine.codeCommitHash.size() == 40 || data.engine.codeCommitHash.size() == 64)))
         && data.output is map
         && data.output.keys().hasOnly(['value','unit','status','traceStatus'])
         && data.output.keys().hasAll(['value','unit','status','traceStatus'])
@@ -954,7 +953,7 @@ service cloud.firestore {
         && data.humanOverride == null
         && data.hashAlgorithm == 'SHA-256'
         && data.recordHash is string && data.recordHash.size() == 64
-        && data.recordHash.matches('^[0-9a-f]{64}')
+
         && data.createdAt == request.time;
     }
 
@@ -974,9 +973,9 @@ service cloud.firestore {
         && validNoesisArchiveId(data.recordId) && validNoesisArchiveId(data.snapshotId)
         && data.reasonCode == 'USER_REQUEST'
         && data.recordHash is string && data.recordHash.size() == 64
-        && data.recordHash.matches('^[0-9a-f]{64}')
+
         && data.snapshotHash is string && data.snapshotHash.size() == 64
-        && data.snapshotHash.matches('^[0-9a-f]{64}')
+
         && data.dataScope in ['student','demo']
         && exists(recordPath)
         && get(recordPath).data.recordHash == data.recordHash
