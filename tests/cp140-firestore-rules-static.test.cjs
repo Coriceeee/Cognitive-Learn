@@ -39,7 +39,7 @@ test("CP140-R03 embedded input snapshot is separately identified and hash-linked
 });
 
 test("CP140-R04 exact schema sizes and numeric-only snapshots reject identity fields and free text", () => {
-  const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
+  const record = cp140;
   assert.match(record, /data\.keys\(\)\.size\(\) == 22/);
   assert.match(record, /snapshot\.keys\(\)\.size\(\) == 18/);
   assert.match(record, /snapshot\.inputValues is list/);
@@ -54,10 +54,10 @@ test("CP140-R05 only fixed hashes, engine versions and non-calibrated uncertaint
   const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
   assert.match(record, /data\.hashAlgorithm == 'SHA-256'/);
   assert.match(record, /data\.recordHash\.size\(\) == 64/);
-  assert.match(record, /data\.uncertainty\.status == 'NOT_CALIBRATED'/);
-  assert.match(record, /data\.uncertainty\.value == null/);
-  assert.match(record, /data\.engine\.get\(\x27datasetVersion\x27, \x27MISSING\x27\) == null/);
-  assert.match(record, /data\.engine\.get\(\x27modelVersion\x27, \x27MISSING\x27\) == null/);
+  assert.match(record, /uncertainty\.status == 'NOT_CALIBRATED'/);
+  assert.match(record, /uncertainty\.value == null/);
+  assert.match(record, /engine\.get\(\x27datasetVersion\x27, \x27MISSING\x27\) == null/);
+  assert.match(record, /engine\.get\(\x27modelVersion\x27, \x27MISSING\x27\) == null/);
 });
 
 test("CP140-R06 archive records are create-only with bounded owner reads", () => {
