@@ -27,7 +27,11 @@ test("each indicator shows a short meaning first and source/formula/limits only 
   const guide = read("src/page/lumen/components/LumenIndexGuide.tsx");
   assert.match(guide, /<details className="noesis-metric-details">/);
   assert.match(guide, /<summary>Xem nguồn, cách tính và giới hạn<\/summary>/);
+  assert.match(guide, /Căn cứ thiết kế/);
   assert.match(guide, /Con số lấy từ đâu\?/);
+  assert.match(guide, /AERA, APA &amp; NCME/);
+  assert.match(guide, /Jansen et al\. \(2019\)/);
+  assert.match(guide, /chưa xác nhận SCI\/MAS\/CSL\/CRI/);
   assert.match(guide, /Điều con số này không nói lên/);
   assert.match(guide, /Bảy chỉ báo trong hồ sơ/);
   assert.match(guide, /0,30 × SCI \+ 0,25 × MAS \+ 0,20 × CSL \+ 0,25 × CRI/);
@@ -53,6 +57,17 @@ test("student-facing typography uses readable body sizes and has responsive sing
   assert.match(css, /font-size: 16px/);
   assert.match(css, /@media \(max-width: 760px\)/);
   assert.match(css, /grid-template-columns: 1fr/);
+});
+
+test("Atlas source registry explains provenance and marks stale reviewed snapshots", () => {
+  const registry = read("src/page/atlas/components/AtlasOfficialSourceRegistry.tsx");
+  const sources = read("src/data/officialAdmissionSources.ts");
+  assert.match(registry, /Nguồn dữ liệu và nguyên tắc lựa chọn/);
+  assert.match(registry, /sourceRegistryNeedsReview/);
+  assert.match(registry, /chưa phải luồng đồng bộ tự động/);
+  assert.match(registry, /Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới/);
+  assert.match(sources, /lastReviewedAt: "2026-11-11"/);
+  assert.match(sources, /freshnessWindowDays: 14/);
 });
 
 test("technical details remain accessible and keyboard-operable through native disclosures", () => {
