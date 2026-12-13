@@ -808,134 +808,23 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // CP140 — owner-scoped NOESIS product archive. Client writes are create-only.
-    // These are product-explanation records, NOT research data. Hashes detect mutation;
-    // they do not attest that student self-reports are true.
+    // CP140 — one owner-scoped immutable NOESIS document embeds a separately
+    // identified input snapshot. Product evidence is never research participation.
     function validNoesisArchiveId(value) {
       return value is string && value.size() == 36
         && value.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
     }
 
-    function noesisSnapshotPath(uid, snapshotId) {
-      return /databases/$(database)/documents/users/$(uid)/noesis_input_snapshots/$(snapshotId);
+    function canCreateNoesisArchive(uid, scope) {
+      return (scope == 'student' && studentMayPersist(uid))
+        || (scope == 'demo' && adminOwnsDemo(uid));
     }
+
     function noesisRecordPath(uid, recordId) {
       return /databases/$(database)/documents/users/$(uid)/noesis_evidence_records/$(recordId);
     }
     function noesisErasureReceiptPath(uid, receiptId) {
       return /databases/$(database)/documents/users/$(uid)/noesis_evidence_erasure_receipts/$(receiptId);
-    }
-
-    function validNoesisOptionalInput(inputs, key) {
-      return !(key in inputs)
-        || (inputs.get(key, null) is number
-          && inputs.get(key, null) >= 0 && inputs.get(key, null) <= 100);
-    }
-
-    function validNoesisInputValues(inputs) {
-      return inputs is map
-        && inputs.keys().hasOnly([
-          'SCI','sci','actionConsistency','studyConsistency','planCompletionRate',
-          'MAS','mas','motivationLevel','motivation',
-          'CSL','csl','learningStrategy',
-          'CRI','cri','GVI','gvi','goalSwitchFrequency',
-          'BDI','bdi','previousPlanCompletionRate',
-          'FRI','fri','taskAbandonmentRate','contextSwitchRate'])
-        && validNoesisOptionalInput(inputs,'SCI')
-        && validNoesisOptionalInput(inputs,'sci')
-        && validNoesisOptionalInput(inputs,'actionConsistency')
-        && validNoesisOptionalInput(inputs,'studyConsistency')
-        && validNoesisOptionalInput(inputs,'planCompletionRate')
-        && validNoesisOptionalInput(inputs,'MAS')
-        && validNoesisOptionalInput(inputs,'mas')
-        && validNoesisOptionalInput(inputs,'motivationLevel')
-        && validNoesisOptionalInput(inputs,'motivation')
-        && validNoesisOptionalInput(inputs,'CSL')
-        && validNoesisOptionalInput(inputs,'csl')
-        && validNoesisOptionalInput(inputs,'learningStrategy')
-        && validNoesisOptionalInput(inputs,'CRI')
-        && validNoesisOptionalInput(inputs,'cri')
-        && validNoesisOptionalInput(inputs,'GVI')
-        && validNoesisOptionalInput(inputs,'gvi')
-        && validNoesisOptionalInput(inputs,'goalSwitchFrequency')
-        && validNoesisOptionalInput(inputs,'BDI')
-        && validNoesisOptionalInput(inputs,'bdi')
-        && validNoesisOptionalInput(inputs,'previousPlanCompletionRate')
-        && validNoesisOptionalInput(inputs,'FRI')
-        && validNoesisOptionalInput(inputs,'fri')
-        && validNoesisOptionalInput(inputs,'taskAbandonmentRate')
-        && validNoesisOptionalInput(inputs,'contextSwitchRate');
-    }
-
-    function validNoesisIndex(index) {
-      return index is map
-        && index.keys().hasOnly(['value','status','inputKeys','sourceVerification'])
-        && index.keys().hasAll(['value','status','inputKeys','sourceVerification'])
-        && (index.value == null || (index.value is number && index.value >= 0 && index.value <= 100))
-        && index.status in ['OBSERVED_INPUT','DIRECT_VALUE','DERIVED','MISSING',
-          'SOURCE_METADATA_UNAVAILABLE','INCONSISTENT_METADATA']
-        && index.inputKeys is list && index.inputKeys.size() <= 8
-        && index.inputKeys.hasOnly([
-          'SCI','sci','actionConsistency','studyConsistency','planCompletionRate',
-          'MAS','mas','motivationLevel','motivation',
-          'CSL','csl','learningStrategy',
-          'CRI','cri','GVI','gvi','goalSwitchFrequency',
-          'BDI','bdi','previousPlanCompletionRate',
-          'FRI','fri','taskAbandonmentRate','contextSwitchRate'])
-        && index.sourceVerification == 'NOT_INDEPENDENTLY_VERIFIED';
-    }
-
-    function validNoesisIndices(indices) {
-      return indices is map
-        && indices.keys().hasOnly(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
-        && indices.keys().hasAll(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
-        && validNoesisIndex(indices.SCI)
-        && validNoesisIndex(indices.MAS)
-        && validNoesisIndex(indices.CSL)
-        && validNoesisIndex(indices.CRI)
-        && validNoesisIndex(indices.GVI)
-        && validNoesisIndex(indices.BDI)
-        && validNoesisIndex(indices.FRI);
-    }
-
-    function validNoesisInputSnapshot(uid, snapshotId) {
-      let data = request.resource.data;
-      let recordPath = noesisRecordPath(uid, data.recordId);
-      return (studentMayPersist(uid) || adminOwnsDemo(uid))
-        && validNoesisArchiveId(snapshotId)
-        && validNoesisArchiveId(data.recordId)
-        && data.keys().hasOnly([
-          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope','purpose',
-          'researchConsent','researchUse','mappingVersion','specificationVersion',
-          'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm',
-          'snapshotHash','createdAt'])
-        && data.keys().hasAll([
-          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope','purpose',
-          'researchConsent','researchUse','mappingVersion','specificationVersion',
-          'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm',
-          'snapshotHash','createdAt'])
-        && data.schemaVersion == 1
-        && data.archiveVersion == 'cla-noesis-evidence-archive-v1'
-        && data.snapshotId == snapshotId
-        && data.recordKind == 'NOESIS_INPUT_SNAPSHOT'
-        && validDataScope(uid, data)
-        && data.purpose == 'PRODUCT_EXPLANATION'
-        && data.researchConsent == false
-        && data.researchUse == 'NOT_AUTHORIZED'
-        && data.mappingVersion is string && data.mappingVersion.size() > 0 && data.mappingVersion.size() <= 80
-        && data.specificationVersion == 'cla-noesis-transparency-v1'
-        && (data.capturedAt == null || (data.capturedAt is string && data.capturedAt.size() <= 40))
-        && data.capturedAtMeaning == 'VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE'
-        && validNoesisInputValues(data.inputValues)
-        && validNoesisIndices(data.indices)
-        && data.hashAlgorithm == 'SHA-256'
-        && data.snapshotHash is string && data.snapshotHash.size() == 64
-        && data.snapshotHash.matches('^[0-9a-f]{64}')
-        && existsAfter(recordPath)
-        && getAfter(recordPath).data.recordId == data.recordId
-        && getAfter(recordPath).data.inputSnapshotId == snapshotId
-        && getAfter(recordPath).data.inputSnapshotHash == data.snapshotHash
-        && data.createdAt == request.time;
     }
 
     function validNoesisFactor(factor) {
@@ -961,35 +850,63 @@ service cloud.firestore {
 
     function validNoesisEvidenceRecord(uid, recordId) {
       let data = request.resource.data;
-      let snapshotPath = noesisSnapshotPath(uid, data.inputSnapshotId);
-      return (studentMayPersist(uid) || adminOwnsDemo(uid))
-        && validNoesisArchiveId(recordId)
+      let snapshot = data.inputSnapshot;
+      return validNoesisArchiveId(recordId)
+        && canCreateNoesisArchive(uid, data.dataScope)
         && data.keys().hasOnly([
           'schemaVersion','archiveVersion','recordId','resultId','recordKind','dataScope',
           'purpose','researchConsent','researchUse','inputSnapshotId','inputSnapshotHash',
-          'engine','output','factors','uncertainty','evidenceRefs','limitations',
+          'inputSnapshot','engine','output','factors','uncertainty','evidenceRefs','limitations',
           'humanOverride','hashAlgorithm','recordHash','createdAt'])
         && data.keys().hasAll([
           'schemaVersion','archiveVersion','recordId','resultId','recordKind','dataScope',
           'purpose','researchConsent','researchUse','inputSnapshotId','inputSnapshotHash',
-          'engine','output','factors','uncertainty','evidenceRefs','limitations',
+          'inputSnapshot','engine','output','factors','uncertainty','evidenceRefs','limitations',
           'humanOverride','hashAlgorithm','recordHash','createdAt'])
         && data.schemaVersion == 1
         && data.archiveVersion == 'cla-noesis-evidence-archive-v1'
         && data.recordId == recordId && data.resultId == recordId
         && data.recordKind == 'NOESIS_PRODUCT_EVIDENCE'
-        && validDataScope(uid, data)
         && data.purpose == 'PRODUCT_EXPLANATION'
-        && data.researchConsent == false
-        && data.researchUse == 'NOT_AUTHORIZED'
+        && data.researchConsent == false && data.researchUse == 'NOT_AUTHORIZED'
         && validNoesisArchiveId(data.inputSnapshotId)
         && data.inputSnapshotHash is string && data.inputSnapshotHash.size() == 64
         && data.inputSnapshotHash.matches('^[0-9a-f]{64}')
-        && existsAfter(snapshotPath)
-        && getAfter(snapshotPath).data.snapshotId == data.inputSnapshotId
-        && getAfter(snapshotPath).data.recordId == recordId
-        && getAfter(snapshotPath).data.snapshotHash == data.inputSnapshotHash
-        && getAfter(snapshotPath).data.dataScope == data.dataScope
+        && snapshot is map
+        && snapshot.keys().hasOnly([
+          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope',
+          'purpose','researchConsent','researchUse','mappingVersion','specificationVersion',
+          'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm','snapshotHash'])
+        && snapshot.keys().hasAll([
+          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope',
+          'purpose','researchConsent','researchUse','mappingVersion','specificationVersion',
+          'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm','snapshotHash'])
+        && snapshot.schemaVersion == 1
+        && snapshot.archiveVersion == data.archiveVersion
+        && snapshot.snapshotId == data.inputSnapshotId
+        && snapshot.recordId == recordId
+        && snapshot.recordKind == 'NOESIS_INPUT_SNAPSHOT'
+        && snapshot.dataScope == data.dataScope
+        && snapshot.purpose == 'PRODUCT_EXPLANATION'
+        && snapshot.researchConsent == false && snapshot.researchUse == 'NOT_AUTHORIZED'
+        && snapshot.mappingVersion == data.engine.mappingVersion
+        && snapshot.specificationVersion == data.engine.specificationVersion
+        && snapshot.inputValues is map
+        && snapshot.inputValues.keys().hasOnly([
+          'SCI','sci','actionConsistency','studyConsistency','planCompletionRate',
+          'MAS','mas','motivationLevel','motivation',
+          'CSL','csl','learningStrategy','CRI','cri','GVI','gvi','goalSwitchFrequency',
+          'BDI','bdi','previousPlanCompletionRate','FRI','fri','taskAbandonmentRate','contextSwitchRate'])
+        && snapshot.indices is map
+        && snapshot.indices.keys().hasOnly(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
+        && snapshot.indices.keys().hasAll(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
+        && snapshot.mappingVersion is string && snapshot.mappingVersion.size() > 0
+        && snapshot.specificationVersion == 'cla-noesis-transparency-v1'
+        && snapshot.capturedAtMeaning == 'VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE'
+        && snapshot.hashAlgorithm == 'SHA-256'
+        && snapshot.snapshotHash == data.inputSnapshotHash
+        && snapshot.snapshotHash is string && snapshot.snapshotHash.size() == 64
+        && snapshot.snapshotHash.matches('^[0-9a-f]{64}')
         && data.engine is map
         && data.engine.keys().hasOnly([
           'name','mappingVersion','specificationVersion','featureVersion',
@@ -1019,7 +936,6 @@ service cloud.firestore {
         && validNoesisFactors(data.factors, data.output.traceStatus)
         && data.uncertainty is map
         && data.uncertainty.keys().hasOnly(['status','value'])
-        && data.uncertainty.keys().hasAll(['status','value'])
         && data.uncertainty.status == 'NOT_CALIBRATED'
         && data.uncertainty.value == null
         && data.evidenceRefs is list && data.evidenceRefs.size() == 3
@@ -1045,7 +961,6 @@ service cloud.firestore {
     function validNoesisErasureReceipt(uid, receiptId) {
       let data = request.resource.data;
       let recordPath = noesisRecordPath(uid, data.recordId);
-      let snapshotPath = noesisSnapshotPath(uid, data.snapshotId);
       return (studentOwns(uid) || adminOwnsDemo(uid))
         && validNoesisArchiveId(receiptId)
         && data.keys().hasOnly([
@@ -1063,28 +978,12 @@ service cloud.firestore {
         && data.snapshotHash is string && data.snapshotHash.size() == 64
         && data.snapshotHash.matches('^[0-9a-f]{64}')
         && data.dataScope in ['student','demo']
-        && exists(recordPath) && exists(snapshotPath)
+        && exists(recordPath)
         && get(recordPath).data.recordHash == data.recordHash
         && get(recordPath).data.inputSnapshotId == data.snapshotId
         && get(recordPath).data.inputSnapshotHash == data.snapshotHash
         && get(recordPath).data.dataScope == data.dataScope
-        && get(snapshotPath).data.recordId == data.recordId
-        && get(snapshotPath).data.snapshotHash == data.snapshotHash
-        && get(snapshotPath).data.dataScope == data.dataScope
         && data.createdAt == request.time;
-    }
-
-    match /users/{uid}/noesis_input_snapshots/{snapshotId} {
-      allow get: if selfAcademicOwner(uid);
-      allow list: if selfAcademicOwner(uid) && request.query.limit != null && request.query.limit <= 20;
-      allow create: if validNoesisInputSnapshot(uid, snapshotId);
-      allow update: if false;
-      allow delete: if (studentOwns(uid) || adminOwnsDemo(uid))
-        && existsAfter(noesisErasureReceiptPath(uid, resource.data.recordId))
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.recordId == resource.data.recordId
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotId == snapshotId
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotHash == resource.data.snapshotHash
-        && !existsAfter(noesisRecordPath(uid, resource.data.recordId));
     }
 
     match /users/{uid}/noesis_evidence_records/{recordId} {
@@ -1097,8 +996,7 @@ service cloud.firestore {
         && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordId == recordId
         && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotId == resource.data.inputSnapshotId
         && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordHash == resource.data.recordHash
-        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotHash == resource.data.inputSnapshotHash
-        && !existsAfter(noesisSnapshotPath(uid, resource.data.inputSnapshotId));
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotHash == resource.data.inputSnapshotHash;
     }
 
     match /users/{uid}/noesis_evidence_erasure_receipts/{receiptId} {
