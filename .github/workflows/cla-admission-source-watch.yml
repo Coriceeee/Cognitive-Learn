@@ -40,8 +40,8 @@ jobs:
           script: |
             const fs = require("fs");
             const report = JSON.parse(fs.readFileSync("reports/admission-source-watch.json", "utf8"));
-            if (!report.changes.length && !report.failedSources.length) {
-              core.info("No source changes or availability failures.");
+            if (!report.changes.length && !(report.status === "BOOTSTRAPPED" && report.failedSources.length)) {
+              core.info("No new source changes or availability transitions.");
               return;
             }
             const rows = report.changes.map(item =>
