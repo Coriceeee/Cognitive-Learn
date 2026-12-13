@@ -34,6 +34,35 @@ export type OfficialUniversity = {
   years: YearAdmissionSource[];
 };
 export const admissionYears: AdmissionYear[] = [2026, 2025, 2024];
+
+/**
+ * Provenance for the curated local admission registry.
+ * This is a human-reviewed snapshot, not a live national feed.
+ */
+export const officialAdmissionRegistryMeta = {
+  version: "cla-admissions-source-registry-2026-11-11",
+  lastReviewedAt: "2026-11-11",
+  freshnessWindowDays: 14,
+  updateMode: "manual_primary_source_review",
+  sourceTypes: [
+    {
+      name: "Cổng tuyển sinh Bộ Giáo dục và Đào tạo",
+      url: "https://tuyensinh.moet.gov.vn/ts/",
+      purpose: "Đối chiếu danh mục cơ sở đào tạo, mã trường và thông tin tuyển sinh cấp Bộ."
+    },
+    {
+      name: "Cổng tuyển sinh chính thức của từng trường",
+      url: "https://tuyensinh.moet.gov.vn/ts/",
+      purpose: "Đối chiếu đề án, ngành, phương thức, tổ hợp, điều kiện, chỉ tiêu và thông báo theo từng năm."
+    },
+    {
+      name: "Thông báo điểm trúng tuyển chính thức",
+      url: "https://tuyensinh.moet.gov.vn/ts/",
+      purpose: "Lưu dữ liệu lịch sử có năm, mã ngành/cơ sở, phương thức và thang điểm tương ứng."
+    }
+  ],
+  coverageStatement: "Danh mục chọn lọc, không phải toàn bộ đại học Việt Nam. Bản ghi có thể thiếu ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn."
+} as const;
 export const officialUniversities: OfficialUniversity[] = [
   {
     id: "tdtu", name: "Trường Đại học Tôn Đức Thắng (TDTU)", region: "Nam",
