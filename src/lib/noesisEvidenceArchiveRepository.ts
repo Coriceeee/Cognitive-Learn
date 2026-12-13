@@ -31,6 +31,8 @@ export type NoesisArchiveEraseResult =
   | { status: "ERASED_AND_VERIFIED"; receiptId: string }
   | { status: "ERASURE_ACKNOWLEDGED_UNVERIFIED"; receiptId: string };
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
 function requireArchiveEnabled(): void {
   if (!NOESIS_EVIDENCE_ARCHIVE_ENABLED) throw new Error("NOESIS_ARCHIVE_RELEASE_GATE_CLOSED");
 }
@@ -81,13 +83,14 @@ function withoutServerTimestamp(data: Record<string, unknown>): Record<string, u
   return copy;
 }
 
-function readBundle(snapshotData: unknown, recordData: unknown): NoesisImmutableEvidenceBundle | null {
-  if (!snapshotData || typeof snapshotData !== "object" || Array.isArray(snapshotData)
-    || !recordData || typeof recordData !== "object" || Array.isArray(recordData)) return null;
-  const snapshot = withoutServerTimestamp(snapshotData as Record<string, unknown>);
+/** One Firestore document contains the result and its separately identified input snapshot. */
+function readBundle(recordData: unknown): NoesisImmutableEvidenceBundle | null {
+  if (!recordData || typeof recordData !== "object" || Array.isArray(recordData)) return null;
   const record = withoutServerTimestamp(recordData as Record<string, unknown>);
+  const rawSnapshot = record.inputSnapshot;
+  if (!rawSnapshot || typeof rawSnapshot !== "object" || Array.isArray(rawSnapshot)) return null;
   return {
-    snapshot: snapshot as unknown as NoesisImmutableInputSnapshot,
+    snapshot: rawSnapshot as NoesisImmutableInputSnapshot,
     record: record as unknown as NoesisImmutableEvidenceRecord,
   };
 }
@@ -105,27 +108,19 @@ export async function saveNoesisImmutableEvidence(
   const integrity = await verifyNoesisImmutableEvidenceBundle(bundle);
   if (!integrity.valid) throw new Error("NOESIS_ARCHIVE_BUNDLE_INVALID");
 
-  const snapshotRef = doc(db, "users", uid, "noesis_input_snapshots", bundle.snapshot.snapshotId);
   const recordRef = doc(db, "users", uid, "noesis_evidence_records", bundle.record.recordId);
   const batch = writeBatch(db);
-  batch.set(snapshotRef, { ...bundle.snapshot, createdAt: serverTimestamp() });
   batch.set(recordRef, { ...bundle.record, createdAt: serverTimestamp() });
   await batch.commit();
 
   try {
-    const [storedSnapshot, storedRecord] = await Promise.all([
-      getDocFromServer(snapshotRef),
-      getDocFromServer(recordRef),
-    ]);
-    if (!storedSnapshot.exists() || !storedRecord.exists()) {
+    const storedRecord = await getDocFromServer(recordRef);
+    if (!storedRecord.exists()) {
       return { status: "ACKNOWLEDGED_UNVERIFIED", recordId: bundle.record.recordId };
     }
-    const storedBundle = readBundle(storedSnapshot.data(), storedRecord.data());
-    if (!storedBundle) return { status: "ACKNOWLEDGED_UNVERIFIED", recordId: bundle.record.recordId };
-    const storedIntegrity = await verifyNoesisImmutableEvidenceBundle(storedBundle);
-    if (!storedIntegrity.valid
-      || storedRecord.data().inputSnapshotId !== storedSnapshot.data().snapshotId
-      || storedRecord.data().inputSnapshotHash !== storedSnapshot.data().snapshotHash) {
+    const storedBundle = readBundle(storedRecord.data());
+    if (!storedBundle || storedBundle.record.recordId !== storedRecord.id
+      || !(await verifyNoesisImmutableEvidenceBundle(storedBundle)).valid) {
       return { status: "ACKNOWLEDGED_UNVERIFIED", recordId: bundle.record.recordId };
     }
     return {
@@ -151,40 +146,29 @@ export async function listNoesisImmutableEvidence(
     limit(20),
   );
   const records = await getDocsFromServer(recordsQuery);
-  const entries: NoesisArchiveEntry[] = [];
-  for (const recordDocument of records.docs) {
+  return Promise.all(records.docs.map(async recordDocument => {
     const rawRecord = recordDocument.data();
-    const record = withoutServerTimestamp(rawRecord) as unknown as NoesisImmutableEvidenceRecord;
     const createdAt = timestampIso(rawRecord.createdAt);
-    let snapshot: NoesisImmutableInputSnapshot | null = null;
-    let integrity: NoesisArchiveIntegrity = { valid: false, failures: ["SNAPSHOT_NOT_FOUND"] };
-    if (record.recordId !== recordDocument.id) {
-      integrity = { valid: false, failures: ["RECORD_DOCUMENT_ID_MISMATCH"] };
-    } else if (typeof record.inputSnapshotId === "string" && /^[0-9a-f-]{36}$/.test(record.inputSnapshotId)) {
-      const snapshotDocument = await getDocFromServer(
-        doc(db, "users", uid, "noesis_input_snapshots", record.inputSnapshotId),
-      );
-      if (snapshotDocument.exists()) {
-        const rawSnapshot = snapshotDocument.data();
-        snapshot = withoutServerTimestamp(rawSnapshot) as unknown as NoesisImmutableInputSnapshot;
-        const bundle = readBundle(rawSnapshot, rawRecord);
-        if (snapshotDocument.id !== record.inputSnapshotId) {
-          integrity = { valid: false, failures: ["SNAPSHOT_DOCUMENT_ID_MISMATCH"] };
-        } else if (bundle) integrity = await verifyNoesisImmutableEvidenceBundle(bundle);
-        if (snapshot.dataScope !== scope || record.dataScope !== scope) {
-          integrity = { valid: false, failures: ["DATA_SCOPE_MISMATCH"] };
-        }
-      }
+    const bundle = readBundle(rawRecord);
+    if (!bundle || bundle.record.recordId !== recordDocument.id) {
+      return {
+        record: withoutServerTimestamp(rawRecord) as unknown as NoesisImmutableEvidenceRecord,
+        snapshot: null,
+        createdAt,
+        integrity: { valid: false, failures: ["RECORD_OR_SNAPSHOT_INVALID"] },
+      };
     }
-    entries.push({ record, snapshot, createdAt, integrity });
-  }
-  return entries;
+    const integrity = bundle.record.dataScope === scope && bundle.snapshot.dataScope === scope
+      ? await verifyNoesisImmutableEvidenceBundle(bundle)
+      : { valid: false, failures: ["DATA_SCOPE_MISMATCH"] };
+    return { record: bundle.record, snapshot: bundle.snapshot, createdAt, integrity };
+  }));
 }
 
 /**
- * User-requested erasure is a paired atomic operation: an append-only minimal
- * receipt is created while both the record and its input snapshot are deleted.
- * This does not claim deletion from backups, exports or other external copies.
+ * User-requested erasure creates a minimal append-only receipt and deletes the
+ * one immutable result document that embeds its input snapshot in the same batch.
+ * This does not claim deletion from backups, exports or external copies.
  */
 export async function eraseNoesisImmutableEvidence(
   uid: string,
@@ -192,24 +176,21 @@ export async function eraseNoesisImmutableEvidence(
 ): Promise<NoesisArchiveEraseResult> {
   requireArchiveEnabled();
   currentUid(uid);
-  if (!/^[0-9a-f-]{36}$/.test(recordId)) throw new Error("NOESIS_ARCHIVE_RECORD_ID_INVALID");
+  if (!UUID.test(recordId)) throw new Error("NOESIS_ARCHIVE_RECORD_ID_INVALID");
   const recordRef = doc(db, "users", uid, "noesis_evidence_records", recordId);
   const recordDocument = await getDocFromServer(recordRef);
   if (!recordDocument.exists()) throw new Error("NOESIS_ARCHIVE_RECORD_NOT_FOUND");
   const rawRecord = recordDocument.data();
-  const record = withoutServerTimestamp(rawRecord) as unknown as NoesisImmutableEvidenceRecord;
+  const bundle = readBundle(rawRecord);
+  if (!bundle || bundle.record.recordId !== recordId
+    || !(await verifyNoesisImmutableEvidenceBundle(bundle)).valid) {
+    throw new Error("NOESIS_ARCHIVE_INTEGRITY_FAILED");
+  }
+  const record = bundle.record;
   if (record.dataScope !== "student" && record.dataScope !== "demo") {
     throw new Error("NOESIS_ARCHIVE_INVALID_DATA_SCOPE");
   }
   await assertOwnerScope(uid, record.dataScope, false);
-  if (typeof record.inputSnapshotId !== "string") throw new Error("NOESIS_ARCHIVE_SNAPSHOT_REFERENCE_INVALID");
-  const snapshotRef = doc(db, "users", uid, "noesis_input_snapshots", record.inputSnapshotId);
-  const snapshotDocument = await getDocFromServer(snapshotRef);
-  if (!snapshotDocument.exists()) throw new Error("NOESIS_ARCHIVE_SNAPSHOT_NOT_FOUND");
-  const bundle = readBundle(snapshotDocument.data(), rawRecord);
-  if (!bundle || !(await verifyNoesisImmutableEvidenceBundle(bundle)).valid) {
-    throw new Error("NOESIS_ARCHIVE_INTEGRITY_FAILED");
-  }
 
   const receiptId = record.recordId;
   const receiptRef = doc(db, "users", uid, "noesis_evidence_erasure_receipts", receiptId);
@@ -226,16 +207,14 @@ export async function eraseNoesisImmutableEvidence(
     createdAt: serverTimestamp(),
   });
   batch.delete(recordRef);
-  batch.delete(snapshotRef);
   await batch.commit();
 
   try {
-    const [remainingRecord, remainingSnapshot, receipt] = await Promise.all([
+    const [remainingRecord, receipt] = await Promise.all([
       getDocFromServer(recordRef),
-      getDocFromServer(snapshotRef),
       getDocFromServer(receiptRef),
     ]);
-    if (!remainingRecord.exists() && !remainingSnapshot.exists() && receipt.exists()) {
+    if (!remainingRecord.exists() && receipt.exists()) {
       return { status: "ERASED_AND_VERIFIED", receiptId };
     }
   } catch {
