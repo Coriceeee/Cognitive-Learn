@@ -79,7 +79,7 @@ test("CP136-06: admission registry exposes source provenance and a stale-data re
   assert.match(data, /weekly_source_watch_with_human_review/);
   assert.match(registry, /Nguồn dữ liệu và nguyên tắc lựa chọn/);
   assert.match(registry, /sourceRegistryNeedsReview/);
-  assert.match(registry, /chưa tự đồng bộ trực tiếp theo thời gian thực/);
+  assert.match(registry, /chưa phải luồng đồng bộ nội dung theo thời gian thực/);
   assert.match(registry, /Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới/);
   const workflow = read(".github/workflows/cla-admission-source-watch.yml");
   assert.match(workflow, /cron: "0 2 \* \* 1"/);
