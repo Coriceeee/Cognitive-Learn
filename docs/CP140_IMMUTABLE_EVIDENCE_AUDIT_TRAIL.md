@@ -57,6 +57,8 @@ The result ID and record ID are the same random UUID. The embedded snapshot has 
 - On save, the client reads both documents back from the server and recomputes both hashes before returning `VERIFIED`.
 - On history read, the client verifies the record hash, snapshot hash, IDs, scope and cross-reference.
 
+Firestore Rules check that ID/hash fields have the expected lengths and that the document schema/scope is allowed; they do not recompute SHA-256. The application recomputes the digest after server read-back. This split keeps the Rules expression budget within Firestore's limit. The client builder generates UUIDs and lowercase hexadecimal SHA-256 strings, but Rules do not independently attest their character-level format.
+
 A matching hash demonstrates that the archived payload has not changed relative to the stored digest. It is **not** a digital signature, does not prove the student's self-report is true, does not prove the source was independently verified, and does not prevent a privileged Admin SDK process from changing data outside Firestore Rules.
 
 ## 6. Data minimization
