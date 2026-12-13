@@ -252,7 +252,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
 
   const module = active === "welcome" ? null : MODULES[active];
   const steps = module?.steps ?? [
-    "Cognitive Learn AI giúp bạn hiểu hồ sơ học tập, khám phá ngành và trường, so sánh các lựa chọn rồi xây dựng kế hoạch hành động.",
+    "Cognitive Learn AI giúp bạn phân tích học lực, khám phá ngành nghề, đối chiếu phương thức tuyển sinh và xây dựng kế hoạch hướng tới nguyện vọng.",
     "Bạn không cần biết tên sáu phân hệ. Hãy bắt đầu từ việc bạn muốn giải quyết: tạo hồ sơ, tìm ngành hoặc xem lại một mục tiêu.",
     "Thông tin và gợi ý luôn cần được đọc cùng nguồn dữ liệu và giới hạn. Bạn là người quyết định; CLA chỉ hỗ trợ bạn có thêm căn cứ."
   ];
@@ -271,12 +271,12 @@ export default function StudentGuidedTour({ path }: { path: string }) {
         {active === "welcome" ? (
           <>
             <span className="cla-guided-tour-eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI COGNITIVE LEARN AI</span>
-            <h2 id="cla-guided-tour-title">Bắt đầu từ điều bạn đang cần.</h2>
-            <p id="cla-guided-tour-description">CLA hỗ trợ bạn hiểu dữ liệu học tập, khám phá ngành và trường, so sánh lựa chọn và biến mục tiêu thành kế hoạch. Bạn không cần biết tên các phân hệ để sử dụng.</p>
+            <h2 id="cla-guided-tour-title">Tìm ngành phù hợp, chọn trường có căn cứ.</h2>
+            <p id="cla-guided-tour-description">CLA giúp bạn đi từ học bạ đến phân tích năng lực, khám phá ngành nghề, kiểm tra phương thức xét tuyển và xây dựng kế hoạch hướng tới nguyện vọng. Bạn không cần biết tên các phân hệ để bắt đầu.</p>
             <div className="cla-guided-tour-welcome-steps">
-              <article><b>01</b><strong>Hiểu bản thân</strong><span>Hồ sơ và dữ liệu học tập</span></article>
-              <article><b>02</b><strong>Khám phá lựa chọn</strong><span>Ngành, trường và căn cứ</span></article>
-              <article><b>03</b><strong>Hành động</strong><span>Kế hoạch, tiến độ và điều chỉnh</span></article>
+              <article><b>01</b><strong>Phân tích học lực</strong><span>Học bạ và mục tiêu của bạn</span></article>
+              <article><b>02</b><strong>Chọn ngành, trường</strong><span>Nghề nghiệp và tuyển sinh có nguồn</span></article>
+              <article><b>03</b><strong>Lập chiến lược</strong><span>Mô phỏng, hành động và theo dõi</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
               <a className="is-primary" href="/origo/profile" onClick={() => finishWelcome()}>Bắt đầu với hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
