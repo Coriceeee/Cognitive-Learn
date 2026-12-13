@@ -28,7 +28,7 @@ test('CP78.01 six core workspaces keep clear names while the student guide expla
     assert.ok(navigation.available.every(s=>s.href!==expected.home),`${key}: home repeated as a submodule`);
   }
   const guide=read('src/page/seed/StudentGuidePage.tsx');
-  for(const label of ['Hồ sơ học tập','Phân tích năng lực','Ngành và trường','Kế hoạch và theo dõi','Học bổng có nguồn']) {
+  for(const label of ['Hồ sơ học tập','Phân tích năng lực','Ngành và trường','Mô phỏng và chiến lược đạt nguyện vọng','Học bổng có nguồn']) {
     assert.ok(guide.includes(label),`student guide: ${label}`);
   }
   for(const route of ['/origo/profile','/noesis','/atlas','/pronoia','/praxis','/atlas/scholarships']) {
