@@ -12,7 +12,9 @@ test("CP130 has one first-use welcome and exactly six primary module guides", ()
   }
   assert.match(source, /welcomeSeen/);
   assert.match(source, /HƯỚNG DẪN LẦN ĐẦU/);
-  assert.match(source, /Bắt đầu từ điều bạn đang cần/);
+  assert.match(source, /Tìm ngành phù hợp, chọn trường có căn cứ/);
+  assert.match(source, /phương thức tuyển sinh/);
+  assert.match(source, /kế hoạch hướng tới nguyện vọng/);
   assert.match(source, /không cần biết tên các phân hệ/i);
 });
 
