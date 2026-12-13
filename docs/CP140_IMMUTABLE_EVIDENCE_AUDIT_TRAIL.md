@@ -41,13 +41,12 @@ All documents are scoped below the authenticated owner's `users/{uid}` path:
 
 | Collection | Purpose | Client mutation policy |
 |---|---|---|
-| `users/{uid}/noesis_input_snapshots/{snapshotId}` | Input values, seven NOESIS dimensions, source field keys and mapping/specification versions | Create once; update denied |
-| `users/{uid}/noesis_evidence_records/{recordId}` | Result, factor map, engine versions, uncertainty, evidence references, limitations and snapshot hash | Create once; update denied |
+| `users/{uid}/noesis_evidence_records/{recordId}` | One immutable document containing the result and a separately identified `inputSnapshot` object | Create once; update denied |
 | `users/{uid}/noesis_evidence_erasure_receipts/{recordId}` | Minimal receipt linking the erased record/snapshot hashes and user-request reason code | Create once; update/delete denied |
 
-The snapshot and result record are written in one Firestore batch. Their rules cross-check each other with `getAfter`, so a snapshot cannot be created alone and a result cannot reference a missing or mismatched snapshot.
+The input snapshot is a distinct, versioned object embedded inside the Evidence Record rather than a second Firestore document. This preserves its own snapshot ID and hash while avoiding a multi-document Rules evaluation that exceeded Firestore's 1,000-expression budget in the Emulator. The single Evidence Record is created once and cannot be updated by the client.
 
-The result ID and record ID are the same random UUID. The snapshot has its own UUID and also stores the paired record ID. The record contains the snapshot ID and snapshot hash.
+The result ID and record ID are the same random UUID. The embedded snapshot has its own UUID and also stores the paired record ID. The result contains the snapshot ID and snapshot hash. Both snapshot and result payloads are covered by their respective SHA-256 digests.
 
 ## 5. Integrity model
 
@@ -79,8 +78,7 @@ The input values are still personal educational data. Owner-scoped access and th
 
 A user-requested erasure is an atomic batch:
 1. Create one append-only erasure receipt under the record ID.
-2. Delete the linked evidence record.
-3. Delete the paired input snapshot.
+2. Delete the single Evidence Record document, which also removes its embedded input snapshot.
 
 Candidate Rules allow those two deletes only when the matching receipt is created in the same batch and its IDs/hashes match the existing documents. The receipt contains no raw input values or result score.
 
@@ -122,12 +120,12 @@ Setting an environment variable alone cannot enable writes. Before a separate re
 ## 10. Code map
 
 - `src/lib/noesisEvidenceArchive.ts`: canonical JSON, SHA-256, snapshot/result schema, builder and verifier.
-- `src/lib/noesisEvidenceArchiveRepository.ts`: owner checks, product-consent check, atomic save, server read-back, bounded history read and paired erasure.
+- `src/lib/noesisEvidenceArchiveRepository.ts`: owner checks, product-consent check, single-document create, server read-back, bounded history read and receipt-backed erasure.
 - `src/lib/buildProvenance.ts`: validates an injected Git commit hash.
 - `src/page/noesis/components/NoesisEvidenceArchivePanel.tsx`: student-facing archive panel, currently locked.
 - `src/page/noesis/components/NoesisEvidenceRecord.tsx`: integrates archive panel into the existing NOESIS evidence view.
 - `src/page/lumen/LumenPage.tsx`: passes authenticated UID and server-confirmed data scope.
-- `firestore.rules.CANDIDATE_CP140`: owner-scoped append-only rules and paired erasure receipt rules.
+- `firestore.rules.CANDIDATE_CP140`: owner-scoped append-only rules and receipt-backed erasure rules for the embedded-snapshot record.
 - `firebase.emulator.cp140.json`: isolated local Emulator rules configuration.
 - `tests/cp140-immutable-evidence.test.mjs`: canonicalization, privacy, schema, hash, missingness and linkage tests.
 - `tests/cp140-firestore-rules-static.test.cjs`: static Rules/deployment-isolation contracts.
