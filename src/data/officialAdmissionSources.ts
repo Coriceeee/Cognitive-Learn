@@ -52,12 +52,10 @@ export const officialAdmissionRegistryMeta = {
     },
     {
       name: "Cổng tuyển sinh chính thức của từng trường",
-      url: "https://tuyensinh.moet.gov.vn/ts/",
       purpose: "Đối chiếu đề án, ngành, phương thức, tổ hợp, điều kiện, chỉ tiêu và thông báo theo từng năm."
     },
     {
       name: "Thông báo điểm trúng tuyển chính thức",
-      url: "https://tuyensinh.moet.gov.vn/ts/",
       purpose: "Lưu dữ liệu lịch sử có năm, mã ngành/cơ sở, phương thức và thang điểm tương ứng."
     }
   ],
