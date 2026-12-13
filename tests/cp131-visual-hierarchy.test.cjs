@@ -31,7 +31,7 @@ test("each indicator shows a short meaning first and source/formula/limits only 
   assert.match(guide, /Con số lấy từ đâu\?/);
   assert.match(guide, /AERA, APA &amp; NCME/);
   assert.match(guide, /Jansen et al\. \(2019\)/);
-  assert.match(guide, /chưa xác nhận SCI\/MAS\/CSL\/CRI/);
+  assert.match(guide, /không xác nhận SCI\/MAS\/CSL\/CRI/);
   assert.match(guide, /Điều con số này không nói lên/);
   assert.match(guide, /Bảy chỉ báo trong hồ sơ/);
   assert.match(guide, /0,30 × SCI \+ 0,25 × MAS \+ 0,20 × CSL \+ 0,25 × CRI/);
