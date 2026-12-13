@@ -201,6 +201,10 @@ test("CP140-E04 evidence cannot be edited or directly deleted", async () => {
 test("CP140-E05 user erasure requires a matching receipt and deletes the record atomically", async () => {
   const db = dbAs(UID.student);
   await assertSucceeds(writeRecord(db));
+  // Simulate an integrity failure from a privileged migration/tamper; owner erasure must remain possible.
+  await env.withSecurityRulesDisabled(async context => {
+    await updateDoc(recordRef(context.firestore(), UID.student), { "output.value": 99 });
+  });
   const batch = writeBatch(db);
   batch.set(receiptRef(db, UID.student), {
     schemaVersion: 1, receiptId: RECORD_ID, recordId: RECORD_ID, snapshotId: SNAPSHOT_ID,
