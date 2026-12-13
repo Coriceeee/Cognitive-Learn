@@ -5,6 +5,7 @@ import { buildNoesisEvidenceRecord } from "../src/lib/noesisEvidenceRecord.ts";
 import {
   buildNoesisImmutableEvidenceBundle,
   canonicalNoesisEvidenceJson,
+  NOESIS_INPUT_FIELD_ORDER,
   verifyNoesisImmutableEvidenceBundle,
 } from "../src/lib/noesisEvidenceArchive.ts";
 
@@ -57,17 +58,11 @@ test("CP140-03 archive stores only NOESIS production inputs and never profile id
   const serialized = JSON.stringify(bundle);
   assert.equal(serialized.includes("PRIVATE_STUDENT_NAME"), false);
   assert.equal(serialized.includes("PRIVATE_STUDENT_ID"), false);
-  assert.equal("fullName" in bundle.snapshot.inputValues, false);
-  assert.equal("studentId" in bundle.snapshot.inputValues, false);
-  for (const key of Object.keys(bundle.snapshot.inputValues)) {
-    assert.ok([
-      "SCI","sci","actionConsistency","studyConsistency","planCompletionRate",
-      "MAS","mas","motivationLevel","motivation",
-      "CSL","csl","learningStrategy","CRI","cri","GVI","gvi",
-      "goalSwitchFrequency","BDI","bdi","previousPlanCompletionRate",
-      "FRI","fri","taskAbandonmentRate","contextSwitchRate",
-    ].includes(key));
-  }
+  assert.equal(bundle.snapshot.inputValues.length, NOESIS_INPUT_FIELD_ORDER.length);
+  assert.ok(bundle.snapshot.inputValues.every(value => value === null || (typeof value === "number" && Number.isFinite(value))));
+  assert.equal(bundle.snapshot.inputValues[NOESIS_INPUT_FIELD_ORDER.indexOf("planCompletionRate")], 80);
+  assert.equal(bundle.snapshot.inputValues[NOESIS_INPUT_FIELD_ORDER.indexOf("motivationLevel")], 70);
+  assert.ok(bundle.snapshot.indices.SCI.inputCodes.every(code => Number.isInteger(code) && code >= 0 && code < NOESIS_INPUT_FIELD_ORDER.length));
 });
 
 test("CP140-04 product archive is explicitly excluded from research use", async () => {
@@ -86,7 +81,7 @@ test("CP140-04 product archive is explicitly excluded from research use", async 
 test("CP140-05 changing any snapshot input breaks the snapshot hash", async () => {
   const bundle = await makeBundle();
   const tampered = structuredClone(bundle);
-  tampered.snapshot.inputValues.planCompletionRate = 99;
+  tampered.snapshot.inputValues[NOESIS_INPUT_FIELD_ORDER.indexOf("planCompletionRate")] = 99;
   const integrity = await verifyNoesisImmutableEvidenceBundle(tampered);
   assert.equal(integrity.valid, false);
   assert.ok(integrity.failures.includes("SNAPSHOT_HASH_MISMATCH"));
