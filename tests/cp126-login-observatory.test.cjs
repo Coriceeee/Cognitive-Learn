@@ -9,12 +9,12 @@ const entry=read("src/styles.css");
 const css=read("src/styles/68-cla-login-minimal-daylight.css");
 
 test("CP126: first screen matches the approved CLA brand statement",()=>{
- for(const phrase of ["Mỗi con người là","một tiềm năng","chưa có giới hạn.","Mỗi tương lai là một","hành trình chưa","được viết nên.","CLA – Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi học sinh tìm thấy con đường của chính mình."])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["Hiểu học lực.","Khám phá ngành nghề.","Chọn trường có căn cứ.","Lập chiến lược nguyện vọng.","trợ lý AI tư vấn tuyển sinh và hướng nghiệp"])assert.ok(login.includes(phrase),phrase);
  assert.match(login,/COGNITIVE LEARN AI/);
- assert.match(login,/Nền tảng AI nhận thức tối ưu học tập và tuyển sinh/);
+ assert.match(login,/Trợ lý AI tư vấn tuyển sinh &amp; hướng nghiệp/);
 });
 test("CP126: illustrative student snapshot preserves the reference metrics and recommendation",()=>{
- for(const phrase of ["cla-login-student-preview","Nguyễn Minh Anh","Cognitive Learner","Mục tiêu: CNTT","SCI","MAS","CSL","Điểm dự báo","25.6","Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14 ngày tới."])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-student-preview","Hồ sơ minh họa","Dữ liệu mẫu · không phải kết quả thật","Nguyện vọng minh họa: CNTT","SCI","MAS","CSL","Kịch bản điểm","25.6","Gợi ý minh họa: tăng 2 buổi Toán mỗi tuần và theo dõi thay đổi sau 14 ngày."])assert.ok(login.includes(phrase),phrase);
  assert.match(login,/cla-login-student-preview" aria-hidden="true"/);
  assert.match(css,/\.cla-login-student-card/);
  assert.match(css,/\.cla-login-student-metrics/);
