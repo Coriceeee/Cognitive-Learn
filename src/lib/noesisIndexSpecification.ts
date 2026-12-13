@@ -1,11 +1,11 @@
-import type { CognitiveCode } from "./cognitiveAdapter";
+import type { CognitiveCode } from "./cognitiveAdapter.ts";
 import {
   COGNITIVE_CRI_WEIGHTS,
   COGNITIVE_FRI_WEIGHTS,
   COGNITIVE_GVI_MULTIPLIER,
   COGNITIVE_MAPPING_VERSION,
 } from "./cognitiveAdapter";
-import { COGNITIVE_COMPOSITE_WEIGHTS } from "./cognitiveCompositeFormula";
+import { COGNITIVE_COMPOSITE_WEIGHTS } from "./cognitiveCompositeFormula.ts";
 
 /**
  * CP138 makes the distinction explicit between the original design construct,
