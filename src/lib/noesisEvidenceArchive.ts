@@ -3,6 +3,14 @@ import { NOESIS_INDEX_SPEC } from "./noesisIndexSpecification.ts";
 
 export const NOESIS_EVIDENCE_ARCHIVE_VERSION = "cla-noesis-evidence-archive-v1" as const;
 export const NOESIS_ARCHIVE_HASH_ALGORITHM = "SHA-256" as const;
+export const NOESIS_INPUT_FIELD_SCHEMA_VERSION = "cla-noesis-input-fields-v1" as const;
+export const NOESIS_INPUT_FIELD_ORDER = [
+  "SCI", "sci", "actionConsistency", "studyConsistency", "planCompletionRate",
+  "MAS", "mas", "motivationLevel", "motivation",
+  "CSL", "csl", "learningStrategy", "CRI", "cri",
+  "GVI", "gvi", "goalSwitchFrequency", "BDI", "bdi",
+  "previousPlanCompletionRate", "FRI", "fri", "taskAbandonmentRate", "contextSwitchRate",
+] as const;
 
 export type NoesisArchiveDataScope = "student" | "demo";
 export type NoesisArchiveIndexCode = keyof typeof NOESIS_INDEX_SPEC;
@@ -12,7 +20,7 @@ type CanonicalJson = null | boolean | number | string | CanonicalJson[] | { [key
 type NoesisSnapshotIndex = {
   value: number | null;
   status: NoesisEvidenceRecordView["indices"][number]["status"];
-  inputKeys: string[];
+  inputCodes: number[];
   sourceVerification: "NOT_INDEPENDENTLY_VERIFIED";
 };
 type NoesisSnapshotPayload = {
@@ -29,7 +37,8 @@ type NoesisSnapshotPayload = {
   specificationVersion: string;
   capturedAt: string | null;
   capturedAtMeaning: "VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE";
-  inputValues: Record<string, number>;
+  inputFieldSchemaVersion: typeof NOESIS_INPUT_FIELD_SCHEMA_VERSION;
+  inputValues: Array<number | null>;
   indices: Record<NoesisArchiveIndexCode, NoesisSnapshotIndex>;
   hashAlgorithm: typeof NOESIS_ARCHIVE_HASH_ALGORITHM;
 };
@@ -230,7 +239,7 @@ export async function buildNoesisImmutableEvidenceBundle(
   const indices = {} as Record<NoesisArchiveIndexCode, NoesisSnapshotIndex>;
 
   for (const item of view.indices) {
-    const inputKeys = [...new Set(item.fields.map(field => field.key))].sort();
+    const inputCodes = [...new Set(item.fields.map(field => NOESIS_INPUT_FIELD_ORDER.indexOf(field.key as typeof NOESIS_INPUT_FIELD_ORDER[number])))].filter(code => code >= 0).sort((a, b) => a - b);
     for (const field of item.fields) {
       const previous = inputValues[field.key];
       if (previous !== undefined && previous !== field.value) {
@@ -241,7 +250,7 @@ export async function buildNoesisImmutableEvidenceBundle(
     indices[item.code] = {
       value: item.value,
       status: item.status,
-      inputKeys,
+      inputCodes,
       sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
     };
   }
@@ -260,7 +269,8 @@ export async function buildNoesisImmutableEvidenceBundle(
     specificationVersion: view.engine.specificationVersion,
     capturedAt: validCapturedAt(view.generatedAt) ? view.generatedAt : null,
     capturedAtMeaning: "VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE",
-    inputValues: Object.fromEntries(Object.entries(inputValues).sort(([a], [b]) => a.localeCompare(b))),
+    inputFieldSchemaVersion: NOESIS_INPUT_FIELD_SCHEMA_VERSION,
+    inputValues: NOESIS_INPUT_FIELD_ORDER.map(key => inputValues[key] ?? null),
     indices,
     hashAlgorithm: NOESIS_ARCHIVE_HASH_ALGORITHM,
   };
