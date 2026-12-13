@@ -20,7 +20,7 @@ type CanonicalJson = null | boolean | number | string | CanonicalJson[] | { [key
 type NoesisSnapshotIndex = {
   value: number | null;
   status: NoesisEvidenceRecordView["indices"][number]["status"];
-  inputCodes: number[];
+  inputMask: number;
   sourceVerification: "NOT_INDEPENDENTLY_VERIFIED";
 };
 type NoesisSnapshotPayload = {
@@ -250,7 +250,7 @@ export async function buildNoesisImmutableEvidenceBundle(
     indices[item.code] = {
       value: item.value,
       status: item.status,
-      inputCodes,
+      inputMask: inputCodes.reduce((mask, code) => mask | (1 << code), 0),
       sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
     };
   }
