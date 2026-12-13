@@ -95,6 +95,7 @@ const SHA256 = /^[a-f0-9]{64}$/i;
 const COMMIT = /^[a-f0-9]{40}$/i;
 const VERSION = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/;
 const SAFE_KEY = /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/;
+const SAFE_REF = /^[A-Za-z][A-Za-z0-9:_./+-]{1,255}$/;
 const DIRECT_IDENTIFIER_KEYS = new Set([
   "uid", "userid", "studentid", "fullname", "firstname", "lastname",
   "email", "phone", "phonenumber", "address", "dateofbirth", "dob",
@@ -156,7 +157,7 @@ export function buildResearchInputSnapshot(
     || !isIsoUtc(input.capturedAt)
     || !isObject(input.features)
     || !Array.isArray(input.sourceRefs)
-    || input.sourceRefs.some(ref => typeof ref !== "string" || !ref.trim() || ref.length > 256)) {
+    || input.sourceRefs.some(ref => typeof ref !== "string" || !SAFE_REF.test(ref))) {
     throw new Error("CP140_INVALID_INPUT_SNAPSHOT");
   }
   if (hasDirectIdentifierKey(input.features)) throw new Error("CP140_DIRECT_IDENTIFIER_FIELD");
@@ -217,11 +218,11 @@ export function validateResearchEvidenceRecord(record: ResearchEvidenceRecord): 
       && Number.isFinite(record.uncertainty.confidence) && record.uncertainty.confidence >= 0 && record.uncertainty.confidence <= 1))
     || !(record.uncertainty.calibrationVersion === null || isVersion(record.uncertainty.calibrationVersion))
     || !Array.isArray(record.factors)
-    || record.factors.some(factor => !isObject(factor) || !factor.name?.trim() || !isScalar(factor.value)
+    || record.factors.some(factor => !isObject(factor) || typeof factor.name !== "string" || !factor.name.trim()\n      || DIRECT_IDENTIFIER_KEYS.has(factor.name.toLowerCase().replace(/[^a-z]/g, "")) || !isScalar(factor.value)
       || !["positive", "negative", "neutral", "unknown"].includes(factor.direction)
       || !factor.explanationMethod?.trim())
     || !Array.isArray(record.evidenceRefs)
-    || record.evidenceRefs.some(ref => typeof ref !== "string" || !ref.trim())
+    || record.evidenceRefs.some(ref => typeof ref !== "string" || !SAFE_REF.test(ref))
     || !Array.isArray(record.limitations)
     || record.limitations.some(item => typeof item !== "string" || !item.trim())
     || !isObject(record.sourceVersions)
