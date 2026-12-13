@@ -66,7 +66,7 @@ A matching hash demonstrates that the archived payload has not changed relative 
 The archive builder takes only the current NOESIS evidence view. It persists:
 
 - The seven indicator values and status.
-- Whitelisted production input keys and their numeric values.
+- Production input values in a fixed 24-slot numeric array, identified by `inputFieldSchemaVersion`; each indicator stores numeric source-field codes that map to the same fixed schema. No free-form field names or text are stored in the snapshot.
 - The production mapping and NOESIS specification versions.
 - Composite output and factor contributions only when the existing trace is `TRACE_MATCH`.
 - Uncertainty as `NOT_CALIBRATED`, never as a probability.
