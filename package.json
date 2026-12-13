@@ -272,7 +272,7 @@
     "test:cp132:student-header": "node --test tests/cp132-student-header-links.test.cjs",
     "test:cp134:origo-layout": "node --test tests/cp134-origo-layout.test.cjs",
     "test:cp135:design-consistency": "node --test tests/cp135-cross-module-visual-consistency.test.cjs",
-    "test:cp136:admissions-guidance": "node --test tests/cp136-admissions-guidance.test.cjs"
+    "test:cp136:admissions-guidance": "node --test tests/cp136-admissions-guidance.test.cjs tests/cp136-admission-source-watch.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
