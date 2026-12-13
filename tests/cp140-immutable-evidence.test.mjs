@@ -62,7 +62,7 @@ test("CP140-03 archive stores only NOESIS production inputs and never profile id
   assert.ok(bundle.snapshot.inputValues.every(value => value === null || (typeof value === "number" && Number.isFinite(value))));
   assert.equal(bundle.snapshot.inputValues[NOESIS_INPUT_FIELD_ORDER.indexOf("planCompletionRate")], 80);
   assert.equal(bundle.snapshot.inputValues[NOESIS_INPUT_FIELD_ORDER.indexOf("motivationLevel")], 70);
-  assert.ok(bundle.snapshot.indices.SCI.inputCodes.every(code => Number.isInteger(code) && code >= 0 && code < NOESIS_INPUT_FIELD_ORDER.length));
+  assert.equal(bundle.snapshot.indices.SCI.inputMask, 1 << NOESIS_INPUT_FIELD_ORDER.indexOf("planCompletionRate"));
 });
 
 test("CP140-04 product archive is explicitly excluded from research use", async () => {
