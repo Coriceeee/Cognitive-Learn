@@ -2,6 +2,7 @@ import type { CognitiveResult } from "../../../engines/cognitive/cognitiveEngine
 import type { CognitiveCode, CognitiveSourceDetail, CognitiveSourceField } from "../../../lib/cognitiveAdapter";
 import type { StudentProfile } from "../../seed/types";
 import { explainCognitiveComposite } from "../../../lib/cognitiveExplanation";
+import { NOESIS_COMPOSITE_SPEC, NOESIS_INDEX_SPEC, NOESIS_PRODUCTION_MAPPING_VERSION, NOESIS_PRODUCTION_THRESHOLDS, NOESIS_SPEC_VERSION, NOESIS_VALIDATION_STATUS } from "../../../lib/noesisIndexSpecification";
 
 type IndexInfo = {
   code: CognitiveCode;
@@ -26,20 +27,20 @@ const INDICES: IndexInfo[] = [
     kind: "core",
   },
   {
-    code: "MAS", name: "Động lực tự đánh giá", fullName: "Motivation & Action Stability",
-    meaning: "Mức động lực học tập do chính bạn tự ước lượng trong hồ sơ.",
-    basis: "Căn cứ thiết kế: nghiên cứu về động lực, niềm tin vào khả năng thực hiện, điều tiết nỗ lực và sự kiên trì. Định nghĩa nghiên cứu còn quan tâm đến hoàn thành nhiệm vụ, bỏ dở và phục hồi sau lần chưa hoàn thành; bản hiện tại chủ yếu dùng mức động lực tự báo cáo.",
+    code: "MAS", name: "Động lực tự đánh giá (proxy hiện tại)", fullName: "Meaning Alignment Score",
+    meaning: "Tên thiết kế gốc là Meaning Alignment Score. Tuy nhiên, giá trị production hiện chủ yếu phản ánh mức động lực học tập do bạn tự ước lượng; chưa đo đầy đủ mức căn chỉnh ý nghĩa với mục tiêu và hành động.",
+    basis: "Căn cứ thiết kế trong đề xuất CLA: MAS liên quan đến động lực học tập, khả năng kiên trì và xu hướng bỏ dở mục tiêu. Đây là định hướng cấu trúc cần được operationalize và kiểm định; không được đổi tên thành Motivation & Action Stability hoặc coi một câu tự đánh giá là đã đo đủ Meaning Alignment.",
     formula: "MAS = ưu tiên MAS/mas; nếu không có, lấy motivationLevel hoặc motivation tự báo cáo.",
-    limitation: "Đây là tự đánh giá; biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100. Chưa phải thang đo động lực đã chuẩn hóa và chưa đo đầy đủ sự kiên trì.",
-    next: "Xem lại mục tiêu gần nhất và lý do bạn muốn theo đuổi mục tiêu đó.",
+    limitation: "Bản production hiện chỉ dùng một tín hiệu động lực tự báo cáo. Các biến kiên trì và bỏ dở nằm trong đặc tả nghiên cứu riêng, chưa được dùng để tính MAS production. Chưa có bằng chứng validity/reliability để gọi đây là thang đo đã kiểm định.",
+    next: "Xem lại mục tiêu gần nhất, lý do bạn theo đuổi mục tiêu đó và điều gì giúp bạn duy trì hành động.",
     kind: "core",
   },
   {
-    code: "CSL", name: "Mức áp dụng chiến lược học", fullName: "Cognitive Stability Level",
-    meaning: "Mức độ bạn tự đánh giá mình thường áp dụng cách học có kế hoạch.",
-    basis: "Căn cứ thiết kế: các tín hiệu liên quan đến chú ý, tập trung, biến động quyết định và chuyển đổi ngữ cảnh. Định nghĩa nghiên cứu dự kiến xem thêm tần suất đổi mục tiêu, thời gian ra quyết định và phân mảnh phiên học; bản hiện tại chỉ dùng mức áp dụng chiến lược học làm proxy.",
+    code: "CSL", name: "Mức áp dụng chiến lược học (proxy hiện tại)", fullName: "Cognitive Stability Level",
+    meaning: "Giá trị production hiện phản ánh mức độ bạn tự đánh giá mình áp dụng chiến lược học; đây chưa phải phép đo trực tiếp sự ổn định hành vi hoặc nhận thức.",
+    basis: "Căn cứ thiết kế trong đề xuất CLA: độ ổn định hành vi, mức độ tập trung và độ dao động quyết định. Bản production hiện chỉ dùng learningStrategy tự báo cáo; các biến behavior consistency, goal switching và context switching thuộc đặc tả nghiên cứu riêng.",
     formula: "CSL = ưu tiên CSL/csl; nếu không có, lấy learningStrategy tự đánh giá.",
-    limitation: "Biến hiện tại chưa đo trực tiếp độ ổn định nhận thức, khả năng tập trung hoặc dao động quyết định; biểu mẫu chưa có mốc chuẩn 0/50/100 và kỳ đo cố định.",
+    limitation: "Chưa đo trực tiếp độ ổn định hành vi, khả năng tập trung hoặc dao động quyết định; chưa có kỳ đo và chuẩn hóa phù hợp, cũng chưa có bằng chứng validity/reliability.",
     next: "Chọn một phương pháp ôn tập cụ thể, thử trong một giai đoạn rồi ghi nhận kết quả.",
     kind: "core",
   },
@@ -137,6 +138,8 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
   ).map(item => [item.code, item.value] as const));
   const measured = INDICES.filter(item => actual.has(item.code)).length;
   const trace = explainCognitiveComposite(cognitive);
+  const criDerived = cognitive.vector?.sourceDetails?.CRI?.status === "DERIVED";
+  const mappingVersion = cognitive.mappingVersion ?? cognitive.vector?.mappingVersion ?? NOESIS_PRODUCTION_MAPPING_VERSION;
 
   return (
     <section className="lumen-guide noesis-explainability" aria-labelledby="lumen-guide-title">
@@ -145,6 +148,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
           <span className="lumen-eyebrow">NOESIS · GIẢI THÍCH 7 CHỈ BÁO</span>
           <h2 id="lumen-guide-title">Hiểu từng chỉ số của bạn</h2>
           <p>Những con số này đến từ đâu? NOESIS dùng dữ liệu bạn nhập trong ORIGO; bộ tính nội bộ tạo ra chỉ báo, Gemini chỉ hỗ trợ diễn giải. Mở từng mục để xem nguồn, cách tính và giới hạn.</p>
+          <p className="noesis-spec-version">Đặc tả {NOESIS_SPEC_VERSION} · ánh xạ production {mappingVersion} · {NOESIS_VALIDATION_STATUS}</p>
           <div className="noesis-guide-summary" aria-label="Tình trạng dữ liệu chỉ báo">
             <strong>{measured}/7</strong><span>chỉ báo có dữ liệu</span>
             <i aria-hidden="true" />
@@ -159,6 +163,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
           const value = actual.get(item.code);
           const available = value !== undefined;
           const detail = getSourceDetail(item.code, cognitive, profile);
+          const specification = NOESIS_INDEX_SPEC[item.code];
           return (
             <article key={item.code} className={`lumen-guide-metric lumen-guide-metric--${item.kind} noesis-explainability-card`}>
               <div className="lumen-guide-metric-top">
@@ -173,8 +178,13 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
                 <summary>Xem nguồn, cách tính và giới hạn</summary>
                 <div className="noesis-metric-detail-grid">
                   <section>
-                    <strong>Căn cứ thiết kế</strong>
+                    <strong>Căn cứ thiết kế và phép đo hiện tại</strong>
                     <p>{item.basis}</p>
+                    <p><b>Định nghĩa trong thiết kế:</b> {specification.designDefinition}</p>
+                    <p><b>Proxy đang chạy trên website:</b> {specification.productionProxy}</p>
+                    <p><b>Trường production được xét:</b> {specification.productionInputs.join(" → ")}</p>
+                    <p><b>Biến chỉ dành cho pipeline nghiên cứu:</b> {specification.researchOnlyInputs.length ? specification.researchOnlyInputs.join(", ") : "Không có trường nghiên cứu riêng được khai báo cho chỉ báo này."}</p>
+                    <p><b>Mã nguồn triển khai:</b> <code>{specification.codeReference}</code></p>
                   </section>
                   <section>
                     <strong>Con số lấy từ đâu?</strong>
@@ -208,11 +218,34 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
               <strong>Công thức đang chạy</strong>
               <p>0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI</p>
               {trace.status === "TRACE_MATCH" && <ul>{trace.factors.map(factor => <li key={factor.code}>{factor.code}: {factor.value} × {factor.weight} = {factor.contribution}</li>)}</ul>}
-              <p className="noesis-composite-caveat">CRI có thể đã được tính từ SCI, MAS và CSL. Vì vậy các thành phần không độc lập và có phần đóng góp lặp lại trong điểm tổng hợp.</p>
+              <p><b>CRI trong hồ sơ này:</b> {criDerived ? "Được suy ra từ SCI, MAS và CSL theo công thức 0,5 / 0,3 / 0,2." : "Không được đánh dấu là giá trị suy ra trong snapshot hiện tại; có thể là giá trị CRI lưu trực tiếp hoặc dữ liệu lịch sử."}</p>
+              {criDerived && <p>Vì CRI đã chứa ba chỉ số nền tảng, trọng số hiệu dụng trước bước làm tròn CRI xấp xỉ: SCI {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.SCI.toFixed(3).replace(".", ",")}; MAS {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.MAS.toFixed(3).replace(".", ",")}; CSL {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.CSL.toFixed(3).replace(".", ",")}.</p>}
+              <p><b>Mã nguồn:</b> <code>{NOESIS_COMPOSITE_SPEC.overallFormulaCodeReference}</code> · CRI: <code>{NOESIS_COMPOSITE_SPEC.criFormulaCodeReference}</code>.</p>
+              <p className="noesis-composite-caveat">CRI có thể đã được tính từ SCI, MAS và CSL. Vì vậy các thành phần không độc lập và có phần đóng góp lặp lại trong điểm tổng hợp. Đây là trọng số kỹ thuật hiện hành, chưa được kiểm định.</p>
             </div>
           </section>
         </details>
       )}
+
+      <details className="noesis-composite-details">
+        <summary>Quy tắc dữ liệu, ngưỡng và trạng thái diễn giải</summary>
+        <div className="noesis-composite-explainer">
+          <div>
+            <strong>Dữ liệu đầu vào và dữ liệu thiếu</strong>
+            <p>Adapter nhận giá trị số trong khoảng 0–100, giới hạn về khoảng này và làm tròn để hiển thị. Đây không phải chuẩn hóa tâm trắc hoặc percentile theo một quần thể tham chiếu.</p>
+            <p>Ô dữ liệu thiếu có thể mang số 0 kỹ thuật để tương thích dữ liệu cũ, nhưng không được xem là quan sát hợp lệ: trạng thái thật nằm ở availableDimensions/missingDimensions. Số 0 chỉ là điểm quan sát khi trường đó được đánh dấu available.</p>
+            <p>Phiên bản ánh xạ: <strong>{mappingVersion}</strong>. Đặc tả giải thích: <strong>{NOESIS_SPEC_VERSION}</strong>.</p>
+          </div>
+          <div>
+            <strong>Ngưỡng đang có trong mã nguồn</strong>
+            <p>SCI/MAS/CSL/CRI: GOOD từ {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.goodAtLeast}; NORMAL từ {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.normalAtLeast} đến dưới {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.goodAtLeast}; RISK dưới {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.riskBelow}.</p>
+            <p>GVI/BDI/FRI: GOOD dưới {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.goodBelow}; NORMAL từ {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.normalAtLeast} đến dưới {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.riskAtLeast}; RISK từ {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.riskAtLeast}.</p>
+            <p>Mức tổng hợp HIGH từ {NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast}; MEDIUM từ {NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast}; LOW chỉ khi có đủ cả FRI và BDI. Đây là ngưỡng quy tắc hiện hành, chưa được hiệu chuẩn hay xác nhận là ngưỡng quyết định.</p>
+            <p>Xu hướng vẫn UNKNOWN nếu chưa có chuỗi quan sát hợp lệ; confidenceScore hiện không phải ước lượng xác suất hay độ tin cậy đã hiệu chuẩn.</p>
+          </div>
+        </div>
+        <p className="noesis-composite-caveat">Không dùng nhãn GOOD/NORMAL/RISK hoặc HIGH/MEDIUM/LOW để chẩn đoán, tuyển sinh tự động hay quyết định có hệ quả cao. Ngưỡng đang được công khai để minh bạch, không phải xác nhận khoa học.</p>
+      </details>
 
       <details className="noesis-composite-details">
         <summary>Căn cứ nghiên cứu và trạng thái kiểm định</summary>
