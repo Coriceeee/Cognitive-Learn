@@ -36,8 +36,8 @@ test("CP136-03: operating guide explains workflow, data provenance and admission
   for (const phrase of [
     "Từ học bạ đến ngành học, trường đại học và kế hoạch tuyển sinh",
     "Thông tin được lấy từ đâu và vì sao được sử dụng?",
-    "Dữ liệu tuyển sinh",
-    "Dữ liệu nghiên cứu",
+    "DỮ LIỆU TUYỂN SINH",
+    "DỮ LIỆU NGHIÊN CỨU",
     "PHƯƠNG THỨC XÉT TUYỂN",
     "TỔ HỢP XÉT TUYỂN",
     "ĐIỂM CHUẨN LỊCH SỬ",
@@ -79,7 +79,7 @@ test("CP136-06: admission registry exposes source provenance and a stale-data re
   assert.match(data, /weekly_source_watch_with_human_review/);
   assert.match(registry, /Nguồn dữ liệu và nguyên tắc lựa chọn/);
   assert.match(registry, /sourceRegistryNeedsReview/);
-  assert.match(registry, /chưa phải luồng đồng bộ tự động/);
+  assert.match(registry, /chưa tự đồng bộ trực tiếp theo thời gian thực/);
   assert.match(registry, /Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới/);
   const workflow = read(".github/workflows/cla-admission-source-watch.yml");
   assert.match(workflow, /cron: "0 2 \* \* 1"/);
