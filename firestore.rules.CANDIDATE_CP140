@@ -876,7 +876,7 @@ service cloud.firestore {
         && snapshot.keys().hasOnly([
           'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope',
           'purpose','researchConsent','researchUse','mappingVersion','specificationVersion',
-          'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm','snapshotHash'])
+          'capturedAt','capturedAtMeaning','inputFieldSchemaVersion','inputValues','indices','hashAlgorithm','snapshotHash'])
         && snapshot.keys().hasAll([
           'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope',
           'purpose','researchConsent','researchUse','mappingVersion','specificationVersion',
@@ -891,12 +891,32 @@ service cloud.firestore {
         && snapshot.researchConsent == false && snapshot.researchUse == 'NOT_AUTHORIZED'
         && snapshot.mappingVersion == data.engine.mappingVersion
         && snapshot.specificationVersion == data.engine.specificationVersion
-        && snapshot.inputValues is map
-        && snapshot.inputValues.keys().hasOnly([
-          'SCI','sci','actionConsistency','studyConsistency','planCompletionRate',
-          'MAS','mas','motivationLevel','motivation',
-          'CSL','csl','learningStrategy','CRI','cri','GVI','gvi','goalSwitchFrequency',
-          'BDI','bdi','previousPlanCompletionRate','FRI','fri','taskAbandonmentRate','contextSwitchRate'])
+        && snapshot.inputFieldSchemaVersion == 'cla-noesis-input-fields-v1'
+        && snapshot.inputValues is list && snapshot.inputValues.size() == 24
+        && (snapshot.inputValues[0] == null || (snapshot.inputValues[0] is number && snapshot.inputValues[0] >= 0 && snapshot.inputValues[0] <= 100))
+        && (snapshot.inputValues[1] == null || (snapshot.inputValues[1] is number && snapshot.inputValues[1] >= 0 && snapshot.inputValues[1] <= 100))
+        && (snapshot.inputValues[2] == null || (snapshot.inputValues[2] is number && snapshot.inputValues[2] >= 0 && snapshot.inputValues[2] <= 100))
+        && (snapshot.inputValues[3] == null || (snapshot.inputValues[3] is number && snapshot.inputValues[3] >= 0 && snapshot.inputValues[3] <= 100))
+        && (snapshot.inputValues[4] == null || (snapshot.inputValues[4] is number && snapshot.inputValues[4] >= 0 && snapshot.inputValues[4] <= 100))
+        && (snapshot.inputValues[5] == null || (snapshot.inputValues[5] is number && snapshot.inputValues[5] >= 0 && snapshot.inputValues[5] <= 100))
+        && (snapshot.inputValues[6] == null || (snapshot.inputValues[6] is number && snapshot.inputValues[6] >= 0 && snapshot.inputValues[6] <= 100))
+        && (snapshot.inputValues[7] == null || (snapshot.inputValues[7] is number && snapshot.inputValues[7] >= 0 && snapshot.inputValues[7] <= 100))
+        && (snapshot.inputValues[8] == null || (snapshot.inputValues[8] is number && snapshot.inputValues[8] >= 0 && snapshot.inputValues[8] <= 100))
+        && (snapshot.inputValues[9] == null || (snapshot.inputValues[9] is number && snapshot.inputValues[9] >= 0 && snapshot.inputValues[9] <= 100))
+        && (snapshot.inputValues[10] == null || (snapshot.inputValues[10] is number && snapshot.inputValues[10] >= 0 && snapshot.inputValues[10] <= 100))
+        && (snapshot.inputValues[11] == null || (snapshot.inputValues[11] is number && snapshot.inputValues[11] >= 0 && snapshot.inputValues[11] <= 100))
+        && (snapshot.inputValues[12] == null || (snapshot.inputValues[12] is number && snapshot.inputValues[12] >= 0 && snapshot.inputValues[12] <= 100))
+        && (snapshot.inputValues[13] == null || (snapshot.inputValues[13] is number && snapshot.inputValues[13] >= 0 && snapshot.inputValues[13] <= 100))
+        && (snapshot.inputValues[14] == null || (snapshot.inputValues[14] is number && snapshot.inputValues[14] >= 0 && snapshot.inputValues[14] <= 100))
+        && (snapshot.inputValues[15] == null || (snapshot.inputValues[15] is number && snapshot.inputValues[15] >= 0 && snapshot.inputValues[15] <= 100))
+        && (snapshot.inputValues[16] == null || (snapshot.inputValues[16] is number && snapshot.inputValues[16] >= 0 && snapshot.inputValues[16] <= 100))
+        && (snapshot.inputValues[17] == null || (snapshot.inputValues[17] is number && snapshot.inputValues[17] >= 0 && snapshot.inputValues[17] <= 100))
+        && (snapshot.inputValues[18] == null || (snapshot.inputValues[18] is number && snapshot.inputValues[18] >= 0 && snapshot.inputValues[18] <= 100))
+        && (snapshot.inputValues[19] == null || (snapshot.inputValues[19] is number && snapshot.inputValues[19] >= 0 && snapshot.inputValues[19] <= 100))
+        && (snapshot.inputValues[20] == null || (snapshot.inputValues[20] is number && snapshot.inputValues[20] >= 0 && snapshot.inputValues[20] <= 100))
+        && (snapshot.inputValues[21] == null || (snapshot.inputValues[21] is number && snapshot.inputValues[21] >= 0 && snapshot.inputValues[21] <= 100))
+        && (snapshot.inputValues[22] == null || (snapshot.inputValues[22] is number && snapshot.inputValues[22] >= 0 && snapshot.inputValues[22] <= 100))
+        && (snapshot.inputValues[23] == null || (snapshot.inputValues[23] is number && snapshot.inputValues[23] >= 0 && snapshot.inputValues[23] <= 100))
         && snapshot.indices is map
         && snapshot.indices.keys().hasOnly(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
         && snapshot.indices.keys().hasAll(['SCI','MAS','CSL','CRI','GVI','BDI','FRI'])
