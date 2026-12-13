@@ -36,7 +36,7 @@ test('CP138 restores the canonical MAS name and separates design intent from pro
   assert.match(spec, /productionInputs: \["MAS", "mas", "motivationLevel", "motivation"\]/);
   assert.match(spec, /Bản production hiện chủ yếu dùng một tín hiệu động lực tự báo cáo/);
   assert.match(engine, /Meaning Alignment Score \(proxy thử nghiệm\)/);
-  assert.match(guide, /fullName: "Meaning Alignment Score"/);
+  assert.ok(guide.includes("specification.canonicalName"));
   assert.doesNotMatch(spec + guide + engine, /fullName: "Motivation & Action Stability"|name: "Motivation & Action Stability"/);
 });
 
@@ -103,6 +103,7 @@ test('CP138 exposes missingness, threshold and uncertainty rules without claimin
   assert.match(guide, /Số 0 chỉ là điểm quan sát khi trường đó được đánh dấu available/);
   assert.match(guide, /GOOD từ/);
   assert.match(guide, /chưa được hiệu chuẩn hay xác nhận là ngưỡng quyết định/);
+  assert.ok(engine.includes("NOESIS_PRODUCTION_THRESHOLDS"), "threshold rules must be consumed from the governed specification");
   assert.match(spec, /EXPERIMENTAL_PROXY_NOT_VALIDATED/);
 });
 
