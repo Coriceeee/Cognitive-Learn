@@ -19,6 +19,7 @@ type NoesisSnapshotPayload = {
   schemaVersion: 1;
   archiveVersion: typeof NOESIS_EVIDENCE_ARCHIVE_VERSION;
   snapshotId: string;
+  recordId: string;
   recordKind: "NOESIS_INPUT_SNAPSHOT";
   dataScope: NoesisArchiveDataScope;
   purpose: "PRODUCT_EXPLANATION";
@@ -201,10 +202,10 @@ function validView(view: NoesisEvidenceRecordView): void {
   }
 }
 
-function withoutKey<T extends Record<string, unknown>>(value: T, key: string): Omit<T, keyof T & string> & Record<string, unknown> {
+function withoutKey(value: Record<string, unknown>, key: string): Record<string, unknown> {
   const copy = { ...value };
   delete copy[key];
-  return copy as Omit<T, keyof T & string> & Record<string, unknown>;
+  return copy;
 }
 
 export async function buildNoesisImmutableEvidenceBundle(
@@ -243,6 +244,7 @@ export async function buildNoesisImmutableEvidenceBundle(
     schemaVersion: 1,
     archiveVersion: NOESIS_EVIDENCE_ARCHIVE_VERSION,
     snapshotId,
+    recordId,
     recordKind: "NOESIS_INPUT_SNAPSHOT",
     dataScope: options.dataScope,
     purpose: "PRODUCT_EXPLANATION",
@@ -325,8 +327,8 @@ export async function verifyNoesisImmutableEvidenceBundle(
   try {
     if (!bundle?.snapshot || !bundle?.record) return { valid: false, failures: ["BUNDLE_MISSING"] };
     const { snapshot, record } = bundle;
-    if (!UUID.test(snapshot.snapshotId) || !UUID.test(record.recordId)
-      || record.resultId !== record.recordId) failures.push("IDENTIFIER_INVALID");
+    if (!UUID.test(snapshot.snapshotId) || !UUID.test(snapshot.recordId) || !UUID.test(record.recordId)
+      || record.resultId !== record.recordId || snapshot.recordId !== record.recordId) failures.push("IDENTIFIER_INVALID");
     if (snapshot.dataScope !== record.dataScope) failures.push("DATA_SCOPE_MISMATCH");
     if (record.inputSnapshotId !== snapshot.snapshotId
       || record.inputSnapshotHash !== snapshot.snapshotHash) failures.push("SNAPSHOT_REFERENCE_MISMATCH");
