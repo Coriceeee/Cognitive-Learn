@@ -100,8 +100,8 @@ test("NOESIS shows provenance, mapping version and prediction limitations", () =
   const predictionUi = read("src/page/seed/components/LearningIntelligencePanel.tsx");
   for (const term of ["ĐẦU VÀO","PHÉP TÍNH","DIỄN GIẢI","KỊCH BẢN","NOT_CALIBRATED","khoảng tin cậy","prediction.limitations"]) assert.ok(legend.includes(term),term);
   for (const code of ["SCI","MAS","CSL","CRI","GVI","BDI","FRI"]) assert.ok(indexGuide.includes("code: \"" + code + "\""),code);
-  assert.ok(indexGuide.includes("0,5 × SCI + 0,3 × MAS + 0,2 × CSL"));
-  assert.ok(indexGuide.includes("0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI"));
+  assert.ok(indexGuide.includes("NOESIS_COMPOSITE_SPEC.criWeights.SCI"));
+  assert.ok(indexGuide.includes("NOESIS_COMPOSITE_SPEC.overallWeights.SCI"));
   assert.ok(indexGuide.includes("Những con số này đến từ đâu?"));
   assert.ok(indexGuide.includes("Gemini chỉ hỗ trợ diễn giải"));
   const noesisPage = read("src/page/lumen/LumenPage.tsx");
