@@ -46,6 +46,13 @@ jobs:
         run: npm run test:cp139:noesis-evidence-record
       - name: CP140 — Immutable NOESIS archive schema, hash integrity and Firestore Rules static contracts
         run: npm run test:cp140:archive && npm run test:cp140:rules:static
+      - name: Set up Java 21 for Firestore Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: CP140 — Firestore Emulator authorization and atomic erasure tests
+        run: npx --yes firebase-tools@15.39.0 emulators:exec --project demo-cla-cp140-evidence --config firebase.emulator.cp140.json --only firestore "npm run test:cp140:rules:emulator"
       - name: P2 — Goal Gap Optimizer and Decision Snapshot
         run: npm run test:decision-p2
       - name: P3 — Personal decision context and admission handoff
