@@ -41,7 +41,9 @@ test("CP140-R04 exact schema allowlists reject arbitrary identity fields and fre
   const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
   assert.match(record, /data\.keys\(\)\.hasOnly\(/);
   assert.match(record, /snapshot\.keys\(\)\.hasOnly\(/);
-  assert.match(record, /snapshot\.inputValues\.keys\(\)\.hasOnly\(/);
+  assert.match(record, /snapshot\.inputValues is list/);
+  assert.match(record, /snapshot\.inputValues\.size\(\) == 24/);
+  assert.match(record, /snapshot\.inputFieldSchemaVersion/);
   assert.match(record, /snapshot\.indices\.keys\(\)\.hasOnly\(/);
   assert.doesNotMatch(record, /fullName|studentName|email|studentId|userId/);
 });
