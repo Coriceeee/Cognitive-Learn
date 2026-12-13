@@ -11,6 +11,7 @@ const section = (start, end) => {
   assert.ok(a >= 0 && b > a, `Missing CP140 rules section: ${start}`);
   return rules.slice(a, b);
 };
+const cp140 = section("// CP140 — one owner-scoped immutable NOESIS document", "match /system_health/{document} {");
 
 test("CP140-R01 candidate Rules are isolated and not selected by default Firebase config", () => {
   assert.equal(firebase.firestore, undefined);
@@ -21,7 +22,7 @@ test("CP140-R01 candidate Rules are isolated and not selected by default Firebas
 });
 
 test("CP140-R02 record creation requires owner scope and product consent, with research disabled", () => {
-  const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
+  const record = cp140;
   assert.match(record, /canCreateNoesisArchive\(uid, data\.dataScope\)/);
   assert.match(record, /data\.researchConsent == false/);
   assert.match(record, /data\.researchUse == 'NOT_AUTHORIZED'/);
@@ -29,7 +30,7 @@ test("CP140-R02 record creation requires owner scope and product consent, with r
 });
 
 test("CP140-R03 embedded input snapshot is separately identified and hash-linked", () => {
-  const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
+  const record = cp140;
   assert.match(record, /snapshot is map/);
   assert.match(record, /snapshot\.snapshotId == data\.inputSnapshotId/);
   assert.match(record, /snapshot\.recordId == recordId/);
