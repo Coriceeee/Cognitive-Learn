@@ -44,7 +44,8 @@ test("CP140-R04 exact schema sizes and numeric-only snapshots reject identity fi
   assert.match(record, /snapshot\.inputValues is list/);
   assert.match(record, /snapshot\.inputValues\.size\(\) == 24/);
   assert.match(record, /snapshot\.inputFieldSchemaVersion/);
-  assert.match(record, /snapshot\.indices\.keys\(\)\.size\(\) == 7/);
+  assert.match(record, /validNoesisIndices\(snapshot\.indices\)/);
+  assert.match(rules, /indices\.keys\(\)\.size\(\) == 7/);
   assert.doesNotMatch(record, /fullName|studentName|email|studentId|userId/);
 });
 
