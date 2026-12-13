@@ -1,10 +1,12 @@
 import {auditNationalCoverage} from "../../../lib/nationalCoverageAudit";
 import { nationalCutoffs, normalizeNational } from "../../../lib/nationalAdmissionRegistry";
 import { useMemo, useState } from "react";
-import { admissionYears, methodLabels, officialUniversities } from "../../../data/officialAdmissionSources";
+import { admissionYears, methodLabels, officialAdmissionRegistryMeta, officialUniversities } from "../../../data/officialAdmissionSources";
+import { useIsAdmin } from "../../../lib/useIsAdmin";
 
 /** Source completeness is shown as a provenance metric, not a national coverage claim. */
 export default function AtlasOfficialSourceRegistry() {
+  const isAdmin = useIsAdmin();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("ALL");
   const universities = useMemo(() => {
@@ -20,6 +22,13 @@ export default function AtlasOfficialSourceRegistry() {
   const missingYearCount = officialUniversities.length * admissionYears.length - yearRecords.length;
   const totalYearSlots = officialUniversities.length * admissionYears.length;
   const audit = useMemo(() => auditNationalCoverage(), []);
+  const reviewedAt = new Date(`${officialAdmissionRegistryMeta.lastReviewedAt}T00:00:00Z`);
+  const freshnessLimitMs = officialAdmissionRegistryMeta.freshnessWindowDays * 24 * 60 * 60 * 1000;
+  const sourceRegistryNeedsReview = !Number.isFinite(reviewedAt.getTime())
+    || Date.now() - reviewedAt.getTime() > freshnessLimitMs;
+  const reviewedLabel = Number.isFinite(reviewedAt.getTime())
+    ? new Intl.DateTimeFormat("vi-VN", {day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}).format(reviewedAt)
+    : "Chưa xác định";
 
   return (
     <section id="atlas-source-registry" className="cla-source-explorer" aria-labelledby="atlas-source-registry-title">
@@ -29,6 +38,21 @@ export default function AtlasOfficialSourceRegistry() {
         <p>Danh mục hiện có {officialUniversities.length} trường có nguồn chính thức đã đối chiếu trong CLA. Đây là danh sách đang được xây dựng, <strong>không phải toàn bộ đại học Việt Nam</strong> và không bảo đảm đủ dữ liệu ngành/phương thức của mọi năm.</p>
       </div>
       <p><a href="https://tuyensinh.moet.gov.vn/ts/" target="_blank" rel="noopener noreferrer">Tra cứu mã trường và thông tin tại cổng tuyển sinh Bộ GD&amp;ĐT ↗</a> · Nếu trường chưa có trong CLA, kiểm tra tại cổng Bộ và trang trường. CLA chưa đồng bộ được toàn bộ danh mục của Bộ.</p>
+      <div className="cla-source-coverage" aria-label="Nguồn dữ liệu và trạng thái cập nhật">
+        <h3>Nguồn dữ liệu và nguyên tắc lựa chọn</h3>
+        <p>CLA ưu tiên nguồn sơ cấp vì thông tin tuyển sinh do Bộ GD&amp;ĐT và chính trường đào tạo công bố là căn cứ trực tiếp cho mã trường, đề án, phương thức, tổ hợp, điều kiện và điểm trúng tuyển. Trang tổng hợp bên thứ ba chỉ có thể hỗ trợ tìm kiếm, không thay thế thông báo gốc.</p>
+        <ul>
+          <li><a href="https://tuyensinh.moet.gov.vn/ts/" target="_blank" rel="noopener noreferrer">Bộ GD&amp;ĐT</a>: danh mục cơ sở đào tạo và thông tin tuyển sinh cấp Bộ.</li>
+          <li>Trang tuyển sinh chính thức của trường: đề án và điều kiện theo đúng năm.</li>
+          <li>Thông báo điểm trúng tuyển của trường: dữ liệu lịch sử, giữ riêng năm, mã ngành/cơ sở, phương thức và thang điểm.</li>
+        </ul>
+        <p><strong>Phiên bản danh mục:</strong> {officialAdmissionRegistryMeta.version} · <strong>Rà soát lần cuối:</strong> {reviewedLabel}</p>
+        <p role="status">{sourceRegistryNeedsReview
+          ? `Dữ liệu đã quá ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày kể từ lần rà soát gần nhất. Cần kiểm tra lại thông báo mới trước khi dùng cho quyết định tuyển sinh hiện tại.`
+          : `Danh mục đang trong chu kỳ rà soát ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày. Vẫn cần mở thông báo gốc của trường trước khi nộp hồ sơ.`}</p>
+        <p>Hiện tại đây là ảnh chụp dữ liệu được rà soát thủ công, chưa phải luồng đồng bộ tự động theo thời gian thực. Khi trường chưa công bố thông tin năm mới, CLA phải hiển thị chưa có dữ liệu xác minh thay vì sao chép phương thức năm trước.</p>
+        {isAdmin && <p><a href="/atlas/library">Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới ↗</a></p>}
+      </div>
       <p><strong>{officialUniversities.length}</strong> đơn vị trong danh mục · <strong>{nationalCutoffs.length}</strong> giá trị điểm chuẩn · <strong>{yearRecords.length}</strong> nguồn theo năm. Chưa có mẫu số quốc gia đã xác nhận.</p>
       <div className="cla-source-coverage" aria-label="Biểu đồ nguồn theo từng năm trong kho cục bộ">
         <h3>Độ phủ theo mùa tuyển sinh</h3>
