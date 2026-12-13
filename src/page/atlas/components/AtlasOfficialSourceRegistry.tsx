@@ -42,9 +42,13 @@ export default function AtlasOfficialSourceRegistry() {
         <h3>Nguồn dữ liệu và nguyên tắc lựa chọn</h3>
         <p>CLA ưu tiên nguồn sơ cấp vì thông tin tuyển sinh do Bộ GD&amp;ĐT và chính trường đào tạo công bố là căn cứ trực tiếp cho mã trường, đề án, phương thức, tổ hợp, điều kiện và điểm trúng tuyển. Trang tổng hợp bên thứ ba chỉ có thể hỗ trợ tìm kiếm, không thay thế thông báo gốc.</p>
         <ul>
-          <li><a href="https://tuyensinh.moet.gov.vn/ts/" target="_blank" rel="noopener noreferrer">Bộ GD&amp;ĐT</a>: danh mục cơ sở đào tạo và thông tin tuyển sinh cấp Bộ.</li>
-          <li>Trang tuyển sinh chính thức của trường: đề án và điều kiện theo đúng năm.</li>
-          <li>Thông báo điểm trúng tuyển của trường: dữ liệu lịch sử, giữ riêng năm, mã ngành/cơ sở, phương thức và thang điểm.</li>
+          {officialAdmissionRegistryMeta.sourceTypes.map(source => (
+            <li key={source.name}>
+              {source.url
+                ? <><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>: {source.purpose}</>
+                : <><strong>{source.name}</strong>: {source.purpose}</>}
+            </li>
+          ))}
         </ul>
         <p><strong>Phiên bản danh mục:</strong> {officialAdmissionRegistryMeta.version} · <strong>Rà soát lần cuối:</strong> {reviewedLabel}</p>
         <p role="status">{sourceRegistryNeedsReview
