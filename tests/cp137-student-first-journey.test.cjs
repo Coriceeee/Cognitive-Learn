@@ -13,6 +13,7 @@ const nav = read('src/components/common/ModuleSectionNav.tsx');
 const guide = read('src/page/seed/StudentGuidePage.tsx');
 const css = read('src/styles/72-cla-student-intent-start.css');
 const styleEntry = read('src/styles.css');
+const registry = read('src/page/atlas/components/AtlasOfficialSourceRegistry.tsx');
 
 test('CP137 gives first-time students three need-led entry paths without module jargon', () => {
   assert.match(page, /<StudentIntentStart/);
@@ -63,6 +64,10 @@ test('CP137 keeps the onboarding dialog keyboard-accessible and restores focus',
   assert.ok(tour.includes('event.key !== "Tab"'));
   assert.match(tour, /event\.key === "Escape"/);
   assert.ok(tour.includes("if (previouslyFocused?.isConnected) previouslyFocused.focus();"));
+});
+
+test('CP137 source registry only renders links for records that actually provide a URL', () => {
+  assert.ok(registry.includes('"url" in source && source.url'));
 });
 
 test('CP137 intent cards preserve focus, mobile stacking, dark theme and reduced motion', () => {
