@@ -26,7 +26,8 @@ test("legacy routes resolve to the correct canonical module guide without creati
   assert.ok(source.includes('/^\\/haven(\\/|$)/'));
   assert.ok(source.includes("pronoia|orion"));
   assert.ok(source.includes("praxis|pulse"));
-  assert.doesNotMatch(source, /brand: "HAVEN"|brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
+  assert.match(source, /brand: "HAVEN"/);
+  assert.doesNotMatch(source, /brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
 });
 
 test("guide state is scoped to the signed-in UID and supports permanent opt-out", () => {

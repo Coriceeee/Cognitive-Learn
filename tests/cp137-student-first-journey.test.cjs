@@ -16,9 +16,9 @@ const styleEntry = read('src/styles.css');
 
 test('CP137 gives first-time students three need-led entry paths without module jargon', () => {
   assert.match(page, /<StudentIntentStart/);
-  assert.match(page, /analysisHref={nextActionHref}/);
-  assert.match(page, /analysisAction={analysisIntentAction}/);
-  assert.match(page, /analysisDescription={analysisIntentDescription}/);
+  assert.ok(page.includes("analysisHref={nextActionHref}"));
+  assert.ok(page.includes("analysisAction={analysisIntentAction}"));
+  assert.ok(page.includes("analysisDescription={analysisIntentDescription}"));
   assert.match(intent, /Bạn muốn bắt đầu từ đâu\?/);
   assert.ok(intent.includes('href="/atlas/recommendations"'));
   assert.ok(intent.includes('href="/atlas/vietnam"'));
@@ -46,6 +46,8 @@ test('CP137 routes Haven guidance to Haven rather than reusing the Atlas guide',
   assert.match(tour, /brand: "HAVEN"/);
   assert.ok(tour.includes('href: "/haven"'));
   assert.ok(tour.includes('if (/^\\/haven(\\/|$)/.test(path)) return "haven";'));
+  assert.ok(tour.includes("const allGuidesAcknowledged = ALL_MODULES.every(module =>"));
+  assert.ok(tour.includes("autoCompleted: parsed.autoCompleted === true && allGuidesAcknowledged"));
   assert.ok(nav.includes('haven: "haven"'));
 });
 
@@ -60,7 +62,7 @@ test('CP137 keeps the onboarding dialog keyboard-accessible and restores focus',
   assert.match(tour, /dialogRef/);
   assert.ok(tour.includes('event.key !== "Tab"'));
   assert.match(tour, /event\.key === "Escape"/);
-  assert.match(tour, /previouslyFocused\?\.focus\(\)/);
+  assert.ok(tour.includes("if (previouslyFocused?.isConnected) previouslyFocused.focus();"));
 });
 
 test('CP137 intent cards preserve focus, mobile stacking, dark theme and reduced motion', () => {
