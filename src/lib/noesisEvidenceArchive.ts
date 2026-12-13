@@ -48,6 +48,7 @@ type NoesisEvidenceRecordPayload = {
   researchUse: "NOT_AUTHORIZED";
   inputSnapshotId: string;
   inputSnapshotHash: string;
+  inputSnapshot: NoesisImmutableInputSnapshot;
   engine: {
     name: "CognitiveEngine";
     mappingVersion: string;
@@ -298,6 +299,7 @@ export async function buildNoesisImmutableEvidenceBundle(
     researchUse: "NOT_AUTHORIZED",
     inputSnapshotId: snapshotId,
     inputSnapshotHash: snapshotHash,
+    inputSnapshot: snapshot,
     engine: {
       name: "CognitiveEngine",
       mappingVersion: view.engine.mappingVersion,
@@ -343,7 +345,10 @@ export async function verifyNoesisImmutableEvidenceBundle(
       || snapshot.purpose !== "PRODUCT_EXPLANATION"
       || record.purpose !== "PRODUCT_EXPLANATION") failures.push("SCHEMA_OR_PURPOSE_MISMATCH");
     if (record.inputSnapshotId !== snapshot.snapshotId
-      || record.inputSnapshotHash !== snapshot.snapshotHash) failures.push("SNAPSHOT_REFERENCE_MISMATCH");
+      || record.inputSnapshotHash !== snapshot.snapshotHash
+      || canonicalNoesisEvidenceJson(record.inputSnapshot) !== canonicalNoesisEvidenceJson(snapshot)) {
+      failures.push("SNAPSHOT_REFERENCE_MISMATCH");
+    }
     if (record.researchConsent !== false || snapshot.researchConsent !== false
       || record.researchUse !== "NOT_AUTHORIZED" || snapshot.researchUse !== "NOT_AUTHORIZED") {
       failures.push("RESEARCH_SCOPE_MISMATCH");
