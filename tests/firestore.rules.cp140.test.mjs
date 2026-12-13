@@ -27,7 +27,8 @@ const account = (uid, role) => ({
   createdAt: "2026-12-13T00:00:00.000Z",
 });
 const dbAs = uid => env.authenticatedContext(uid, { email: uid + "@example.test" }).firestore();
-const ref = (db, uid, collectionName, id) => doc(db, "users", uid, collectionName, id);
+const recordRef = (db, uid, id = RECORD_ID) => doc(db, "users", uid, "noesis_evidence_records", id);
+const receiptRef = (db, uid, id = RECORD_ID) => doc(db, "users", uid, "noesis_evidence_erasure_receipts", id);
 
 function makeSnapshot(scope = "student", overrides = {}) {
   const index = (value, status, inputKeys = []) => ({
@@ -63,12 +64,11 @@ function makeSnapshot(scope = "student", overrides = {}) {
     },
     hashAlgorithm: "SHA-256",
     snapshotHash: HASH_SNAPSHOT,
-    createdAt: serverTimestamp(),
     ...overrides,
   };
 }
 
-function makeRecord(scope = "student", overrides = {}) {
+function makeRecord(scope = "student", recordOverrides = {}, snapshotOverrides = {}) {
   return {
     schemaVersion: 1,
     archiveVersion: "cla-noesis-evidence-archive-v1",
@@ -81,6 +81,7 @@ function makeRecord(scope = "student", overrides = {}) {
     researchUse: "NOT_AUTHORIZED",
     inputSnapshotId: SNAPSHOT_ID,
     inputSnapshotHash: HASH_SNAPSHOT,
+    inputSnapshot: makeSnapshot(scope, snapshotOverrides),
     engine: {
       name: "CognitiveEngine",
       mappingVersion: "cla-cognitive-proxy-v2",
@@ -113,15 +114,12 @@ function makeRecord(scope = "student", overrides = {}) {
     hashAlgorithm: "SHA-256",
     recordHash: HASH_RECORD,
     createdAt: serverTimestamp(),
-    ...overrides,
+    ...recordOverrides,
   };
 }
 
-async function writePair(db, uid = UID.student, scope = "student", snapshotOverrides = {}, recordOverrides = {}) {
-  const batch = writeBatch(db);
-  batch.set(ref(db, uid, "noesis_input_snapshots", SNAPSHOT_ID), makeSnapshot(scope, snapshotOverrides));
-  batch.set(ref(db, uid, "noesis_evidence_records", RECORD_ID), makeRecord(scope, recordOverrides));
-  await batch.commit();
+async function writeRecord(db, uid = UID.student, scope = "student", recordOverrides = {}, snapshotOverrides = {}) {
+  await setDoc(recordRef(db, uid), makeRecord(scope, recordOverrides, snapshotOverrides));
 }
 
 before(async () => {
@@ -166,108 +164,101 @@ beforeEach(async () => {
 
 after(async () => { await env?.cleanup(); });
 
-test("CP140-E01 student creates the linked input snapshot and evidence record atomically", async () => {
+test("CP140-E01 student creates one immutable record containing the linked input snapshot", async () => {
   const db = dbAs(UID.student);
-  await assertSucceeds(writePair(db));
-  const record = await assertSucceeds(getDoc(ref(db, UID.student, "noesis_evidence_records", RECORD_ID)));
-  const snapshot = await assertSucceeds(getDoc(ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID)));
-  assert.equal(record.data().inputSnapshotId, snapshot.data().snapshotId);
-  assert.equal(record.data().inputSnapshotHash, snapshot.data().snapshotHash);
-  assert.equal(record.data().researchConsent, false);
+  await assertSucceeds(writeRecord(db));
+  const stored = await assertSucceeds(getDoc(recordRef(db, UID.student)));
+  assert.equal(stored.data().inputSnapshot.snapshotId, SNAPSHOT_ID);
+  assert.equal(stored.data().inputSnapshot.recordId, stored.data().recordId);
+  assert.equal(stored.data().inputSnapshotHash, stored.data().inputSnapshot.snapshotHash);
+  assert.equal(stored.data().researchConsent, false);
 });
 
-test("CP140-E02 snapshot-only and record-only writes are rejected", async () => {
+test("CP140-E02 incomplete or separate snapshot documents are rejected", async () => {
   const db = dbAs(UID.student);
-  await assertFails(setDoc(ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID), makeSnapshot()));
-  await assertFails(setDoc(ref(db, UID.student, "noesis_evidence_records", RECORD_ID), makeRecord()));
+  await assertFails(setDoc(doc(db, "users", UID.student, "noesis_input_snapshots", SNAPSHOT_ID), makeSnapshot()));
+  await assertFails(setDoc(recordRef(db, UID.student), makeRecord("student", { inputSnapshot: null })));
 });
 
 test("CP140-E03 cross-UID create and reads are denied", async () => {
   const db = dbAs(UID.student);
-  await assertFails(writePair(db, UID.other, "student"));
-  await assertFails(getDoc(ref(dbAs(UID.other), UID.student, "noesis_evidence_records", RECORD_ID)));
-  await assertFails(getDoc(ref(dbAs(UID.teacher), UID.student, "noesis_input_snapshots", SNAPSHOT_ID)));
+  await assertFails(writeRecord(db, UID.other, "student"));
+  await assertFails(getDoc(recordRef(dbAs(UID.other), UID.student)));
+  await assertFails(getDoc(recordRef(dbAs(UID.teacher), UID.student)));
 });
 
-test("CP140-E04 existing evidence and snapshot cannot be edited or directly deleted", async () => {
+test("CP140-E04 evidence cannot be edited or directly deleted", async () => {
   const db = dbAs(UID.student);
-  await assertSucceeds(writePair(db));
-  const recordRef = ref(db, UID.student, "noesis_evidence_records", RECORD_ID);
-  const snapshotRef = ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID);
-  await assertFails(updateDoc(recordRef, { "output.value": 100 }));
-  await assertFails(updateDoc(snapshotRef, { "inputValues.planCompletionRate": 99 }));
-  await assertFails(deleteDoc(recordRef));
-  await assertFails(deleteDoc(snapshotRef));
+  await assertSucceeds(writeRecord(db));
+  const target = recordRef(db, UID.student);
+  await assertFails(updateDoc(target, { "output.value": 100 }));
+  await assertFails(updateDoc(target, { "inputSnapshot.inputValues.planCompletionRate": 99 }));
+  await assertFails(deleteDoc(target));
 });
 
-test("CP140-E05 user erasure requires a matching receipt and deletes both documents atomically", async () => {
+test("CP140-E05 user erasure requires a matching receipt and deletes the record atomically", async () => {
   const db = dbAs(UID.student);
-  await assertSucceeds(writePair(db));
-  const receiptRef = ref(db, UID.student, "noesis_evidence_erasure_receipts", RECORD_ID);
+  await assertSucceeds(writeRecord(db));
   const batch = writeBatch(db);
-  batch.set(receiptRef, {
+  batch.set(receiptRef(db, UID.student), {
     schemaVersion: 1, receiptId: RECORD_ID, recordId: RECORD_ID, snapshotId: SNAPSHOT_ID,
     recordHash: HASH_RECORD, snapshotHash: HASH_SNAPSHOT, dataScope: "student",
     reasonCode: "USER_REQUEST", createdAt: serverTimestamp(),
   });
-  batch.delete(ref(db, UID.student, "noesis_evidence_records", RECORD_ID));
-  batch.delete(ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID));
+  batch.delete(recordRef(db, UID.student));
   await assertSucceeds(batch.commit());
-  const [record, snapshot, receipt] = await Promise.all([
-    assertSucceeds(getDoc(ref(db, UID.student, "noesis_evidence_records", RECORD_ID))),
-    assertSucceeds(getDoc(ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID))),
-    assertSucceeds(getDoc(receiptRef)),
+  const [record, receipt] = await Promise.all([
+    assertSucceeds(getDoc(recordRef(db, UID.student))),
+    assertSucceeds(getDoc(receiptRef(db, UID.student))),
   ]);
   assert.equal(record.exists(), false);
-  assert.equal(snapshot.exists(), false);
   assert.equal(receipt.exists(), true);
 });
 
 test("CP140-E06 a forged erasure receipt cannot authorize deletion", async () => {
   const db = dbAs(UID.student);
-  await assertSucceeds(writePair(db));
+  await assertSucceeds(writeRecord(db));
   const batch = writeBatch(db);
-  batch.set(ref(db, UID.student, "noesis_evidence_erasure_receipts", RECORD_ID), {
+  batch.set(receiptRef(db, UID.student), {
     schemaVersion: 1, receiptId: RECORD_ID, recordId: RECORD_ID, snapshotId: SNAPSHOT_ID,
     recordHash: "d".repeat(64), snapshotHash: HASH_SNAPSHOT, dataScope: "student",
     reasonCode: "USER_REQUEST", createdAt: serverTimestamp(),
   });
-  batch.delete(ref(db, UID.student, "noesis_evidence_records", RECORD_ID));
-  batch.delete(ref(db, UID.student, "noesis_input_snapshots", SNAPSHOT_ID));
+  batch.delete(recordRef(db, UID.student));
   await assertFails(batch.commit());
 });
 
 test("CP140-E07 research consent cannot be changed to true by the product archive", async () => {
   const db = dbAs(UID.student);
-  await assertFails(writePair(db, UID.student, "student", { researchConsent: true }, {}));
-  await assertFails(writePair(db, UID.student, "student", {}, { researchConsent: true }));
+  await assertFails(writeRecord(db, UID.student, "student", { researchConsent: true }));
+  await assertFails(writeRecord(db, UID.student, "student", {}, { researchConsent: true }));
 });
 
 test("CP140-E08 unconsented student cannot create a product evidence archive", async () => {
-  await assertFails(writePair(dbAs(UID.noConsent), UID.noConsent, "student"));
+  await assertFails(writeRecord(dbAs(UID.noConsent), UID.noConsent, "student"));
 });
 
 test("CP140-E09 admin can create only own demo-scope archive", async () => {
   const db = dbAs(UID.admin);
-  await assertSucceeds(writePair(db, UID.admin, "demo"));
-  await assertFails(writePair(db, UID.admin, "student"));
+  await assertSucceeds(writeRecord(db, UID.admin, "demo"));
+  await assertFails(writeRecord(db, UID.admin, "student"));
 });
 
 test("CP140-E10 schema whitelist rejects personal identity and arbitrary notes", async () => {
   const db = dbAs(UID.student);
-  await assertFails(writePair(db, UID.student, "student", { fullName: "private" }, {}));
-  await assertFails(writePair(db, UID.student, "student", {}, { studentId: UID.student }));
+  await assertFails(writeRecord(db, UID.student, "student", {}, { fullName: "private" }));
+  await assertFails(writeRecord(db, UID.student, "student", { studentId: UID.student }));
 });
 
 test("CP140-E11 only bounded owner list queries are allowed", async () => {
   const db = dbAs(UID.student);
-  await assertSucceeds(writePair(db));
+  await assertSucceeds(writeRecord(db));
   await assertSucceeds(getDocs(query(collection(db, "users", UID.student, "noesis_evidence_records"), limit(20))));
   await assertFails(getDocs(collection(db, "users", UID.student, "noesis_evidence_records")));
 });
 
 test("CP140-E12 wrong hash shape and unsupported scope are denied", async () => {
   const db = dbAs(UID.student);
-  await assertFails(writePair(db, UID.student, "student", { snapshotHash: "not-a-hash" }, {}));
-  await assertFails(writePair(db, UID.student, "student", {}, { dataScope: "demo" }));
+  await assertFails(writeRecord(db, UID.student, "student", {}, { snapshotHash: "not-a-hash" }));
+  await assertFails(writeRecord(db, UID.student, "student", { dataScope: "demo" }));
 });
