@@ -282,14 +282,12 @@ export default function LoginPage() {
         <div className="cla-login-hero-minimal__copy">
           <span className="cla-login-hero-badge">COGNITIVE LEARN AI</span>
           <h1 id="cla-login-journey-title">
-            Mỗi con người là<br className="cla-login-desktop-break" />
-            một tiềm năng<br className="cla-login-desktop-break" />
-            chưa có giới hạn.<br className="cla-login-desktop-break" />
-            Mỗi tương lai là một<br className="cla-login-desktop-break" />
-            hành trình chưa<br className="cla-login-desktop-break" />
-            được viết nên.
+            Hiểu học lực.<br className="cla-login-desktop-break" />
+            Khám phá ngành nghề.<br className="cla-login-desktop-break" />
+            Chọn trường có căn cứ.<br className="cla-login-desktop-break" />
+            Lập chiến lược nguyện vọng.
           </h1>
-          <p>CLA – Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi học sinh tìm thấy con đường của chính mình.</p>
+          <p>CLA là trợ lý AI tư vấn tuyển sinh và hướng nghiệp: phân tích học bạ, giúp bạn khám phá ngành nghề, đối chiếu trường và phương thức xét tuyển, rồi mô phỏng các phương án học tập để xây dựng kế hoạch hướng tới nguyện vọng.</p>
         </div>
         <div className="cla-login-student-preview" aria-hidden="true">
           <span className="cla-login-preview-dot dot-cyan" />
@@ -298,18 +296,18 @@ export default function LoginPage() {
           <span className="cla-login-preview-dot dot-yellow" />
           <div className="cla-login-student-card">
             <div className="cla-login-student-avatar"><span>A</span></div>
-            <strong className="cla-login-student-name">Nguyễn Minh Anh</strong>
-            <span className="cla-login-student-role">Cognitive Learner</span>
-            <span className="cla-login-student-goal">Mục tiêu: CNTT</span>
+            <strong className="cla-login-student-name">Hồ sơ minh họa</strong>
+            <span className="cla-login-student-role">Dữ liệu mẫu · không phải kết quả thật</span>
+            <span className="cla-login-student-goal">Nguyện vọng minh họa: CNTT</span>
             <div className="cla-login-student-metrics">
               <div className="cla-login-student-metric"><strong>78</strong><span>SCI</span></div>
               <div className="cla-login-student-metric"><strong>64</strong><span>MAS</span></div>
               <div className="cla-login-student-metric"><strong>82</strong><span>CSL</span></div>
-              <div className="cla-login-student-metric"><strong>25.6</strong><span>Điểm dự báo</span></div>
+              <div className="cla-login-student-metric"><strong>25.6</strong><span>Kịch bản điểm</span></div>
             </div>
             <div className="cla-login-student-recommendation">
               <span className="cla-login-recommendation-dot" />
-              <p>Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14 ngày tới.</p>
+              <p>Gợi ý minh họa: tăng 2 buổi Toán mỗi tuần và theo dõi thay đổi sau 14 ngày.</p>
             </div>
           </div>
         </div>
@@ -324,7 +322,7 @@ export default function LoginPage() {
             </span>
           </a>
         </header>
-        <p className="cla-login-product-heading">Nền tảng AI nhận thức tối ưu học tập và tuyển sinh</p>
+        <p className="cla-login-product-heading">Trợ lý AI tư vấn tuyển sinh &amp; hướng nghiệp</p>
       <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
         <section className="login-card" aria-labelledby="cla-login-card-title">
           <div className="login-card-head">
