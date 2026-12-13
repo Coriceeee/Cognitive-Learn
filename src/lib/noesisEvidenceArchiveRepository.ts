@@ -181,28 +181,32 @@ export async function eraseNoesisImmutableEvidence(
   const recordDocument = await getDocFromServer(recordRef);
   if (!recordDocument.exists()) throw new Error("NOESIS_ARCHIVE_RECORD_NOT_FOUND");
   const rawRecord = recordDocument.data();
-  const bundle = readBundle(rawRecord);
-  if (!bundle || bundle.record.recordId !== recordId
-    || !(await verifyNoesisImmutableEvidenceBundle(bundle)).valid) {
-    throw new Error("NOESIS_ARCHIVE_INTEGRITY_FAILED");
+  // Erasure must remain available even if the record's content hash no longer verifies.
+  // Only the minimum owner/scope/link fields are needed to create the receipt.
+  const recordScope = rawRecord.dataScope;
+  const snapshotId = rawRecord.inputSnapshotId;
+  const recordHash = rawRecord.recordHash;
+  const snapshotHash = rawRecord.inputSnapshotHash;
+  if (rawRecord.recordId !== recordId
+    || (recordScope !== "student" && recordScope !== "demo")
+    || typeof snapshotId !== "string" || !UUID.test(snapshotId)
+    || typeof recordHash !== "string" || recordHash.length !== 64
+    || typeof snapshotHash !== "string" || snapshotHash.length !== 64) {
+    throw new Error("NOESIS_ARCHIVE_ERASURE_METADATA_INVALID");
   }
-  const record = bundle.record;
-  if (record.dataScope !== "student" && record.dataScope !== "demo") {
-    throw new Error("NOESIS_ARCHIVE_INVALID_DATA_SCOPE");
-  }
-  await assertOwnerScope(uid, record.dataScope, false);
+  await assertOwnerScope(uid, recordScope, false);
 
-  const receiptId = record.recordId;
+  const receiptId = recordId;
   const receiptRef = doc(db, "users", uid, "noesis_evidence_erasure_receipts", receiptId);
   const batch = writeBatch(db);
   batch.set(receiptRef, {
     schemaVersion: 1,
     receiptId,
     recordId,
-    snapshotId: record.inputSnapshotId,
-    recordHash: record.recordHash,
-    snapshotHash: bundle.snapshot.snapshotHash,
-    dataScope: record.dataScope,
+    snapshotId,
+    recordHash,
+    snapshotHash,
+    dataScope: recordScope,
     reasonCode: "USER_REQUEST",
     createdAt: serverTimestamp(),
   });
