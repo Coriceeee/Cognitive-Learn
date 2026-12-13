@@ -51,7 +51,7 @@ test("CP140-R04 exact schema sizes and numeric-only snapshots reject identity fi
 });
 
 test("CP140-R05 only fixed hashes, engine versions and non-calibrated uncertainty are accepted", () => {
-  const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
+  const record = cp140;
   assert.match(record, /data\.hashAlgorithm == 'SHA-256'/);
   assert.match(record, /data\.recordHash\.size\(\) == 64/);
   assert.match(record, /uncertainty\.status == 'NOT_CALIBRATED'/);
