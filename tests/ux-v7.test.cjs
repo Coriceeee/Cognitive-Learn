@@ -12,7 +12,7 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   assert.match(page, /<LearningCircuit/);
   assert.match(page, /hasProfile=\{hasProfile\}/);
   assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
-  assert.match(page, /Hiểu mình trước\.<br\/><span>Chọn tương lai có căn cứ\./);
+  assert.match(page, /Hiểu học lực\.<br\/><span>Chọn ngành, trường có căn cứ\./);
   assert.match(page, /academicSummary/);
   assert.match(page, /gpaIntegrity\.status === "VERIFIED"/);
   assert.match(page, /nextActionHref/);
