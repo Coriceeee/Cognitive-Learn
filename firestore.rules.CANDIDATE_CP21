@@ -812,5 +812,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // CP140: Research Evidence Records and immutable input snapshots are
+    // server-managed only. No browser client (including the record owner)
+    // may read, create, update, list or delete research exports directly.
+    // A future trusted service must enforce research consent, guardian/ethics
+    // approval, pseudonym issuance, retention and audit before Admin SDK access.
+    match /research_evidence_records/{recordId} {
+      allow read, write: if false;
+    }
+    match /research_input_snapshots/{snapshotId} {
+      allow read, write: if false;
+    }
+
   }
 }
