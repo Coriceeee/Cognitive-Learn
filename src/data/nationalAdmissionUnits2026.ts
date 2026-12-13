@@ -20,6 +20,8 @@ export type NationalUnitKind =
   | "CAMPUS"
   | "UNKNOWN";
 
+export type NationalAdmissionSourceCompleteness = "PARTIAL" | "SOURCE_COMPLETE";
+
 export type NationalAdmissionUnitSeed = {
   sourceRow: number;
   code: string;
@@ -38,7 +40,7 @@ export const nationalAdmissionUnitSource = {
   sourceReportedTotal: 405,
   snapshotEntries: 20,
   scope: "OFFICIAL_ADMISSION_PORTAL_UNITS",
-  completeness: "PARTIAL",
+  completeness: "PARTIAL" as NationalAdmissionSourceCompleteness,
   nationalDenominator: null,
   notes: [
     "405 là tổng số đơn vị được cổng tuyển sinh hiển thị tại ngày nguồn, không phải số trường độc lập đã xác minh.",
@@ -47,7 +49,7 @@ export const nationalAdmissionUnitSource = {
     "Danh mục này không thay thế danh mục cơ sở giáo dục nghề nghiệp và trường cao đẳng ngoài phạm vi cổng tuyển sinh.",
     "Có tên/mã trong danh mục không chứng minh trường đang tuyển sinh một ngành cụ thể trong năm hiện tại.",
   ],
-} as const;
+};
 
 export const nationalAdmissionUnits2026: readonly NationalAdmissionUnitSeed[] = [
   { sourceRow: 1, code: "AIS", name: "HỌC VIỆN QUỐC TẾ", educationLevel: "UNKNOWN", unitKind: "INSTITUTION", parentCode: null },
