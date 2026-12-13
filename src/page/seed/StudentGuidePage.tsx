@@ -45,10 +45,10 @@ const steps: GuideStep[] = [
   },
   {
     number: "04",
-    name: "Kế hoạch và theo dõi",
-    role: "Bước 4 · Phòng quyết định — so sánh phương án, chọn kế hoạch và nhìn lại tiến độ",
-    input: "Điểm hiện tại, điểm mục tiêu, thời gian còn lại, kịch bản học tập và các lần check-in do bạn tự báo cáo.",
-    output: "Kế hoạch theo tuần, nhật ký thực hiện và phần nhìn lại tiến độ khi có dữ liệu phù hợp. Một số thông tin vẫn do bạn tự cập nhật.",
+    name: "Mô phỏng và chiến lược đạt nguyện vọng",
+    role: "Bước 4 · So sánh kịch bản, chọn chiến lược và theo dõi tiến độ",
+    input: "Học lực đã đối soát, mục tiêu ngành/trường, điểm mục tiêu, thời gian còn lại, điều kiện thực tế và các lần check-in do bạn tự báo cáo.",
+    output: "Các kịch bản có điều kiện, ưu/nhược điểm, kế hoạch theo tuần và tiến độ thực hiện. Mô phỏng không phải cam kết trúng tuyển.",
     status: "partial",
     href: "/pronoia",
     secondaryHref: "/praxis",
@@ -79,7 +79,7 @@ export default function StudentGuidePage() {
     <main className="cla-ops-guide-page">
       <header className="cla-ops-guide-header">
         <a href="/student" aria-label="Về tổng quan học sinh"><img src={appLogo} alt="Cognitive Learn AI" /></a>
-        <div><span>CLA · HƯỚNG DẪN SỬ DỤNG</span><strong>Cách sử dụng CLA</strong></div>
+        <div><span>CLA · HƯỚNG DẪN SỬ DỤNG</span><strong>Hướng dẫn tư vấn tuyển sinh &amp; hướng nghiệp</strong></div>
         <UserMenu />
       </header>
 
@@ -87,11 +87,11 @@ export default function StudentGuidePage() {
         <a className="cla-ops-back" href="/student">← Quay lại tổng quan</a>
         <section className="cla-ops-hero">
           <span>BẮT ĐẦU · DÀNH CHO HỌC SINH</span>
-          <h1>Đi theo 4 chặng để tìm hướng đi phù hợp.</h1>
-          <p>Bạn chỉ cần đi theo 4 chặng: tạo hồ sơ → hiểu năng lực → khám phá ngành và trường → lập kế hoạch và theo dõi. CLA sẽ chỉ rõ bạn cần làm gì ở từng bước. Học bổng và tài chính là phần bổ trợ khi bạn cần; trợ lý CLA luôn có thể hỗ trợ ngay trên màn hình.</p>
+          <h1>Từ học bạ đến ngành học, trường đại học và kế hoạch tuyển sinh.</h1>
+          <p>Cognitive Learn AI giúp bạn phân tích học lực từ học bạ, khám phá ngành nghề phù hợp với sở thích và năng lực, đối chiếu trường đại học cùng phương thức xét tuyển, sau đó mô phỏng các phương án học tập để xây dựng chiến lược hướng tới nguyện vọng. Học bổng và tài chính là phần bổ trợ; mọi thông tin tuyển sinh cần được đọc cùng năm áp dụng và nguồn chính thức.</p>
           <div className="cla-ops-hero-actions">
-            <a href="/origo/profile" className="is-primary">Tạo hồ sơ của tôi ↗</a>
-            <a href="/origo/transcript">Mở bảng điểm ↗</a>
+            <a href="/origo/profile" className="is-primary">Nhập hồ sơ học tập ↗</a>
+            <a href="/atlas/recommendations">Khám phá ngành và trường ↗</a>
           </div>
         </section>
 
@@ -169,19 +169,54 @@ export default function StudentGuidePage() {
         </section>
 
         <section className="cla-ops-section cla-ops-dataflow">
-          <div className="cla-ops-section-heading"><span>CÁCH CLA SỬ DỤNG DỮ LIỆU</span><h2>Dữ liệu được chuyển qua các bước ra sao?</h2></div>
+          <div className="cla-ops-section-heading"><span>QUY TRÌNH TƯ VẤN</span><h2>Học bạ trở thành lựa chọn tuyển sinh như thế nào?</h2><p>CLA không nhảy thẳng từ một điểm số sang kết luận ngành học. Mỗi bước cần dữ liệu và căn cứ riêng.</p></div>
           <div className="cla-ops-flow-grid">
-            <article><strong>01 · HỒ SƠ HỌC TẬP</strong><p>Lưu thông tin và bảng điểm của bạn. Điểm chưa có vẫn để trống.</p></article>
+            <article><strong>01 · HỌC BẠ VÀ MỤC TIÊU</strong><p>Ghi nhận điểm số, môn học, nguyện vọng và thông tin bạn tự cung cấp. Không tự điền dữ liệu còn thiếu.</p></article>
             <i>→</i>
-            <article><strong>02 · PHÂN TÍCH NĂNG LỰC</strong><p>Phân tích hồ sơ và lịch sử theo dõi; một số chỉ số hiện là chỉ báo thử nghiệm.</p></article>
+            <article><strong>02 · PHÂN TÍCH HỌC LỰC</strong><p>Đối soát học bạ, phân tích điểm mạnh và khoảng trống; giải thích chỉ báo cùng giới hạn.</p></article>
             <i>→</i>
-            <article><strong>03 · NGÀNH VÀ TRƯỜNG</strong><p>Đối chiếu hồ sơ với chương trình và thông tin tuyển sinh có nguồn, theo từng năm.</p></article>
+            <article><strong>03 · NGÀNH, TRƯỜNG VÀ TUYỂN SINH</strong><p>Đối chiếu sở thích, năng lực, điều kiện và phương thức xét tuyển theo từng trường, từng năm.</p></article>
           </div>
           <div className="cla-ops-flow-grid is-second-row">
-            <article><strong>04 · KẾ HOẠCH VÀ THEO DÕI</strong><p>Chọn chiến lược, thực hiện kế hoạch, ghi nhận tiến độ và nhìn lại khi có dữ liệu phù hợp.</p></article>
+            <article><strong>04 · MÔ PHỎNG VÀ HÀNH ĐỘNG</strong><p>Thay đổi giả định học tập, so sánh kịch bản, chọn chiến lược và theo dõi tiến độ thực tế.</p></article>
             <article><strong>TRỢ LÝ CLA</strong><p>Chatbot nổi hỗ trợ hỏi đáp và hướng dẫn sử dụng ở mọi bước; không phải một chặng riêng.</p></article>
           </div>
           <p className="cla-ops-data-note">Lưu ý: Học bổng và tài chính là chức năng bổ trợ. Kết quả mỗi phân hệ phụ thuộc dữ liệu và nguồn thực tế hiện có; đường dẫn đến một chức năng không đồng nghĩa chức năng đó đã hoàn thiện toàn bộ.</p>
+        </section>
+
+
+        <section className="cla-ops-section cla-ops-data-provenance">
+          <div className="cla-ops-section-heading">
+            <span>MINH BẠCH DỮ LIỆU</span>
+            <h2>Thông tin được lấy từ đâu và vì sao được sử dụng?</h2>
+            <p>Mỗi loại dữ liệu có mục đích khác nhau. Dữ liệu tham khảo không được đánh đồng với dữ liệu cá nhân hay bằng chứng dự báo.</p>
+          </div>
+          <div className="cla-ops-flow-grid">
+            <article><strong>01 · DỮ LIỆU CỦA BẠN</strong><p>Học bạ, môn học, mục tiêu ngành/trường và thông tin học tập do bạn nhập trong ORIGO. Dữ liệu này được dùng để phân tích hồ sơ cá nhân; bạn có thể để trống phần chưa có.</p></article>
+            <article><strong>02 · DỮ LIỆU TUYỂN SINH</strong><p>Ưu tiên cổng tuyển sinh của Bộ GD&amp;ĐT, trang tuyển sinh chính thức của từng trường, đề án và thông báo điểm trúng tuyển. Mỗi thông tin cần gắn với trường, năm, phương thức và liên kết nguồn.</p></article>
+            <article><strong>03 · DỮ LIỆU NGHIÊN CỨU</strong><p>Dữ liệu mô phỏng chỉ phục vụ kiểm thử kỹ thuật. Bộ dữ liệu quốc tế như UCI/OULAD chỉ có thể dùng làm tham chiếu phương pháp trong phạm vi giấy phép; không đại diện kết quả học sinh Việt Nam và không thay thế dữ liệu tuyển sinh chính thức.</p></article>
+            <article><strong>04 · AI VÀ THUẬT TOÁN</strong><p>Các quy tắc và engine nội bộ tính chỉ báo, đối chiếu điều kiện và tạo kịch bản. Gemini hỗ trợ diễn giải hoặc trích xuất bản nháp; không phải nguồn xác nhận phương thức tuyển sinh.</p></article>
+          </div>
+          <p className="cla-ops-data-note">Danh mục tuyển sinh hiện là tập hợp nguồn đã chọn lọc, chưa bao phủ toàn bộ đại học Việt Nam và chưa tự đồng bộ trực tiếp theo thời gian thực. Nguồn mới phải được đối chiếu, ghi nhận năm và ngày kiểm tra trước khi đưa vào sử dụng. Nếu chưa có thông báo của năm mới, CLA phải ghi “chưa có dữ liệu xác minh”, không tự lấy phương thức năm trước làm phương thức năm nay.</p>
+          <div className="cla-ops-step-links">
+            <a href="/atlas/sources">Kiểm tra nguồn tuyển sinh ↗</a>
+            <a href="/noesis/evidence">Xem căn cứ phân tích NOESIS ↗</a>
+          </div>
+        </section>
+
+        <section className="cla-ops-section cla-ops-terminology">
+          <div className="cla-ops-section-heading">
+            <span>TỪ KHÓA CẦN HIỂU ĐÚNG</span>
+            <h2>Một số thuật ngữ trong tư vấn tuyển sinh</h2>
+          </div>
+          <div className="cla-ops-flow-grid">
+            <article><strong>PHƯƠNG THỨC XÉT TUYỂN</strong><p>Cách trường dùng kết quả thi, học bạ, bài thi đánh giá năng lực/tư duy, chứng chỉ hoặc diện tuyển thẳng để xét tuyển.</p></article>
+            <article><strong>TỔ HỢP XÉT TUYỂN</strong><p>Nhóm môn hoặc thành phần điểm được trường quy định cho một ngành và một phương thức cụ thể.</p></article>
+            <article><strong>ĐIỂM CHUẨN LỊCH SỬ</strong><p>Điểm trúng tuyển của năm đã công bố. Đây là dữ liệu tham khảo, không phải mức điểm chắc chắn của năm tiếp theo.</p></article>
+            <article><strong>MỨC ĐỘ PHÙ HỢP</strong><p>Mức độ tương thích giữa hồ sơ, sở thích và điều kiện tuyển sinh đã biết; không đồng nghĩa với xác suất trúng tuyển.</p></article>
+            <article><strong>MÔ PHỎNG</strong><p>Kết quả giả định khi thay đổi đầu vào hoặc kế hoạch học tập. Mô phỏng chỉ đúng trong phạm vi giả định và dữ liệu đã cung cấp.</p></article>
+            <article><strong>SCI, MAS, CSL VÀ CRI</strong><p>Các chỉ báo tổng hợp/thay thế do CLA thiết kế. Phiên bản hiện tại chưa phải thang đo tâm lý đã chuẩn hóa hoặc kiểm định.</p></article>
+          </div>
         </section>
 
         <section className="cla-ops-next-actions">
