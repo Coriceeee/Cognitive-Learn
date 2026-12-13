@@ -1,5 +1,6 @@
 import { computeCognitiveComposite } from "../../lib/cognitiveCompositeFormula.ts";
 import { createCognitiveVector, type CognitiveVector, type CognitiveCode } from "../../lib/cognitiveAdapter.ts";
+import { NOESIS_PRODUCTION_THRESHOLDS } from "../../lib/noesisIndexSpecification.ts";
 
 export type CognitiveRisk = "LOW" | "MEDIUM" | "HIGH" | "UNKNOWN";
 export type CognitiveTrend = "IMPROVING" | "STABLE" | "DECLINING" | "UNKNOWN";
@@ -46,8 +47,12 @@ const DESCRIPTIONS: Record<CognitiveCode, { name: string; description: string }>
 const CODES: CognitiveCode[] = ["SCI", "MAS", "CSL", "GVI", "BDI", "FRI", "CRI"];
 
 function level(value: number, riskDirection: boolean): "GOOD" | "NORMAL" | "RISK" {
-  if (riskDirection) return value >= 60 ? "RISK" : value >= 40 ? "NORMAL" : "GOOD";
-  return value >= 75 ? "GOOD" : value >= 45 ? "NORMAL" : "RISK";
+  if (riskDirection) {
+    const thresholds = NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions;
+    return value >= thresholds.riskAtLeast ? "RISK" : value >= thresholds.normalAtLeast ? "NORMAL" : "GOOD";
+  }
+  const thresholds = NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions;
+  return value >= thresholds.goodAtLeast ? "GOOD" : value >= thresholds.normalAtLeast ? "NORMAL" : "RISK";
 }
 
 export function calculateCognitive(profile: unknown): CognitiveResult {
@@ -62,9 +67,11 @@ export function calculateCognitive(profile: unknown): CognitiveResult {
     : 0;
 
   let riskLevel: CognitiveRisk = "UNKNOWN";
-  if ((has("FRI") && FRI >= 70) || (has("BDI") && BDI >= 70)) {
+  if ((has("FRI") && FRI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast)
+    || (has("BDI") && BDI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast)) {
     riskLevel = "HIGH";
-  } else if ((has("FRI") && FRI >= 40) || (has("BDI") && BDI >= 40)) {
+  } else if ((has("FRI") && FRI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)
+    || (has("BDI") && BDI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)) {
     riskLevel = "MEDIUM";
   } else if (has("FRI") && has("BDI")) {
     riskLevel = "LOW";
