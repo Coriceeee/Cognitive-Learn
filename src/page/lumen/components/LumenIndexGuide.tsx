@@ -7,7 +7,6 @@ import { NOESIS_COMPOSITE_SPEC, NOESIS_INDEX_SPEC, NOESIS_PRODUCTION_MAPPING_VER
 type IndexInfo = {
   code: CognitiveCode;
   name: string;
-  fullName: string;
   meaning: string;
   basis: string;
   formula: string;
@@ -18,7 +17,7 @@ type IndexInfo = {
 
 const INDICES: IndexInfo[] = [
   {
-    code: "SCI", name: "Mức hoàn thành kế hoạch", fullName: "Self Coherence Index",
+    code: "SCI", name: "Mức hoàn thành kế hoạch",
     meaning: "Tỷ lệ nhiệm vụ học tập bạn tự ghi nhận đã hoàn thành so với kế hoạch.",
     basis: "Căn cứ thiết kế: học tập tự điều chỉnh (SRL), gồm đặt mục tiêu, lập kế hoạch, theo dõi và tự điều chỉnh. Định nghĩa nghiên cứu rộng hơn còn xét độ rõ mục tiêu, duy trì học tập và mức khớp giữa mục tiêu với hành động; bản hiện tại chỉ dùng một tín hiệu đại diện có sẵn.",
     formula: NOESIS_INDEX_SPEC.SCI.productionProxy,
@@ -27,7 +26,7 @@ const INDICES: IndexInfo[] = [
     kind: "core",
   },
   {
-    code: "MAS", name: "Động lực tự đánh giá (proxy hiện tại)", fullName: "Meaning Alignment Score",
+    code: "MAS", name: "Động lực tự đánh giá (proxy hiện tại)",
     meaning: "Tên thiết kế gốc là Meaning Alignment Score. Tuy nhiên, giá trị production hiện chủ yếu phản ánh mức động lực học tập do bạn tự ước lượng; chưa đo đầy đủ mức căn chỉnh ý nghĩa với mục tiêu và hành động.",
     basis: "Căn cứ thiết kế trong đề xuất CLA: MAS liên quan đến động lực học tập, khả năng kiên trì và xu hướng bỏ dở mục tiêu. Đây là định hướng cấu trúc cần được operationalize và kiểm định; không được đổi tên thành Motivation & Action Stability hoặc coi một câu tự đánh giá là đã đo đủ Meaning Alignment.",
     formula: NOESIS_INDEX_SPEC.MAS.productionProxy,
@@ -36,7 +35,7 @@ const INDICES: IndexInfo[] = [
     kind: "core",
   },
   {
-    code: "CSL", name: "Mức áp dụng chiến lược học (proxy hiện tại)", fullName: "Cognitive Stability Level",
+    code: "CSL", name: "Mức áp dụng chiến lược học (proxy hiện tại)",
     meaning: "Giá trị production hiện phản ánh mức độ bạn tự đánh giá mình áp dụng chiến lược học; đây chưa phải phép đo trực tiếp sự ổn định hành vi hoặc nhận thức.",
     basis: "Căn cứ thiết kế trong đề xuất CLA: độ ổn định hành vi, mức độ tập trung và độ dao động quyết định. Bản production hiện chỉ dùng learningStrategy tự báo cáo; các biến behavior consistency, goal switching và context switching thuộc đặc tả nghiên cứu riêng.",
     formula: NOESIS_INDEX_SPEC.CSL.productionProxy,
@@ -45,7 +44,7 @@ const INDICES: IndexInfo[] = [
     kind: "core",
   },
   {
-    code: "CRI", name: "Chỉ số tổng hợp", fullName: "Cognitive Reliability Index",
+    code: "CRI", name: "Chỉ số tổng hợp",
     meaning: "Tóm tắt ba chỉ báo nền tảng; không phải một phép đo độc lập hay chỉ số trí thông minh.",
     basis: "Đây là composite index do CLA thiết kế để tóm tắt ba proxy nền tảng. Trọng số là quy tắc kỹ thuật hiện tại, chưa được ước lượng hoặc xác nhận bằng kiểm định tâm trắc.",
     formula: NOESIS_INDEX_SPEC.CRI.productionProxy,
@@ -54,7 +53,7 @@ const INDICES: IndexInfo[] = [
     kind: "combined",
   },
   {
-    code: "GVI", name: "Số lần thay đổi mục tiêu quy đổi", fullName: "Goal Volatility Index",
+    code: "GVI", name: "Số lần thay đổi mục tiêu quy đổi",
     meaning: "Số lần bạn thay đổi mục tiêu học tập trong một tháng, được quy đổi về thang 0–100.",
     basis: "Căn cứ thiết kế: biến động mục tiêu là một tín hiệu hành vi cần đặt trong bối cảnh. Việc đổi mục tiêu có thể hợp lý khi sở thích, thông tin hoặc điều kiện thay đổi; chỉ số không tự kết luận đó là hành vi tiêu cực.",
     formula: NOESIS_INDEX_SPEC.GVI.productionProxy,
@@ -63,7 +62,7 @@ const INDICES: IndexInfo[] = [
     kind: "signal",
   },
   {
-    code: "BDI", name: "Mức chênh lệch hoàn thành kế hoạch", fullName: "Behavior Drift Index",
+    code: "BDI", name: "Mức chênh lệch hoàn thành kế hoạch",
     meaning: "Mức chênh lệch tỷ lệ hoàn thành kế hoạch giữa hai lần ghi nhận hợp lệ.",
     basis: "Căn cứ thiết kế: theo dõi thay đổi theo thời gian. Chỉ so sánh hai quan sát có cùng định nghĩa và cách ghi nhận; chênh lệch lớn không tự nói lên hướng tốt hay xấu.",
     formula: NOESIS_INDEX_SPEC.BDI.productionProxy,
@@ -72,7 +71,7 @@ const INDICES: IndexInfo[] = [
     kind: "signal",
   },
   {
-    code: "FRI", name: "Tín hiệu bỏ dở và chuyển việc", fullName: "Fatigue Risk Index",
+    code: "FRI", name: "Tín hiệu bỏ dở và chuyển việc",
     meaning: "Kết hợp tỷ lệ nhiệm vụ bỏ dở và mức chuyển sang việc khác trong lúc học.",
     basis: "Căn cứ thiết kế: các tín hiệu hành vi về bỏ dở nhiệm vụ và chuyển đổi ngữ cảnh. Đây chỉ là proxy để xem xét khối lượng và môi trường học; không đo trực tiếp mệt mỏi, sức khỏe hay trạng thái tâm lý.",
     formula: NOESIS_INDEX_SPEC.FRI.productionProxy,
@@ -169,7 +168,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
               <div className="lumen-guide-metric-top">
                 <div>
                   <strong>{item.name}</strong>
-                  <small>{item.code} · {item.fullName}</small>
+                  <small>{item.code} · {specification.canonicalName}</small>
                 </div>
                 <span className={available ? "has-data" : "no-data"}>{available ? `${Math.round(value!)}/100` : "Chưa có dữ liệu"}</span>
               </div>
@@ -241,7 +240,7 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
             <p>SCI/MAS/CSL/CRI: GOOD từ {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.goodAtLeast}; NORMAL từ {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.normalAtLeast} đến dưới {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.goodAtLeast}; RISK dưới {NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions.riskBelow}.</p>
             <p>GVI/BDI/FRI: GOOD dưới {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.goodBelow}; NORMAL từ {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.normalAtLeast} đến dưới {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.riskAtLeast}; RISK từ {NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions.riskAtLeast}.</p>
             <p>Mức tổng hợp HIGH từ {NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast}; MEDIUM từ {NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast}; LOW chỉ khi có đủ cả FRI và BDI. Đây là ngưỡng quy tắc hiện hành, chưa được hiệu chuẩn hay xác nhận là ngưỡng quyết định.</p>
-            <p>Xu hướng vẫn UNKNOWN nếu chưa có chuỗi quan sát hợp lệ; confidenceScore hiện không phải ước lượng xác suất hay độ tin cậy đã hiệu chuẩn.</p>
+            <p>Xu hướng vẫn UNKNOWN nếu chưa có chuỗi quan sát hợp lệ; engine hiện gán confidenceScore = 0; đây là giá trị placeholder, không phải ước lượng độ tin cậy hay xác suất đã hiệu chuẩn.</p>
           </div>
         </div>
         <p className="noesis-composite-caveat">Không dùng nhãn GOOD/NORMAL/RISK hoặc HIGH/MEDIUM/LOW để chẩn đoán, tuyển sinh tự động hay quyết định có hệ quả cao. Ngưỡng đang được công khai để minh bạch, không phải xác nhận khoa học.</p>
