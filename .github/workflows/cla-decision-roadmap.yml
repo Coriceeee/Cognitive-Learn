@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -118,6 +118,8 @@ jobs:
         run: npm run test:cp112:transcript-coverage
       - name: CP112 — NOESIS analysis, formulas and uncertainty contract
         run: npm run test:cp112:noesis-workspace
+      - name: CP138 — NOESIS index provenance, proxy mapping and scientific claim boundaries
+        run: npm run test:cp138:noesis-transparency
       - name: CP130 — First-use welcome and student workspace guides
         run: npm run test:cp130:guided-onboarding
       - name: CP131 — Readable typography and NOESIS progressive disclosure
