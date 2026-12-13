@@ -34,7 +34,7 @@ test("each indicator shows a short meaning first and source/formula/limits only 
   assert.match(guide, /không xác nhận SCI\/MAS\/CSL\/CRI/);
   assert.match(guide, /Điều con số này không nói lên/);
   assert.match(guide, /Bảy chỉ báo trong hồ sơ/);
-  assert.match(guide, /0,30 × SCI \+ 0,25 × MAS \+ 0,20 × CSL \+ 0,25 × CRI/);
+  assert.ok(guide.includes("NOESIS_COMPOSITE_SPEC.overallWeights.SCI"), "overall formula is rendered from the governed specification");
   assert.match(guide, /<details className="noesis-composite-details">/);
   assert.match(guide, /formula=\{item\.formula\}/);
 });
