@@ -222,7 +222,7 @@ export function validateResearchEvidenceRecord(record: ResearchEvidenceRecord): 
     || !(record.uncertainty.calibrationVersion === null || isVersion(record.uncertainty.calibrationVersion))
     || !Array.isArray(record.factors)
     || record.factors.some(factor => !isObject(factor) || typeof factor.name !== "string" || !factor.name.trim()
-      || DIRECT_IDENTIFIER_KEYS.has(factor.name.toLowerCase().replace(/[^a-z]/g, "")) || !isScalar(factor.value)
+      || !isScalar(factor.value)
       || !["positive", "negative", "neutral", "unknown"].includes(factor.direction)
       || !factor.explanationMethod?.trim())
     || !Array.isArray(record.evidenceRefs)
@@ -240,7 +240,7 @@ export function validateResearchEvidenceRecord(record: ResearchEvidenceRecord): 
     || !SHA256.test(record.digest)) {
     throw new Error("CP140_INVALID_RESEARCH_EVIDENCE_RECORD");
   }
-  if (hasDirectIdentifierKey(record)) throw new Error("CP140_DIRECT_IDENTIFIER_FIELD");
+  if (hasDirectIdentifierKey(record) || record.factors.some(factor =>\n    DIRECT_IDENTIFIER_KEYS.has(factor.name.toLowerCase().replace(/[^a-z]/g, "")))) {\n    throw new Error("CP140_DIRECT_IDENTIFIER_FIELD");\n  }
   return record;
 }
 
