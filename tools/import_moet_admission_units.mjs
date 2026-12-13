@@ -93,6 +93,19 @@ export function buildMoetAdmissionSnapshot(entries, options) {
       " rows, source reports " + reportedTotal,
     );
   }
+  if (assertComplete) {
+    const sourceRows = new Set(entries.map((row) => row.sourceRow));
+    const missingRows = [];
+    for (let row = 1; row <= reportedTotal; row += 1) {
+      if (!sourceRows.has(row)) missingRows.push(row);
+    }
+    if (missingRows.length) {
+      throw new Error(
+        "Cannot assert source completeness: missing source row numbers " +
+        missingRows.slice(0, 20).join(", "),
+      );
+    }
+  }
 
   const codeCounts = new Map();
   for (const row of entries) codeCounts.set(row.code, (codeCounts.get(row.code) ?? 0) + 1);

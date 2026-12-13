@@ -106,6 +106,17 @@ test("import snapshot never equates a source-reported total with national covera
     }),
     /Cannot assert source completeness/,
   );
+  assert.throws(
+    () => buildMoetAdmissionSnapshot([
+      { ...rows[0], sourceRow: 1 },
+      { ...rows[0], sourceRow: 3 },
+    ], {
+      asOf: "2026-11-25",
+      reportedTotal: 2,
+      assertComplete: true,
+    }),
+    /missing source row numbers/,
+  );
 });
 
 test("import preserves duplicate codes and requires full row count before complete assertion", () => {
