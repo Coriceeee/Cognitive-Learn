@@ -9,11 +9,11 @@ const entry=read("src/styles.css");
 const styles=read("src/styles/68-cla-login-minimal-daylight.css");
 
 test("CP77: login carries the approved CLA brand message",()=>{
- for(const phrase of ["Mỗi con người là","chưa có giới hạn.","Mỗi tương lai là một","được viết nên.","CLA – Nơi dữ liệu trở thành sự thấu hiểu, nhận thức mở ra lựa chọn và mỗi học sinh tìm thấy con đường của chính mình."])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["Hiểu học lực.","Khám phá ngành nghề.","Chọn trường có căn cứ.","Lập chiến lược nguyện vọng.","trợ lý AI tư vấn tuyển sinh và hướng nghiệp"])assert.ok(login.includes(phrase),phrase);
  assert.doesNotMatch(login,/cla-login-feature-pills|ONE CONNECTED JOURNEY/);
 });
 test("CP77: hero presents the student profile snapshot from the reference",()=>{
- for(const phrase of ["cla-login-student-preview","Nguyễn Minh Anh","Mục tiêu: CNTT","78","64","82","25.6","Khuyến nghị: tăng 2 buổi Toán"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-student-preview","Hồ sơ minh họa","Dữ liệu mẫu · không phải kết quả thật","Nguyện vọng minh họa: CNTT","78","64","82","25.6","Kịch bản điểm","Gợi ý minh họa: tăng 2 buổi Toán"])assert.ok(login.includes(phrase),phrase);
  assert.match(login,/cla-login-student-preview" aria-hidden="true"/);
  assert.doesNotMatch(login,/cla-login-brain-hologram|brainHologramArt/);
 });
