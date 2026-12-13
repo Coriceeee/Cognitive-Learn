@@ -126,7 +126,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
       fields: [sourceField(consistencyEntry)],
       formula: ["SCI", "sci"].includes(consistencyEntry.key)
         ? "Dùng giá trị SCI được lưu trực tiếp."
-        : "SCI = giá trị mức hoàn thành/nhất quán được cung cấp (giữ nguyên trên thang 0–100).",
+        : "SCI = lấy tín hiệu hợp lệ đầu tiên theo thứ tự SCI/sci → actionConsistency → studyConsistency → planCompletionRate; sau đó giới hạn 0–100 và làm tròn.",
       note: "Trong bản code hiện tại, SCI chủ yếu dùng một biến đại diện; chưa tính đầy đủ mục tiêu + kế hoạch + hành động."
     } : missingDetail("Chưa tính SCI.", "Cần có mức hoàn thành kế hoạch hoặc chỉ báo nhất quán hành động trong ORIGO."));
 
@@ -138,7 +138,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
       fields: [sourceField(motivationEntry)],
       formula: ["MAS", "mas"].includes(motivationEntry.key)
         ? "Dùng giá trị MAS được lưu trực tiếp."
-        : "MAS = mức động lực tự đánh giá (giữ nguyên trên thang 0–100).",
+        : "MAS = lấy tín hiệu hợp lệ đầu tiên theo thứ tự MAS/mas → motivationLevel → motivation; sau đó giới hạn 0–100 và làm tròn.",
       note: "Đây là tự đánh giá động lực; chưa đo đầy đủ ý nghĩa học tập, sự kiên trì hoặc hành vi bỏ dở."
     } : missingDetail("Chưa tính MAS.", "Cần có mức động lực tự đánh giá trong ORIGO."));
 
@@ -150,7 +150,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
       fields: [sourceField(strategyEntry)],
       formula: ["CSL", "csl"].includes(strategyEntry.key)
         ? "Dùng giá trị CSL được lưu trực tiếp."
-        : "CSL = mức áp dụng chiến lược học tự đánh giá (giữ nguyên trên thang 0–100).",
+        : "CSL = lấy tín hiệu hợp lệ đầu tiên theo thứ tự CSL/csl → learningStrategy; sau đó giới hạn 0–100 và làm tròn.",
       note: "Biến hiện tại phản ánh chiến lược học được cung cấp; chưa đo trực tiếp độ ổn định nhận thức, tập trung hay dao động quyết định."
     } : missingDetail("Chưa tính CSL.", "Cần có mức áp dụng chiến lược học trong ORIGO."));
 
