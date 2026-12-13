@@ -82,7 +82,9 @@ A user-requested erasure is an atomic batch:
 1. Create one append-only erasure receipt under the record ID.
 2. Delete the single Evidence Record document, which also removes its embedded input snapshot.
 
-Candidate Rules allow those two deletes only when the matching receipt is created in the same batch and its IDs/hashes match the existing documents. The receipt contains no raw input values or result score.
+Candidate Rules allow those two deletes only when the matching receipt is created in the same batch and its IDs/hashes match the existing documents. The erasure operation does not require the content hash to verify first: an owner must still be able to delete a record whose integrity check has failed. It requires the owner/scope and linked ID/hash metadata to be present so the minimal receipt can identify the record. The receipt records the stored digest values; it does not certify that the payload is valid.
+
+The receipt contains no raw input values or result score.
 
 This verifies deletion from the Firestore primary documents at read-back time only. It does not prove deletion from backups, exports, browser downloads, logs or other external copies.
 
