@@ -1,11 +1,12 @@
 /** Explain the existing production formula, without inventing a measurement or confidence. */
 import { COGNITIVE_COMPOSITE_WEIGHTS as weights, computeCognitiveComposite } from "./cognitiveCompositeFormula.ts";
+import { COGNITIVE_MAPPING_VERSION } from "./cognitiveAdapter.ts";
 type Code=keyof typeof weights;
 const codes=Object.keys(weights) as Code[];
 const record=(x:unknown):Record<string,unknown>|null=>x!==null&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:null;
 export function explainCognitiveComposite(input:unknown){
  const r=record(input),v=record(r?.vector);
- const version='cla-cognitive-proxy-v2';
+ const version=COGNITIVE_MAPPING_VERSION;
  const validVersion=r?.mappingVersion===version&&v?.mappingVersion===version;
  const available=v?.availableDimensions,missing=v?.missingDimensions,dims=r?.dimensions;
  const factors=codes.map(code=>{
