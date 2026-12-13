@@ -14,6 +14,7 @@ import StudentPlanPanel from "./components/StudentPlanPanel";
 import StudentRecommendationGrid from "./components/StudentRecommendationGrid";
 import ExamHorizon from "../../components/student/ExamHorizon";
 import LearningCircuit from "./components/LearningCircuit";
+import StudentIntentStart from "./components/StudentIntentStart";
 
 import { useVerifiedStudentProfile } from "./hooks/StudentProfileProvider";
 import { useAcademicGpaIntegrity } from "./hooks/useAcademicGpaIntegrity";
@@ -100,6 +101,20 @@ export default function StudentPage() {
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
     : gpaCheckUnavailable ? "Chưa xác minh" : "Đang kiểm tra";
   const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
+  const analysisIntentAction = !hasProfile ? "Tạo hồ sơ học tập"
+    : gpaCheckPending ? "Xem trạng thái xác minh"
+    : needsTranscriptReview ? "Rà soát bảng điểm"
+    : gpaCheckUnavailable ? "Kiểm tra kết nối"
+    : "Mở phân tích năng lực";
+  const analysisIntentDescription = !hasProfile
+    ? "Bắt đầu bằng điểm số bạn đang có; học kỳ hoặc môn chưa có điểm cứ để trống."
+    : gpaCheckPending
+      ? "CLA đang xác minh học lực từ máy chủ. Chưa mở phân tích cho đến khi đối soát hoàn tất."
+      : needsTranscriptReview
+        ? "Hồ sơ hoặc bảng điểm cần được rà soát trước khi dùng kết quả phân tích."
+        : gpaCheckUnavailable
+          ? "Chưa xác minh được học lực. Kiểm tra kết nối rồi thử lại."
+          : "Xem điểm mạnh, khoảng trống và giới hạn của các chỉ báo từ hồ sơ đã đối soát.";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -190,6 +205,11 @@ export default function StudentPage() {
             </div>
           </aside>
         </section>
+        <StudentIntentStart
+          analysisHref={nextActionHref}
+          analysisAction={analysisIntentAction}
+          analysisDescription={analysisIntentDescription}
+        />
         <LearningCircuit
           profilePath={profilePath}
           reviewPath={reviewHref}

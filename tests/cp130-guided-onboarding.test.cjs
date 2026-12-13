@@ -5,9 +5,9 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 
-test("CP130 has one first-use welcome and exactly six primary module guides", () => {
+test("CP130 has one first-use welcome and a guide for every current student workspace", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
-  for (const id of ["origo", "noesis", "atlas", "pronoia", "evidentia", "praxis"]) {
+  for (const id of ["origo", "noesis", "atlas", "pronoia", "evidentia", "praxis", "haven"]) {
     assert.ok(source.includes(id), id);
   }
   assert.match(source, /welcomeSeen/);
@@ -22,7 +22,8 @@ test("legacy routes resolve to the correct canonical module guide without creati
   const source = read("src/components/common/StudentGuidedTour.tsx");
   assert.ok(source.includes("origo|student"));
   assert.ok(source.includes("noesis|lumen"));
-  assert.ok(source.includes("atlas|haven|study-abroad"));
+  assert.ok(source.includes("atlas|study-abroad"));
+  assert.ok(source.includes('/^\\/haven(\\/|$)/'));
   assert.ok(source.includes("pronoia|orion"));
   assert.ok(source.includes("praxis|pulse"));
   assert.doesNotMatch(source, /brand: "HAVEN"|brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
@@ -38,7 +39,7 @@ test("guide state is scoped to the signed-in UID and supports permanent opt-out"
   assert.match(source, /cla:open-module-guide/);
 });
 
-test("automatic guidance ends only after all six modules were visited and all six guides were acknowledged", () => {
+test("automatic guidance ends only after every configured student workspace was visited and acknowledged", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
   assert.match(source, /ALL_MODULES\.every\(module => visitedModules\.includes\(module\) && state\.seenModuleGuides\.includes\(module\)\)/);
   assert.match(source, /ALL_MODULES\.every\(item => state\.visitedModules\.includes\(item\) && seenModuleGuides\.includes\(item\)\)/);

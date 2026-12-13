@@ -42,6 +42,8 @@ const steps: GuideStep[] = [
     output: "Thông tin ngành, trường, tổ hợp và phương thức khi nguồn có đủ dữ liệu. CLA sẽ cho biết khi chưa có thông tin để đối chiếu.",
     status: "partial",
     href: "/atlas",
+    secondaryHref: "/atlas/study-abroad",
+    secondaryLabel: "Khám phá du học quốc tế",
   },
   {
     number: "04",

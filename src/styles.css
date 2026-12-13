@@ -159,3 +159,6 @@
 
 /* CP135: one shared type, logo, header and workspace layout across modules. */
 @import "./styles/71-cla-cross-module-consistency.css";
+
+/* CP137: intent-first student entry without replacing the four-stage journey. */
+@import "./styles/72-cla-student-intent-start.css";

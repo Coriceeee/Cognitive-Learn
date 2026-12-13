@@ -1,0 +1,72 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
+const page = read('src/page/seed/StudentPage.tsx');
+const intent = read('src/page/seed/components/StudentIntentStart.tsx');
+const tour = read('src/components/common/StudentGuidedTour.tsx');
+const nav = read('src/components/common/ModuleSectionNav.tsx');
+const guide = read('src/page/seed/StudentGuidePage.tsx');
+const css = read('src/styles/72-cla-student-intent-start.css');
+const styleEntry = read('src/styles.css');
+
+test('CP137 gives first-time students three need-led entry paths without module jargon', () => {
+  assert.match(page, /<StudentIntentStart/);
+  assert.match(page, /analysisHref={nextActionHref}/);
+  assert.match(page, /analysisAction={analysisIntentAction}/);
+  assert.match(page, /analysisDescription={analysisIntentDescription}/);
+  assert.match(intent, /Bạn muốn bắt đầu từ đâu\?/);
+  assert.ok(intent.includes('href="/atlas/recommendations"'));
+  assert.ok(intent.includes('href="/atlas/vietnam"'));
+  assert.ok(intent.includes('href="/atlas/study-abroad"'));
+  assert.ok(intent.includes('href={analysisHref}'));
+  assert.doesNotMatch(intent, /\b(ORIGO|NOESIS|PRONOIA|EVIDENTIA|PRAXIS|HAVEN)\b/);
+});
+
+test('CP137 keeps the existing GPA verification gate for the learning-analysis shortcut', () => {
+  assert.ok(page.includes('const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/noesis";'));
+  assert.match(page, /const analysisIntentAction/);
+  assert.match(page, /const analysisIntentDescription/);
+  assert.ok(intent.includes('href={analysisHref}'));
+});
+
+test('CP137 exposes domestic admissions and global study routes from the student journey', () => {
+  assert.match(intent, /Tuyển sinh Việt Nam/);
+  assert.match(intent, /Du học quốc tế/);
+  assert.ok(guide.includes('secondaryHref: "/atlas/study-abroad"'));
+  assert.ok(guide.includes('secondaryLabel: "Khám phá du học quốc tế"'));
+  assert.match(tour, /Tìm hiểu du học quốc tế/);
+});
+
+test('CP137 routes Haven guidance to Haven rather than reusing the Atlas guide', () => {
+  assert.match(tour, /brand: "HAVEN"/);
+  assert.ok(tour.includes('href: "/haven"'));
+  assert.ok(tour.includes('if (/^\\/haven(\\/|$)/.test(path)) return "haven";'));
+  assert.ok(nav.includes('haven: "haven"'));
+});
+
+test('CP137 only auto-opens the welcome guide in student workspaces', () => {
+  assert.match(tour, /function isStudentJourneyPath\(path: string\)/);
+  assert.ok(tour.includes('if (!isStudentJourneyPath(path))'));
+  assert.ok(tour.includes('guide|modules|consent'));
+});
+
+test('CP137 keeps the onboarding dialog keyboard-accessible and restores focus', () => {
+  assert.match(tour, /aria-modal="true"/);
+  assert.match(tour, /dialogRef/);
+  assert.ok(tour.includes('event.key !== "Tab"'));
+  assert.match(tour, /event\.key === "Escape"/);
+  assert.match(tour, /previouslyFocused\?\.focus\(\)/);
+});
+
+test('CP137 intent cards preserve focus, mobile stacking, dark theme and reduced motion', () => {
+  assert.ok(styleEntry.includes('72-cla-student-intent-start.css'));
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media\(max-width:900px\)/);
+  assert.match(css, /data-theme="dark"/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});

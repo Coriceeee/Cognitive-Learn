@@ -143,7 +143,7 @@ export default function ModuleSectionNav({ moduleKey }: { moduleKey: StudentModu
 
       <div className="cla-guided-controls cla-unified-actions">
         <button type="button" className="cla-guided-help-trigger"
-          onClick={() => window.dispatchEvent(new CustomEvent("cla:open-module-guide", { detail: { module: { seed: "origo", lumen: "noesis", atlas: "atlas", orion: "pronoia", evidentia: "evidentia", pulse: "praxis", haven: "atlas" }[moduleKey] } }))}>
+          onClick={() => window.dispatchEvent(new CustomEvent("cla:open-module-guide", { detail: { module: { seed: "origo", lumen: "noesis", atlas: "atlas", orion: "pronoia", evidentia: "evidentia", pulse: "praxis", haven: "haven" }[moduleKey] } }))}>
           <span aria-hidden="true">?</span> Hướng dẫn
         </button>
         {more.length > 0 && <details className="cla-guided-more" key={currentPath}>

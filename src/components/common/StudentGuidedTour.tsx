@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../lib/firebase";
 
-type ModuleId = "origo" | "noesis" | "atlas" | "pronoia" | "evidentia" | "praxis";
+type ModuleId = "origo" | "noesis" | "atlas" | "pronoia" | "evidentia" | "praxis" | "haven";
 type GuideId = "welcome" | ModuleId;
 type GuideState = {
   version: 1;
@@ -41,7 +41,7 @@ const MODULES: Record<ModuleId, { brand: string; title: string; purpose: string;
   atlas: {
     brand: "ATLAS",
     title: "Khám phá ngành và trường",
-    purpose: "ATLAS giúp bạn tìm hiểu nghề nghiệp, ngành học, trường và thông tin tuyển sinh có nguồn đối chiếu.",
+    purpose: "ATLAS giúp bạn khám phá ngành nghề, trường và thông tin tuyển sinh trong nước hoặc quốc tế theo nguồn dữ liệu hiện có.",
     href: "/atlas/recommendations",
     action: "Khám phá ngành và trường",
     steps: [
@@ -85,6 +85,18 @@ const MODULES: Record<ModuleId, { brand: string; title: string; purpose: string;
       "Ghi nhận check-in: việc đã làm, việc chưa làm và nguyên nhân. Không cần báo cáo hoàn hảo.",
       "Sau một chu kỳ, xem lại kết quả và điều chỉnh kế hoạch. Dữ liệu thực tế sẽ giúp lần phân tích sau có thêm căn cứ."
     ]
+  },
+  haven: {
+    brand: "HAVEN",
+    title: "Học bổng và hỗ trợ tài chính",
+    purpose: "HAVEN giúp bạn nhìn rõ ngân sách, khả năng chi trả và phương án hỗ trợ. Thông tin học bổng, trường và điều kiện tuyển sinh cần được đối chiếu theo nguồn tương ứng.",
+    href: "/haven",
+    action: "Mở hỗ trợ tài chính",
+    steps: [
+      "Kiểm tra thông tin học tập được lấy từ hồ sơ; các khoản áp lực học phí, sinh hoạt và nhu cầu hỗ trợ là dữ liệu bạn tự nhập.",
+      "Thử điều chỉnh ngân sách và chi phí để so sánh các kịch bản. Kết quả phụ thuộc giả định đầu vào, không phải kết luận tài chính.",
+      "Xem kế hoạch hỗ trợ. Khi cần tìm trường, ngành, điều kiện tuyển sinh hoặc du học, chuyển sang ATLAS và kiểm tra nguồn chính thức."
+    ]
   }
 };
 
@@ -103,12 +115,20 @@ const EMPTY_STATE: GuideState = {
 function moduleForPath(path: string): ModuleId | null {
   if (/^\/(origo|student\/(profile|transcript|storage))(\/|$)/.test(path)) return "origo";
   if (/^\/(noesis|lumen)(\/|$)/.test(path)) return "noesis";
-  if (/^\/(atlas|haven|study-abroad)(\/|$)/.test(path)) return "atlas";
+  if (/^\/(atlas|study-abroad)(\/|$)/.test(path)) return "atlas";
+  if (/^\/haven(\/|$)/.test(path)) return "haven";
   if (/^\/(pronoia|orion)(\/|$)/.test(path)) return "pronoia";
   if (/^\/evidentia(\/|$)/.test(path)) return "evidentia";
   if (/^\/(praxis|pulse)(\/|$)/.test(path)) return "praxis";
   return null;
 }
+
+function isStudentJourneyPath(path: string): boolean {
+  if (/^\/student\/(guide|modules|consent)(\/|$)/.test(path)) return false;
+  return /^\/(student|origo|noesis|lumen|atlas|study-abroad|pronoia|orion|evidentia|praxis|pulse|haven)(\/|$)/.test(path);
+}
+
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function readGuideState(uid: string): GuideState {
   try {
@@ -118,13 +138,18 @@ function readGuideState(uid: string): GuideState {
     const valid = (items: unknown): ModuleId[] => Array.isArray(items)
       ? items.filter((item): item is ModuleId => typeof item === "string" && ALL_MODULES.includes(item as ModuleId))
       : [];
+    const visitedModules = valid(parsed.visitedModules);
+    const seenModuleGuides = valid(parsed.seenModuleGuides);
+    const allGuidesAcknowledged = ALL_MODULES.every(module =>
+      visitedModules.includes(module) && seenModuleGuides.includes(module)
+    );
     return {
       version: 1,
       permanentlyDisabled: parsed.permanentlyDisabled === true,
       welcomeSeen: parsed.welcomeSeen === true,
-      visitedModules: valid(parsed.visitedModules),
-      seenModuleGuides: valid(parsed.seenModuleGuides),
-      autoCompleted: parsed.autoCompleted === true,
+      visitedModules,
+      seenModuleGuides,
+      autoCompleted: parsed.autoCompleted === true && allGuidesAcknowledged,
     };
   } catch {
     return EMPTY_STATE;
@@ -147,6 +172,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   const [step, setStep] = useState(0);
   const [deferred, setDeferred] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const dialogRef = useRef<HTMLElement | null>(null);
   const currentModule = useMemo(() => moduleForPath(path), [path]);
 
   useEffect(() => onAuthStateChanged(auth, user => setUid(user?.uid ?? null)), []);
@@ -175,6 +201,10 @@ export default function StudentGuidedTour({ path }: { path: string }) {
 
   useEffect(() => {
     if (!uid || loadedUid !== uid || deferred || manualOpen) return;
+    if (!isStudentJourneyPath(path)) {
+      setActive(null);
+      return;
+    }
     if (state.permanentlyDisabled || state.autoCompleted) {
       setActive(null);
       return;
@@ -190,7 +220,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
       return;
     }
     setActive(null);
-  }, [uid, loadedUid, currentModule, state, deferred, manualOpen]);
+  }, [uid, loadedUid, path, currentModule, state, deferred, manualOpen]);
 
   useEffect(() => {
     const handleManualOpen = (event: Event) => {
@@ -207,11 +237,44 @@ export default function StudentGuidedTour({ path }: { path: string }) {
 
   useEffect(() => {
     if (!active) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const frame = window.requestAnimationFrame(() => {
+      dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
+    });
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setDeferred(true); setManualOpen(false); setActive(null); }
+      if (event.key === "Escape") {
+        setDeferred(true);
+        setManualOpen(false);
+        setActive(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []
+      );
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!dialogRef.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKeyDown);
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+    };
   }, [active]);
 
   if (!uid || loadedUid !== uid || !active) return null;
@@ -253,7 +316,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   const module = active === "welcome" ? null : MODULES[active];
   const steps = module?.steps ?? [
     "Cognitive Learn AI giúp bạn phân tích học lực, khám phá ngành nghề, đối chiếu phương thức tuyển sinh và xây dựng kế hoạch hướng tới nguyện vọng.",
-    "Bạn không cần biết tên sáu phân hệ. Hãy bắt đầu từ việc bạn muốn giải quyết: tạo hồ sơ, tìm ngành hoặc xem lại một mục tiêu.",
+    "Bạn không cần biết tên các phân hệ. Hãy bắt đầu từ việc bạn muốn giải quyết: tạo hồ sơ, tìm ngành, kiểm tra tuyển sinh hoặc tìm hiểu du học.",
     "Thông tin và gợi ý luôn cần được đọc cùng nguồn dữ liệu và giới hạn. Bạn là người quyết định; CLA chỉ hỗ trợ bạn có thêm căn cứ."
   ];
   const stepCount = steps.length;
@@ -261,7 +324,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
 
   return (
     <div className="cla-guided-tour-backdrop" role="presentation">
-      <section className="cla-guided-tour" role="dialog" aria-modal="true"
+      <section ref={dialogRef} className="cla-guided-tour" role="dialog" aria-modal="true"
         aria-labelledby="cla-guided-tour-title" aria-describedby="cla-guided-tour-description">
         <div className="cla-guided-tour-top">
           <div className="cla-guided-tour-brand"><span className="cla-guided-tour-mark">CLA</span><span>HƯỚNG DẪN LẦN ĐẦU</span></div>
@@ -272,16 +335,16 @@ export default function StudentGuidedTour({ path }: { path: string }) {
           <>
             <span className="cla-guided-tour-eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI COGNITIVE LEARN AI</span>
             <h2 id="cla-guided-tour-title">Tìm ngành phù hợp, chọn trường có căn cứ.</h2>
-            <p id="cla-guided-tour-description">CLA giúp bạn đi từ học bạ đến phân tích năng lực, khám phá ngành nghề, kiểm tra phương thức xét tuyển và xây dựng kế hoạch hướng tới nguyện vọng. Bạn không cần biết tên các phân hệ để bắt đầu.</p>
+            <p id="cla-guided-tour-description">CLA giúp bạn đi từ học bạ đến phân tích năng lực, khám phá ngành nghề, kiểm tra tuyển sinh trong nước hoặc tìm hiểu du học theo nguồn hiện có, rồi xây dựng kế hoạch hướng tới nguyện vọng.</p>
             <div className="cla-guided-tour-welcome-steps">
               <article><b>01</b><strong>Phân tích học lực</strong><span>Học bạ và mục tiêu của bạn</span></article>
-              <article><b>02</b><strong>Chọn ngành, trường</strong><span>Nghề nghiệp và tuyển sinh có nguồn</span></article>
+              <article><b>02</b><strong>Chọn ngành, trường</strong><span>Trong nước và du học theo nguồn hiện có</span></article>
               <article><b>03</b><strong>Lập chiến lược</strong><span>Mô phỏng, hành động và theo dõi</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
-              <a className="is-primary" href="/origo/profile" onClick={() => finishWelcome()}>Bắt đầu với hồ sơ ORIGO <span aria-hidden="true">↗</span></a>
-              <a href="/atlas/recommendations" onClick={() => finishWelcome()}>Tôi muốn khám phá ngành trước <span aria-hidden="true">↗</span></a>
-              <button type="button" className="cla-guided-tour-text-button" onClick={() => finishWelcome()}>Tự khám phá trước</button>
+              <a className="is-primary" href="/origo/profile" onClick={() => finishWelcome()}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
+              <a href="/atlas/recommendations" onClick={() => finishWelcome()}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
+              <a href="/atlas/study-abroad" onClick={() => finishWelcome()}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
             </div>
           </>
         ) : module ? (
