@@ -35,7 +35,11 @@ export function normalizeSourceBody(body, contentType = "") {
 }
 
 export function hashSourceBody(body, contentType = "") {
-  return createHash("sha256").update(normalizeSourceBody(body, contentType)).digest("hex");
+  const isHtml = /(text\/html|application\/xhtml\+xml)/i.test(contentType);
+  const content = Buffer.isBuffer(body) && !isHtml
+    ? body
+    : normalizeSourceBody(body, contentType);
+  return createHash("sha256").update(content).digest("hex");
 }
 
 export function classifySourceChange(previous, current) {
