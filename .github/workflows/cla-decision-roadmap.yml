@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -42,6 +42,8 @@ jobs:
         run: npm run test:cp112:noesis-workspace
       - name: CP138 — NOESIS index provenance, proxy mapping and scientific claim boundaries (focused)
         run: npm run test:cp138:noesis-transparency
+      - name: CP139 — NOESIS Evidence Record provenance, trace integrity and uncertainty (focused)
+        run: npm run test:cp139:noesis-evidence-record
       - name: P2 — Goal Gap Optimizer and Decision Snapshot
         run: npm run test:decision-p2
       - name: P3 — Personal decision context and admission handoff
