@@ -4,6 +4,7 @@ import {
   COGNITIVE_FRI_WEIGHTS,
   COGNITIVE_GVI_MULTIPLIER,
   COGNITIVE_MAPPING_VERSION,
+  NOESIS_PRODUCTION_THRESHOLDS,
 } from "./cognitiveAdapter.ts";
 import { COGNITIVE_COMPOSITE_WEIGHTS } from "./cognitiveCompositeFormula.ts";
 
@@ -108,8 +109,4 @@ export const NOESIS_COMPOSITE_SPEC = {
   },
 } as const;
 
-export const NOESIS_PRODUCTION_THRESHOLDS = {
-  ordinaryDimensions: { goodAtLeast: 75, normalAtLeast: 45, riskBelow: 45 },
-  riskDirectionDimensions: { goodBelow: 40, normalAtLeast: 40, riskAtLeast: 60 },
-  overallRisk: { highAtLeast: 70, mediumAtLeast: 40, lowRequiresBothFRIAndBDI: true },
-} as const;
+export { NOESIS_PRODUCTION_THRESHOLDS };
