@@ -109,7 +109,7 @@ test('CP138 exposes missingness, threshold and uncertainty rules without claimin
 test('CP138 spec and tests are wired into the full regression and CI workflow', () => {
   const pkg = read('package.json');
   const workflow = read('.github/workflows/cla-decision-roadmap.yml');
-  assert.match(pkg, /"test:cp138:noesis-transparency": "node --test tests\\/cp138-noesis-transparency\\.test\\.cjs"/);
+  assert.ok(pkg.includes('"test:cp138:noesis-transparency": "node --test tests/cp138-noesis-transparency.test.cjs"'));
   assert.match(pkg, /npm run test:cp137:student-first-journey && npm run test:cp138:noesis-transparency/);
   assert.match(workflow, /cp138-noesis-transparency/);
   assert.match(workflow, /CP138 — NOESIS index provenance, proxy mapping and scientific claim boundaries/);
