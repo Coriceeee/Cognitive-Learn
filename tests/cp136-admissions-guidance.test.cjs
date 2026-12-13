@@ -72,5 +72,6 @@ test("CP136-06: admission registry exposes source provenance and a stale-data re
   const workflow = read(".github/workflows/cla-admission-source-watch.yml");
   assert.match(workflow, /cron: "0 2 \* \* 1"/);
   assert.match(workflow, /Create Admin review issue/);
-  assert.match(workflow, /does not interpret, approve or publish admission methods/);
+  assert.match(workflow, /Required human review/);
+  assert.match(read("tools/atlas_admission_source_watch.mjs"), /does not interpret, approve or publish admission methods/);
 });
