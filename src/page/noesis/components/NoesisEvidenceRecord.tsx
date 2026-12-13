@@ -8,13 +8,6 @@ function formatValue(value: number, unit: string) {
   return unit === "lần/tháng" ? `${number} lần/tháng` : unit === "%" ? `${number}%` : number;
 }
 
-function statusClass(status: string) {
-  if (status === "MISSING") return "is-missing";
-  if (status === "DERIVED") return "is-derived";
-  if (status === "SOURCE_METADATA_UNAVAILABLE" || status === "INCONSISTENT_METADATA") return "is-limited";
-  return "is-observed";
-}
-
 export default function NoesisEvidenceRecord({ cognitive }: Props) {
   const record = buildNoesisEvidenceRecord(cognitive);
   const generatedAt = record.generatedAt
