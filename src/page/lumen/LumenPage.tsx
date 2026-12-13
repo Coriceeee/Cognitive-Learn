@@ -24,6 +24,7 @@ import {
 
 import LumenOverview from "./components/LumenOverview";
 import NoesisEvidenceLegend from "../noesis/components/NoesisEvidenceLegend";
+import NoesisEvidenceRecord from "../noesis/components/NoesisEvidenceRecord";
 import LumenIndexGuide from "./components/LumenIndexGuide";
 import LumenInsightPanel from "./components/LumenInsightPanel";
 import LumenDecisionPanel from "./components/LumenDecisionPanel";
@@ -290,6 +291,7 @@ export default function LumenPage() {
               </div></>}
 
               {view === "/lumen/insights" && <details className="cla-focus-disclosure"><summary>Nhận xét chi tiết theo từng chỉ số</summary><CognitiveInsightPanel cognitive={cognitive} hasProfile={hasProfile} onCreateProfile={() => {navigateTo("/origo/profile");}} /></details>}
+              {view === "/lumen/evidence" && <NoesisEvidenceRecord cognitive={cognitive} />}
               {view === "/lumen/evidence" && <LumenEvidencePanel
                 hasHistory={intelligence.growthEvidence.status === "OBSERVED"}
                 growthEvidence={intelligence.growthEvidence}
