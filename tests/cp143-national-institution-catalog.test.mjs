@@ -1,0 +1,124 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  nationalAdmissionUnits2026,
+  nationalAdmissionUnitSource,
+} from "../src/data/nationalAdmissionUnits2026.ts";
+import {
+  nationalAdmissionUnits,
+  searchNationalAdmissionUnits,
+  summarizeNationalAdmissionUnits,
+  validateNationalAdmissionUnits,
+} from "../src/lib/nationalInstitutionCatalog.ts";
+import {
+  buildMoetAdmissionSnapshot,
+  parseMoetDirectoryHtml,
+} from "../tools/import_moet_admission_units.mjs";
+
+test("official portal snapshot preserves exact source identity and partial scope", () => {
+  assert.equal(nationalAdmissionUnitSource.url, "https://tuyensinh.moet.gov.vn/ts/thong-tin");
+  assert.equal(nationalAdmissionUnitSource.sourceReportedTotal, 405);
+  assert.equal(nationalAdmissionUnitSource.snapshotEntries, 20);
+  assert.equal(nationalAdmissionUnitSource.completeness, "PARTIAL");
+  assert.equal(nationalAdmissionUnitSource.nationalDenominator, null);
+  assert.equal(nationalAdmissionUnits.length, 20);
+  assert.deepEqual(validateNationalAdmissionUnits().errors, []);
+});
+
+test("university, college, and unclassified units are counted separately", () => {
+  const summary = summarizeNationalAdmissionUnits();
+  assert.equal(summary.higherEducationUnits, 10);
+  assert.equal(summary.collegeUnits, 9);
+  assert.equal(summary.unclassifiedUnits, 1);
+  assert.equal(summary.campusUnits, 1);
+  assert.equal(summary.nationalDenominator, null);
+  assert.equal(summary.sourceComplete, false);
+});
+
+test("official code search and accent-insensitive name search work", () => {
+  assert.equal(searchNationalAdmissionUnits("C05")[0].name, "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG");
+  assert.equal(searchNationalAdmissionUnits("cao dang cao bang")[0].code, "C06");
+  assert.equal(searchNationalAdmissionUnits("BKA")[0].name, "ĐẠI HỌC BÁCH KHOA HÀ NỘI");
+  assert.equal(searchNationalAdmissionUnits("not-a-real-unit").length, 0);
+});
+
+test("campus parent relation is explicit and does not merge the parent identity", () => {
+  const campus = nationalAdmissionUnits.find((row) => row.code === "BVS");
+  const parent = nationalAdmissionUnits.find((row) => row.code === "BVH");
+  assert.equal(campus.parentCode, "BVH");
+  assert.equal(campus.unitKind, "CAMPUS");
+  assert.equal(parent.unitKind, "INSTITUTION");
+  assert.notEqual(campus.id, parent.id);
+});
+
+test("duplicate official codes are surfaced for review instead of silently merged", () => {
+  const rows = [
+    ...nationalAdmissionUnits2026,
+    { ...nationalAdmissionUnits2026[0], sourceRow: 21, name: "HỌC VIỆN QUỐC TẾ - DÒNG LẶP" },
+  ];
+  const audit = validateNationalAdmissionUnits(rows);
+  assert.equal(audit.valid, true);
+  assert.deepEqual(audit.duplicateCodes, ["AIS"]);
+});
+
+test("invalid parent links and duplicate source row numbers fail closed", () => {
+  const invalidParent = [{ ...nationalAdmissionUnits2026[0], parentCode: "UNKNOWN" }];
+  assert.equal(validateNationalAdmissionUnits(invalidParent).valid, false);
+  const duplicateRow = [nationalAdmissionUnits2026[0], { ...nationalAdmissionUnits2026[1], sourceRow: 1 }];
+  assert.equal(validateNationalAdmissionUnits(duplicateRow).valid, false);
+});
+
+test("MOET HTML parser extracts code and name without inventing classifications", () => {
+  const html = [
+    "<table>",
+    "<tr><th>STT</th><th>Mã đơn vị</th><th>Tên đơn vị</th></tr>",
+    "<tr><td>1</td><td>ABC</td><td>TRƯỜNG ĐẠI HỌC A &amp; B</td></tr>",
+    "<tr><td>2</td><td>C05</td><td>TRƯỜNG CAO ĐẲNG C</td></tr>",
+    "</table>",
+  ].join("");
+  const rows = parseMoetDirectoryHtml(html);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].code, "ABC");
+  assert.equal(rows[0].name, "TRƯỜNG ĐẠI HỌC A & B");
+  assert.equal(rows[0].educationLevel, "UNKNOWN");
+  assert.equal(rows[0].unitKind, "UNKNOWN");
+  assert.equal(rows[1].sourceRow, 2);
+});
+
+test("import snapshot never equates a source-reported total with national coverage", () => {
+  const rows = parseMoetDirectoryHtml(
+    "<table><tr><td>1</td><td>ABC</td><td>TRƯỜNG A</td></tr></table>",
+  );
+  const snapshot = buildMoetAdmissionSnapshot(rows, {
+    asOf: "2026-11-25",
+    reportedTotal: 405,
+    retrievedAt: "2026-12-13T00:00:00.000Z",
+  });
+  assert.equal(snapshot.parsedRows, 1);
+  assert.equal(snapshot.sourceReportedTotal, 405);
+  assert.equal(snapshot.completeForSource, false);
+  assert.equal(snapshot.nationalDenominator, null);
+  assert.throws(
+    () => buildMoetAdmissionSnapshot(rows, {
+      asOf: "2026-11-25",
+      reportedTotal: 405,
+      assertComplete: true,
+    }),
+    /Cannot assert source completeness/,
+  );
+});
+
+test("import preserves duplicate codes and requires full row count before complete assertion", () => {
+  const rows = [
+    { sourceRow: 1, code: "ABC", name: "TRƯỜNG A", educationLevel: "UNKNOWN", unitKind: "UNKNOWN", parentCode: null },
+    { sourceRow: 2, code: "ABC", name: "PHÂN HIỆU A", educationLevel: "UNKNOWN", unitKind: "UNKNOWN", parentCode: null },
+  ];
+  const snapshot = buildMoetAdmissionSnapshot(rows, {
+    asOf: "2026-11-25",
+    reportedTotal: 2,
+    assertComplete: true,
+  });
+  assert.equal(snapshot.completeForSource, true);
+  assert.deepEqual(snapshot.duplicateCodes, ["ABC"]);
+  assert.equal(snapshot.entries.length, 2);
+});
