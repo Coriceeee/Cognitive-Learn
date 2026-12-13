@@ -15,6 +15,7 @@ on:
       - "tools/**"
       - "functions-gemini/**"
       - "firebase*.json"
+      - "firestore.rules*"
       - "vercel.json"
       - ".env.example"
       - "docs/**"
