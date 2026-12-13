@@ -54,7 +54,7 @@ export default function AtlasOfficialSourceRegistry() {
         <p role="status">{sourceRegistryNeedsReview
           ? `Dữ liệu đã quá ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày kể từ lần rà soát gần nhất. Cần kiểm tra lại thông báo mới trước khi dùng cho quyết định tuyển sinh hiện tại.`
           : `Danh mục đang trong chu kỳ rà soát ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày. Vẫn cần mở thông báo gốc của trường trước khi nộp hồ sơ.`}</p>
-        <p>Hiện tại đây là ảnh chụp dữ liệu được rà soát thủ công, chưa phải luồng đồng bộ tự động theo thời gian thực. Khi trường chưa công bố thông tin năm mới, CLA phải hiển thị chưa có dữ liệu xác minh thay vì sao chép phương thức năm trước.</p>
+        <p>Đây là danh mục được rà soát thủ công, chưa phải luồng đồng bộ nội dung theo thời gian thực. Workflow theo dõi nguồn được cấu hình kiểm tra thay đổi hàng tuần sau khi kích hoạt trên nhánh mặc định; workflow chỉ phát hiện trang thay đổi hoặc không truy cập được và tạo yêu cầu rà soát, không tự xác nhận hay xuất bản phương thức tuyển sinh. Khi trường chưa công bố thông tin năm mới, CLA phải hiển thị chưa có dữ liệu xác minh thay vì sao chép phương thức năm trước.</p>
         {isAdmin && <p><a href="/atlas/library">Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới ↗</a></p>}
       </div>
       <p><strong>{officialUniversities.length}</strong> đơn vị trong danh mục · <strong>{nationalCutoffs.length}</strong> giá trị điểm chuẩn · <strong>{yearRecords.length}</strong> nguồn theo năm. Chưa có mẫu số quốc gia đã xác nhận.</p>
