@@ -36,7 +36,8 @@ const receiptRef = (db, uid, id = RECORD_ID) => doc(db, "users", uid, "noesis_ev
 
 function makeSnapshot(scope = "student", overrides = {}) {
   const index = (value, status, inputCodes = []) => ({
-    value, status, inputCodes, sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
+    value, status, inputMask: inputCodes.reduce((mask, code) => mask | (1 << code), 0),
+    sourceVerification: "NOT_INDEPENDENTLY_VERIFIED",
   });
   return {
     schemaVersion: 1,
