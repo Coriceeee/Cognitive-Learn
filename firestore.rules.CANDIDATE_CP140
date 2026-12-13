@@ -809,18 +809,21 @@ service cloud.firestore {
     }
 
     // CP140 — owner-scoped NOESIS product archive. Client writes are create-only.
-    // These records are NOT research data: researchConsent is hard-false until a separate
-    // approved guardian/assent + ethics workflow exists. Hashes detect mutation; they do
-    // not attest that self-reported inputs are true.
+    // These are product-explanation records, NOT research data. Hashes detect mutation;
+    // they do not attest that student self-reports are true.
     function validNoesisArchiveId(value) {
-      return value is string
-        && value.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}
-      allow read, write: if false;
+      return value is string && value.size() == 36
+        && value.matches('^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
     }
 
-  }
-}
-);
+    function noesisSnapshotPath(uid, snapshotId) {
+      return /databases/$(database)/documents/users/$(uid)/noesis_input_snapshots/$(snapshotId);
+    }
+    function noesisRecordPath(uid, recordId) {
+      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_records/$(recordId);
+    }
+    function noesisErasureReceiptPath(uid, receiptId) {
+      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_erasure_receipts/$(receiptId);
     }
 
     function validNoesisOptionalInput(inputs, key) {
@@ -897,15 +900,17 @@ service cloud.firestore {
 
     function validNoesisInputSnapshot(uid, snapshotId) {
       let data = request.resource.data;
+      let recordPath = noesisRecordPath(uid, data.recordId);
       return (studentMayPersist(uid) || adminOwnsDemo(uid))
         && validNoesisArchiveId(snapshotId)
+        && validNoesisArchiveId(data.recordId)
         && data.keys().hasOnly([
-          'schemaVersion','archiveVersion','snapshotId','recordKind','dataScope','purpose',
+          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope','purpose',
           'researchConsent','researchUse','mappingVersion','specificationVersion',
           'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm',
           'snapshotHash','createdAt'])
         && data.keys().hasAll([
-          'schemaVersion','archiveVersion','snapshotId','recordKind','dataScope','purpose',
+          'schemaVersion','archiveVersion','snapshotId','recordId','recordKind','dataScope','purpose',
           'researchConsent','researchUse','mappingVersion','specificationVersion',
           'capturedAt','capturedAtMeaning','inputValues','indices','hashAlgorithm',
           'snapshotHash','createdAt'])
@@ -924,24 +929,13 @@ service cloud.firestore {
         && validNoesisInputValues(data.inputValues)
         && validNoesisIndices(data.indices)
         && data.hashAlgorithm == 'SHA-256'
-        && data.snapshotHash is string && data.snapshotHash.matches('^[0-9a-f]{64}
-      allow read, write: if false;
-    }
-
-  }
-}
-)
+        && data.snapshotHash is string && data.snapshotHash.size() == 64
+        && data.snapshotHash.matches('^[0-9a-f]{64}')
+        && existsAfter(recordPath)
+        && getAfter(recordPath).data.recordId == data.recordId
+        && getAfter(recordPath).data.inputSnapshotId == snapshotId
+        && getAfter(recordPath).data.inputSnapshotHash == data.snapshotHash
         && data.createdAt == request.time;
-    }
-
-    function noesisSnapshotPath(uid, snapshotId) {
-      return /databases/$(database)/documents/users/$(uid)/noesis_input_snapshots/$(snapshotId);
-    }
-    function noesisRecordPath(uid, recordId) {
-      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_records/$(recordId);
-    }
-    function noesisErasureReceiptPath(uid, receiptId) {
-      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_erasure_receipts/$(receiptId);
     }
 
     function validNoesisFactor(factor) {
@@ -989,15 +983,11 @@ service cloud.firestore {
         && data.researchConsent == false
         && data.researchUse == 'NOT_AUTHORIZED'
         && validNoesisArchiveId(data.inputSnapshotId)
-        && data.inputSnapshotHash is string && data.inputSnapshotHash.matches('^[0-9a-f]{64}
-      allow read, write: if false;
-    }
-
-  }
-}
-)
+        && data.inputSnapshotHash is string && data.inputSnapshotHash.size() == 64
+        && data.inputSnapshotHash.matches('^[0-9a-f]{64}')
         && existsAfter(snapshotPath)
         && getAfter(snapshotPath).data.snapshotId == data.inputSnapshotId
+        && getAfter(snapshotPath).data.recordId == recordId
         && getAfter(snapshotPath).data.snapshotHash == data.inputSnapshotHash
         && getAfter(snapshotPath).data.dataScope == data.dataScope
         && data.engine is map
@@ -1014,13 +1004,8 @@ service cloud.firestore {
         && data.engine.datasetVersion == null && data.engine.modelVersion == null
         && (data.engine.codeCommitHash == null
           || (data.engine.codeCommitHash is string
-            && data.engine.codeCommitHash.matches('^([0-9a-f]{40}|[0-9a-f]{64})
-      allow read, write: if false;
-    }
-
-  }
-}
-)))
+            && ((data.engine.codeCommitHash.size() == 40 && data.engine.codeCommitHash.matches('^[0-9a-f]{40}'))
+              || (data.engine.codeCommitHash.size() == 64 && data.engine.codeCommitHash.matches('^[0-9a-f]{64}')))))
         && data.output is map
         && data.output.keys().hasOnly(['value','unit','status','traceStatus'])
         && data.output.keys().hasAll(['value','unit','status','traceStatus'])
@@ -1029,6 +1014,8 @@ service cloud.firestore {
         && data.output.unit == 'điểm trên thang 0–100'
         && data.output.status in ['AVAILABLE','INSUFFICIENT_DATA']
         && data.output.traceStatus in ['TRACE_MATCH','INCONSISTENT','INSUFFICIENT_DATA']
+        && ((data.output.status == 'AVAILABLE' && data.output.value is number)
+          || (data.output.status == 'INSUFFICIENT_DATA' && data.output.value == null))
         && validNoesisFactors(data.factors, data.output.traceStatus)
         && data.uncertainty is map
         && data.uncertainty.keys().hasOnly(['status','value'])
@@ -1050,13 +1037,8 @@ service cloud.firestore {
           'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED'])
         && data.humanOverride == null
         && data.hashAlgorithm == 'SHA-256'
-        && data.recordHash is string && data.recordHash.matches('^[0-9a-f]{64}
-      allow read, write: if false;
-    }
-
-  }
-}
-)
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.recordHash.matches('^[0-9a-f]{64}')
         && data.createdAt == request.time;
     }
 
@@ -1073,28 +1055,20 @@ service cloud.firestore {
           'schemaVersion','receiptId','recordId','snapshotId','recordHash',
           'snapshotHash','dataScope','reasonCode','createdAt'])
         && data.schemaVersion == 1 && data.receiptId == receiptId
+        && data.recordId == receiptId
         && validNoesisArchiveId(data.recordId) && validNoesisArchiveId(data.snapshotId)
         && data.reasonCode == 'USER_REQUEST'
-        && data.recordHash is string && data.recordHash.matches('^[0-9a-f]{64}
-      allow read, write: if false;
-    }
-
-  }
-}
-)
-        && data.snapshotHash is string && data.snapshotHash.matches('^[0-9a-f]{64}
-      allow read, write: if false;
-    }
-
-  }
-}
-)
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.recordHash.matches('^[0-9a-f]{64}')
+        && data.snapshotHash is string && data.snapshotHash.size() == 64
+        && data.snapshotHash.matches('^[0-9a-f]{64}')
         && data.dataScope in ['student','demo']
         && exists(recordPath) && exists(snapshotPath)
         && get(recordPath).data.recordHash == data.recordHash
         && get(recordPath).data.inputSnapshotId == data.snapshotId
         && get(recordPath).data.inputSnapshotHash == data.snapshotHash
         && get(recordPath).data.dataScope == data.dataScope
+        && get(snapshotPath).data.recordId == data.recordId
         && get(snapshotPath).data.snapshotHash == data.snapshotHash
         && get(snapshotPath).data.dataScope == data.dataScope
         && data.createdAt == request.time;
@@ -1106,10 +1080,11 @@ service cloud.firestore {
       allow create: if validNoesisInputSnapshot(uid, snapshotId);
       allow update: if false;
       allow delete: if (studentOwns(uid) || adminOwnsDemo(uid))
-        && existsAfter(noesisErasureReceiptPath(uid, getAfter(noesisErasureReceiptPath(uid, 'unused')).data.receiptId))
-        && getAfter(noesisErasureReceiptPath(uid, getAfter(noesisErasureReceiptPath(uid, 'unused')).data.receiptId)).data.snapshotId == snapshotId
-        && getAfter(noesisErasureReceiptPath(uid, getAfter(noesisErasureReceiptPath(uid, 'unused')).data.receiptId)).data.snapshotHash == resource.data.snapshotHash
-        && !existsAfter(noesisRecordPath(uid, getAfter(noesisErasureReceiptPath(uid, getAfter(noesisErasureReceiptPath(uid, 'unused')).data.receiptId)).data.recordId));
+        && existsAfter(noesisErasureReceiptPath(uid, resource.data.recordId))
+        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.recordId == resource.data.recordId
+        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotId == snapshotId
+        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotHash == resource.data.snapshotHash
+        && !existsAfter(noesisRecordPath(uid, resource.data.recordId));
     }
 
     match /users/{uid}/noesis_evidence_records/{recordId} {
@@ -1118,11 +1093,11 @@ service cloud.firestore {
       allow create: if validNoesisEvidenceRecord(uid, recordId);
       allow update: if false;
       allow delete: if (studentOwns(uid) || adminOwnsDemo(uid))
-        && existsAfter(noesisErasureReceiptPath(uid, resource.data.recordId))
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.recordId == recordId
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotId == resource.data.inputSnapshotId
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.recordHash == resource.data.recordHash
-        && getAfter(noesisErasureReceiptPath(uid, resource.data.recordId)).data.snapshotHash == resource.data.inputSnapshotHash
+        && existsAfter(noesisErasureReceiptPath(uid, recordId))
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordId == recordId
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotId == resource.data.inputSnapshotId
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordHash == resource.data.recordHash
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotHash == resource.data.inputSnapshotHash
         && !existsAfter(noesisSnapshotPath(uid, resource.data.inputSnapshotId));
     }
 
