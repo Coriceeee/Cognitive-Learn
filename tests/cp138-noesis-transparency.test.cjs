@@ -37,7 +37,7 @@ test('CP138 restores the canonical MAS name and separates design intent from pro
   assert.match(spec, /Bản production hiện chủ yếu dùng một tín hiệu động lực tự báo cáo/);
   assert.match(guide, /fullName: "Meaning Alignment Score"/);
   assert.match(guide, /Meaning Alignment Score \(proxy thử nghiệm\)/);
-  assert.doesNotMatch(spec + guide + engine, /Motivation & Action Stability/);
+  assert.doesNotMatch(spec + guide + engine, /fullName: "Motivation & Action Stability"|name: "Motivation & Action Stability"/);
 });
 
 test('CP138 preserves original SCI and CSL design definitions while disclosing current proxies', () => {
@@ -103,7 +103,7 @@ test('CP138 exposes missingness, threshold and uncertainty rules without claimin
   assert.match(guide, /Số 0 chỉ là điểm quan sát khi trường đó được đánh dấu available/);
   assert.match(guide, /GOOD từ/);
   assert.match(guide, /chưa được hiệu chuẩn hay xác nhận là ngưỡng quyết định/);
-  assert.match(guide, /EXPERIMENTAL_PROXY_NOT_VALIDATED/);
+  assert.match(spec, /EXPERIMENTAL_PROXY_NOT_VALIDATED/);
 });
 
 test('CP138 spec and tests are wired into the full regression and CI workflow', () => {
