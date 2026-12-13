@@ -168,9 +168,9 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
       status: directGviEntry ? "DIRECT_VALUE" : "DERIVED",
       sourceLabel: sourceLabel(gviFields),
       fields: gviFields.map(sourceField),
-      formula: directGviEntry ? "Dùng giá trị GVI được lưu trực tiếp." : "GVI = min(100, số lần đổi mục tiêu trong tháng × 20).",
+      formula: directGviEntry ? "Dùng giá trị GVI được lưu trực tiếp." : `GVI = min(100, số lần đổi mục tiêu trong tháng × ${COGNITIVE_GVI_MULTIPLIER}).`,
       note: "Giá trị cao hơn nghĩa là mục tiêu thay đổi nhiều hơn; không tự động có nghĩa là lựa chọn sai."
-    } : missingDetail("GVI = số lần đổi mục tiêu/tháng × 20.", "Cần ghi nhận số lần thay đổi mục tiêu trong một tháng."));
+    } : missingDetail(`GVI = số lần đổi mục tiêu/tháng × ${COGNITIVE_GVI_MULTIPLIER}.`, "Cần ghi nhận số lần thay đổi mục tiêu trong một tháng."));
 
   const directBdiEntry = firstNumberEntry(input, ["BDI", "bdi"]);
   const bdiValue = directBdiEntry?.value ?? (
@@ -200,9 +200,9 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
       status: directFriEntry ? "DIRECT_VALUE" : "DERIVED",
       sourceLabel: sourceLabel(friFields),
       fields: friFields.map(sourceField),
-      formula: directFriEntry ? "Dùng giá trị FRI được lưu trực tiếp." : "FRI = 0,6 × tỷ lệ nhiệm vụ bỏ dở + 0,4 × tỷ lệ chuyển ngữ cảnh.",
+      formula: directFriEntry ? "Dùng giá trị FRI được lưu trực tiếp." : `FRI = ${COGNITIVE_FRI_WEIGHTS.taskAbandonmentRate.toString().replace(".", ",")} × tỷ lệ nhiệm vụ bỏ dở + ${COGNITIVE_FRI_WEIGHTS.contextSwitchRate.toString().replace(".", ",")} × tỷ lệ chuyển ngữ cảnh.`,
       note: "Đây chỉ là tín hiệu hành vi cần xem xét thêm; không phải chẩn đoán mệt mỏi hoặc sức khỏe."
-    } : missingDetail("FRI = 0,6 × bỏ dở + 0,4 × chuyển ngữ cảnh.", "Cần cả hai tỷ lệ: nhiệm vụ bỏ dở và chuyển ngữ cảnh."));
+    } : missingDetail(`FRI = ${COGNITIVE_FRI_WEIGHTS.taskAbandonmentRate.toString().replace(".", ",")} × bỏ dở + ${COGNITIVE_FRI_WEIGHTS.contextSwitchRate.toString().replace(".", ",")} × chuyển ngữ cảnh.`, "Cần cả hai tỷ lệ: nhiệm vụ bỏ dở và chuyển ngữ cảnh."));
 
   const directCriEntry = firstNumberEntry(input, ["CRI", "cri"]);
   const allCore = ["SCI", "MAS", "CSL"].every(code => availableDimensions.includes(code as CognitiveCode));
@@ -227,9 +227,9 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
         { key: "MAS", label: "MAS", value: values.MAS, unit: "điểm" },
         { key: "CSL", label: "CSL", value: values.CSL, unit: "điểm" },
       ],
-      formula: directCriEntry ? "Dùng giá trị CRI được lưu trực tiếp." : "CRI = 0,5 × SCI + 0,3 × MAS + 0,2 × CSL.",
+      formula: directCriEntry ? "Dùng giá trị CRI được lưu trực tiếp." : `CRI = ${COGNITIVE_CRI_WEIGHTS.SCI.toString().replace(".", ",")} × SCI + ${COGNITIVE_CRI_WEIGHTS.MAS.toString().replace(".", ",")} × MAS + ${COGNITIVE_CRI_WEIGHTS.CSL.toString().replace(".", ",")} × CSL.`,
       note: "CRI phụ thuộc SCI/MAS/CSL; không phải phép đo độc lập về độ tin cậy hay trí thông minh."
-    } : missingDetail("CRI = 0,5 × SCI + 0,3 × MAS + 0,2 × CSL.", "Cần đủ SCI, MAS và CSL nếu chưa có CRI được lưu trực tiếp."));
+    } : missingDetail(`CRI = ${COGNITIVE_CRI_WEIGHTS.SCI.toString().replace(".", ",")} × SCI + ${COGNITIVE_CRI_WEIGHTS.MAS.toString().replace(".", ",")} × MAS + ${COGNITIVE_CRI_WEIGHTS.CSL.toString().replace(".", ",")} × CSL.`, "Cần đủ SCI, MAS và CSL nếu chưa có CRI được lưu trực tiếp."));
 
   const missingDimensions = CODES.filter(code => !availableDimensions.includes(code));
   return {
