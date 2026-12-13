@@ -35,8 +35,8 @@ test('CP138 restores the canonical MAS name and separates design intent from pro
   assert.match(spec, /động lực học tập, khả năng kiên trì và xu hướng bỏ dở mục tiêu/);
   assert.match(spec, /productionInputs: \["MAS", "mas", "motivationLevel", "motivation"\]/);
   assert.match(spec, /Bản production hiện chủ yếu dùng một tín hiệu động lực tự báo cáo/);
-  assert.match(engine, /Meaning Alignment Score \\(proxy thử nghiệm\\)/);
-  assert.match(guide, /Meaning Alignment Score \(proxy thử nghiệm\)/);
+  assert.match(engine, /Meaning Alignment Score \(proxy thử nghiệm\)/);
+  assert.match(guide, /fullName: "Meaning Alignment Score"/);
   assert.doesNotMatch(spec + guide + engine, /fullName: "Motivation & Action Stability"|name: "Motivation & Action Stability"/);
 });
 
