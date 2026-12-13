@@ -11,6 +11,7 @@ import {
   sha256ResearchJson,
   validateResearchEvidenceRecord,
   verifyResearchEvidenceRecord,
+  verifyResearchEvidenceBundle,
   verifyResearchInputSnapshot,
 } from "../src/lib/researchEvidenceRecord.ts";
 
@@ -214,4 +215,16 @@ test("CP140-13 adult participants do not require guardian approval, but require 
     dataScope: "research", pseudonymIssuedByTrustedService: true,
   });
   assert.ok(staleNotice.reasons.includes("APPROVED_RESEARCH_NOTICE_REQUIRED"));
+});
+
+test("CP140-14 evidence bundle verifies snapshot digest and pseudonym linkage", async () => {
+  const snapshot = await sealResearchInputSnapshot(snapshotInput());
+  const record = await sealResearchEvidenceRecord(recordInput(snapshot));
+  assert.equal(await verifyResearchEvidenceBundle(record, snapshot), true);
+  assert.equal(await verifyResearchEvidenceBundle(record, {
+    ...snapshot, participantPseudonym: "rp_999999999999999999999999",
+  }), false);
+  assert.equal(await verifyResearchEvidenceBundle(record, {
+    ...snapshot, snapshotId: uuid1,
+  }), false);
 });
