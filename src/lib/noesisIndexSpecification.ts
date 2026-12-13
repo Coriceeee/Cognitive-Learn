@@ -4,7 +4,7 @@ import {
   COGNITIVE_FRI_WEIGHTS,
   COGNITIVE_GVI_MULTIPLIER,
   COGNITIVE_MAPPING_VERSION,
-} from "./cognitiveAdapter";
+} from "./cognitiveAdapter.ts";
 import { COGNITIVE_COMPOSITE_WEIGHTS } from "./cognitiveCompositeFormula.ts";
 
 /**
