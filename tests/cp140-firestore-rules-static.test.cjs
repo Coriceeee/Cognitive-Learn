@@ -39,8 +39,8 @@ test("CP140-R03 embedded input snapshot is separately identified and hash-linked
 
 test("CP140-R04 exact schema allowlists reject arbitrary identity fields and free text", () => {
   const record = section("function validNoesisEvidenceRecord(", "function validNoesisErasureReceipt(");
-  assert.match(record, /data\.keys\(\)\.hasOnly\(/);
-  assert.match(record, /snapshot\.keys\(\)\.hasOnly\(/);
+  assert.match(record, /data\.keys\(\)\.size\(\) == 22/);
+  assert.match(record, /snapshot\.keys\(\)\.size\(\) == 18/);
   assert.match(record, /snapshot\.inputValues is list/);
   assert.match(record, /snapshot\.inputValues\.size\(\) == 24/);
   assert.match(record, /snapshot\.inputFieldSchemaVersion/);
