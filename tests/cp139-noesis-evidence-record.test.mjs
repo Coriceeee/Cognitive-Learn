@@ -129,7 +129,7 @@ test("CP139-08: viewer presents the session-only boundary and complete evidence 
     "Snapshot ID / Record ID",
     "Chưa có bằng chứng xác minh độc lập",
   ]) assert.ok(component.includes(phrase), phrase);
-  assert.ok(page.includes("<NoesisEvidenceRecord cognitive={cognitive} />"));
+  assert.ok(page.includes("<NoesisEvidenceRecord cognitive={cognitive} uid={auth.currentUser?.uid ?? null} dataScope={dynamicState?.scope ?? null} />"));
   assert.ok(styles.includes("73-cp139-noesis-evidence-record.css"));
   assert.ok(css.includes("@media(max-width: 620px)"));
   assert.ok(css.includes("[data-theme=\"dark\"]"));
