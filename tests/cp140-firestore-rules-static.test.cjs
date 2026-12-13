@@ -42,11 +42,11 @@ test("CP140-R04 exact schema sizes and numeric-only snapshots reject identity fi
   const record = cp140;
   assert.match(record, /data\.keys\(\)\.size\(\) == 22/);
   assert.match(record, /snapshot\.keys\(\)\.size\(\) == 18/);
-  assert.match(record, /values is list/);
-  assert.match(record, /values\.size\(\) == 24/);
+  assert.match(record, /snapshot\.inputValues is list/);
+  assert.match(record, /snapshot\.inputValues\.size\(\) == 24/);
   assert.match(record, /snapshot\.inputFieldSchemaVersion/);
-  assert.match(record, /validNoesisIndices\(snapshot\.indices\)/);
-  assert.match(rules, /indices\.keys\(\)\.size\(\) == 7/);
+  assert.match(record, /snapshot\.indices is map/);
+  assert.match(cp140, /snapshot\.indices\.keys\(\)\.size\(\) == 7/);
   assert.doesNotMatch(record, /fullName|studentName|email|studentId|userId/);
 });
 
