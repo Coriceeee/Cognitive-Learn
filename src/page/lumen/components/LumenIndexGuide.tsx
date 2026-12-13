@@ -21,7 +21,7 @@ const INDICES: IndexInfo[] = [
     code: "SCI", name: "Mức hoàn thành kế hoạch", fullName: "Self Coherence Index",
     meaning: "Tỷ lệ nhiệm vụ học tập bạn tự ghi nhận đã hoàn thành so với kế hoạch.",
     basis: "Căn cứ thiết kế: học tập tự điều chỉnh (SRL), gồm đặt mục tiêu, lập kế hoạch, theo dõi và tự điều chỉnh. Định nghĩa nghiên cứu rộng hơn còn xét độ rõ mục tiêu, duy trì học tập và mức khớp giữa mục tiêu với hành động; bản hiện tại chỉ dùng một tín hiệu đại diện có sẵn.",
-    formula: "SCI = ưu tiên SCI/sci; nếu không có, lấy tín hiệu hợp lệ đầu tiên theo thứ tự actionConsistency → studyConsistency → planCompletionRate.",
+    formula: NOESIS_INDEX_SPEC.SCI.productionProxy,
     limitation: "Đây là proxy từ tỷ lệ hoàn thành; chưa đối chiếu đầy đủ mục tiêu, kế hoạch và hành động. Biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100, nên chưa phải thang đo chuẩn hóa.",
     next: "Chia kế hoạch tuần thành việc nhỏ và ghi nhận việc đã hoàn thành.",
     kind: "core",
@@ -30,7 +30,7 @@ const INDICES: IndexInfo[] = [
     code: "MAS", name: "Động lực tự đánh giá (proxy hiện tại)", fullName: "Meaning Alignment Score",
     meaning: "Tên thiết kế gốc là Meaning Alignment Score. Tuy nhiên, giá trị production hiện chủ yếu phản ánh mức động lực học tập do bạn tự ước lượng; chưa đo đầy đủ mức căn chỉnh ý nghĩa với mục tiêu và hành động.",
     basis: "Căn cứ thiết kế trong đề xuất CLA: MAS liên quan đến động lực học tập, khả năng kiên trì và xu hướng bỏ dở mục tiêu. Đây là định hướng cấu trúc cần được operationalize và kiểm định; không được đổi tên thành Motivation & Action Stability hoặc coi một câu tự đánh giá là đã đo đủ Meaning Alignment.",
-    formula: "MAS = ưu tiên MAS/mas; nếu không có, lấy motivationLevel hoặc motivation tự báo cáo.",
+    formula: NOESIS_INDEX_SPEC.MAS.productionProxy,
     limitation: "Bản production hiện chỉ dùng một tín hiệu động lực tự báo cáo. Các biến kiên trì và bỏ dở nằm trong đặc tả nghiên cứu riêng, chưa được dùng để tính MAS production. Chưa có bằng chứng validity/reliability để gọi đây là thang đo đã kiểm định.",
     next: "Xem lại mục tiêu gần nhất, lý do bạn theo đuổi mục tiêu đó và điều gì giúp bạn duy trì hành động.",
     kind: "core",
@@ -39,7 +39,7 @@ const INDICES: IndexInfo[] = [
     code: "CSL", name: "Mức áp dụng chiến lược học (proxy hiện tại)", fullName: "Cognitive Stability Level",
     meaning: "Giá trị production hiện phản ánh mức độ bạn tự đánh giá mình áp dụng chiến lược học; đây chưa phải phép đo trực tiếp sự ổn định hành vi hoặc nhận thức.",
     basis: "Căn cứ thiết kế trong đề xuất CLA: độ ổn định hành vi, mức độ tập trung và độ dao động quyết định. Bản production hiện chỉ dùng learningStrategy tự báo cáo; các biến behavior consistency, goal switching và context switching thuộc đặc tả nghiên cứu riêng.",
-    formula: "CSL = ưu tiên CSL/csl; nếu không có, lấy learningStrategy tự đánh giá.",
+    formula: NOESIS_INDEX_SPEC.CSL.productionProxy,
     limitation: "Chưa đo trực tiếp độ ổn định hành vi, khả năng tập trung hoặc dao động quyết định; chưa có kỳ đo và chuẩn hóa phù hợp, cũng chưa có bằng chứng validity/reliability.",
     next: "Chọn một phương pháp ôn tập cụ thể, thử trong một giai đoạn rồi ghi nhận kết quả.",
     kind: "core",
@@ -48,7 +48,7 @@ const INDICES: IndexInfo[] = [
     code: "CRI", name: "Chỉ số tổng hợp", fullName: "Cognitive Reliability Index",
     meaning: "Tóm tắt ba chỉ báo nền tảng; không phải một phép đo độc lập hay chỉ số trí thông minh.",
     basis: "Đây là composite index do CLA thiết kế để tóm tắt ba proxy nền tảng. Trọng số là quy tắc kỹ thuật hiện tại, chưa được ước lượng hoặc xác nhận bằng kiểm định tâm trắc.",
-    formula: "Nếu không có CRI lưu trực tiếp: CRI = 0,5 × SCI + 0,3 × MAS + 0,2 × CSL.",
+    formula: NOESIS_INDEX_SPEC.CRI.productionProxy,
     limitation: "CRI phụ thuộc SCI/MAS/CSL. Tên gọi không có nghĩa đây là độ tin cậy tâm trắc đã được kiểm định.",
     next: "Luôn xem SCI, MAS và CSL cùng CRI để biết con số tổng hợp đến từ đâu.",
     kind: "combined",
@@ -57,7 +57,7 @@ const INDICES: IndexInfo[] = [
     code: "GVI", name: "Số lần thay đổi mục tiêu quy đổi", fullName: "Goal Volatility Index",
     meaning: "Số lần bạn thay đổi mục tiêu học tập trong một tháng, được quy đổi về thang 0–100.",
     basis: "Căn cứ thiết kế: biến động mục tiêu là một tín hiệu hành vi cần đặt trong bối cảnh. Việc đổi mục tiêu có thể hợp lý khi sở thích, thông tin hoặc điều kiện thay đổi; chỉ số không tự kết luận đó là hành vi tiêu cực.",
-    formula: "GVI = min(100, số lần đổi mục tiêu trong tháng × 20).",
+    formula: NOESIS_INDEX_SPEC.GVI.productionProxy,
     limitation: "Mục tiêu thay đổi không tự động là xấu; cần xem lý do và bối cảnh của từng lần đổi.",
     next: "Ghi lại lý do đổi mục tiêu và điều gì mới khiến bạn thay đổi lựa chọn.",
     kind: "signal",
@@ -66,7 +66,7 @@ const INDICES: IndexInfo[] = [
     code: "BDI", name: "Mức chênh lệch hoàn thành kế hoạch", fullName: "Behavior Drift Index",
     meaning: "Mức chênh lệch tỷ lệ hoàn thành kế hoạch giữa hai lần ghi nhận hợp lệ.",
     basis: "Căn cứ thiết kế: theo dõi thay đổi theo thời gian. Chỉ so sánh hai quan sát có cùng định nghĩa và cách ghi nhận; chênh lệch lớn không tự nói lên hướng tốt hay xấu.",
-    formula: "BDI = |tỷ lệ hoàn thành hiện tại − tỷ lệ ở lần ghi nhận trước|.",
+    formula: NOESIS_INDEX_SPEC.BDI.productionProxy,
     limitation: "BDI cao chỉ nói rằng có thay đổi; không cho biết bạn tiến bộ hay sa sút. Cần hai lần ghi nhận tương thích; hiện chưa khóa khoảng thời gian giữa hai lần đo.",
     next: "Đối chiếu cả hai tỷ lệ và xem điều gì đã thay đổi trong lịch học.",
     kind: "signal",
@@ -75,7 +75,7 @@ const INDICES: IndexInfo[] = [
     code: "FRI", name: "Tín hiệu bỏ dở và chuyển việc", fullName: "Fatigue Risk Index",
     meaning: "Kết hợp tỷ lệ nhiệm vụ bỏ dở và mức chuyển sang việc khác trong lúc học.",
     basis: "Căn cứ thiết kế: các tín hiệu hành vi về bỏ dở nhiệm vụ và chuyển đổi ngữ cảnh. Đây chỉ là proxy để xem xét khối lượng và môi trường học; không đo trực tiếp mệt mỏi, sức khỏe hay trạng thái tâm lý.",
-    formula: "FRI = 0,6 × tỷ lệ nhiệm vụ bỏ dở + 0,4 × tỷ lệ chuyển ngữ cảnh.",
+    formula: NOESIS_INDEX_SPEC.FRI.productionProxy,
     limitation: "Đây là proxy hành vi thử nghiệm. Hai tỷ lệ đầu vào là tự ước lượng và chưa có kỳ đo/denominator chuẩn hóa; không chẩn đoán mệt mỏi, căng thẳng hay tình trạng sức khỏe.",
     next: "Xem lại khối lượng nhiệm vụ, thời gian nghỉ và các yếu tố khiến bạn phải chuyển việc.",
     kind: "signal",
@@ -216,9 +216,9 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
             </div>
             <div className="noesis-composite-formula">
               <strong>Công thức đang chạy</strong>
-              <p>0,30 × SCI + 0,25 × MAS + 0,20 × CSL + 0,25 × CRI</p>
+              <p>{NOESIS_COMPOSITE_SPEC.overallWeights.SCI.toFixed(2).replace(".", ",")} × SCI + {NOESIS_COMPOSITE_SPEC.overallWeights.MAS.toFixed(2).replace(".", ",")} × MAS + {NOESIS_COMPOSITE_SPEC.overallWeights.CSL.toFixed(2).replace(".", ",")} × CSL + {NOESIS_COMPOSITE_SPEC.overallWeights.CRI.toFixed(2).replace(".", ",")} × CRI</p>
               {trace.status === "TRACE_MATCH" && <ul>{trace.factors.map(factor => <li key={factor.code}>{factor.code}: {factor.value} × {factor.weight} = {factor.contribution}</li>)}</ul>}
-              <p><b>CRI trong hồ sơ này:</b> {criDerived ? "Được suy ra từ SCI, MAS và CSL theo công thức 0,5 / 0,3 / 0,2." : "Không được đánh dấu là giá trị suy ra trong snapshot hiện tại; có thể là giá trị CRI lưu trực tiếp hoặc dữ liệu lịch sử."}</p>
+              <p><b>CRI trong hồ sơ này:</b> {criDerived ? `Được suy ra từ SCI, MAS và CSL theo công thức ${NOESIS_COMPOSITE_SPEC.criWeights.SCI.toFixed(1).replace(".", ",")} / ${NOESIS_COMPOSITE_SPEC.criWeights.MAS.toFixed(1).replace(".", ",")} / ${NOESIS_COMPOSITE_SPEC.criWeights.CSL.toFixed(1).replace(".", ",")}.` : "Không được đánh dấu là giá trị suy ra trong snapshot hiện tại; có thể là giá trị CRI lưu trực tiếp hoặc dữ liệu lịch sử."}</p>
               {criDerived && <p>Vì CRI đã chứa ba chỉ số nền tảng, trọng số hiệu dụng trước bước làm tròn CRI xấp xỉ: SCI {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.SCI.toFixed(3).replace(".", ",")}; MAS {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.MAS.toFixed(3).replace(".", ",")}; CSL {NOESIS_COMPOSITE_SPEC.effectiveWeightsWhenCriIsDerived.CSL.toFixed(3).replace(".", ",")}.</p>}
               <p><b>Mã nguồn:</b> <code>{NOESIS_COMPOSITE_SPEC.overallFormulaCodeReference}</code> · CRI: <code>{NOESIS_COMPOSITE_SPEC.criFormulaCodeReference}</code>.</p>
               <p className="noesis-composite-caveat">CRI có thể đã được tính từ SCI, MAS và CSL. Vì vậy các thành phần không độc lập và có phần đóng góp lặp lại trong điểm tổng hợp. Đây là trọng số kỹ thuật hiện hành, chưa được kiểm định.</p>
