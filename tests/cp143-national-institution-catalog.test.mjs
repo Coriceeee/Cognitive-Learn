@@ -78,6 +78,7 @@ test("MOET HTML parser extracts code and name without inventing classifications"
   ].join("");
   const rows = parseMoetDirectoryHtml(html);
   assert.equal(rows.length, 2);
+  assert.ok(rows.every((row) => row.code !== "STT"));
   assert.equal(rows[0].code, "ABC");
   assert.equal(rows[0].name, "TRƯỜNG ĐẠI HỌC A & B");
   assert.equal(rows[0].educationLevel, "UNKNOWN");

@@ -36,7 +36,7 @@ export function parseMoetDirectoryHtml(html) {
   for (const match of rows) {
     const cells = [...match[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
       .map((cell) => textFromCell(cell[1]));
-    const codeIndex = cells.findIndex((cell) => /^[A-Z0-9]{2,12}$/.test(cell));
+    const codeIndex = cells.findIndex((cell) => /^[A-Z0-9]{2,12}$/.test(cell) && cell !== "STT");
     if (codeIndex < 0 || !cells[codeIndex + 1]) continue;
 
     const rowNumber = /^\d+$/.test(cells[0]) ? Number(cells[0]) : entries.length + 1;
