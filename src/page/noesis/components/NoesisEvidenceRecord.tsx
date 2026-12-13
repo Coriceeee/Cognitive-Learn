@@ -1,14 +1,16 @@
 import type { CognitiveResult } from "../../../engines/cognitive/cognitiveEngine.ts";
 import { buildNoesisEvidenceRecord } from "../../../lib/noesisEvidenceRecord.ts";
+import NoesisEvidenceArchivePanel from "./NoesisEvidenceArchivePanel";
+import type { NoesisArchiveDataScope } from "../../../lib/noesisEvidenceArchive.ts";
 
-type Props = { cognitive: CognitiveResult };
+type Props = { cognitive: CognitiveResult; uid?: string | null; dataScope?: NoesisArchiveDataScope | null };
 
 function formatValue(value: number, unit: string) {
   const number = Number.isInteger(value) ? String(value) : value.toFixed(1).replace(".", ",");
   return unit === "lần/tháng" ? `${number} lần/tháng` : unit === "%" ? `${number}%` : number;
 }
 
-export default function NoesisEvidenceRecord({ cognitive }: Props) {
+export default function NoesisEvidenceRecord({ cognitive, uid = null, dataScope = null }: Props) {
   const record = buildNoesisEvidenceRecord(cognitive);
   const generatedAt = record.generatedAt
     ? new Date(record.generatedAt).toLocaleString("vi-VN", { dateStyle: "medium", timeStyle: "short" })
@@ -133,6 +135,7 @@ export default function NoesisEvidenceRecord({ cognitive }: Props) {
       </details>
 
       <p className="noesis-evidence-footer">{record.coverage.meaning}</p>
+      <NoesisEvidenceArchivePanel cognitive={cognitive} uid={uid} dataScope={dataScope} />
     </section>
   );
 }
