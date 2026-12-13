@@ -32,6 +32,12 @@ export const COGNITIVE_CRI_WEIGHTS = { SCI: 0.5, MAS: 0.3, CSL: 0.2 } as const;
 export const COGNITIVE_GVI_MULTIPLIER = 20;
 export const COGNITIVE_FRI_WEIGHTS = { taskAbandonmentRate: 0.6, contextSwitchRate: 0.4 } as const;
 
+export const NOESIS_PRODUCTION_THRESHOLDS = {
+  ordinaryDimensions: { goodAtLeast: 75, normalAtLeast: 45, riskBelow: 45 },
+  riskDirectionDimensions: { goodBelow: 40, normalAtLeast: 40, riskAtLeast: 60 },
+  overallRisk: { highAtLeast: 70, mediumAtLeast: 40, lowRequiresBothFRIAndBDI: true },
+} as const;
+
 type NumberEntry = { value: number; key: string; scope: "profile" | "behavior" | "cognitiveMetrics" };
 
 function asObject(input: unknown): Record<string, unknown> {
