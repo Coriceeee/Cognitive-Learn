@@ -64,7 +64,7 @@ test("Atlas source registry explains provenance and marks stale reviewed snapsho
   const sources = read("src/data/officialAdmissionSources.ts");
   assert.match(registry, /Nguồn dữ liệu và nguyên tắc lựa chọn/);
   assert.match(registry, /sourceRegistryNeedsReview/);
-  assert.match(registry, /chưa phải luồng đồng bộ tự động/);
+  assert.match(registry, /danh mục được rà soát thủ công, chưa phải luồng đồng bộ nội dung theo thời gian thực/);
   assert.match(registry, /Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới/);
   assert.match(sources, /lastReviewedAt: "2026-11-11"/);
   assert.match(sources, /freshnessWindowDays: 14/);
