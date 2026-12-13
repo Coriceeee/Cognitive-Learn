@@ -152,15 +152,15 @@ export default function StudentPage() {
             </div>
             {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
             <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay mình bắt đầu từ một bước nhỏ nhé.</p>
-            <h1 id="student-dash-title">Hiểu mình trước.<br/><span>Chọn tương lai có căn cứ.</span></h1>
-            <p className="cla-student-home-hero__description">Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có. CLA sẽ hướng dẫn từng bước: hiểu năng lực, tìm ngành và trường, so sánh lựa chọn rồi lập kế hoạch phù hợp.</p>
+            <h1 id="student-dash-title">Hiểu học lực.<br/><span>Chọn ngành, trường có căn cứ.</span></h1>
+            <p className="cla-student-home-hero__description">Từ học bạ và mục tiêu của bạn, CLA hỗ trợ phân tích năng lực học tập, khám phá ngành nghề, đối chiếu trường đại học và phương thức xét tuyển, rồi mô phỏng các phương án để xây dựng kế hoạch hướng tới nguyện vọng.</p>
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
               <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>
             </div>
             <div className="cla-student-home-hero__assurances" aria-label="Nguyên tắc sử dụng">
-              <span><i aria-hidden="true">✓</i> Có thể bắt đầu với điểm đang có</span>
-              <span><i aria-hidden="true">✓</i> Điểm thiếu không tự thành 0</span>
+              <span><i aria-hidden="true">✓</i> Bắt đầu từ học bạ bạn đang có</span>
+              <span><i aria-hidden="true">✓</i> Thông tin tuyển sinh gắn với năm và nguồn</span>
             </div>
           </div>
           <aside className="cla-student-home-hero__visual" aria-label="Tình trạng hồ sơ hiện tại">
