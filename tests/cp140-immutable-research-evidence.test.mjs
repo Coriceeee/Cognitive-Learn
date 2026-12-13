@@ -144,7 +144,9 @@ test("CP140-09 product consent alone never opens the research write gate", () =>
     researchConsent: false,
     consentNoticeVersion: "cla-student-privacy-v1",
     consentRevoked: false,
+    guardianApprovalRequired: true,
     guardianApprovalVerified: false,
+    approvedResearchNoticeVersion: "research-notice-v1",
     ethicsApprovalRef: null,
     approvedProtocolVersion: null,
     dataScope: "student",
@@ -163,7 +165,8 @@ test("CP140-10 revoked consent and wrong data scope always fail closed", () => {
   const base = {
     authenticated: true, activeResearchRole: true, researchConsent: true,
     consentNoticeVersion: "research-notice-v1", consentRevoked: true,
-    guardianApprovalVerified: true, ethicsApprovalRef: "ethics-ref",
+    guardianApprovalRequired: true, guardianApprovalVerified: true,
+    approvedResearchNoticeVersion: "research-notice-v1", ethicsApprovalRef: "ethics-ref",
     approvedProtocolVersion: "protocol-v1", dataScope: "research",
     pseudonymIssuedByTrustedService: true,
   };
@@ -176,7 +179,8 @@ test("CP140-11 complete trusted approval bundle passes the pure policy gate", ()
   const result = evaluateResearchWriteGate({
     authenticated: true, activeResearchRole: true, researchConsent: true,
     consentNoticeVersion: "research-notice-v1", consentRevoked: false,
-    guardianApprovalVerified: true, ethicsApprovalRef: "ethics-approval-001",
+    guardianApprovalRequired: true, guardianApprovalVerified: true,
+    approvedResearchNoticeVersion: "research-notice-v1", ethicsApprovalRef: "ethics-approval-001",
     approvedProtocolVersion: "protocol-v1", dataScope: "research",
     pseudonymIssuedByTrustedService: true,
   });
@@ -189,4 +193,25 @@ test("CP140-12 storage is intentionally not implemented by the browser module", 
   assert.match(source, /does not persist data/i);
   assert.doesNotMatch(source, /from ["']firebase\/firestore["']/);
   assert.doesNotMatch(source, /setDoc\s*\(/);
+});
+
+test("CP140-13 adult participants do not require guardian approval, but require approved research notice", () => {
+  const result = evaluateResearchWriteGate({
+    authenticated: true, activeResearchRole: true, researchConsent: true,
+    consentNoticeVersion: "research-notice-v1", consentRevoked: false,
+    guardianApprovalRequired: false, guardianApprovalVerified: false,
+    approvedResearchNoticeVersion: "research-notice-v1",
+    ethicsApprovalRef: "ethics-approval-001", approvedProtocolVersion: "protocol-v1",
+    dataScope: "research", pseudonymIssuedByTrustedService: true,
+  });
+  assert.equal(result.allowed, true);
+  const staleNotice = evaluateResearchWriteGate({
+    authenticated: true, activeResearchRole: true, researchConsent: true,
+    consentNoticeVersion: "old-notice", consentRevoked: false,
+    guardianApprovalRequired: false, guardianApprovalVerified: false,
+    approvedResearchNoticeVersion: "research-notice-v1",
+    ethicsApprovalRef: "ethics-approval-001", approvedProtocolVersion: "protocol-v1",
+    dataScope: "research", pseudonymIssuedByTrustedService: true,
+  });
+  assert.ok(staleNotice.reasons.includes("APPROVED_RESEARCH_NOTICE_REQUIRED"));
 });
