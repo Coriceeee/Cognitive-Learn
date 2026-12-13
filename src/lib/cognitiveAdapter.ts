@@ -27,6 +27,11 @@ export type CognitiveVector = Record<CognitiveCode, number> & {
 
 const CODES: CognitiveCode[] = ["SCI", "MAS", "CSL", "GVI", "BDI", "FRI", "CRI"];
 
+export const COGNITIVE_MAPPING_VERSION = "cla-cognitive-proxy-v2" as const;
+export const COGNITIVE_CRI_WEIGHTS = { SCI: 0.5, MAS: 0.3, CSL: 0.2 } as const;
+export const COGNITIVE_GVI_MULTIPLIER = 20;
+export const COGNITIVE_FRI_WEIGHTS = { taskAbandonmentRate: 0.6, contextSwitchRate: 0.4 } as const;
+
 type NumberEntry = { value: number; key: string; scope: "profile" | "behavior" | "cognitiveMetrics" };
 
 function asObject(input: unknown): Record<string, unknown> {
@@ -155,7 +160,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
     } : missingDetail("Chưa tính CSL.", "Cần có mức áp dụng chiến lược học trong ORIGO."));
 
   const directGviEntry = firstNumberEntry(input, ["GVI", "gvi"]);
-  const gviValue = directGviEntry?.value ?? (goalFrequencyEntry !== undefined ? goalFrequencyEntry.value * 20 : undefined);
+  const gviValue = directGviEntry?.value ?? (goalFrequencyEntry !== undefined ? goalFrequencyEntry.value * COGNITIVE_GVI_MULTIPLIER : undefined);
   const gviFields = directGviEntry ? [directGviEntry] : goalFrequencyEntry ? [goalFrequencyEntry] : [];
   set("GVI", gviValue,
     "Quy tắc thử nghiệm: số lần đổi mục tiêu mỗi tháng × 20; không phải hiệu ứng đã đo.",
@@ -186,7 +191,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
   const directFriEntry = firstNumberEntry(input, ["FRI", "fri"]);
   const friValue = directFriEntry?.value ?? (
     abandonmentEntry !== undefined && switchingEntry !== undefined
-      ? abandonmentEntry.value * 0.6 + switchingEntry.value * 0.4 : undefined
+      ? abandonmentEntry.value * COGNITIVE_FRI_WEIGHTS.taskAbandonmentRate + switchingEntry.value * COGNITIVE_FRI_WEIGHTS.contextSwitchRate : undefined
   );
   const friFields = directFriEntry ? [directFriEntry] : [abandonmentEntry, switchingEntry].filter((entry): entry is NumberEntry => Boolean(entry));
   set("FRI", friValue,
@@ -202,7 +207,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
   const directCriEntry = firstNumberEntry(input, ["CRI", "cri"]);
   const allCore = ["SCI", "MAS", "CSL"].every(code => availableDimensions.includes(code as CognitiveCode));
   const criValue = directCriEntry?.value ?? (allCore
-    ? values.SCI * 0.5 + values.MAS * 0.3 + values.CSL * 0.2 : undefined);
+    ? values.SCI * COGNITIVE_CRI_WEIGHTS.SCI + values.MAS * COGNITIVE_CRI_WEIGHTS.MAS + values.CSL * COGNITIVE_CRI_WEIGHTS.CSL : undefined);
   const criFields = directCriEntry
     ? [directCriEntry]
     : allCore
@@ -234,7 +239,7 @@ export function createCognitiveVector(state: unknown): CognitiveVector {
     missingDimensions,
     derivationNotes,
     sourceDetails,
-    mappingVersion: "cla-cognitive-proxy-v2",
+    mappingVersion: COGNITIVE_MAPPING_VERSION,
     dataCoverageScore: Math.round((availableDimensions.length / CODES.length) * 100),
   };
 }
