@@ -71,7 +71,7 @@ The current code contains descriptive rule thresholds:
 - GVI/BDI/FRI: GOOD < 40; NORMAL ≥ 40 and < 60; RISK ≥ 60.
 - Overall risk: HIGH if FRI or BDI ≥ 70; otherwise MEDIUM if either is ≥ 40; LOW only when both FRI and BDI are available and neither reaches 40; otherwise UNKNOWN.
 
-These are existing implementation thresholds, not validated decision cutoffs. They are now disclosed in the NOESIS guide and must not be presented as clinical, psychological, admissions or high-stakes classifications. A single snapshot does not establish a trend; trend remains UNKNOWN until there are compatible observations. The engine currently assigns `confidenceScore = 0` as a placeholder; this is not a confidence estimate. The threshold values are centralized in `src/lib/noesisIndexSpecification.ts` and consumed by the engine so the disclosed values and implementation share one source.
+These are existing implementation thresholds, not validated decision cutoffs. They are now disclosed in the NOESIS guide and must not be presented as clinical, psychological, admissions or high-stakes classifications. A single snapshot does not establish a trend; trend remains UNKNOWN until there are compatible observations. The engine currently assigns `confidenceScore = 0` as a placeholder; this is not a confidence estimate. The threshold values are defined in `src/lib/cognitiveAdapter.ts`, re-exported by `src/lib/noesisIndexSpecification.ts`, and consumed by the engine from the adapter so the disclosed values and implementation share one source.
 
 ## 4. Production versus research-only measurement
 
