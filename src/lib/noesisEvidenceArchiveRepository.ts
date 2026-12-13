@@ -158,7 +158,9 @@ export async function listNoesisImmutableEvidence(
     const createdAt = timestampIso(rawRecord.createdAt);
     let snapshot: NoesisImmutableInputSnapshot | null = null;
     let integrity: NoesisArchiveIntegrity = { valid: false, failures: ["SNAPSHOT_NOT_FOUND"] };
-    if (typeof record.inputSnapshotId === "string") {
+    if (record.recordId !== recordDocument.id) {
+      integrity = { valid: false, failures: ["RECORD_DOCUMENT_ID_MISMATCH"] };
+    } else if (typeof record.inputSnapshotId === "string" && /^[0-9a-f-]{36}$/.test(record.inputSnapshotId)) {
       const snapshotDocument = await getDocFromServer(
         doc(db, "users", uid, "noesis_input_snapshots", record.inputSnapshotId),
       );
@@ -166,7 +168,9 @@ export async function listNoesisImmutableEvidence(
         const rawSnapshot = snapshotDocument.data();
         snapshot = withoutServerTimestamp(rawSnapshot) as unknown as NoesisImmutableInputSnapshot;
         const bundle = readBundle(rawSnapshot, rawRecord);
-        if (bundle) integrity = await verifyNoesisImmutableEvidenceBundle(bundle);
+        if (snapshotDocument.id !== record.inputSnapshotId) {
+          integrity = { valid: false, failures: ["SNAPSHOT_DOCUMENT_ID_MISMATCH"] };
+        } else if (bundle) integrity = await verifyNoesisImmutableEvidenceBundle(bundle);
         if (snapshot.dataScope !== scope || record.dataScope !== scope) {
           integrity = { valid: false, failures: ["DATA_SCOPE_MISMATCH"] };
         }
@@ -188,6 +192,7 @@ export async function eraseNoesisImmutableEvidence(
 ): Promise<NoesisArchiveEraseResult> {
   requireArchiveEnabled();
   currentUid(uid);
+  if (!/^[0-9a-f-]{36}$/.test(recordId)) throw new Error("NOESIS_ARCHIVE_RECORD_ID_INVALID");
   const recordRef = doc(db, "users", uid, "noesis_evidence_records", recordId);
   const recordDocument = await getDocFromServer(recordRef);
   if (!recordDocument.exists()) throw new Error("NOESIS_ARCHIVE_RECORD_NOT_FOUND");
