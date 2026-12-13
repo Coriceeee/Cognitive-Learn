@@ -8,6 +8,7 @@ type IndexInfo = {
   name: string;
   fullName: string;
   meaning: string;
+  basis: string;
   formula: string;
   limitation: string;
   next: string;
@@ -18,6 +19,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "SCI", name: "Mức hoàn thành kế hoạch", fullName: "Self Coherence Index",
     meaning: "Tỷ lệ nhiệm vụ học tập bạn tự ghi nhận đã hoàn thành so với kế hoạch.",
+    basis: "Căn cứ thiết kế: học tập tự điều chỉnh (SRL), gồm đặt mục tiêu, lập kế hoạch, theo dõi và tự điều chỉnh. Định nghĩa nghiên cứu rộng hơn còn xét độ rõ mục tiêu, duy trì học tập và mức khớp giữa mục tiêu với hành động; bản hiện tại chỉ dùng một tín hiệu đại diện có sẵn.",
     formula: "SCI = tỷ lệ hoàn thành kế hoạch (giữ nguyên trên thang 0–100).",
     limitation: "Đây là proxy từ tỷ lệ hoàn thành; chưa đối chiếu đầy đủ mục tiêu, kế hoạch và hành động. Biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100, nên chưa phải thang đo chuẩn hóa.",
     next: "Chia kế hoạch tuần thành việc nhỏ và ghi nhận việc đã hoàn thành.",
@@ -26,6 +28,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "MAS", name: "Động lực tự đánh giá", fullName: "Meaning Alignment Score",
     meaning: "Mức động lực học tập do chính bạn tự ước lượng trong hồ sơ.",
+    basis: "Căn cứ thiết kế: nghiên cứu về động lực, niềm tin vào khả năng thực hiện, điều tiết nỗ lực và sự kiên trì. Định nghĩa nghiên cứu còn quan tâm đến hoàn thành nhiệm vụ, bỏ dở và phục hồi sau lần chưa hoàn thành; bản hiện tại chủ yếu dùng mức động lực tự báo cáo.",
     formula: "MAS = mức động lực tự đánh giá (giữ nguyên trên thang 0–100).",
     limitation: "Đây là tự đánh giá; biểu mẫu chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100. Chưa phải thang đo động lực đã chuẩn hóa và chưa đo đầy đủ sự kiên trì.",
     next: "Xem lại mục tiêu gần nhất và lý do bạn muốn theo đuổi mục tiêu đó.",
@@ -34,6 +37,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "CSL", name: "Mức áp dụng chiến lược học", fullName: "Cognitive Stability Level",
     meaning: "Mức độ bạn tự đánh giá mình thường áp dụng cách học có kế hoạch.",
+    basis: "Căn cứ thiết kế: các tín hiệu liên quan đến chú ý, tập trung, biến động quyết định và chuyển đổi ngữ cảnh. Định nghĩa nghiên cứu dự kiến xem thêm tần suất đổi mục tiêu, thời gian ra quyết định và phân mảnh phiên học; bản hiện tại chỉ dùng mức áp dụng chiến lược học làm proxy.",
     formula: "CSL = mức áp dụng chiến lược học tự đánh giá (giữ nguyên trên thang 0–100).",
     limitation: "Biến hiện tại chưa đo trực tiếp độ ổn định nhận thức, khả năng tập trung hoặc dao động quyết định; biểu mẫu chưa có mốc chuẩn 0/50/100 và kỳ đo cố định.",
     next: "Chọn một phương pháp ôn tập cụ thể, thử trong một giai đoạn rồi ghi nhận kết quả.",
@@ -42,6 +46,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "CRI", name: "Chỉ số tổng hợp", fullName: "Cognitive Reliability Index",
     meaning: "Tóm tắt ba chỉ báo nền tảng; không phải một phép đo độc lập hay chỉ số trí thông minh.",
+    basis: "Đây là composite index do CLA thiết kế để tóm tắt ba proxy nền tảng. Trọng số là quy tắc kỹ thuật hiện tại, chưa được ước lượng hoặc xác nhận bằng kiểm định tâm trắc.",
     formula: "Nếu không có CRI lưu trực tiếp: CRI = 0,5 × SCI + 0,3 × MAS + 0,2 × CSL.",
     limitation: "CRI phụ thuộc SCI/MAS/CSL. Tên gọi không có nghĩa đây là độ tin cậy tâm trắc đã được kiểm định.",
     next: "Luôn xem SCI, MAS và CSL cùng CRI để biết con số tổng hợp đến từ đâu.",
@@ -50,6 +55,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "GVI", name: "Số lần thay đổi mục tiêu quy đổi", fullName: "Goal Volatility Index",
     meaning: "Số lần bạn thay đổi mục tiêu học tập trong một tháng, được quy đổi về thang 0–100.",
+    basis: "Căn cứ thiết kế: biến động mục tiêu là một tín hiệu hành vi cần đặt trong bối cảnh. Việc đổi mục tiêu có thể hợp lý khi sở thích, thông tin hoặc điều kiện thay đổi; chỉ số không tự kết luận đó là hành vi tiêu cực.",
     formula: "GVI = min(100, số lần đổi mục tiêu trong tháng × 20).",
     limitation: "Mục tiêu thay đổi không tự động là xấu; cần xem lý do và bối cảnh của từng lần đổi.",
     next: "Ghi lại lý do đổi mục tiêu và điều gì mới khiến bạn thay đổi lựa chọn.",
@@ -58,6 +64,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "BDI", name: "Mức chênh lệch hoàn thành kế hoạch", fullName: "Behavior Drift Index",
     meaning: "Mức chênh lệch tỷ lệ hoàn thành kế hoạch giữa hai lần ghi nhận hợp lệ.",
+    basis: "Căn cứ thiết kế: theo dõi thay đổi theo thời gian. Chỉ so sánh hai quan sát có cùng định nghĩa và cách ghi nhận; chênh lệch lớn không tự nói lên hướng tốt hay xấu.",
     formula: "BDI = |tỷ lệ hoàn thành hiện tại − tỷ lệ ở lần ghi nhận trước|.",
     limitation: "BDI cao chỉ nói rằng có thay đổi; không cho biết bạn tiến bộ hay sa sút. Cần hai lần ghi nhận tương thích; hiện chưa khóa khoảng thời gian giữa hai lần đo.",
     next: "Đối chiếu cả hai tỷ lệ và xem điều gì đã thay đổi trong lịch học.",
@@ -66,6 +73,7 @@ const INDICES: IndexInfo[] = [
   {
     code: "FRI", name: "Tín hiệu bỏ dở và chuyển việc", fullName: "Fatigue Risk Index",
     meaning: "Kết hợp tỷ lệ nhiệm vụ bỏ dở và mức chuyển sang việc khác trong lúc học.",
+    basis: "Căn cứ thiết kế: các tín hiệu hành vi về bỏ dở nhiệm vụ và chuyển đổi ngữ cảnh. Đây chỉ là proxy để xem xét khối lượng và môi trường học; không đo trực tiếp mệt mỏi, sức khỏe hay trạng thái tâm lý.",
     formula: "FRI = 0,6 × tỷ lệ nhiệm vụ bỏ dở + 0,4 × tỷ lệ chuyển ngữ cảnh.",
     limitation: "Đây là proxy hành vi thử nghiệm. Hai tỷ lệ đầu vào là tự ước lượng và chưa có kỳ đo/denominator chuẩn hóa; không chẩn đoán mệt mỏi, căng thẳng hay tình trạng sức khỏe.",
     next: "Xem lại khối lượng nhiệm vụ, thời gian nghỉ và các yếu tố khiến bạn phải chuyển việc.",
@@ -165,6 +173,10 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
                 <summary>Xem nguồn, cách tính và giới hạn</summary>
                 <div className="noesis-metric-detail-grid">
                   <section>
+                    <strong>Căn cứ thiết kế</strong>
+                    <p>{item.basis}</p>
+                  </section>
+                  <section>
                     <strong>Con số lấy từ đâu?</strong>
                     <SourceDetails detail={detail} available={available} formula={item.formula} />
                   </section>
@@ -201,6 +213,27 @@ export default function LumenIndexGuide({ cognitive, profile }: { cognitive: Cog
           </section>
         </details>
       )}
+
+      <details className="noesis-composite-details">
+        <summary>Căn cứ nghiên cứu và trạng thái kiểm định</summary>
+        <div className="noesis-composite-explainer">
+          <div>
+            <strong>Vì sao CLA thiết kế các chỉ báo này?</strong>
+            <p>SCI, MAS và CSL được thiết kế như các chỉ báo tổng hợp thử nghiệm, tham chiếu nghiên cứu về học tập tự điều chỉnh (SRL), động lực/điều tiết nỗ lực và ổn định hành vi. Đây là cơ sở hình thành giả thuyết và biến quan sát, không phải bằng chứng rằng các chỉ số đã được công nhận hoặc kiểm định.</p>
+            <p>Phiên bản ánh xạ đang dùng: <strong>{cognitive.mappingVersion ?? cognitive.vector?.mappingVersion ?? "chưa xác định"}</strong>.</p>
+          </div>
+          <div>
+            <strong>Tài liệu tham chiếu</strong>
+            <ul>
+              <li><a href="https://www.testingstandards.net/open-access-files.html" target="_blank" rel="noopener noreferrer">AERA, APA &amp; NCME · Standards for Educational and Psychological Testing (2014)</a> — tham chiếu nguyên tắc diễn giải và sử dụng điểm.</li>
+              <li><a href="https://www.cosmin.nl/" target="_blank" rel="noopener noreferrer">COSMIN · Measurement properties</a> — tham chiếu taxonomy về độ tin cậy và giá trị đo lường; không phải chứng nhận cho CLA.</li>
+              <li><a href="https://doi.org/10.1016/j.edurev.2019.100292" target="_blank" rel="noopener noreferrer">Jansen et al. (2019)</a> — tổng quan phân tích về can thiệp học tập tự điều chỉnh.</li>
+              <li><a href="https://doi.org/10.1016/j.cedpsych.2021.101976" target="_blank" rel="noopener noreferrer">Theobald et al. (2021)</a> — tổng quan phân tích về chương trình SRL, thành tích, chiến lược và động lực.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="noesis-composite-caveat">Các tài liệu trên là nền tảng tham khảo phương pháp. Chúng không xác nhận SCI/MAS/CSL/CRI của CLA đã đạt độ tin cậy, giá trị đo lường hoặc hiệu quả dự báo. Muốn đưa ra claim đó phải có dữ liệu phù hợp, protocol được duyệt và kiểm định độc lập.</p>
+      </details>
 
       <div className="lumen-guide-interpretation" role="note">
         <strong>Nhớ:</strong> 7/7 là đủ ô dữ liệu, không phải AI chính xác 100%. Các chỉ báo hiện là proxy/quy tắc thử nghiệm, chưa phải thang đo tâm lý đã kiểm định.
