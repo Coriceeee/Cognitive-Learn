@@ -39,22 +39,22 @@ export default function GioiThieuPage() {
         <section className="cla-public-hero" aria-labelledby="cla-about-title">
           <div className="cla-public-hero-copy">
             <span className="cla-public-eyebrow">COGNITIVE LEARN AI <span aria-hidden="true">/</span> DÀNH CHO HỌC SINH</span>
-            <h1 id="cla-about-title">Một hành trình học tập có dữ liệu, có định hướng.</h1>
-            <p>Hiểu xuất phát điểm, lựa chọn bước tiếp theo và theo dõi sự thay đổi. Cognitive Learn AI kết nối hồ sơ học tập, phân tích, kế hoạch và cơ hội giáo dục trong một không gian dành riêng cho học sinh.</p>
+            <h1 id="cla-about-title">Từ học bạ đến lựa chọn ngành, trường và chiến lược tuyển sinh có căn cứ.</h1>
+            <p>Cognitive Learn AI hỗ trợ học sinh phân tích học lực, khám phá ngành nghề, đối chiếu trường đại học và phương thức xét tuyển, mô phỏng các kịch bản học tập rồi xây dựng kế hoạch hướng tới nguyện vọng. Mỗi gợi ý cần đi kèm dữ liệu, nguồn tham chiếu và giới hạn rõ ràng.</p>
             <div className="cla-public-hero-actions">
               <a className="cla-action-button cla-action-button--primary" href="/student">Vào không gian học tập <span aria-hidden="true">↗</span></a>
               <a className="cla-action-button cla-action-button--outline" href="#cla-about-modules">Khám phá sáu phân hệ</a>
             </div>
           </div>
           <aside className="cla-public-journey" aria-label="Vòng lặp trải nghiệm học sinh">
-            <span className="cla-public-panel-label">HÀNH TRÌNH HỌC TẬP</span>
+            <span className="cla-public-panel-label">TƯ VẤN TUYỂN SINH &amp; HƯỚNG NGHIỆP</span>
             <ol>
-              <li><span>01</span><div><strong>Hiểu điểm xuất phát</strong><small>ORIGO · NOESIS</small></div></li>
-              <li><span>02</span><div><strong>Khám phá lựa chọn</strong><small>ATLAS</small></div></li>
-              <li><span>03</span><div><strong>Lập kế hoạch hành động</strong><small>PRONOIA</small></div></li>
-              <li><span>04</span><div><strong>Theo dõi và điều chỉnh</strong><small>PRAXIS → chu kỳ mới</small></div></li>
+              <li><span>01</span><div><strong>Phân tích học lực và mục tiêu</strong><small>ORIGO · NOESIS</small></div></li>
+              <li><span>02</span><div><strong>Khám phá ngành và nghề nghiệp</strong><small>ATLAS</small></div></li>
+              <li><span>03</span><div><strong>Đối chiếu trường và phương thức xét tuyển</strong><small>ATLAS · PRONOIA</small></div></li>
+              <li><span>04</span><div><strong>Mô phỏng và lập kế hoạch đạt nguyện vọng</strong><small>PRONOIA · EVIDENTIA · PRAXIS</small></div></li>
             </ol>
-            <p>Mỗi bước phụ thuộc dữ liệu hiện có. Không có dữ liệu thì hệ thống sẽ nêu rõ phần còn thiếu.</p>
+            <p>Kết quả phụ thuộc học bạ, thông tin người học cung cấp và dữ liệu tuyển sinh đã được đối chiếu. CLA không cam kết kết quả trúng tuyển.</p>
           </aside>
         </section>
 
