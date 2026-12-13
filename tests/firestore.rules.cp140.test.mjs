@@ -193,7 +193,7 @@ test("CP140-E04 evidence cannot be edited or directly deleted", async () => {
   await assertSucceeds(writeRecord(db));
   const target = recordRef(db, UID.student);
   await assertFails(updateDoc(target, { "output.value": 100 }));
-  await assertFails(updateDoc(target, { "inputSnapshot.inputValues.4": 99 }));
+  await assertFails(updateDoc(target, { "inputSnapshot.inputValues": [99] }));
   await assertFails(deleteDoc(target));
 });
 
