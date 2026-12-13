@@ -64,8 +64,8 @@ test("CP136-05: NOESIS separates theoretical basis, current source fields, formu
   assert.match(guide, /Điều con số này không nói lên/);
   assert.match(guide, /AERA, APA &amp; NCME/);
   assert.match(guide, /Meaning Alignment Score/);
-  assert.match(guide, /Động lực tự đánh giá \\(proxy hiện tại\\)/);
-  assert.match(read("src/engines/cognitive/cognitiveEngine.ts"), /Meaning Alignment Score \\(proxy thử nghiệm\\)/);
+  assert.match(guide, /Động lực tự đánh giá [(]proxy hiện tại[)]/);
+  assert.match(read("src/engines/cognitive/cognitiveEngine.ts"), /Meaning Alignment Score [(]proxy thử nghiệm[)]/);
   assert.match(guide, /Jansen et al\. \(2019\)/);
   assert.match(adapter, /actionConsistency → studyConsistency → planCompletionRate/);
   assert.match(adapter, /motivationLevel → motivation/);
