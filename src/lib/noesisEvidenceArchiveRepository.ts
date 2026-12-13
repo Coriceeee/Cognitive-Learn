@@ -1,5 +1,5 @@
 import {
-  collection, deleteDoc, doc, getDocFromServer, getDocsFromServer,
+  collection, doc, getDocFromServer, getDocsFromServer,
   limit, orderBy, query, serverTimestamp, writeBatch,
 } from "firebase/firestore";
 import { auth, db } from "./firebase";
