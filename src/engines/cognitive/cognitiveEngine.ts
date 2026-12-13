@@ -35,7 +35,7 @@ export type CognitiveResult = {
 
 const DESCRIPTIONS: Record<CognitiveCode, { name: string; description: string }> = {
   SCI: { name: "Self Coherence Index (proxy thử nghiệm)", description: "Chỉ báo thay thế từ nhất quán hành động/hoàn thành kế hoạch; chưa đo đầy đủ mục tiêu–kế hoạch–hành động hoặc kiểm định tâm trắc." },
-  MAS: { name: "Meaning Alignment Score (proxy thử nghiệm)", description: "Hiện mới có tín hiệu động lực tự báo cáo, chưa đo đủ kiên trì/khả năng bỏ dở; không phải thang tâm lý đã chuẩn hóa." },
+  MAS: { name: "Motivation & Action Stability (proxy thử nghiệm)", description: "Hiện mới có tín hiệu động lực tự báo cáo, chưa đo đủ kiên trì/khả năng bỏ dở; không phải thang tâm lý đã chuẩn hóa." },
   CSL: { name: "Cognitive Stability Level (proxy thử nghiệm)", description: "Biến hiện tại phản ánh chiến lược học tập, chưa đủ đo ổn định hành vi/ra quyết định; cần bổ sung đo lường và kiểm định." },
   GVI: { name: "Goal Volatility Index (proxy)", description: "Tần suất đổi mục tiêu; giá trị lớn là tín hiệu cần xem xét." },
   BDI: { name: "Behavior Drift Index (proxy)", description: "Biến động giữa hai lần đo có dữ liệu hợp lệ." },
