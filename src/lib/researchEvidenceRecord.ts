@@ -240,7 +240,10 @@ export function validateResearchEvidenceRecord(record: ResearchEvidenceRecord): 
     || !SHA256.test(record.digest)) {
     throw new Error("CP140_INVALID_RESEARCH_EVIDENCE_RECORD");
   }
-  if (hasDirectIdentifierKey(record) || record.factors.some(factor =>\n    DIRECT_IDENTIFIER_KEYS.has(factor.name.toLowerCase().replace(/[^a-z]/g, "")))) {\n    throw new Error("CP140_DIRECT_IDENTIFIER_FIELD");\n  }
+  if (hasDirectIdentifierKey(record) || record.factors.some(factor =>
+    DIRECT_IDENTIFIER_KEYS.has(factor.name.toLowerCase().replace(/[^a-z]/g, "")))) {
+    throw new Error("CP140_DIRECT_IDENTIFIER_FIELD");
+  }
   return record;
 }
 
