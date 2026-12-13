@@ -44,7 +44,7 @@ export default function AtlasOfficialSourceRegistry() {
         <ul>
           {officialAdmissionRegistryMeta.sourceTypes.map(source => (
             <li key={source.name}>
-              {source.url
+              {"url" in source && source.url
                 ? <><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>: {source.purpose}</>
                 : <><strong>{source.name}</strong>: {source.purpose}</>}
             </li>
