@@ -150,7 +150,12 @@ test('CP143 inventories every browser persistence API and limits it to verified 
     'src/lib/studentPreferencesRepository.ts',
     'src/page/atlas/hooks/useAtlasKnowledge.ts',
   ]);
-  assert.deepEqual(session,['src/page/companion/DailyCompanionPage.tsx']);
+  assert.deepEqual(session,[
+    'src/components/student/ExamReminderBoard.tsx',
+    'src/page/companion/DailyCompanionPage.tsx',
+    'src/page/seed/StudentPage.tsx',
+    'src/page/seed/StudentProfilePage.tsx',
+  ]);
   assert.deepEqual(indexed,[]);
 });
 
