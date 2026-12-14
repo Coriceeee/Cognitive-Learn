@@ -33,6 +33,10 @@ test("CP140-H04: cyclic, sparse, accessor and symbol-bearing structures are reje
   cycle.self = cycle;
   assert.throws(() => canonicalizeEvidenceValue(cycle), /cyclic/);
   assert.throws(() => canonicalizeEvidenceValue([, 1]), /sparse/);
+  const hiddenArrayProperty = [1];
+  Object.defineProperty(hiddenArrayProperty, "4294967295", { value: 2, enumerable: false });
+  assert.throws(() => canonicalizeEvidenceValue(hiddenArrayProperty), /non-index/);
+  assert.throws(() => computeEvidenceIntegrityHash(new Date()), /plain object/);
   const accessor = {};
   Object.defineProperty(accessor, "secret", { enumerable: true, get() { throw new Error("must not execute"); } });
   assert.throws(() => canonicalizeEvidenceValue(accessor), /data properties/);
