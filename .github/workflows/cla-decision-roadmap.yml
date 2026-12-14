@@ -152,6 +152,15 @@ jobs:
         run: node --experimental-strip-types --test tests/cp42-institution-discovery.test.mjs
       - name: CP97 — verified cross-module data lineage and empty Seed curriculum
         run: npm run test:cp97:integration
+      - name: Set up Java 21 for isolated Firestore Rules emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Firebase CLI for fixed demo-project emulator
+        run: npm install --global firebase-tools
+      - name: CP21 and CP142 Firestore Rules authorization acceptance (demo emulator only)
+        run: npm run test:rules:emulator
       - name: TypeScript API and production build
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
