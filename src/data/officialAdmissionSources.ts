@@ -33,7 +33,8 @@ export type OfficialUniversity = {
   applicationUrl?: string;
   years: YearAdmissionSource[];
 };
-export const admissionYears: AdmissionYear[] = [2027, 2026, 2025, 2024];
+export const admissionYears: AdmissionYear[] = [2026, 2025, 2024, 2027];
+export const admissionYearOptions: AdmissionYear[] = [2027, 2026, 2025, 2024];
 
 /**
  * Provenance for the curated local admission registry.
