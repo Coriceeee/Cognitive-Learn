@@ -32,8 +32,10 @@ test('PRONOIA keeps legacy draft keys while supporting ORIGO subjects outside th
 });
 
 test('PRONOIA score prefill is mapped from ORIGO transcript subjects, not a fixed six-subject map',()=>{
-  assert.match(page,/transcript\.data\?\.currentSubjects \?\? \[\]/);
-  assert.match(page,/getOrionSubjectKey\(subject\)/);
+  assert.match(page,/getLatestSubjectGrades\(transcript\.data\)/);
+  assert.match(page,/for \(const grade of supportedGrades\)/);
+  assert.match(page,/getOrionSubjectKey\(grade\.subject\)/);
+  assert.match(page,/seedSubjectsSnapshot/);
 });
 
 test('ORIGO locks the chosen four electives and foreign language after the first saved curriculum',()=>{
@@ -46,7 +48,7 @@ test('ORIGO locks the chosen four electives and foreign language after the first
 
 test("PRONOIA explains the stable ORIGO curriculum without implying the exam pair is locked", () => {
   const page = fs.readFileSync("src/page/orion/OrionPage.tsx", "utf8");
-  assert.match(page, /môn học đã được xác minh từ hồ sơ ORIGO/);
+  assert.match(page, /môn đã được xác minh từ hồ sơ ORIGO/);
   assert.match(page, /Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên/);
   assert.doesNotMatch(page, /Khi thay đổi môn học tại ORIGO, danh sách này sẽ tự cập nhật/);
 });
