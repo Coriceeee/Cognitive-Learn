@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {
-  admissionYears, officialUniversities, officialAdmissionRegistryMeta,
+  admissionYears, admissionYearOptions, admissionCoverageYears, officialUniversities, officialAdmissionRegistryMeta,
   getAdmissionYearStatus, findOfficialUniversities,
 } from "../src/data/officialAdmissionSources.ts";
 import {
@@ -11,7 +11,9 @@ import {
 } from "../src/lib/institutionDiscovery.ts";
 
 test("Batch 1 CP141 tracks 2027 without fabricating source records",()=>{
-  assert.ok(admissionYears.includes(2027));
+  assert.equal(admissionYears.length,3);
+  assert.ok(admissionYearOptions.includes(2027));
+  assert.ok(admissionCoverageYears.includes(2027));
   const status=getAdmissionYearStatus(2027);
   assert.equal(status.status,"NO_VERIFIED_SOURCE_IN_REGISTRY");
   assert.equal(status.sourceCount,0);
