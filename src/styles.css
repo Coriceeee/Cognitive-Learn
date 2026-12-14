@@ -163,3 +163,7 @@
 /* CP137: intent-first student entry without replacing the four-stage journey. */
 @import "./styles/72-cla-student-intent-start.css";
 @import "./styles/73-cp139-noesis-evidence-record.css";
+
+
+/* CP141: CSS/SVG-native login composition; no raster background artwork. */
+@import "./styles/74-cla-login-reference-background.css";

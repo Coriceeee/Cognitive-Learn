@@ -6,27 +6,34 @@ const root=path.resolve(__dirname,"..");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const login=read("src/page/auth/LoginPage.tsx");
 const entry=read("src/styles.css");
-const styles=read("src/styles/68-cla-login-minimal-daylight.css");
+const baseStyles=read("src/styles/68-cla-login-minimal-daylight.css");
+const nativeStyles=read("src/styles/74-cla-login-reference-background.css");
 
-test("CP77: login carries the approved CLA brand message",()=>{
- for(const phrase of ["Hiểu học lực.","Khám phá ngành nghề.","Chọn trường có căn cứ.","Lập chiến lược nguyện vọng.","trợ lý AI tư vấn tuyển sinh và hướng nghiệp"])assert.ok(login.includes(phrase),phrase);
- assert.doesNotMatch(login,/cla-login-feature-pills|ONE CONNECTED JOURNEY/);
+test("CP77: login uses the newly approved Cognitive Learn statement and leaves message copy space",()=>{
+ for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","cla-login-message-slot","cla-login-message-accent","COGNITIVE","LEARN"])assert.ok(login.includes(phrase),phrase);
+ assert.match(login,/<div className="cla-login-message-slot" aria-hidden="true">\s*<span className="cla-login-message-accent" \/>\s*<span className="cla-login-message-space" \/><\/div>/);
+ assert.doesNotMatch(login,/cla-login-student-preview|Hiểu học lực\./);
 });
-test("CP77: hero presents the student profile snapshot from the reference",()=>{
- for(const phrase of ["cla-login-student-preview","Hồ sơ minh họa","Dữ liệu mẫu · không phải kết quả thật","Nguyện vọng minh họa: CNTT","78","64","82","25.6","Kịch bản điểm","Gợi ý minh họa: tăng 2 buổi Toán"])assert.ok(login.includes(phrase),phrase);
- assert.match(login,/cla-login-student-preview" aria-hidden="true"/);
- assert.doesNotMatch(login,/cla-login-brain-hologram|brainHologramArt/);
+
+test("CP77: journey is drawn with native SVG and CSS rather than a raster background",()=>{
+ for(const phrase of ["cla-login-journey","step-profile","Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art"])assert.ok(login.includes(phrase),phrase);
+ assert.doesNotMatch(nativeStyles,/background(?:-image)?\s*:[^;]*url\(/i);
+ assert.doesNotMatch(nativeStyles,/login-background\.webp/);
+ assert.match(nativeStyles,/linear-gradient/);
 });
+
 test("CP77: preserves all auth paths and Firestore authorization",()=>{
- for(const piece of ['className="auth-side cla-login-auth"','className="login-card"',"handleLogin","handleRegister","handleGoogleLogin","handlePasswordReset","handleResumeVerification","signInWithEmailAndPassword","signInWithPopup","sendPasswordResetEmail","getDocFromServer"])assert.ok(login.includes(piece),piece);
+ for(const piece of ['className="auth-side cla-login-auth"','className="login-card"',"handleLogin","handleRegister","handleGoogleLogin","handlePasswordReset","handleResumeVerification","signInWithEmailAndPassword","signInWithPopup","sendPasswordResetEmail","getDocFromServer","checkAccountDocument"])assert.ok(login.includes(piece),piece);
 });
-test("CP77: password visibility uses a blue two-eye control with an accessible label",()=>{
+
+test("CP77: password visibility keeps the accessible two-eye control",()=>{
  assert.match(login,/cla-password-eyes is-visible/);
  assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
- assert.match(styles,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
- assert.match(styles,/prefers-reduced-motion/);
+ assert.match(baseStyles,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
+ assert.match(nativeStyles,/prefers-reduced-motion/);
 });
-test("CP77: screenshot layout remains responsive and keyboard accessible",()=>{
- assert.ok(entry.includes("68-cla-login-minimal-daylight.css"));
- for(const selector of [".cla-login-shell.cla-login-minimal",".cla-login-hero-panel",".cla-login-student-card",".cla-login-right-column",".cla-login-product-heading","focus-visible","@media(max-width:1450px)","@media(max-width:760px)","@media(max-width:520px)"])assert.ok(styles.includes(selector),selector);
+
+test("CP77: native login composition is responsive and keyboard accessible",()=>{
+ assert.ok(entry.includes("74-cla-login-reference-background.css"));
+ for(const selector of [".cla-login-shell.cla-login-minimal.cla-login-reference",".cla-login-hero-panel",".cla-login-journey",".cla-login-right-column",".cla-login-message-accent","focus-visible","@media (max-width: 1180px)","@media (max-width: 760px)","@media (max-width: 520px)"])assert.ok(nativeStyles.includes(selector),selector);
 });

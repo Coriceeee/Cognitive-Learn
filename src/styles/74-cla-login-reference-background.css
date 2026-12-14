@@ -1,0 +1,817 @@
+/* CP141 — CSS/SVG-native login composition. No raster background artwork. */
+.cla-login-shell.cla-login-minimal.cla-login-reference {
+  --cla-login-ink: #12356f;
+  --cla-login-muted: #5d7192;
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(460px, .88fr);
+  align-items: center !important;
+  gap: clamp(42px, 5.2vw, 92px);
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(24px, 3.8vh, 44px) clamp(28px, 5.2vw, 92px);
+  box-sizing: border-box;
+  overflow-x: clip;
+  overflow-y: auto;
+  color: var(--cla-login-ink);
+  background:
+    radial-gradient(ellipse at 2% 5%, rgba(118, 196, 246, .24), transparent 31rem),
+    radial-gradient(ellipse at 91% 9%, rgba(177, 164, 255, .2), transparent 34rem),
+    radial-gradient(ellipse at 48% 58%, rgba(255, 255, 255, .9), transparent 45rem),
+    linear-gradient(118deg, #f4faff 0%, #f8f9ff 53%, #f2f2ff 100%);
+}
+.cla-login-reference::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  opacity: .34;
+  background-image: radial-gradient(rgba(85, 143, 203, .18) .65px, transparent .65px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+}
+.cla-login-reference::after {
+  position: absolute;
+  top: -310px;
+  right: -210px;
+  z-index: 0;
+  width: 610px;
+  height: 610px;
+  border: 1px solid rgba(133, 151, 235, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(133, 151, 235, .035), 0 0 0 76px rgba(133, 151, 235, .025);
+  pointer-events: none;
+  content: "";
+}
+.cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+  position: relative;
+  height: auto !important;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  display: flex !important;
+  width: 100%;
+  min-width: 0;
+  min-height: min(700px, calc(100svh - 88px));
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel::before {
+  display: none !important;
+  content: none !important;
+}
+.cla-login-reference .cla-login-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 0 clamp(48px, 6vh, 72px);
+  padding: 0;
+}
+.cla-login-reference .cla-login-brand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  color: #143b80;
+  text-decoration: none;
+}
+.cla-login-reference .cla-login-brand__mark {
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 12px;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 4px 10px rgba(48, 112, 193, .12));
+}
+.cla-login-reference .cla-login-brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1;
+}
+.cla-login-reference .cla-login-brand__wordmark span {
+  color: #123d91;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.cla-login-reference .cla-login-brand__wordmark strong {
+  color: #169dcc;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .31em;
+}
+.cla-login-reference .cla-login-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+}
+.cla-login-reference .cla-login-hero-content h1 {
+  max-width: 760px;
+  margin: 0;
+  color: #102f91;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(49px, 4.25vw, 74px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  font-kerning: normal;
+  word-spacing: normal;
+  text-wrap: balance;
+}
+.cla-login-reference .cla-login-hero-content h1 em {
+  background: linear-gradient(100deg, #168fe9 5%, #236fe6 53%, #8115db 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.cla-login-reference .cla-login-message-slot {
+  display: flex;
+  width: min(100%, 560px);
+  min-height: 100px;
+  align-items: stretch;
+  gap: 22px;
+  margin-top: clamp(34px, 4.3vh, 52px);
+}
+.cla-login-reference .cla-login-message-accent {
+  display: block;
+  width: 6px;
+  min-height: 94px;
+  flex: 0 0 6px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #1aa8ee 0%, #3869ef 52%, #a02de5 100%);
+  box-shadow: 0 3px 12px rgba(94, 104, 231, .15);
+}
+.cla-login-reference .cla-login-message-space {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cla-login-reference .cla-login-journey {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 780px);
+  height: 220px;
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.cla-login-reference .cla-login-journey-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cla-login-reference .cla-login-journey-track-shadow {
+  fill: none;
+  stroke: rgba(255, 255, 255, .95);
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+.cla-login-reference .cla-login-journey-track-line {
+  fill: none;
+  stroke: url(#claJourneyGradient);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.cla-login-reference .cla-login-journey-track circle {
+  fill: #fff;
+  stroke: #53a9ef;
+  stroke-width: 4;
+  filter: drop-shadow(0 2px 4px rgba(62, 124, 220, .2));
+}
+.cla-login-reference .cla-login-journey-step {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  min-width: 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #102f83;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+.cla-login-reference .cla-login-journey-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .96);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: 0 8px 24px rgba(64, 113, 189, .12), inset 0 1px 0 #fff;
+  backdrop-filter: blur(8px);
+}
+.cla-login-reference .cla-login-journey-icon svg {
+  display: block;
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: #1687df;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cla-login-reference .step-profile { left: 0; top: 116px; }
+.cla-login-reference .step-analysis { left: 22%; top: 76px; }
+.cla-login-reference .step-forecast { left: 66%; top: 59px; }
+.cla-login-reference .step-direction { right: 0; top: 3px; }
+.cla-login-reference .cla-login-journey-compass {
+  position: absolute;
+  z-index: 3;
+  top: 30px;
+  left: 43%;
+  display: grid;
+  width: 132px;
+  height: 132px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .96);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 0%, #f7fbff 60%, #eaf3ff 100%);
+  box-shadow: 0 12px 32px rgba(80, 120, 196, .17), inset 0 2px 8px #fff;
+}
+.cla-login-reference .cla-login-journey-compass svg {
+  display: block;
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+.cla-login-reference .compass-outer {
+  fill: rgba(255, 255, 255, .28);
+  stroke: #b9d2f6;
+  stroke-width: 3;
+}
+.cla-login-reference .compass-inner {
+  fill: rgba(235, 244, 255, .55);
+  stroke: #d9e7fb;
+  stroke-width: 1.5;
+}
+.cla-login-reference .compass-ticks {
+  fill: none;
+  stroke: #8daee8;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cla-login-reference .compass-center {
+  fill: #fff;
+  stroke: #348de7;
+  stroke-width: 2;
+}
+.cla-login-reference .cla-login-compass-decoration {
+  position: absolute;
+  right: -22px;
+  bottom: 60px;
+  z-index: 1;
+  width: 88px;
+  height: 88px;
+  opacity: .64;
+  filter: drop-shadow(0 5px 13px rgba(90, 118, 216, .16));
+}
+.cla-login-reference .cla-login-compass-decoration svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cla-login-reference .cla-login-compass-decoration circle {
+  fill: none;
+  stroke: rgba(106, 157, 230, .42);
+  stroke-width: 1.5;
+}
+.cla-login-reference .cla-login-compass-decoration path:first-of-type {
+  fill: rgba(84, 141, 235, .18);
+  stroke: rgba(112, 96, 225, .55);
+  stroke-width: 1;
+}
+.cla-login-reference .cla-login-compass-decoration path:last-of-type {
+  fill: rgba(143, 91, 224, .38);
+}
+.cla-login-reference .cla-login-right-column {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.cla-login-reference .cla-login-auth {
+  display: block;
+  width: min(100%, 570px);
+  min-width: 0;
+  margin: 0;
+}
+.cla-login-reference .cla-login-auth .login-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(30px, 2.8vw, 40px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .98);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 26px 78px rgba(68, 94, 157, .16), 0 4px 18px rgba(71, 132, 193, .055), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(20px) saturate(1.14);
+  backdrop-filter: blur(20px) saturate(1.14);
+}
+.cla-login-reference .login-card-head {
+  margin: 0 0 18px;
+}
+.cla-login-reference .login-card-head p {
+  margin: 0 0 11px;
+  color: #286bb7;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .14em;
+}
+.cla-login-reference .login-card-head h2 {
+  max-width: 100%;
+  margin: 0;
+  color: #14366c;
+  font-size: clamp(36px, 2.7vw, 44px);
+  font-weight: 950;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.cla-login-reference .cla-login-card-subtitle {
+  display: block;
+  margin-top: 9px;
+  color: #536a8d;
+  font-size: 17px;
+  font-weight: 560;
+  line-height: 1.45;
+}
+.cla-login-reference .cla-login-intro {
+  margin: 0 0 13px;
+  color: #5b718d;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.55;
+}
+.cla-login-reference .cla-login-account-note {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 11px 13px;
+  border: 1px solid rgba(208, 226, 246, .92);
+  border-radius: 13px;
+  background: rgba(239, 247, 255, .82);
+  color: #536e8b;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.cla-login-reference .cla-login-account-note svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  color: #347ec7;
+}
+.cla-login-reference .cla-login-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 0;
+}
+.cla-login-reference .cla-login-field {
+  display: grid;
+  gap: 8px;
+  color: #244a74;
+  font-size: 14px;
+  font-weight: 850;
+}
+.cla-login-reference .cla-login-input-shell {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #d4e0ef;
+  border-radius: 14px;
+  background: rgba(252, 254, 255, .97);
+  color: #7893af;
+  box-shadow: inset 0 1px 2px rgba(23, 57, 95, .025);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.cla-login-reference .cla-login-input-shell > svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  color: #52749f;
+  stroke-width: 1.9;
+}
+.cla-login-reference .cla-login-input-shell:focus-within {
+  border-color: #80b5ef;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(51, 143, 222, .11);
+}
+.cla-login-reference .cla-login-input-shell input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #193e6e;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cla-login-reference .cla-login-input-shell input::placeholder { color: #9aadc2; }
+.cla-login-reference .cla-login-password-field { padding-right: 9px; }
+.cla-login-reference .cla-login-password-field .peek-toggle {
+  position: static;
+  display: grid;
+  width: 58px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #2d70ec 0%, #24a9ed 100%);
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(42, 127, 219, .16);
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-password-field .peek-toggle svg {
+  display: block;
+  width: 41px;
+  height: 19px;
+}
+.cla-login-reference .cla-login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+.cla-login-reference .auth-reset-button {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #214a76;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-submit {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(100deg, #245fe8 0%, #277fe9 55%, #2ab2e7 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 950;
+  box-shadow: 0 12px 24px rgba(55, 119, 220, .19);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.cla-login-reference .cla-login-submit svg {
+  width: 20px;
+  height: 20px;
+}
+.cla-login-reference .cla-login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.06);
+  box-shadow: 0 15px 28px rgba(55, 119, 220, .23);
+}
+.cla-login-reference .google-button {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1px solid #d8e4f1;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  color: #24496d;
+  font-size: 14px;
+  font-weight: 850;
+  box-shadow: 0 5px 15px rgba(35, 90, 143, .045);
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.cla-login-reference .google-button:hover:not(:disabled) {
+  border-color: #a9c9ea;
+  box-shadow: 0 8px 19px rgba(35, 90, 143, .08);
+}
+.cla-login-reference .cla-login-google-mark {
+  display: inline-flex;
+  width: 21px;
+  height: 21px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: #4285f4;
+}
+.cla-login-reference .cla-login-google-mark svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.cla-login-reference .cla-login-auth-switch {
+  margin: 2px 0 0;
+  color: #71859e;
+  font-size: 13px;
+  text-align: center;
+}
+.cla-login-reference .cla-login-auth-switch button {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(35, 120, 207, .35);
+  background: transparent;
+  color: #1768cb;
+  font-size: inherit;
+  font-weight: 950;
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-resume-button {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d8e8f6;
+  border-radius: 11px;
+  background: #f3f8fd;
+  color: #557795;
+  font-size: 11px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.cla-login-reference .login-message {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #dce8f4;
+  border-radius: 12px;
+  background: rgba(244, 249, 255, .95);
+  color: #315c83;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.cla-login-reference .cla-auth-network-help {
+  display: grid;
+  gap: 8px;
+  color: #587694;
+  font-size: 12px;
+}
+.cla-login-reference .cla-auth-network-help button {
+  border: 0;
+  background: transparent;
+  color: #2177cc;
+  font-weight: 850;
+  text-align: left;
+  cursor: pointer;
+}
+.cla-login-reference .cla-auth-network-help p { margin: 0; line-height: 1.5; }
+.cla-login-reference .cla-login-auth button:focus-visible,
+.cla-login-reference .cla-login-auth input:focus-visible,
+.cla-login-reference .cla-login-brand:focus-visible {
+  outline: 3px solid rgba(69, 137, 225, .48);
+  outline-offset: 3px;
+}
+.cla-login-reference .cla-login-wave-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: clamp(120px, 19vh, 205px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.cla-login-reference .cla-login-wave-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cla-login-reference .cla-login-wave-art + * { position: relative; }
+@media (max-width: 1180px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 34px clamp(22px, 6vw, 72px) 46px;
+  }
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: 600px;
+  }
+  .cla-login-reference .cla-login-topbar {
+    margin-bottom: 66px;
+  }
+  .cla-login-reference .cla-login-right-column {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 610px);
+    justify-self: center;
+  }
+  .cla-login-reference .cla-login-auth { width: 100%; }
+  .cla-login-reference .cla-login-compass-decoration { right: 2px; }
+}
+@media (max-width: 760px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    gap: 20px;
+    padding: 24px 18px 34px;
+  }
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: 500px;
+  }
+  .cla-login-reference .cla-login-topbar {
+    min-height: 44px;
+    margin-bottom: 54px;
+  }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 45px;
+    height: 45px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark span { font-size: 23px; }
+  .cla-login-reference .cla-login-hero-content h1 {
+    font-size: clamp(42px, 8.6vw, 58px);
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 76px;
+    margin-top: 28px;
+  }
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 76px;
+  }
+  .cla-login-reference .cla-login-journey {
+    height: 176px;
+    margin-top: 14px;
+  }
+  .cla-login-reference .cla-login-journey-step {
+    min-width: 56px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .cla-login-reference .cla-login-journey-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .cla-login-reference .cla-login-journey-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+  .cla-login-reference .step-profile { top: 99px; }
+  .cla-login-reference .step-analysis { top: 67px; }
+  .cla-login-reference .step-forecast { top: 49px; }
+  .cla-login-reference .step-direction { top: 0; }
+  .cla-login-reference .cla-login-journey-compass {
+    top: 25px;
+    left: 43%;
+    width: 94px;
+    height: 94px;
+  }
+  .cla-login-reference .cla-login-journey-compass svg {
+    width: 82px;
+    height: 82px;
+  }
+  .cla-login-reference .cla-login-compass-decoration {
+    right: -7px;
+    bottom: 30px;
+    width: 62px;
+    height: 62px;
+  }
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 30px 25px;
+    border-radius: 24px;
+  }
+  .cla-login-reference .login-card-head h2 { font-size: 36px; }
+}
+@media (max-width: 520px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    padding: 22px 14px 30px;
+  }
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: 440px;
+  }
+  .cla-login-reference .cla-login-topbar { margin-bottom: 44px; }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark span { font-size: 20px; }
+  .cla-login-reference .cla-login-brand__wordmark strong { font-size: 9px; }
+  .cla-login-reference .cla-login-hero-content h1 {
+    font-size: clamp(37px, 9vw, 47px);
+    line-height: 1.1;
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 66px;
+    margin-top: 23px;
+  }
+  .cla-login-reference .cla-login-message-accent { min-height: 66px; }
+  .cla-login-reference .cla-login-journey {
+    width: 100%;
+    height: 150px;
+    margin-top: 8px;
+  }
+  .cla-login-reference .cla-login-journey-step {
+    min-width: 47px;
+    font-size: 9px;
+  }
+  .cla-login-reference .cla-login-journey-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+  }
+  .cla-login-reference .cla-login-journey-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .cla-login-reference .step-profile { top: 87px; }
+  .cla-login-reference .step-analysis { top: 60px; }
+  .cla-login-reference .step-forecast { top: 42px; }
+  .cla-login-reference .step-direction { top: 0; }
+  .cla-login-reference .cla-login-journey-compass {
+    top: 20px;
+    left: 42%;
+    width: 78px;
+    height: 78px;
+  }
+  .cla-login-reference .cla-login-journey-compass svg {
+    width: 68px;
+    height: 68px;
+  }
+  .cla-login-reference .cla-login-compass-decoration { display: none; }
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 26px 20px;
+    border-radius: 21px;
+  }
+  .cla-login-reference .login-card-head h2 { font-size: 32px; }
+  .cla-login-reference .cla-login-card-subtitle { font-size: 15px; }
+  .cla-login-reference .cla-login-intro { font-size: 12px; }
+  .cla-login-reference .cla-login-account-note {
+    margin-bottom: 16px;
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+  .cla-login-reference .cla-login-form { gap: 13px; }
+  .cla-login-reference .cla-login-field { font-size: 13px; }
+  .cla-login-reference .cla-login-input-shell { min-height: 54px; }
+  .cla-login-reference .cla-login-input-shell input {
+    height: 50px;
+    font-size: 14px;
+  }
+  .cla-login-reference .cla-login-submit {
+    min-height: 54px;
+    font-size: 15px;
+  }
+  .cla-login-reference .google-button {
+    min-height: 52px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference *,
+  .cla-login-reference *::before,
+  .cla-login-reference *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
