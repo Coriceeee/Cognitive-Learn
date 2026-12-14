@@ -35,6 +35,8 @@
 .cla-login-reference .cla-login-journey {
   width: min(100%, 900px);
   height: 245px;
+  /* Lift the complete roadmap slightly from the lower edge of the hero. */
+  transform: translateY(-18px);
 }
 .cla-login-reference .cla-login-journey-step {
   min-width: 88px;
@@ -153,6 +155,7 @@
     width: 100%;
     height: 190px;
     margin-top: 18px;
+    transform: translateY(-10px);
   }
   .cla-login-reference .cla-login-journey-step {
     min-width: 64px;
