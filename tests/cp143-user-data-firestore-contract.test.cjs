@@ -132,3 +132,24 @@ test('CP143 push-device ownership is verified from Firestore and no durable brow
   assert.match(status,/check:"current-push-device"/);
   assert.match(status,/isCurrentPushDeviceRegistered\(uid\)/);
 });
+
+test('CP143 inventories every browser persistence API and limits it to verified migration or transient UI',()=>{
+  const sourceRoot=path.join(root,'src');
+  const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>{
+    const full=path.join(directory,entry.name);
+    return entry.isDirectory()?walk(full):/\.(ts|tsx|js|jsx|mjs|cjs)$/.test(entry.name)?[full]:[];
+  });
+  const files=walk(sourceRoot);
+  const relative=full=>path.relative(root,full).split(path.sep).join('/');
+  const local=files.filter(file=>/\blocalStorage\b/.test(fs.readFileSync(file,'utf8'))).map(relative).sort();
+  const session=files.filter(file=>/\bsessionStorage\b/.test(fs.readFileSync(file,'utf8'))).map(relative).sort();
+  const indexed=files.filter(file=>/\bindexedDB\b/i.test(fs.readFileSync(file,'utf8'))).map(relative).sort();
+  assert.deepEqual(local,[
+    'src/lib/examCalendarRepository.ts',
+    'src/lib/studentPreferencesRepository.ts',
+    'src/page/atlas/hooks/useAtlasKnowledge.ts',
+  ]);
+  assert.deepEqual(session,['src/page/companion/DailyCompanionPage.tsx']);
+  assert.deepEqual(indexed,[]);
+});
+
