@@ -64,6 +64,6 @@ test("Batch 1 CP141 UI distinguishes 2027 source status and the partial universi
   assert.match(ui,/getAdmissionYearStatus\(year\)/);
   assert.match(ui,/không phải mẫu số toàn quốc/);
   assert.match(ui,/không bao gồm đầy đủ các trường cao đẳng/);
-  assert.match(coverage,/admissionYears/);
+  assert.match(coverage,/admissionCoverageYears/);
   assert.match(tool,/\[2027,2026,2025,2024\]/);
 });
