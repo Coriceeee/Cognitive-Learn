@@ -1,5 +1,5 @@
 import {
-  addDoc,collection,deleteDoc,getDocsFromServer,limit,onSnapshot,orderBy,query,
+  addDoc,collection,deleteDoc,doc,getDocsFromServer,limit,onSnapshot,orderBy,query,
   serverTimestamp,updateDoc,writeBatch,type Unsubscribe,
 } from "firebase/firestore";
 import {auth,db} from "./firebase";
@@ -71,11 +71,11 @@ export async function createAdvisorTurn(uid:string,question:string,pageContext:s
 export async function completeAdvisorTurn(uid:string,turnId:string,result:AdvisorTurnCompletion):Promise<void>{
   assertOwner(uid);
   if(!turnId||result.answer.length>4000)throw new Error("Phản hồi trợ lý vượt giới hạn lưu trữ.");
-  await updateDoc(collection(turnsFor(uid),turnId),{
+  await updateDoc(doc(turnsFor(uid),turnId),{
     answer:result.answer,status:"COMPLETE",source:result.source??null,
     destination:result.destination??null,linkLabel:result.linkLabel??null,
     updatedAt:serverTimestamp(),completedAt:serverTimestamp(),
-  } as never);
+  });
   assertOwner(uid);
 }
 export async function failAdvisorTurn(uid:string,turnId:string):Promise<void>{
