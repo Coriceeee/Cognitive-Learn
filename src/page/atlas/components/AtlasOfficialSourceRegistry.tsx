@@ -1,7 +1,7 @@
 import {auditNationalCoverage} from "../../../lib/nationalCoverageAudit";
 import { nationalCutoffs, normalizeNational } from "../../../lib/nationalAdmissionRegistry";
 import { useMemo, useState } from "react";
-import { admissionYears, methodLabels, officialAdmissionRegistryMeta, officialUniversities } from "../../../data/officialAdmissionSources";
+import { admissionCoverageYears, methodLabels, officialAdmissionRegistryMeta, officialUniversities } from "../../../data/officialAdmissionSources";
 import { useIsAdmin } from "../../../lib/useIsAdmin";
 
 /** Source completeness is shown as a provenance metric, not a national coverage claim. */
@@ -19,8 +19,8 @@ export default function AtlasOfficialSourceRegistry() {
   const yearRecords = officialUniversities.flatMap(university => university.years);
   const methodVerifiedCount = yearRecords.filter(record => record.detailsStatus === "institution_method_verified").length;
   const archiveOnlyCount = yearRecords.filter(record => record.detailsStatus === "official_archive_only").length;
-  const missingYearCount = officialUniversities.length * admissionYears.length - yearRecords.length;
-  const totalYearSlots = officialUniversities.length * admissionYears.length;
+  const missingYearCount = officialUniversities.length * admissionCoverageYears.length - yearRecords.length;
+  const totalYearSlots = officialUniversities.length * admissionCoverageYears.length;
   const audit = useMemo(() => auditNationalCoverage(), []);
   const reviewedAt = new Date(`${officialAdmissionRegistryMeta.lastReviewedAt}T00:00:00Z`);
   const freshnessLimitMs = officialAdmissionRegistryMeta.freshnessWindowDays * 24 * 60 * 60 * 1000;
@@ -109,7 +109,7 @@ export default function AtlasOfficialSourceRegistry() {
               {university.applicationUrl && <a href={university.applicationUrl} target="_blank" rel="noopener noreferrer">Cổng đăng ký ↗</a>}
             </div>
             <div className="cla-source-year-list">
-              {admissionYears.map(year => {
+              {admissionCoverageYears.map(year => {
                 const record = university.years.find(item => item.year === year);
                 const numericCount = nationalCutoffs.filter(item => item.universityId === university.id && item.year === year).length;
                 return (
