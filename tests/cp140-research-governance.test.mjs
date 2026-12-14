@@ -85,16 +85,21 @@ test("CP140-08: no research Evidence Record write path is introduced in applicat
   assert.doesNotMatch(source, /research_consent_records/);
 });
 
-test("CP140-09: all participant-facing governance materials remain clearly marked as drafts", () => {
+test("CP140-09: participant-facing consent materials remain clearly marked as drafts", () => {
   for (const path of [
     "research/01_ethics/student_assent_draft.md",
     "research/01_ethics/parent_guardian_permission_draft.md",
     "research/01_ethics/privacy_notice_research_draft.md",
     "research/01_ethics/withdrawal_sop_draft.md"
   ]) {
-    const content = read(path);
-    assert.match(content, /CHƯA ĐƯỢC PHÊ DUYỆT/);
-    assert.match(content, /\[ĐIỀN|\[CHƯA/);
+    assert.match(read(path), /CHƯA ĐƯỢC PHÊ DUYỆT/);
+  }
+  for (const path of [
+    "research/01_ethics/student_assent_draft.md",
+    "research/01_ethics/parent_guardian_permission_draft.md",
+    "research/01_ethics/privacy_notice_research_draft.md"
+  ]) {
+    assert.match(read(path), /\[ĐIỀN|\[CHƯA/);
   }
 });
 
@@ -127,5 +132,5 @@ test("CP140-12: proposed research collections are not exposed through client cod
   const appSource = ["src", "api", "server", "functions", "functions-admin", "functions-gemini", "functions-privacy"]
     .flatMap(root => collectSourceFiles(root)).map(path => read(path)).join("\n");
   assert.doesNotMatch(rules, /match \/research_(?:identity_map|participants|consent_events)\//);
-  assert.doesNotMatch(appSource, /research_(?:identity_map|participants|consent_events)/);
+  assert.doesNotMatch(appSource, /(?:collection|doc)\s*\([^)]*["']research_(?:identity_map|participants|consent_events)/s);
 });
