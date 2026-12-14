@@ -121,6 +121,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
   }
   async function importJson(file:File|undefined) {
     if(!file)return;
+    if(storageStatus==='loading' || storageStatus==='signed-out') {setNotice('Đăng nhập và đợi bản nháp tải xong trước khi nhập tệp.');return;}
     if(file.size>100_000){setNotice('Tệp vượt giới hạn 100 KB.');return;}
     try {
       const payload=JSON.parse(await file.text()) as unknown;
@@ -169,7 +170,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
         <div className="atlas-aspiration-editor-row"><input value={major} onChange={e=>setMajor(e.target.value)} placeholder="Tên ngành" aria-label="Tên ngành" required maxLength={120}/>
           <input value={majorCode} onChange={e=>setMajorCode(e.target.value)} placeholder="Mã ngành" aria-label="Mã ngành" required maxLength={30}/></div>
         <label className="atlas-aspiration-editor-check"><input type="checkbox" checked={teacherTraining} onChange={e=>setTeacherTraining(e.target.checked)}/> Chương trình đào tạo giáo viên/sư phạm</label>
-        <button type="submit" disabled={items.length>=15}>Thêm vào bản nháp</button>
+        <button type="submit" disabled={items.length>=15||storageStatus==='loading'||storageStatus==='signed-out'}>Thêm vào bản nháp</button>
       </form>
     </div>
     {notice && <p role="status" className="atlas-aspiration-editor-notice">{notice}</p>}
@@ -203,7 +204,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
       {review.cautions.length>5 && <p>Còn {review.cautions.length-5} lưu ý về nguồn chưa xác minh.</p>}
     </div>
     <div className="atlas-aspiration-editor-actions"><button type="button" disabled={!items.length} onClick={exportJson}>Xuất bản nháp JSON (không có điểm)</button>
-      <label className="atlas-aspiration-editor-import">Nhập lại bản nháp đã xuất <input type="file" accept=".json,application/json" aria-label="Nhập bản nháp nguyện vọng JSON" onChange={e=>{void importJson(e.target.files?.[0]);e.target.value='';}} /></label>
+      <label className="atlas-aspiration-editor-import">Nhập lại bản nháp đã xuất <input type="file" accept=".json,application/json" aria-label="Nhập bản nháp nguyện vọng JSON" disabled={storageStatus==='loading'||storageStatus==='signed-out'} onChange={e=>{void importJson(e.target.files?.[0]);e.target.value='';}} /></label>
       <button type="button" disabled={!items.length||storageStatus==='loading'||storageStatus==='signed-out'} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên tài khoản này?')){if(commitItems([]) && storageStatus!=='error')setNotice('Đã yêu cầu xóa; đang đồng bộ với tài khoản.');}}}>Xóa bản nháp</button></div>
     <p className="atlas-aspiration-editor-foot">Bản nháp 2026 chỉ là tài liệu tham khảo lịch sử, không thay thế đề án tuyển sinh của kỳ tiếp theo và không phải hồ sơ đăng ký chính thức. Khi Firestore đồng bộ thành công, bản nháp được lưu theo UID, có kiểm soát phiên bản và không chia sẻ giữa các tài khoản. Nếu mất kết nối hoặc xảy ra xung đột đồng bộ, hãy xuất JSON để giữ lại thay đổi. Luôn xác minh đề án, cơ sở, năm, phương thức và điều kiện của từng trường trước khi đăng ký trên hệ thống chính thức.</p>
   </section>;
