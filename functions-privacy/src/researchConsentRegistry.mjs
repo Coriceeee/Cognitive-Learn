@@ -373,7 +373,11 @@ export function canCollectResearchData({
   if (!participantRecord
     || !isResearchPseudonym(participantRecord.participantPseudonym)
     || !CATEGORIES.has(participantRecord.participantCategory)
-    || participantRecord.protocolVersion !== governanceApproval.protocolVersion) {
+    || participantRecord.protocolVersion !== governanceApproval.protocolVersion
+    || participantRecord.eligibilityPolicyVersion !== governanceApproval.participantEligibilityPolicyVersion
+    || !isOpaqueRef(participantRecord.eligibilityVerificationRef)
+    || !isUtcTimestamp(participantRecord.eligibilityVerifiedAt)
+    || !["school_authorized_staff", "institutional_reviewer"].includes(participantRecord.eligibilityVerifiedByRole)) {
     return { allowed: false, reason: "PARTICIPANT_RECORD_INVALID" };
   }
 
