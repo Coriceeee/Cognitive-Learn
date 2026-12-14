@@ -65,18 +65,19 @@ export default function FloatingAdvisorChat() {
     const uid=auth.currentUser?.uid;
     if(!authenticated||!uid||uid!==sessionUid){setNotice("Bạn cần đăng nhập để trò chuyện với trợ lý CLA.");return;}
     if(historyStatus!=="ready"){setNotice("Lịch sử chưa được xác nhận trên Firestore. Chưa gửi câu hỏi.");return;}
+    const ownerUid = uid;
 
     async function storeLocal(answer:string,options:{privateIntent?:string;source?:string;destination?:string;linkLabel?:string}={}){
       setLoading(true);
       let turnId="";
       try{
-        turnId=await createAdvisorTurn(uid,message,pageContext,{remote:false,privateIntent:options.privateIntent??null});
-        await completeAdvisorTurn(uid,turnId,{
+        turnId=await createAdvisorTurn(ownerUid,message,pageContext,{remote:false,privateIntent:options.privateIntent??null});
+        await completeAdvisorTurn(ownerUid,turnId,{
           answer,source:options.source??null,destination:options.destination??null,linkLabel:options.linkLabel??null,
         });
-        if(auth.currentUser?.uid===uid){setQuestion("");setNotice("");}
+        if(auth.currentUser?.uid===ownerUid){setQuestion("");setNotice("");}
       }catch(error){
-        if(turnId&&auth.currentUser?.uid===uid){try{await failAdvisorTurn(uid,turnId);}catch{/* preserve pending server record if Firestore is unavailable */}}
+        if(turnId&&auth.currentUser?.uid===ownerUid){try{await failAdvisorTurn(ownerUid,turnId);}catch{/* preserve pending server record if Firestore is unavailable */}}
         throw error;
       }finally{setLoading(false);}
     }
@@ -85,7 +86,7 @@ export default function FloatingAdvisorChat() {
     // Dữ liệu học tập cá nhân, chỉ số nhận thức và tín hiệu thời gian được xử lý cục bộ, không gửi sang Gemini.
     if(isPersonalLearningAdviceQuestion(message)){
       try{
-        const local=answerPersonalLearningAdvice(studentContext, uid,{
+        const local=answerPersonalLearningAdvice(studentContext, ownerUid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
@@ -99,7 +100,7 @@ export default function FloatingAdvisorChat() {
     const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\b/i.test(message.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
     if (previousPrivate === "learning" && privateFollowup) {
       try{
-        const local=answerPersonalLearningAdvice(studentContext, uid,{
+        const local=answerPersonalLearningAdvice(studentContext, ownerUid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
@@ -110,7 +111,7 @@ export default function FloatingAdvisorChat() {
     if(localIntent||(privateFollowup&&previousPrivate!=="learning")){
       try{
         const intent=localIntent??"personal";
-        const local=answerLocalDecision(intent,uid,window.location.pathname);
+        const local=answerLocalDecision(intent,ownerUid,window.location.pathname);
         await storeLocal(local.answer,{privateIntent:intent,destination:local.destination,linkLabel:local.linkLabel});
       }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
       return;
@@ -138,13 +139,13 @@ export default function FloatingAdvisorChat() {
     let turnId="";
     setNotice("");setLoading(true);
     const controller=new AbortController();controllerRef.current=controller;
-    const isCurrent = () => controllerRef.current === controller && !controller.signal.aborted && auth.currentUser?.uid === uid;
+    const isCurrent = () => controllerRef.current === controller && !controller.signal.aborted && auth.currentUser?.uid === ownerUid;
     try{
-      turnId=await createAdvisorTurn(uid,message,pageContext,{remote:true});
+      turnId=await createAdvisorTurn(ownerUid,message,pageContext,{remote:true});
       if (!isCurrent()) return;
       setQuestion("");
       const user=auth.currentUser;
-      if(!user||user.uid!==uid)throw new Error("Phiên đăng nhập đã hết hạn.");
+      if(!user||user.uid!==ownerUid)throw new Error("Phiên đăng nhập đã hết hạn.");
       const token=await getIdToken(user);
       if (!isCurrent()) return;
       const response=await fetch(`${getClaApiBaseUrl()}/api/gemini-chat`,{
@@ -160,14 +161,14 @@ export default function FloatingAdvisorChat() {
       if(!response.ok||!payload.ok||typeof payload.answer!=="string")throw new Error(payload.message||`Chatbot chưa khả dụng (HTTP ${response.status}).`);
       const destination=safeAdvisorDestination(payload.destination);
       const source=safeCutoffSource(payload.source)||safeAdmissionAdvisorSource(payload.source);
-      await completeAdvisorTurn(uid,turnId,{
+      await completeAdvisorTurn(ownerUid,turnId,{
         answer:payload.answer.slice(0,4000),destination:destination??null,
         source:source??null,linkLabel:destination&&typeof payload.linkLabel==="string"?payload.linkLabel.slice(0,90):null,
       });
       if(isCurrent())setNotice("");
     }catch(error){
-      if(turnId&&auth.currentUser?.uid===uid){
-        try{await failAdvisorTurn(uid,turnId);}catch{/* pending Firestore turn remains visible and can be retried */}
+      if(turnId&&auth.currentUser?.uid===ownerUid){
+        try{await failAdvisorTurn(ownerUid,turnId);}catch{/* pending Firestore turn remains visible and can be retried */}
       }
       if(isCurrent())setNotice(error instanceof Error?error.message:"Chưa kết nối được trợ lý Gemini.");
     }finally{

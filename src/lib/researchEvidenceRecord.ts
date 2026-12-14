@@ -223,8 +223,9 @@ export function validateResearchEvidenceRecord(record: ResearchEvidenceRecord): 
     || !Array.isArray(record.factors)
     || record.factors.some(factor => !isObject(factor) || typeof factor.name !== "string" || !factor.name.trim()
       || !isScalar(factor.value)
+      || typeof factor.direction !== "string"
       || !["positive", "negative", "neutral", "unknown"].includes(factor.direction)
-      || !factor.explanationMethod?.trim())
+      || typeof factor.explanationMethod !== "string" || !factor.explanationMethod.trim())
     || !Array.isArray(record.evidenceRefs)
     || record.evidenceRefs.some(ref => typeof ref !== "string" || !SAFE_REF.test(ref))
     || !Array.isArray(record.limitations)

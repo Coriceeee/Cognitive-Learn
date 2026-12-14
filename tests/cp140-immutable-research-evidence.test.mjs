@@ -125,6 +125,12 @@ test("CP140-07 record schema rejects out-of-range probability and missing reprod
   assert.throws(() => validateResearchEvidenceRecord({
     ...record, datasetVersion: "",
   }), /INVALID_RESEARCH_EVIDENCE_RECORD/);
+  assert.throws(() => validateResearchEvidenceRecord({
+    ...record, factors: [{ ...record.factors[0], direction: null }],
+  }), /INVALID_RESEARCH_EVIDENCE_RECORD/);
+  assert.throws(() => validateResearchEvidenceRecord({
+    ...record, factors: [{ ...record.factors[0], explanationMethod: null }],
+  }), /INVALID_RESEARCH_EVIDENCE_RECORD/);
 });
 
 test("CP140-08 direct identifiers are rejected from research records", async () => {
