@@ -100,7 +100,7 @@ async function migrateLegacyGuide(uid:string):Promise<void>{
 export function watchStudentGuideState(uid:string,onState:(state:StudentPreferencesState)=>void):Unsubscribe{
   assertOwner(uid);
   let active=true,checkedMigration=false;
-  return onSnapshot(refFor(uid),{includeMetadataChanges:true},snapshot=>{
+  const stop=onSnapshot(refFor(uid),{includeMetadataChanges:true},snapshot=>{
     if(!active||auth.currentUser?.uid!==uid)return;
     if(!isServerConfirmedSnapshot(snapshot.metadata)){onState({status:"syncing"});return;}
     if(!checkedMigration){
@@ -123,6 +123,7 @@ export function watchStudentGuideState(uid:string,onState:(state:StudentPreferen
       onState({status:"ready",guide:saved.guide,revision:saved.revision});
     }catch(error){onState({status:"error",message:error instanceof Error?error.message:"Tùy chọn Firestore không hợp lệ."});}
   },error=>{if(active)onState({status:"error",message:error.code==="permission-denied"?"Firestore chưa cấp quyền lưu tùy chọn tài khoản.":"Không thể kết nối Firestore để tải tùy chọn tài khoản."});});
+  return ()=>{active=false;stop();};
 }
 export async function saveStudentGuideState(uid:string,guide:StudentGuideState,expectedRevision:number):Promise<number>{
   assertOwner(uid);
