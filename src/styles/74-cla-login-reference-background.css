@@ -48,6 +48,7 @@
 }
 .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
   position: relative;
+  height: auto !important;
   z-index: 1;
   grid-column: 1;
   grid-row: 1;
