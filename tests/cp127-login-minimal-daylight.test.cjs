@@ -38,8 +38,8 @@ test("CP127: desktop proportions give the login card sufficient width and keep t
  assert.match(css,/grid-template-columns: minmax\(0, 1\.12fr\) minmax\(460px, \.88fr\)/);
  assert.match(css,/width: min\(100%, 570px\)/);
  assert.match(css,/height: auto !important/);
- assert.match(css,/min-height: min\(740px, calc\(100svh - 96px\)\)/);
- assert.match(css,/padding: clamp\(30px, 4\.8vw, 72px\) clamp\(28px, 5\.2vw, 92px\)/);
+ assert.match(css,/min-height: min\(700px, calc\(100svh - 88px\)\)/);
+ assert.match(css,/padding: clamp\(24px, 3\.8vh, 44px\) clamp\(28px, 5\.2vw, 92px\)/);
 });
 
 test("CP127: responsive layout preserves hierarchy on tablet and mobile",()=>{
