@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { officialScholarships, searchScholarships, scholarshipCountryOptions } from '../src/data/officialScholarships.ts';
-import { officialUniversities, findOfficialUniversities, admissionYears, getAdmissionYearStatus } from '../src/data/officialAdmissionSources.ts';
+import { officialUniversities, findOfficialUniversities, admissionYears, admissionYearOptions, admissionCoverageYears, getAdmissionYearStatus } from '../src/data/officialAdmissionSources.ts';
 
 test('P1 source provenance: no duplicate scholarship IDs, source URLs and conditions present', () => {
   assert.equal(officialScholarships.length, 7);
@@ -33,7 +33,9 @@ test('P1 Atlas provenance distinguishes historical records from the 2027 trackin
   const yearRecords = officialUniversities.flatMap(item => item.years);
   assert.equal(yearRecords.length, 57);
   assert.equal(officialUniversities.filter(item => item.years.length === 3).length, 12);
-  assert.deepEqual(admissionYears, [2026, 2025, 2024, 2027]);
+  assert.equal(admissionYears.length, 3);
+  assert.deepEqual(admissionYearOptions, [2027, 2026, 2025, 2024]);
+  assert.deepEqual(admissionCoverageYears, [2026, 2025, 2024, 2027]);
   assert.equal(getAdmissionYearStatus(2027).sourceCount, 0);
   assert.equal(getAdmissionYearStatus(2027).status, 'NO_VERIFIED_SOURCE_IN_REGISTRY');
   const ids = new Set();
