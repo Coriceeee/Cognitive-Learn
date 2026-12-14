@@ -448,7 +448,7 @@ export default function OrionPage() {
             <p className="cla-transcript-hint" role="status">
               {seedSyncVersion === 1
                 ? `Đang sử dụng ${activeSubjectKeys.length} môn đã chụp từ ORIGO một lần. PRONOIA giữ bản riêng; thay đổi mới ở hồ sơ không tự ghi đè.`
-                : `Đang sử dụng ${activeSubjectKeys.length} môn đã được xác minh từ hồ sơ ORIGO. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.`}
+                : `Đang sử dụng ${activeSubjectKeys.length} môn học đã được xác minh từ hồ sơ ORIGO. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.`}
             </p>
           )}
           <div className="orion-score-table">
