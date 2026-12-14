@@ -3,9 +3,7 @@ import "../../styles.css";
 export default function AppFooter() {
   const params = new URLSearchParams(window.location.search);
 
-  const isAdminPreview =
-    params.get("from") === "admin" ||
-    localStorage.getItem("cla_admin_mode") === "1";
+  const isAdminPreview = params.get("from") === "admin";
 
   const adminSuffix = isAdminPreview ? "?from=admin" : "";
 
