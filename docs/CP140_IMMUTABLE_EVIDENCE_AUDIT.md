@@ -140,3 +140,17 @@ npm run verify:cp140:static
 ```
 
 The command has been added to the repository scripts. It must be run on the development environment; creating the test file is not evidence that it passed.
+
+
+## 11. CP140.2 — Research Consent Registry contract
+
+The next slice defines the consent registry data contract and fail-closed server policy without enabling participant enrolment:
+
+- Separate identity mapping, pseudonymized participant record and append-only consent events.
+- Random 192-bit research pseudonym; the account UID is not embedded in the research participant record.
+- Minor participants require both student assent and independently verified guardian permission; adults use a separate self-consent path.
+- A current-protocol withdrawal or decline blocks research collection; older protocol consent requires re-consent.
+- Consent events are versioned and integrity-hashed. No direct identity, signature image or consent artifact content is stored in the event.
+- Collection policy requires approved governance, active consent, matching protocol and an allowlisted data scope.
+
+No Firestore collection, endpoint, UI, write adapter, security-rule grant or deployment is introduced. Guardian authority and participant category remain trusted-verification prerequisites, not client booleans.
