@@ -222,7 +222,7 @@ test('chat reads optional verified context and handles personal advice locally b
   assert.match(chat,/question: message/);
   assert.match(chat,/Trợ lý học tập, hướng nghiệp và tuyển sinh/);
   assert.match(chat,/không gửi sang Gemini/);
-  assert.match(chat,/answerPersonalLearningAdvice\(studentContext, uid/);
+  assert.match(chat,/answerPersonalLearningAdvice\(studentContext, ownerUid/);
   const localAdviceIndex = chat.indexOf('answerPersonalLearningAdvice(studentContext');
   const remoteGeminiIndex = chat.indexOf('fetch(`${getClaApiBaseUrl()}/api/gemini-chat');
   assert.ok(localAdviceIndex >= 0 && remoteGeminiIndex >= 0 && localAdviceIndex < remoteGeminiIndex,
