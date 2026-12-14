@@ -11,21 +11,21 @@ const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
 
 test("CP126: first screen uses the approved Cognitive Learn slogan and original identity",()=>{
  for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","COGNITIVE","LEARN","Cognitive Learn AI","cla-login-message-slot"])assert.ok(login.includes(phrase),phrase);
- assert.doesNotMatch(login,/Hiểu học lực\\.|cla-login-student-preview/);
+ assert.doesNotMatch(login,/Hiểu học lực\.|cla-login-student-preview/);
 });
 
 test("CP126: journey rail and compass are fully code-drawn",()=>{
  for(const phrase of ["Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-track","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art"])assert.ok(login.includes(phrase),phrase);
- assert.doesNotMatch(css,/background(?:-image)?\\s*:[^;]*url\\(/i);
- assert.doesNotMatch(css,/login-background\\.webp/);
+ assert.doesNotMatch(css,/background(?:-image)?\s*:[^;]*url\(/i);
+ assert.doesNotMatch(css,/login-background\.webp/);
  assert.match(css,/linear-gradient/);
 });
 
 test("CP126: login card retains email, password, recovery, Google and registration",()=>{
  for(const phrase of ["ĐĂNG NHẬP HỆ THỐNG","Đăng nhập","Tiếp tục hành trình của bạn.","Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.","Tài khoản học sinh được tạo tự động. Admin sử dụng tài khoản đã được cấp quyền.","Email","Mật khẩu","Quên mật khẩu?","Đăng nhập bằng Google","Đăng ký ngay"])assert.ok(login.includes(phrase),phrase);
  assert.match(login,/cla-password-eyes is-visible/);
- assert.match(login,/aria-label=\\{passwordVisible \\? "Ẩn mật khẩu" : "Hiện mật khẩu"\\}/);
- assert.match(baseCss,/\\.cla-password-eyes\\.is-visible \\.cla-password-eyes__pupil/);
+ assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
+ assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
  assert.match(css,/focus-visible/);
  assert.match(css,/prefers-reduced-motion/);
 });
@@ -35,7 +35,7 @@ test("CP126: native login layout remains daylight, responsive and image-independ
  for(const selector of ["cla-login-minimal","cla-login-hero-panel","cla-login-journey","cla-login-right-column","cla-login-message-accent","max-width: 1180px","max-width: 760px","max-width: 520px"])assert.ok(css.includes(selector),selector);
  assert.match(css,/radial-gradient/);
  assert.match(css,/linear-gradient/);
- assert.doesNotMatch(css,/url\\(/i);
+ assert.doesNotMatch(css,/url\(/i);
 });
 
 test("CP126: Firebase authentication and Firestore role checks remain unchanged",()=>{
