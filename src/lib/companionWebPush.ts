@@ -1,31 +1,30 @@
 /** Optional standard Web Push transport for CLA installed PWA / supported browsers.
  * No Firebase messaging token or service-account key is shipped to the browser.
  * Subscription details are stored under the signed-in student's UID and never
- * logged or placed in the main daily_companion record.
+ * logged or placed in the main daily_companion record. Device ownership is
+ * derived from the browser subscription and verified against Firestore; no
+ * browser Web Storage is used as a durable ownership database.
  */
-import { doc, deleteDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, deleteDoc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db, auth } from './firebase';
 import { STUDENT_CONSENT_GATE_ENABLED } from './studentConsentConfig';
 
-const STORAGE_KEY='cla-companion-push-device-v1';
 const PUBLIC_VAPID_KEY=import.meta.env.VITE_CLA_WEB_PUSH_VAPID_PUBLIC_KEY as string | undefined;
-type LocalBinding={userId:string;deviceId:string};
 
-function binding():LocalBinding|null {
-  try {
-    const value=JSON.parse(localStorage.getItem(STORAGE_KEY)??'null') as LocalBinding|null;
-    return value && typeof value.userId==='string' && /^[a-f0-9]{32}$/.test(value.deviceId)
-      ? value : null;
-  } catch {return null;}
-}
 function keyBytes(base64Url:string):Uint8Array<ArrayBuffer> {
   if (!/^[A-Za-z0-9_-]{60,100}$/.test(base64Url)) throw new Error('Public VAPID key is invalid');
   const base64=base64Url.replace(/-/g,'+').replace(/_/g,'/');
   const raw=atob(base64.padEnd(Math.ceil(base64.length/4)*4,'='));
   return Uint8Array.from(raw,c=>c.charCodeAt(0));
 }
-function deviceId():string {
-  return [...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
+async function deviceId(endpoint:string):Promise<string> {
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(endpoint));
+  return Array.from(new Uint8Array(digest).slice(0,16),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function currentSubscription():Promise<PushSubscription|null> {
+  if (typeof navigator==='undefined' || !('serviceWorker' in navigator)) return null;
+  const sw=await navigator.serviceWorker.getRegistration('/');
+  return (await sw?.pushManager.getSubscription())??null;
 }
 export function webPushAvailable():boolean {
   return typeof window!=='undefined' && window.isSecureContext && 'serviceWorker' in navigator
@@ -37,6 +36,34 @@ async function registration() {
 }
 function ref(uid:string,id:string){return doc(db,'companion_push_devices',uid,'subscriptions',id);}
 
+/** Resolve the current browser subscription to an owner-scoped server record.
+ * Unknown, foreign or unverifiable subscriptions are revoked locally (fail closed).
+ */
+export async function localPushOwner(uid:string):Promise<boolean> {
+  const subscription=await currentSubscription();
+  if (!subscription) return false;
+  if (!uid || auth.currentUser?.uid!==uid) {
+    await subscription.unsubscribe();
+    return false;
+  }
+  try {
+    const id=await deviceId(subscription.endpoint);
+    if (auth.currentUser?.uid!==uid) {
+      await subscription.unsubscribe();
+      return false;
+    }
+    const snapshot=await getDocFromServer(ref(uid,id));
+    const data=snapshot.exists()?snapshot.data():null;
+    if (auth.currentUser?.uid===uid && data?.userId===uid
+      && data.enabled===true && data.endpoint===subscription.endpoint) return true;
+  } catch {
+    // A cached or unverified ownership record must never keep another user's
+    // endpoint active on this browser.
+  }
+  await subscription.unsubscribe();
+  return false;
+}
+
 /** Called ONLY in response to a button click, after product consent and schedule. */
 export async function enableCompanionWebPush(uid:string, consentAccepted:boolean, scheduleEnabled:boolean) {
   if (!STUDENT_CONSENT_GATE_ENABLED || !consentAccepted || !scheduleEnabled || auth.currentUser?.uid!==uid)
@@ -45,51 +72,54 @@ export async function enableCompanionWebPush(uid:string, consentAccepted:boolean
     throw new Error('Thiết bị hoặc dự án chưa cấu hình Web Push qua HTTPS và VAPID.');
   const permission=await Notification.requestPermission();
   if (permission!=='granted') throw new Error('Trình duyệt chưa cho phép gửi thông báo.');
+
+  // If this browser still carries another account's endpoint, revoke it before
+  // registering the current owner. A matching Firestore record is retained.
+  await localPushOwner(uid);
   const sw=await registration();
-  const existing=binding();
-  if (existing && existing.userId!==uid) await revokeLocalPushSubscription();
-  const subscription=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(PUBLIC_VAPID_KEY)});
+  let subscription=await sw.pushManager.getSubscription();
+  if (!subscription) {
+    subscription=await sw.pushManager.subscribe({
+      userVisibleOnly:true,
+      applicationServerKey:keyBytes(PUBLIC_VAPID_KEY),
+    });
+  }
   const json=subscription.toJSON();
-  if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) throw new Error('Subscription không đầy đủ.');
-  const id=existing?.userId===uid ? existing.deviceId : deviceId();
+  if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth)
+    throw new Error('Subscription không đầy đủ.');
+  const id=await deviceId(json.endpoint);
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (!zone || zone.length>64) throw new Error('Không xác định được múi giờ thiết bị.');
-  if (auth.currentUser?.uid!==uid) {await subscription.unsubscribe();throw new Error('Tài khoản đã đổi trong lúc đăng ký.');}
+  if (auth.currentUser?.uid!==uid) {
+    await subscription.unsubscribe();
+    throw new Error('Tài khoản đã đổi trong lúc đăng ký.');
+  }
   try {
     await setDoc(ref(uid,id),{userId:uid,schemaVersion:1,enabled:true,
       timeZone:zone,endpoint:json.endpoint,keys:{p256dh:json.keys.p256dh,auth:json.keys.auth},
       updatedAt:serverTimestamp()});
-    localStorage.setItem(STORAGE_KEY,JSON.stringify({userId:uid,deviceId:id}));
+    if (auth.currentUser?.uid!==uid) {
+      try {await deleteDoc(ref(uid,id));} catch {/* Rules may reject cleanup after the account changed. */}
+      await subscription.unsubscribe();
+      throw new Error('Tài khoản đã đổi trong lúc đăng ký.');
+    }
   } catch (error) {
-    // If local storage failed *after* the Firestore write, do not leave an orphaned
-    // device registration pointing to an unusable client subscription.
-    try {await deleteDoc(ref(uid,id));} catch {/* server TTL/404 cleanup remains */}
-    await subscription.unsubscribe();
+    try {await deleteDoc(ref(uid,id));} catch {/* Preserve the original error; server cleanup handles stale endpoints. */}
+    try {await subscription.unsubscribe();} catch {/* The endpoint is no longer considered active by this client. */}
     throw error;
   }
 }
-/** Unsubscribes on the current browser even if cloud deletion is temporarily denied. */
+
+/** Deletes this device's owner-scoped server record and unsubscribes the browser. */
 export async function disableCompanionWebPush(uid?:string) {
-  const current=binding();
+  const subscription=await currentSubscription();
   let cloudError:unknown;
-  if (current && current.userId===uid && auth.currentUser?.uid===uid) {
-    try {await deleteDoc(ref(current.userId,current.deviceId));} catch(e){cloudError=e;}
+  if (subscription && uid && auth.currentUser?.uid===uid) {
+    try {
+      const id=await deviceId(subscription.endpoint);
+      await deleteDoc(ref(uid,id));
+    } catch(error) {cloudError=error;}
   }
-  await revokeLocalPushSubscription();
-  if (cloudError) throw new Error('Đã tắt nhắc trên thiết bị, nhưng chưa xóa được đăng ký trên Firestore.');
+  try {await subscription?.unsubscribe();} catch(error) {if(!cloudError)cloudError=error;}
+  if (cloudError) throw new Error('Đã tắt nhắc trên thiết bị, nhưng chưa xác nhận được việc xóa đăng ký trên tài khoản.');
 }
-async function revokeLocalPushSubscription() {
-  try {
-    if ('serviceWorker' in navigator) {
-      const sw=await navigator.serviceWorker.getRegistration('/');
-      const subscription=await sw?.pushManager.getSubscription();
-      await subscription?.unsubscribe();
-    }
-  } finally { try {localStorage.removeItem(STORAGE_KEY);}catch{/* private browsing */} }
-}
-/** Keep a shared device from receiving a former student's reminders after sign out/switch. */
-export async function revokeForeignPushOwner(currentUid:string) {
-  const previous=binding();
-  if (previous && previous.userId!==currentUid) await revokeLocalPushSubscription();
-}
-export function localPushOwner(uid:string):boolean {return binding()?.userId===uid;}
