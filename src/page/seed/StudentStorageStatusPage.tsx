@@ -1,7 +1,7 @@
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import { useEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { collection, doc, getDocFromServer, getDocsFromServer, limit, query } from "firebase/firestore";
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, query, where } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
 import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
@@ -9,13 +9,15 @@ import "../../styles.css";
 import { isCurrentAccountInspection } from "./services/realtimeReadPolicy";
 
 type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm tra" | "Chưa thể đồng bộ" };
-type Source={label:string;collection:string;child?:string};
+type Source={label:string;collection:string;child?:string;queryField?:string;relatedCollection?:string};
 const sources:Source[]=[
   {label:"Thông tin tài khoản",collection:"users"},
   {label:"Đồng ý và quyền riêng tư",collection:"student_consents"},
   {label:"Hồ sơ học tập",collection:"learning_profiles"},
   {label:"Bảng điểm",collection:"student_transcripts"},
   {label:"Lịch sử phân tích",collection:"learning_profiles",child:"cognitive_history"},
+  {label:"Bằng chứng phân tích NOESIS",collection:"users",child:"noesis_evidence_records"},
+  {label:"Biên nhận xóa bằng chứng",collection:"users",child:"noesis_evidence_erasure_receipts"},
   {label:"Kho ngành và trường cá nhân",collection:"atlas_workspaces"},
   {label:"Bản nháp nguyện vọng",collection:"atlas_aspiration_drafts"},
   {label:"Kế hoạch học tập",collection:"orion_drafts"},
@@ -29,6 +31,8 @@ const sources:Source[]=[
   {label:"Trạng thái hành trình",collection:"learning_journeys",child:"state"},
   {label:"Khai báo đo lường",collection:"learning_journeys",child:"measurement_declarations"},
   {label:"Bằng chứng quy trình",collection:"pipeline_evidence",child:"checks"},
+  {label:"Liên kết chia sẻ hồ sơ",collection:"student_links",queryField:"studentId"},
+  {label:"Báo cáo đã chia sẻ",collection:"student_links",queryField:"studentId",relatedCollection:"student_shared_reports"},
 ];
 
 /** Student-friendly status view. Technical collection names and project identifiers stay private. */
@@ -69,6 +73,13 @@ export default function StudentStorageStatusPage() {
           if(source.child){
             const snap=await getDocsFromServer(query(collection(db,source.collection,uid,source.child),limit(1)));
             return {label:source.label,status:snap.empty?"Chưa lưu":"Đã lưu"};
+          }
+          if(source.queryField){
+            const snap=await getDocsFromServer(query(collection(db,source.collection),where(source.queryField,"==",uid),limit(40)));
+            const relatedCollection=source.relatedCollection;
+            if(!relatedCollection)return {label:source.label,status:snap.empty?"Chưa lưu":"Đã lưu"};
+            const related=await Promise.all(snap.docs.map(item=>getDocFromServer(doc(db,relatedCollection,item.id))));
+            return {label:source.label,status:related.some(item=>item.exists())?"Đã lưu":"Chưa lưu"};
           }
           const snap=await getDocFromServer(doc(db,source.collection,uid));
           return {label:source.label,status:snap.exists()?"Đã lưu":"Chưa lưu"};
