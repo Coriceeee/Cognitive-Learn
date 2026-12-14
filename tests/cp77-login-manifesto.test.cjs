@@ -11,14 +11,14 @@ const nativeStyles=read("src/styles/74-cla-login-reference-background.css");
 
 test("CP77: login uses the newly approved Cognitive Learn statement and leaves message copy space",()=>{
  for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","cla-login-message-slot","cla-login-message-accent","COGNITIVE","LEARN"])assert.ok(login.includes(phrase),phrase);
- assert.match(login,/<div className="cla-login-message-slot" aria-hidden="true">\\s*<span className="cla-login-message-accent" \\/>\\s*<span className="cla-login-message-space" \\/>\\s*<\\/div>/);
- assert.doesNotMatch(login,/cla-login-student-preview|Hiểu học lực\\./);
+ assert.match(login,/<div className="cla-login-message-slot" aria-hidden="true">\s*<span className="cla-login-message-accent" \/><span className="cla-login-message-space" \/><\/div>/);
+ assert.doesNotMatch(login,/cla-login-student-preview|Hiểu học lực\./);
 });
 
 test("CP77: journey is drawn with native SVG and CSS rather than a raster background",()=>{
  for(const phrase of ["cla-login-journey","step-profile","Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art"])assert.ok(login.includes(phrase),phrase);
- assert.doesNotMatch(nativeStyles,/background(?:-image)?\\s*:[^;]*url\\(/i);
- assert.doesNotMatch(nativeStyles,/login-background\\.webp/);
+ assert.doesNotMatch(nativeStyles,/background(?:-image)?\s*:[^;]*url\(/i);
+ assert.doesNotMatch(nativeStyles,/login-background\.webp/);
  assert.match(nativeStyles,/linear-gradient/);
 });
 
@@ -28,8 +28,8 @@ test("CP77: preserves all auth paths and Firestore authorization",()=>{
 
 test("CP77: password visibility keeps the accessible two-eye control",()=>{
  assert.match(login,/cla-password-eyes is-visible/);
- assert.match(login,/aria-label=\\{passwordVisible \\? "Ẩn mật khẩu" : "Hiện mật khẩu"\\}/);
- assert.match(baseStyles,/\\.cla-password-eyes\\.is-visible \\.cla-password-eyes__pupil/);
+ assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
+ assert.match(baseStyles,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
  assert.match(nativeStyles,/prefers-reduced-motion/);
 });
 
