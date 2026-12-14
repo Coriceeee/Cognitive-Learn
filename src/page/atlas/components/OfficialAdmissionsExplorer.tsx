@@ -5,6 +5,7 @@ import {
 } from "../../../data/officialAdmissionSources";
 import {
   institutionDiscovery, institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
+  officialMoetDirectorySource, vocationalProgrammeCatalogSource,
 } from "../../../lib/institutionDiscovery";
 
 const methodOptions = Object.entries(methodLabels) as [AdmissionMethodTag, string][];
@@ -72,6 +73,8 @@ export default function OfficialAdmissionsExplorer() {
         <h2 id="atlas-institution-directory-title">Danh mục cơ sở đại học đang đối chiếu</h2>
         <p>Danh mục này có {directorySummary.surveyEntries} tên cơ sở từ khảo sát Bộ GD&amp;ĐT tháng {institutionDiscoverySource.asOf}; {directorySummary.explicitlyLinked} tên đã được liên kết tường minh với registry nguồn của CLA, {directorySummary.discoveryOnly} tên mới ở mức phát hiện. Đây là danh sách khảo sát một phần, không phải mẫu số toàn quốc và không bao gồm đầy đủ các trường cao đẳng.</p>
         <p><a href={institutionDiscoverySource.url} target="_blank" rel="noopener noreferrer">{institutionDiscoverySource.label} ↗</a>. Danh sách được chép từ văn bản PDF; chưa có xác minh trực quan từng trang và không được dùng như mã trường hay bằng chứng tuyển sinh.</p>
+        <p>Cổng tuyển sinh Bộ GD&amp;ĐT hiển thị tổng số <strong>{officialMoetDirectorySource.reportedUnits} đơn vị</strong> tại thời điểm {officialMoetDirectorySource.asOf}. CLA chưa nhập và đối chiếu độc lập đủ danh sách này; con số của cổng Bộ không được dùng làm số bản ghi đã tích hợp trong CLA. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục chính thức của Bộ ↗</a></p>
+        <p>Đối với trường cao đẳng và giáo dục nghề nghiệp, cần đối chiếu mã ngành/nghề theo <a href={vocationalProgrammeCatalogSource.url} target="_blank" rel="noopener noreferrer">{vocationalProgrammeCatalogSource.name}</a>, có hiệu lực từ {vocationalProgrammeCatalogSource.effectiveFrom}; không tự động dùng mã ngành cũ nếu chưa có bảng chuyển đổi.</p>
         <div className="cla-explorer-filters">
           <label>Tìm cơ sở đào tạo
             <input type="search" value={directoryQuery} onChange={event=>{setDirectoryQuery(event.target.value);setShowAllDirectory(false);}} placeholder="Tên trường hoặc tên đại học vùng…" />
