@@ -283,7 +283,7 @@
     "atlas:prepare:moet-directory": "node --experimental-strip-types tools/prepare_moet_directory_review.mjs",
     "test:batch1:core-intelligence": "node --experimental-strip-types --test tests/batch1-career-guidance.test.mjs tests/batch1-admission-directory.test.mjs tests/batch1-moet-directory-import.test.mjs tests/cp142-aspiration-persistence.test.mjs tests/cp142.rules.contract.test.cjs && npm run test:cp125:atlas-draft-continuity && npm run test:cp34:career-decision && npm run test:cp42:atlas",
     "test:rules:cp143:emulator": "node tools/firestoreSecurityGateCP143.cjs",
-    "test:cp143:user-data": "node --test tests/cp143.rules.contract.test.cjs tests/orion-local-fallback.test.mjs tests/step17-exam-reminders.test.mjs tests/cp130-guided-onboarding.test.cjs tests/cp137-student-first-journey.test.cjs"
+    "test:cp143:user-data": "node --test tests/cp143.rules.contract.test.cjs tests/cp143-user-data-firestore-contract.test.cjs tests/orion-local-fallback.test.mjs tests/step17-exam-reminders.test.mjs tests/cp130-guided-onboarding.test.cjs tests/cp137-student-first-journey.test.cjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
