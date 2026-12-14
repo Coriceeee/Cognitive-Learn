@@ -82,7 +82,7 @@ export default function FloatingAdvisorChat() {
     }
 
     // Personal learning guidance uses this account's server-confirmed transcript and observed profile.
-    // Study capacity, cognitive proxies and temporal signals are processed locally, not sent to Gemini.
+    // Dữ liệu học tập cá nhân, chỉ số nhận thức và tín hiệu thời gian được xử lý cục bộ, không gửi sang Gemini.
     if(isPersonalLearningAdviceQuestion(message)){
       try{
         const local=answerPersonalLearningAdvice(studentContext,uid,{
