@@ -1,0 +1,179 @@
+/* CP143 — restore subtle motion and ambient depth without changing the approved layout.
+   Motion is decorative only; login, role and Firebase behavior remain untouched. */
+
+/* Bring back a quiet, layered atmosphere behind the existing composition. */
+.cla-login-shell.cla-login-minimal.cla-login-reference::before {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  opacity: .42;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(71, 179, 244, .13), transparent 34rem),
+    radial-gradient(ellipse at 76% 78%, rgba(153, 117, 238, .105), transparent 38rem),
+    radial-gradient(rgba(73, 145, 205, .14) .65px, transparent .65px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+  animation: claLoginAmbientDrift 19s ease-in-out infinite alternate;
+}
+.cla-login-shell.cla-login-minimal.cla-login-reference::after {
+  display: block !important;
+  position: absolute;
+  top: -300px;
+  right: -220px;
+  z-index: 0;
+  width: 610px;
+  height: 610px;
+  border: 1px solid rgba(133, 151, 235, .12);
+  border-radius: 50%;
+  background: radial-gradient(circle at 48% 52%, rgba(120, 192, 255, .075), rgba(161, 138, 246, .035) 46%, transparent 70%);
+  box-shadow: 0 0 0 28px rgba(133, 151, 235, .028), 0 0 0 76px rgba(133, 151, 235, .018);
+  pointer-events: none;
+  content: "";
+  animation: claLoginAmbientHalo 15s ease-in-out infinite;
+}
+
+/* A soft moving highlight travels along the existing four-stage route. */
+.cla-login-reference .cla-login-journey-flow {
+  fill: none;
+  stroke: rgba(255, 255, 255, .98);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-dasharray: 54 706;
+  stroke-dashoffset: 760;
+  opacity: .92;
+  filter: drop-shadow(0 0 4px rgba(58, 157, 238, .68));
+  animation: claLoginJourneyFlow 5.8s linear infinite;
+}
+
+/* The compass settles in, then breathes gently; the needle makes a tiny orientation movement. */
+.cla-login-reference .cla-login-journey-compass {
+  isolation: isolate;
+  animation: claLoginCompassIn .9s .58s cubic-bezier(.2,.8,.2,1) both,
+             claLoginCompassBreath 5.4s 1.5s ease-in-out infinite;
+}
+.cla-login-reference .cla-login-journey-compass::after {
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border: 1px solid rgba(87, 158, 229, .22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(86, 155, 231, .15);
+  content: "";
+  pointer-events: none;
+  animation: claLoginCompassHalo 4.8s 1.45s ease-out infinite;
+}
+.cla-login-reference .compass-needle {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: claLoginNeedleOrient 8s ease-in-out infinite;
+}
+
+/* Staggered arrival gives the journey a clear beginning-to-end reading order. */
+.cla-login-reference .step-profile { animation: claLoginStepIn .78s .22s cubic-bezier(.2,.8,.2,1) both; }
+.cla-login-reference .step-analysis { animation: claLoginStepIn .78s .42s cubic-bezier(.2,.8,.2,1) both; }
+.cla-login-reference .step-forecast { animation: claLoginStepIn .78s .88s cubic-bezier(.2,.8,.2,1) both; }
+.cla-login-reference .step-direction { animation: claLoginStepIn .78s 1.12s cubic-bezier(.2,.8,.2,1) both; }
+.cla-login-reference .cla-login-journey-icon {
+  animation: claLoginIconFloat 5.2s ease-in-out infinite,
+             claLoginIconAura 5.2s ease-in-out infinite;
+}
+.cla-login-reference .step-profile .cla-login-journey-icon { animation-delay: 1.05s, 1.05s; }
+.cla-login-reference .step-analysis .cla-login-journey-icon { animation-delay: 1.3s, 1.3s; }
+.cla-login-reference .step-forecast .cla-login-journey-icon { animation-delay: 1.55s, 1.55s; }
+.cla-login-reference .step-direction .cla-login-journey-icon { animation-delay: 1.8s, 1.8s; }
+.cla-login-reference .cla-login-journey-step:hover .cla-login-journey-icon {
+  animation-play-state: paused;
+  transform: translateY(-5px) scale(1.045);
+  border-color: rgba(117, 183, 244, .65);
+  box-shadow: 0 12px 27px rgba(57, 124, 207, .18), 0 0 0 5px rgba(97, 168, 236, .07), inset 0 1px 0 #fff;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+/* Keep the brand, statement and login panel alive without competing with the journey. */
+.cla-login-reference .cla-login-brand {
+  animation: claLoginBrandIn .8s .06s cubic-bezier(.2,.8,.2,1) both;
+}
+.cla-login-reference .cla-login-hero-content h1 {
+  animation: claLoginTitleIn .9s .18s cubic-bezier(.2,.8,.2,1) both;
+}
+.cla-login-reference .cla-login-hero-content h1 em {
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  animation: claLoginGradientShimmer 8s ease-in-out 1s infinite;
+}
+.cla-login-reference .cla-login-auth .login-card {
+  animation: claLoginCardIn .9s .28s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes claLoginAmbientDrift {
+  0% { transform: translate3d(-.35%, -.25%, 0); opacity: .34; }
+  100% { transform: translate3d(.35%, .25%, 0); opacity: .5; }
+}
+@keyframes claLoginAmbientHalo {
+  0%, 100% { transform: scale(.985); opacity: .58; }
+  50% { transform: scale(1.025); opacity: .92; }
+}
+@keyframes claLoginJourneyFlow {
+  from { stroke-dashoffset: 760; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes claLoginCompassIn {
+  from { opacity: 0; transform: scale(.78) rotate(-13deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes claLoginCompassBreath {
+  0%, 100% { transform: scale(1); box-shadow: 0 7px 22px rgba(58,98,158,.105), inset 0 1px 0 #fff; }
+  50% { transform: scale(1.035); box-shadow: 0 11px 29px rgba(58,98,158,.16), inset 0 1px 0 #fff; }
+}
+@keyframes claLoginCompassHalo {
+  0% { opacity: .68; transform: scale(.96); box-shadow: 0 0 0 0 rgba(86,155,231,.15); }
+  75%, 100% { opacity: 0; transform: scale(1.22); box-shadow: 0 0 0 12px rgba(86,155,231,0); }
+}
+@keyframes claLoginNeedleOrient {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes claLoginStepIn {
+  from { opacity: 0; transform: translate3d(-50%, 12px, 0); }
+  to { opacity: 1; transform: translate3d(-50%, 0, 0); }
+}
+@keyframes claLoginIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes claLoginIconAura {
+  0%, 100% { box-shadow: 0 5px 17px rgba(47,91,145,.085), inset 0 1px 0 #fff; }
+  50% { box-shadow: 0 8px 23px rgba(47,111,177,.14), 0 0 0 4px rgba(88,165,231,.045), inset 0 1px 0 #fff; }
+}
+@keyframes claLoginBrandIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes claLoginTitleIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes claLoginCardIn {
+  from { opacity: 0; transform: translateY(16px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes claLoginGradientShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* The composition stays still when the visitor requests reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference::before,
+  .cla-login-shell.cla-login-minimal.cla-login-reference::after,
+  .cla-login-reference *,
+  .cla-login-reference *::before,
+  .cla-login-reference *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

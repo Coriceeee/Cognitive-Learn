@@ -313,6 +313,7 @@ export default function LoginPage() {
             </defs>
             <path className="cla-login-journey-track-shadow" d="M68 135 C125 108 171 95 236 95 C330 95 442 109 524 74 C588 47 645 31 692 31" />
             <path className="cla-login-journey-track-line" d="M68 135 C125 108 171 95 236 95 C330 95 442 109 524 74 C588 47 645 31 692 31" />
+            <path className="cla-login-journey-flow" pathLength={760} d="M68 135 C125 108 171 95 236 95 C330 95 442 109 524 74 C588 47 645 31 692 31" />
           </svg>
 
           <div className="cla-login-journey-step step-profile">
@@ -347,7 +348,7 @@ export default function LoginPage() {
               <circle cx="60" cy="60" r="55" className="compass-outer" />
               <circle cx="60" cy="60" r="44" className="compass-inner" />
               <path d="M60 13v8M60 99v8M13 60h8M99 60h8" className="compass-ticks" />
-              <path d="m82 25-17 43-43 27 17-43Z" fill="url(#claCompassNeedle)" />
+              <path className="compass-needle" d="m82 25-17 43-43 27 17-43Z" fill="url(#claCompassNeedle)" />
               <path d="m82 25-17 43-8-8Z" fill="#fff" opacity=".88" />
               <circle cx="60" cy="60" r="4.5" className="compass-center" />
             </svg>
