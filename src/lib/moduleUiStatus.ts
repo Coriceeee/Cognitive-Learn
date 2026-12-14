@@ -21,16 +21,8 @@ export function resolveDraftUiStatus(input: DraftStatusArgs): ModuleUiPresentati
   // Verified status always wins over stale notices when signed out, disconnected, or syncing.
   if (input.status === 'signed-out') return { tone: 'warning', label: 'Chưa đăng nhập', message: 'Đăng nhập để lưu và đồng bộ bản nháp.' };
   if (input.status === 'error') return { tone: 'error', label: 'Không thể đồng bộ', message: input.error || 'Không thể xác minh bản nháp. Hãy kiểm tra kết nối và quyền truy cập.' };
-  if (input.status === 'syncing') return { tone: 'loading', label: 'Chờ xác minh', message: 'Đang chờ Firestore xác minh bản nháp từ máy chủ; dữ liệu cache chưa phải dữ liệu đã đồng bộ.' };
+  if (input.status === 'syncing') return { tone: 'loading', label: 'Chờ xác minh', message: 'Đang chờ máy chủ xác minh bản nháp; dữ liệu cache chưa phải dữ liệu đã đồng bộ.' };
   if (input.status === 'loading') return { tone: 'loading', label: 'Đang tải', message: 'Đang tải dữ liệu đã lưu từ máy chủ…' };
-  if (input.notice && input.noticeTone === 'error') return { tone: 'error', label: 'Lưu cục bộ chưa thành công', message: input.notice };
-    if (input.autosave === 'pending') return { tone: 'warning', label: 'Chưa lưu được trên thiết bị', message: input.notice || 'Tự lưu cục bộ chưa thành công. Hãy thử lưu lại.' };
-    if (input.autosave === 'saving') return { tone: 'loading', label: 'Đang tự lưu trên thiết bị', message: 'Đang ghi bản nháp vào IndexedDB; chưa xác nhận hoàn tất.' };
-    if (input.dirty) return { tone: 'warning', label: 'Chưa lưu thay đổi trên thiết bị', message: 'Bạn có chỉnh sửa mới chưa được lưu vào trình duyệt này.' };
-    if (input.notice && input.noticeTone === 'warning') return { tone: 'warning', label: 'Chỉ lưu trên thiết bị', message: input.notice };
-    if (input.autosave === 'saved') return { tone: 'warning', label: 'Đã tự lưu trên thiết bị', message: 'Bản nháp đã được lưu trong IndexedDB của trình duyệt này; chưa đồng bộ lên máy chủ.' };
-    return { tone: 'warning', label: 'Chỉ lưu trên thiết bị', message: 'Orion đang chạy local: bản nháp được lưu trong IndexedDB của trình duyệt này, không đồng bộ lên máy chủ hoặc thiết bị khác.' };
-  }
   if (input.notice && input.noticeTone === 'error') return { tone: 'error', label: 'Thao tác chưa thành công', message: input.notice };
   if (input.autosave === 'pending') return { tone: 'warning', label: 'Chưa lưu được', message: input.noticeTone === 'warning' && input.notice ? input.notice : 'Tự lưu chưa thành công. Kiểm tra dữ liệu và chọn Lưu dữ liệu để thử lại.' };
   if (input.autosave === 'saving') return { tone: 'loading', label: 'Đang tự lưu', message: 'Đang tự lưu bản nháp; chưa xác nhận thành công.' };
@@ -39,5 +31,5 @@ export function resolveDraftUiStatus(input: DraftStatusArgs): ModuleUiPresentati
   if (input.notice && input.noticeTone === 'success') return { tone: 'success', label: 'Đã xác nhận', message: input.notice };
   if (input.autosave === 'saved') return { tone: 'success', label: 'Đã tự lưu', message: 'Bản nháp đã được máy chủ xác nhận lưu.' };
   if (input.status === 'empty') return { tone: 'neutral', label: 'Chưa có bản nháp', message: 'Chưa có bản nháp đã lưu. Bạn có thể nhập thông tin và lưu.' };
-  return { tone: 'success', label: 'Đã đồng bộ', message: 'Bản nháp đã được Firestore xác minh từ máy chủ.' };
+  return { tone: 'success', label: 'Đã đồng bộ', message: 'Bản nháp đã được máy chủ xác minh.' };
 }
