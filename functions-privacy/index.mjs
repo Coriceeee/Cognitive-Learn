@@ -215,12 +215,34 @@ async function buildStudentExport(uid) {
   const storageStatus = process.env.CLA_STORAGE_BUCKET
     ? "CONFIGURED_BINARY_NOT_INCLUDED"
     : "NOT_CONFIGURED";
+  const authUser = await getAuth().getUser(uid);
+  const authentication = {
+    email: authUser.email ?? null,
+    emailVerified: authUser.emailVerified,
+    displayName: authUser.displayName ?? null,
+    photoURL: authUser.photoURL ?? null,
+    phoneNumber: authUser.phoneNumber ?? null,
+    disabled: authUser.disabled,
+    metadata: {
+      creationTime: authUser.metadata.creationTime ?? null,
+      lastSignInTime: authUser.metadata.lastSignInTime ?? null,
+    },
+    providers: authUser.providerData.map(provider => ({
+      providerId: provider.providerId,
+      uid: provider.uid,
+      email: provider.email ?? null,
+      displayName: provider.displayName ?? null,
+      photoURL: provider.photoURL ?? null,
+      phoneNumber: provider.phoneNumber ?? null,
+    })),
+  };
   const envelope = buildUserDataExportEnvelope({
     uid,
     exportedAt: new Date().toISOString(),
     documents,
     documentCount: state.documentCount,
     storageStatus,
+    authentication,
   });
   const json = JSON.stringify(envelope, null, 2);
   const byteLength = Buffer.byteLength(json, "utf8");

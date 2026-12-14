@@ -81,8 +81,10 @@ test("CP143 export envelope identifies its server source and states file-copy li
     uid, exportedAt: "2026-12-14T08:30:00.000Z",
     documents: [{ path: `learning_profiles/${uid}`, data: { userId: uid } }],
     documentCount: 1,
+    authentication: { email: "student@example.test", emailVerified: true, providers: [] },
   });
   assert.equal(envelope.source, "Firestore server snapshot");
+  assert.deepEqual(envelope.authentication, { email: "student@example.test", emailVerified: true, providers: [] });
   assert.equal(envelope.userId, uid);
   assert.equal(envelope.documentCount, 1);
   assert.equal(envelope.storage.binaryFilesIncluded, false);

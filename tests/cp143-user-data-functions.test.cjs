@@ -15,6 +15,9 @@ test("CP143 export callable is opt-in, authenticated, recent-auth and bounded", 
   assert.ok(functions.includes("USER_DATA_EXPORT_MAX_DEPTH"));
   assert.ok(functions.includes('Buffer.byteLength(json, "utf8")'));
   assert.ok(functions.includes('createHash("sha256")'));
+  assert.ok(functions.includes("getAuth().getUser(uid)"));
+  assert.ok(functions.includes("authentication,"));
+  assert.ok(policy.includes("authentication,"));
   assert.ok(policy.includes("Firestore server snapshot"));
 });
 

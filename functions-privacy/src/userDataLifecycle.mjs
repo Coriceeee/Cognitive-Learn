@@ -106,7 +106,7 @@ export function assertUserDataExportWithinLimits({ documentCount, byteLength }) 
   return true;
 }
 
-export function buildUserDataExportEnvelope({ uid, exportedAt, documents, documentCount, storageStatus = "NOT_CONFIGURED" }) {
+export function buildUserDataExportEnvelope({ uid, exportedAt, documents, documentCount, storageStatus = "NOT_CONFIGURED", authentication = null }) {
   if (typeof uid !== "string" || !UID.test(uid)
     || typeof exportedAt !== "string" || !Number.isFinite(Date.parse(exportedAt))
     || !Array.isArray(documents) || !Number.isSafeInteger(documentCount) || documentCount < 0) {
@@ -120,6 +120,7 @@ export function buildUserDataExportEnvelope({ uid, exportedAt, documents, docume
     exportedAt,
     userId: uid,
     documentCount,
+    authentication,
     storage: {
       status: storageStatus,
       binaryFilesIncluded: false,
