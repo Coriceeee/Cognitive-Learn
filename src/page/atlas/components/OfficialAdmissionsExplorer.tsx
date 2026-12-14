@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  admissionYears, findOfficialUniversities, getAdmissionYearStatus, methodLabels, officialUniversities,
+  admissionYearOptions, findOfficialUniversities, getAdmissionYearStatus, methodLabels, officialUniversities,
   type AdmissionMethodTag, type AdmissionYear,
 } from "../../../data/officialAdmissionSources";
 import {
@@ -37,7 +37,7 @@ export default function OfficialAdmissionsExplorer() {
         </label>
         <label>Năm tham chiếu
           <select value={year} onChange={event => setYear(Number(event.target.value) as AdmissionYear)}>
-            {admissionYears.map(value => <option value={value} key={value}>{value}</option>)}
+            {admissionYearOptions.map(value => <option value={value} key={value}>{value}</option>)}
           </select>
         </label>
         <label>Phương thức xét tuyển
@@ -103,8 +103,8 @@ export default function OfficialAdmissionsExplorer() {
         <label><input type="checkbox" checked={compareAll} onChange={event => setCompareAll(event.target.checked)} /> Hiển thị nguồn ba năm của từng trường để so sánh thay đổi</label>
       </div>
       {compareAll && <div className="cla-source-compare" role="region" aria-label="Bảng đối chiếu 3 năm" tabIndex={0}>
-        <table><thead><tr><th scope="col">Trường</th>{admissionYears.map(y => <th scope="col" key={y}>Năm {y}</th>)}</tr></thead><tbody>
-          {results.map(u => <tr key={u.id}><th scope="row">{u.name}</th>{admissionYears.map(y => {
+        <table><thead><tr><th scope="col">Trường</th>{admissionYearOptions.map(y => <th scope="col" key={y}>Năm {y}</th>)}</tr></thead><tbody>
+          {results.map(u => <tr key={u.id}><th scope="row">{u.name}</th>{admissionYearOptions.map(y => {
             const record = u.years.find(item => item.year === y);
             return <td key={y}>{record ? <><a target="_blank" rel="noopener noreferrer" href={record.schemeUrl}>Xem văn bản năm {y}</a><small>{record.methods.length ? record.methods.map(tag => methodLabels[tag]).join(" · ") : "Cần đọc và chuẩn hóa đề án"}</small></> : "Chưa đối chiếu"}</td>;
           })}</tr>)}
