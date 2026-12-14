@@ -161,6 +161,8 @@ jobs:
         run: npm install --global firebase-tools
       - name: CP142 aspiration Firestore Rules authorization acceptance (isolated demo emulator only)
         run: npm run test:rules:cp142:emulator
+      - name: CP143 all-user-data Firestore Rules authorization acceptance (isolated demo emulator only)
+        run: npm run test:rules:cp143:emulator
       - name: TypeScript API and production build
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
