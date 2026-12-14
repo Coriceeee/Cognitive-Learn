@@ -80,9 +80,9 @@ export async function completeAdvisorTurn(uid:string,turnId:string,result:Adviso
 }
 export async function failAdvisorTurn(uid:string,turnId:string):Promise<void>{
   assertOwner(uid);
-  await updateDoc(collection(turnsFor(uid),turnId),{
+  await updateDoc(doc(turnsFor(uid),turnId),{
     status:"FAILED",updatedAt:serverTimestamp(),completedAt:serverTimestamp(),
-  } as never);
+  });
 }
 export async function clearAdvisorConversation(uid:string):Promise<void>{
   assertOwner(uid);
