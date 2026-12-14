@@ -1,0 +1,46 @@
+/* CP149 — move the four-step learning journey into the marked space below the welcome message.
+   Keep the existing SVG path, labels, compass and motion; presentation only. */
+.cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+  position: relative;
+}
+.cla-login-reference .cla-login-journey {
+  position: absolute;
+  top: 365px;
+  left: 0;
+  right: auto;
+  width: min(100%, 650px);
+  height: 175px;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  flex: 0 0 auto;
+}
+
+/* Keep the journey in normal document flow on narrow screens to avoid collisions. */
+@media (max-width: 1180px) {
+  .cla-login-reference .cla-login-journey {
+    top: 350px;
+    width: min(100%, 620px);
+    height: 165px;
+  }
+}
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: 0;
+  }
+  .cla-login-reference .cla-login-journey {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 190px;
+    margin-top: 26px;
+    transform: none;
+  }
+}
+@media (max-width: 520px) {
+  .cla-login-reference .cla-login-journey {
+    height: 170px;
+    margin-top: 22px;
+  }
+}
