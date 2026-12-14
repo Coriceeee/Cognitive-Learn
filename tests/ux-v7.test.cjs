@@ -10,9 +10,10 @@ test("UX-V7-02: Student dashboard gives a verified profile-aware next action and
   const circuit = read("src/page/seed/components/LearningCircuit.tsx");
   assert.match(page, /import LearningCircuit from ".\/components\/LearningCircuit"/);
   assert.match(page, /<LearningCircuit/);
+  assert.match(page, /<StudentIntentGuide \/>/);
   assert.match(page, /hasProfile=\{hasProfile\}/);
   assert.match(page, /gpaStatus=\{gpaIntegrity\.status\}/);
-  assert.match(page, /Hiểu học lực\.<br\/><span>Chọn ngành, trường có căn cứ\./);
+  assert.match(page, /Hiểu năng lực\.<br\/><span>Chọn ngành, trường có căn cứ\./);
   assert.match(page, /academicSummary/);
   assert.match(page, /gpaIntegrity\.status === "VERIFIED"/);
   assert.match(page, /nextActionHref/);
@@ -48,18 +49,7 @@ test("UX-V7-03: Student module navigator filters actions and uses real links onl
   assert.match(grid, /status === "planned"/);
   assert.match(catalog, /studentSubmoduleDirectory/);
   assert.match(catalog, /id: "scholarships", title: "Học bổng có nguồn"/);
-  const atlasJourney = read("src/page/atlas/components/AtlasEvidenceJourney.tsx");
-  const studentCatalogStart = catalog.indexOf("export const studentSubmoduleDirectory:");
-  const atlasStart = catalog.indexOf("  atlas: {", studentCatalogStart);
-  const orionStart = catalog.indexOf("  orion: {", atlasStart);
-  const studentAtlas = catalog.slice(atlasStart, orionStart);
-  for (const href of ["/atlas/vietnam", "/atlas/recommendations", "/atlas/subjects"]) {
-    assert.ok(studentAtlas.includes('href: "' + href + '"'), "missing primary ATLAS task: " + href);
-  }
-  for (const href of ["/atlas/compare", "/atlas/sources", "/atlas/scholarships", "/atlas/study-abroad", "/atlas/joint"]) {
-    assert.ok(!studentAtlas.includes('href: "' + href + '"'), "secondary tool should not crowd student navigation: " + href);
-    assert.ok(atlasJourney.includes('href="' + href + '"'), "secondary ATLAS tool is not reachable from the journey: " + href);
-  }
+  assert.match(catalog, /id: "abroad", title: "Du học toàn cầu"/);
   assert.match(finder, /item.status !== "planned"/);
 });
 

@@ -54,18 +54,20 @@ export default function AtlasPage() {
       </header>
 
       <section className="atlas-shell">
-        <ModuleSectionNav moduleKey="atlas" />
+        {view !== "/atlas" && <ModuleSectionNav moduleKey="atlas" />}
         {view === "/atlas" && <>
           <section className="atlas-hero">
           <div className="atlas-hero-copy">
-            <span>ATLAS · BẢN ĐỒ TƯƠNG LAI</span>
+            <span>ATLAS · KHÁM PHÁ NGÀNH VÀ CHỌN TRƯỜNG</span>
             <h1>Chọn ngành, trường và nguyện vọng</h1>
             <p>
-              Bắt đầu từ điểm học tập hoặc kịch bản thi thử, đối chiếu tổ hợp, tìm ngành và trường phù hợp. Kiểm tra phương thức, năm và nguồn chính thức trước khi lập nguyện vọng.
+              Bắt đầu từ lĩnh vực bạn quan tâm hoặc môn học thế mạnh. Sau đó khám phá ngành, đối chiếu thông tin tuyển sinh theo năm và nguồn chính thức, rồi mới lập nguyện vọng.
             </p>
 
             <div className="atlas-hero-actions">
-              {isAdmin ? <a className="cla-study-jump" href="/atlas/library">Kho nhập nguồn · Admin</a> : <><a className="cla-study-jump" href="/student/exams#cla-exam-reminders">Lịch thi &amp; đếm ngược</a><a className="cla-study-jump" href="/atlas/scholarships">Học bổng có nguồn ↗</a></>}
+              {isAdmin
+                ? <a className="cla-study-jump" href="/atlas/library">Quản lý nguồn tuyển sinh · Admin</a>
+                : <a className="cla-study-jump" href="/atlas/recommendations">Bắt đầu khám phá ngành ↗</a>}
             </div>
           </div>
 
@@ -73,13 +75,11 @@ export default function AtlasPage() {
             <span>{isAdmin ? "Quy trình dữ liệu" : "Quy trình tra cứu"}</span>
 
             <div className="atlas-flow">
-              <strong>{isAdmin ? "Admin nhập đề án" : "Tra cứu trường / ngành"}</strong>
+              <strong>{isAdmin ? "Nguồn tuyển sinh" : "Nguồn tuyển sinh chính thức"}</strong>
               <i></i>
-              <strong>{isAdmin ? "Gemini Admission Reader" : "Nguồn tuyển sinh chính thức"}</strong>
+              <strong>{isAdmin ? "Kiểm tra đề án theo năm" : "Đúng năm và phương thức xét tuyển"}</strong>
               <i></i>
-              <strong>{isAdmin ? "Atlas Knowledge Base" : "Thông tin theo năm và phương thức"}</strong>
-              <i></i>
-              <strong>{isAdmin ? "Admission Engine" : "Gợi ý phù hợp với hồ sơ"}</strong>
+              <strong>{isAdmin ? "Quản lý dữ liệu có kiểm soát" : "Không suy đoán xác suất trúng tuyển"}</strong>
             </div>
           </div>
         </section><AtlasEvidenceJourney /></>}

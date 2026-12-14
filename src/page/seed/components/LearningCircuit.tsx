@@ -88,8 +88,8 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
       <header className="cla-student-journey-v2__header">
         <div>
           <span className="cla-student-journey-v2__eyebrow">BẠN CHỈ CẦN ĐI TỪNG BƯỚC</span>
-          <h2 id="cla-student-journey-title">CLA dẫn bạn đi qua 4 bước</h2>
-          <p>Mỗi bước đều có việc bạn cần làm và phần CLA hỗ trợ. Bạn có thể đi từng bước, chưa cần quyết định tất cả ngay hôm nay.</p>
+          <h2 id="cla-student-journey-title">Cách CLA đưa bạn từ dữ liệu đến quyết định</h2>
+          <p>Không cần hiểu tên phân hệ. Mỗi bước cho biết bạn cần làm gì, CLA xử lý dữ liệu nào và bạn nhận được gì.</p>
         </div>
         <span className="cla-student-journey-v2__count"><strong>04</strong><small>CHẶNG</small></span>
       </header>

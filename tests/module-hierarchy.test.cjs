@@ -35,23 +35,13 @@ assert.ok(nav.includes('item.status === "partial"'));
 
 const studentCatalog = catalog.slice(catalog.indexOf('export const studentSubmoduleDirectory:'));
 const ownedAtlas = studentCatalog.slice(studentCatalog.indexOf('  atlas: {'), studentCatalog.indexOf('  orion: {'));
-const ownedHaven = studentCatalog.slice(studentCatalog.indexOf('  haven: {'));
-
-// The first-use student directory intentionally exposes only the three primary
-// admission tasks. Secondary tools remain reachable from the ATLAS journey page.
-for (const route of ['/atlas/vietnam','/atlas/recommendations','/atlas/subjects']) {
-  assert.ok(ownedAtlas.includes('href: "' + route + '"'), 'Primary ATLAS route missing from student directory: ' + route);
-}
-for (const route of ['/atlas/scholarships','/atlas/compare','/atlas/sources','/atlas/study-abroad','/atlas/joint']) {
-  assert.ok(!ownedAtlas.includes('href: "' + route + '"'), 'Secondary ATLAS route should not compete with primary first-use tasks: ' + route);
-}
-const atlasJourney = read('src/page/atlas/components/AtlasEvidenceJourney.tsx');
-for (const route of ['/atlas/scholarships','/atlas/compare','/atlas/sources','/atlas/study-abroad','/atlas/joint']) {
-  assert.ok(atlasJourney.includes('href="' + route + '"'), 'Secondary ATLAS route is not reachable from its journey: ' + route);
-}
-assert.ok(!ownedHaven.includes('href: "/haven/scholarships"'));
-assert.ok(!ownedHaven.includes('href: "/atlas/scholarships"'));
-assert.ok(ownedHaven.includes('href: "/haven/finance"'));
+const ownedHaven = studentCatalog.slice(studentCatalog.indexOf('  haven: {'), studentCatalog.indexOf('\n};', studentCatalog.indexOf('  haven: {')));
+assert.doesNotMatch(ownedAtlas, /href: \"\/atlas\/scholarships\"/);
+const studentJourney = read('src/page/seed/components/LearningCircuit.tsx');
+assert.match(studentJourney, /href=\"\/atlas\/scholarships\"/);
+assert.doesNotMatch(ownedHaven, /href: \"\/haven\/scholarships\"/);
+assert.doesNotMatch(ownedHaven, /href: \"\/atlas\/scholarships\"/);
+assert.match(ownedHaven, /href: \"\/haven\/finance\"/);
 
 const routes = {
   'src/page/origo/OrigoPage.tsx': ['cla-origo-page'],

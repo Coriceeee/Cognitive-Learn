@@ -8,6 +8,7 @@ import { readAdmissionGoal, clearAdmissionGoal, formatAdmissionGoal, type Admiss
 import { currentFocusedPath } from "../../lib/focusedModuleRoute";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import ModuleInputObservatory from "../../components/common/ModuleInputObservatory";
+import PronoiaStartGuide from "./PronoiaStartGuide";
 import ModuleDraftFeedback from "../../components/common/ModuleDraftFeedback";
 import { useRef } from "react";
 import { readNumber, isBlankOrValid } from "../../lib/inputValidation";
@@ -449,47 +450,58 @@ export default function OrionPage() {
         {view === "/orion" && <>
           <section className="orion-hero">
           <div>
-            <span>PRONOIA · PHÒNG THÍ NGHIỆM QUYẾT ĐỊNH</span>
-            <h1>So sánh lựa chọn và xây dựng kế hoạch tương lai</h1>
+            <span>PRONOIA · LẬP KẾ HOẠCH HỌC TẬP</span>
+            <h1>Thử các cách học khác nhau trước khi chọn kế hoạch</h1>
             <p>
-              PRONOIA giúp bạn đặt giả định, so sánh khối lượng học, mức áp lực và các phương án hành động. Kết quả là mô phỏng theo quy tắc, không phải lời hứa tăng điểm hay xác suất trúng tuyển.
+              Nhập mục tiêu điểm và thời gian còn lại. CLA so sánh ba phương án học theo số giờ và mức áp lực để bạn cân nhắc. Đây là mô phỏng theo quy tắc; bạn tự chọn kế hoạch, không phải dự báo điểm chắc chắn hay xác suất đỗ.
             </p>
           </div>
 
           <aside>
-            <span>Chỉ số quy tắc (tham khảo)</span>
-            <strong>{hasInputs ? `${strategy.readinessScore}/100` : "Chưa đủ dữ liệu"}</strong>
+            <span>TRẠNG THÁI ĐẦU VÀO</span>
+            <strong>{hasInputs ? "Đã sẵn sàng" : "Cần bổ sung dữ liệu"}</strong>
             <em className={`orion-risk ${getRiskClass(strategy.riskLevel)}`}>
               {hasInputs ? getRiskLabel(strategy.riskLevel) : "Chưa đánh giá"}
             </em>
+            <small>Mức rủi ro là chỉ báo theo quy tắc, không phải xác suất thành công.</small>
           </aside>
         </section></>}
 
         {view === "/orion" && <section className="cla-focus-notice" aria-label="Nguyên tắc mô phỏng PRONOIA">
-          <strong>Trước khi bạn so sánh phương án</strong>
-          <p>Điểm hiện tại và mục tiêu là dữ liệu đầu vào; số giờ/tuần, mức áp lực và thời hạn là giả định do bạn kiểm soát. Điểm khả thi và mức tăng hiển thị là chỉ số heuristic cố định theo kịch bản, không phải xác suất, dự báo ML đã hiệu chuẩn hay kết quả thực tế.</p>
-          <p><a href={routePath("/orion/finance")}>Mở phòng mô phỏng ngân sách và chi phí ↗</a> · <a href="/evidentia">Xem hộ chiếu quyết định ↗</a></p>
-          <details className="cla-focus-disclosure"><summary>Cách PRONOIA so sánh và giới hạn của mô phỏng</summary>
+          <strong>PRONOIA giúp bạn thử trước các cách học khác nhau.</strong>
+          <p>Nhập mục tiêu và thời gian, so sánh ba phương án, rồi chọn kế hoạch phù hợp. Các con số là mô phỏng theo giả định, không phải dự báo chắc chắn hoặc xác suất trúng tuyển.</p>
+          <details className="cla-focus-disclosure">
+            <summary>Hiểu giới hạn của mô phỏng</summary>
             <ul>
               <li>Ba phương án mẫu dùng mức tải 10, 14 và 18 giờ mỗi tuần.</li>
+              <li>Điểm khả thi và mức tăng điểm là chỉ số heuristic theo quy tắc, không phải xác suất trúng tuyển hay kết quả được bảo đảm.</li>
               <li>Thay đổi giới hạn giờ học và mức áp lực sẽ lọc phương án hợp lệ; không tạo ra xác suất thành công.</li>
               <li>Đường biên Pareto chỉ mô tả đánh đổi giữa mức tăng giả định, điểm khả thi heuristic và thời lượng.</li>
               <li>Kịch bản tài chính là phép tính riêng dựa trên khoản tiền do bạn nhập; CLA không xác minh học phí hoặc học bổng.</li>
             </ul>
+            <p><a href={routePath("/orion/finance")}>Mở công cụ tính ngân sách ↗</a> · <a href="/evidentia">Xem lịch sử quyết định ↗</a></p>
           </details>
         </section>}
-        <ModuleSectionNav moduleKey="orion" />
-        {view === "/orion" && <ModuleInputObservatory moduleName="PRONOIA" editHref={routePath("/orion/inputs")}
-          resultHref={routePath("/orion/scenarios")} resultLabel="Mở mô phỏng chiến lược" canSimulate={hasInputs}
-          note="Cần thời hạn hợp lệ và ít nhất một môn có cả điểm hiện tại lẫn mục tiêu. Các ô còn trống không được diễn giải là điểm 0. Đây không phải thang đo năng lực."
-          groups={[
-            { key: "now", title: "Điểm hiện tại (0–10)", fields: (activeSubjectKeys).map(key => ({ key: `now-${key}`, label: activeSubjectLabels[key], value: scores[key] ?? "", min: 0, max: 10 })) },
-            { key: "target", title: "Điểm mục tiêu (0–10)", fields: (activeSubjectKeys).map(key => ({ key: `target-${key}`, label: activeSubjectLabels[key], value: targets[key] ?? "", min: 0, max: 10 })) },
-            { key: "planning", title: "Thời hạn & ngành định hướng", fields: [
-              { key: "weeks", label: "Số tuần còn lại", value: weeksLeft, min: 1, max: 104, integer: true },
-              { key: "major", label: "Ngành mục tiêu", value: targetMajor },
-            ] },
-          ]} />}
+        {view === "/orion" && <PronoiaStartGuide
+          inputHref={routePath("/orion/inputs")}
+          scenariosHref={routePath("/orion/scenarios")}
+          commitHref={routePath("/orion/scenarios#cla-closed-loop")}
+        />}
+        {view !== "/orion" && <ModuleSectionNav moduleKey="orion" />}
+        {view === "/orion" && <details className="cla-pronoia-data-preview">
+          <summary><span><strong>Xem nhanh dữ liệu mô phỏng</strong><small>Điểm hiện tại, điểm mục tiêu và thời hạn đang được sử dụng</small></span><span aria-hidden="true">＋</span></summary>
+          <ModuleInputObservatory moduleName="PRONOIA" editHref={routePath("/orion/inputs")}
+            resultHref={routePath("/orion/scenarios")} resultLabel="Mở mô phỏng chiến lược" canSimulate={hasInputs}
+            note="Cần thời hạn hợp lệ và ít nhất một môn có cả điểm hiện tại lẫn mục tiêu. Các ô còn trống không được diễn giải là điểm 0. Đây không phải thang đo năng lực."
+            groups={[
+              { key: "now", title: "Điểm hiện tại (0–10)", fields: (activeSubjectKeys).map(key => ({ key: `now-${key}`, label: activeSubjectLabels[key], value: scores[key] ?? "", min: 0, max: 10 })) },
+              { key: "target", title: "Điểm mục tiêu (0–10)", fields: (activeSubjectKeys).map(key => ({ key: `target-${key}`, label: activeSubjectLabels[key], value: targets[key] ?? "", min: 0, max: 10 })) },
+              { key: "planning", title: "Thời hạn & ngành định hướng", fields: [
+                { key: "weeks", label: "Số tuần còn lại", value: weeksLeft, min: 1, max: 104, integer: true },
+                { key: "major", label: "Ngành mục tiêu", value: targetMajor },
+              ] },
+            ]} />
+        </details>}
 
 
         {view === "/orion/finance" && <section className="cla-focus-notice" aria-label="Giới hạn kịch bản tài chính">

@@ -151,6 +151,12 @@
 /* CP127: concise daylight login with a single learning illustration. */
 @import "./styles/68-cla-login-minimal-daylight.css";
 
+/* CP128: first-use intent routing and concrete student outcomes. */
+@import "./styles/69-cla-student-intent-start.css";
+
+/* CP129: progressive disclosure and plain-language entry workflows. */
+@import "./styles/70-cla-first-use-workflows.css";
+
 /* CP130 — first-use welcome and one-time guide for each primary student module. */
 @import "./styles/69-cla-guided-onboarding.css";
 
@@ -168,4 +174,3 @@
 
 /* CP141: CSS/SVG-native login composition; no raster background artwork. */
 @import "./styles/74-cla-login-reference-background.css";
-@import "./styles/75-cla-login-design-polish.css";

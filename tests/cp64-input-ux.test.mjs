@@ -53,7 +53,9 @@ describe('CP64 three-module integration and accessibility',()=>{
     it(`shows the data graph on ${module} overview, not admin or all routes`,()=>{
       const page=pages[module];
       assert.match(page,/import ModuleInputObservatory from/);
-      assert.match(page,new RegExp(`view === "/${module}" && <ModuleInputObservatory`));
+      assert.match(page,module === 'orion'
+        ? /view === "\/orion" && <details className="cla-pronoia-data-preview">[\s\S]*?<ModuleInputObservatory/
+        : new RegExp(`view === "/${module}" && <ModuleInputObservatory`));
       // CP92 supersedes manual PULSE inputs with Firestore-linked evidence.
     assert.match(page,module==='pulse' ? /canSimulate=\{linked.ready > 0\} mode="linked"/ : /canSimulate=\{hasInputs\}/);
     });
