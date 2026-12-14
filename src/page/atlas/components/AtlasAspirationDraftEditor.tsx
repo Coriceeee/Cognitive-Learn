@@ -3,6 +3,8 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {onAuthStateChanged} from 'firebase/auth';
 import {auth} from '../../../lib/firebase';
 import {readAtlasAspirationDraft, writeAtlasAspirationDraft, clearAtlasAspirationDraft} from '../../../lib/atlasAspirationDraftSession';
+import {loadAtlasAspirationDraft, saveAtlasAspirationDraft} from '../../../lib/atlasAspirationDraftRepository';
+import {DraftConflictError} from '../../../lib/draftRevision';
 import '../../../lib/atlasAspirationDraftAuthBridge';
 import {navigateTo} from '../../../lib/clientNavigation';
 import {stageAdmissionGoal, clearAdmissionGoal} from '../../../lib/admissionGoalHandoff';
@@ -12,10 +14,14 @@ import {addDraftChoice, createManualDraftChoice, createNationalDraftChoice,
   makeAspirationDraftExport, importAspirationDraftExport, moveDraftChoice, removeDraftChoice, reviewAspirationDraft,
   type AspirationDraftChoice} from '../../../lib/atlasAspirationDraft2026';
 
-/** Learner-controlled worksheet. Intentionally no automatic storage or submission. */
+/** Learner-controlled worksheet. Account-scoped persistence; never an official submission. */
 export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{entries:readonly PathwayEntry[];sourceRevision:string}) {
   const ownerUidRef=useRef(auth.currentUser?.uid ?? '');
   const [items,setItems]=useState<AspirationDraftChoice[]>(()=>readAtlasAspirationDraft(ownerUidRef.current));
+  const [storageStatus,setStorageStatus]=useState<'loading'|'ready'|'saving'|'error'|'signed-out'>(ownerUidRef.current?'loading':'signed-out');
+  const revisionRef=useRef(0);
+  const authEpochRef=useRef(0);
+  const saveQueueRef=useRef(Promise.resolve());
   const [selectedProgramId,setSelectedProgramId]=useState('');
   const [school,setSchool]=useState('');
   const [query,setQuery]=useState('');
@@ -30,11 +36,31 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
   useEffect(()=>{
     const unsubscribe=onAuthStateChanged(auth,user=>{
       const nextUid=user?.uid ?? '';
-      if(nextUid===ownerUidRef.current)return;
-      clearAtlasAspirationDraft(ownerUidRef.current || undefined);
+      if(nextUid!==ownerUidRef.current) clearAtlasAspirationDraft(ownerUidRef.current || undefined);
       ownerUidRef.current=nextUid;
-      setItems(readAtlasAspirationDraft(nextUid));
-      setNotice(nextUid ? 'Tài khoản đã thay đổi; bản nháp của phiên trước đã được xóa.' : 'Đã xóa bản nháp tạm khi đăng xuất.');
+      const epoch=++authEpochRef.current;
+      revisionRef.current=0;
+      setItems(nextUid?readAtlasAspirationDraft(nextUid):[]);
+      if(!nextUid) {
+        setStorageStatus('signed-out');
+        setNotice('Đăng nhập để lưu và khôi phục bản nháp theo tài khoản.');
+        return;
+      }
+      setStorageStatus('loading');
+      void loadAtlasAspirationDraft(nextUid).then(result=>{
+        if(epoch!==authEpochRef.current || auth.currentUser?.uid!==nextUid)return;
+        revisionRef.current=result.revision;
+        setItems(result.items);
+        writeAtlasAspirationDraft(nextUid,result.items);
+        setStorageStatus('ready');
+        setNotice(result.items.length?'Đã khôi phục bản nháp từ tài khoản.':'Bản nháp mới đã sẵn sàng và sẽ được lưu theo tài khoản.');
+      }).catch(error=>{
+        if(epoch!==authEpochRef.current || auth.currentUser?.uid!==nextUid)return;
+        setStorageStatus('error');
+        setNotice(error instanceof Error
+          ? `Không tải được bản nháp đã lưu: ${error.message} Bản nháp mới chỉ được giữ tạm trên phiên này; hãy xuất JSON.`
+          : 'Không tải được bản nháp đã lưu. Hãy xuất JSON để tránh mất lựa chọn.');
+      });
     });
     return unsubscribe;
   },[]);
@@ -46,11 +72,35 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
       setNotice('Phiên đăng nhập đã thay đổi. Hãy tải lại ATLAS trước khi tiếp tục.');
       return;
     }
+    if(storageStatus==='loading') {
+      setNotice('Đang tải bản nháp từ tài khoản. Vui lòng đợi đồng bộ xong rồi chỉnh sửa.');
+      return;
+    }
     if(!writeAtlasAspirationDraft(uid,next)) {
-      setNotice('Không thể giữ bản nháp trong phiên này. Hãy xuất JSON để tránh mất lựa chọn.');
+      setNotice('Bản nháp không hợp lệ. Hãy xuất JSON và kiểm tra lại lựa chọn.');
       return;
     }
     setItems(next);
+    if(storageStatus==='error') {
+      setNotice('Chưa đồng bộ được với tài khoản; thay đổi hiện chỉ được giữ tạm trong phiên này. Hãy xuất JSON.');
+      return;
+    }
+    const epoch=authEpochRef.current;
+    setStorageStatus('saving');
+    saveQueueRef.current=saveQueueRef.current.catch(()=>undefined).then(async()=>{
+      if(epoch!==authEpochRef.current || auth.currentUser?.uid!==uid)return;
+      const revision=await saveAtlasAspirationDraft(uid,next,revisionRef.current);
+      if(epoch!==authEpochRef.current || auth.currentUser?.uid!==uid)return;
+      revisionRef.current=revision;
+      setStorageStatus('ready');
+      setNotice('Đã lưu bản nháp vào tài khoản của bạn.');
+    }).catch(error=>{
+      if(epoch!==authEpochRef.current)return;
+      setStorageStatus('error');
+      setNotice(error instanceof DraftConflictError
+        ? 'Bản nháp đã được thay đổi ở nơi khác. Hãy tải lại trang để lấy bản mới nhất; nội dung hiện tại vẫn có thể xuất JSON.'
+        : 'Không đồng bộ được bản nháp với tài khoản. Nội dung hiện tại vẫn ở phiên này; hãy xuất JSON.');
+    });
   }
   const review=useMemo(()=>reviewAspirationDraft(items),[items]);
   const selected=visible.find(item=>item.id===selectedProgramId);
@@ -81,7 +131,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
   return <section className="atlas-aspiration-editor" id="atlas-nguyen-vong-nhap" aria-labelledby="atlas-aspiration-draft-title">
     <div className="atlas-aspiration-editor-head">
       <div><span>ATLAS · HỌC SINH TỰ CHỌN</span><h3 id="atlas-aspiration-draft-title">Sổ tay nguyện vọng nháp 2026</h3>
-        <p>Chọn ngành thực sự muốn học, đổi thứ tự theo <strong>mức yêu thích của bạn</strong>, không theo điểm số hoặc thuật toán. Bản nháp được giữ tạm trong phiên trình duyệt khi bạn chuyển giữa các trang; <strong>không tự ghi Firestore, không đăng ký chính thức</strong>.</p></div>
+        <p>Chọn ngành thực sự muốn học, đổi thứ tự theo <strong>mức yêu thích của bạn</strong>, không theo điểm số hoặc thuật toán. Khi kết nối thành công, bản nháp được lưu theo tài khoản và có thể khôi phục sau khi đăng nhập lại; <strong>không phải hồ sơ đăng ký chính thức</strong>.</p></div>
       <strong>{items.length}/{ADMISSION_POLICY_2026.maxAspirations} NV</strong>
     </div>
     <div className="atlas-aspiration-editor-inputs">
@@ -134,7 +184,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
           <button type="button" onClick={()=>{
             const uid = auth.currentUser?.uid;
             if (!uid || !stageAdmissionGoal(uid, item)) { setNotice('Chưa thể chuyển mục tiêu. Hãy đăng nhập lại.'); return; }
-            if (!window.confirm('Chuyển mục tiêu sang PRONOIA? Các nguyện vọng còn lại được giữ tạm trong phiên hiện tại; hãy xuất JSON nếu muốn lưu lâu dài.')) { clearAdmissionGoal(); return; }
+            if (!window.confirm('Chuyển mục tiêu sang PRONOIA? Bản nháp vẫn được lưu theo tài khoản; thao tác này không gửi đăng ký đến trường hoặc Bộ GD&ĐT.')) { clearAdmissionGoal(); return; }
             studentDecisionLedger.observe(uid,"sources",sourceRevision);
             studentDecisionLedger.observe(uid,"goal",JSON.stringify(item));
             if (!pinDecisionHandoff(uid,"goal")) { clearAdmissionGoal(); setNotice("Chưa xác minh được phiên bản hồ sơ. Hãy đợi đồng bộ và thử lại."); return; }
@@ -153,6 +203,6 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
     <div className="atlas-aspiration-editor-actions"><button type="button" disabled={!items.length} onClick={exportJson}>Xuất bản nháp JSON (không có điểm)</button>
       <label className="atlas-aspiration-editor-import">Nhập lại bản nháp đã xuất <input type="file" accept=".json,application/json" aria-label="Nhập bản nháp nguyện vọng JSON" onChange={e=>{void importJson(e.target.files?.[0]);e.target.value='';}} /></label>
       <button type="button" disabled={!items.length} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên trang?')){commitItems([]);setNotice('Đã xóa danh sách nháp trong phiên hiện tại.');}}}>Xóa bản nháp</button></div>
-    <p className="atlas-aspiration-editor-foot">Bản nháp chỉ được giữ trong bộ nhớ của phiên hiện tại khi chuyển giữa ATLAS và PRONOIA; không tự động lưu lên server, không đồng bộ đa thiết bị. Khi tải lại trang, đóng tab, đăng xuất, đổi tài khoản hoặc quá 30 phút không cập nhật, bản nháp tạm sẽ bị xóa. Hãy xuất JSON nếu muốn lưu lâu dài. Vui lòng xác minh đề án, cơ sở, năm, phương thức và điều kiện từng trường trước khi đăng ký trên hệ thống chính thức.</p>
+    <p className="atlas-aspiration-editor-foot">Bản nháp 2026 chỉ là tài liệu tham khảo lịch sử, không thay thế đề án tuyển sinh của kỳ tiếp theo và không phải hồ sơ đăng ký chính thức. Khi Firestore đồng bộ thành công, bản nháp được lưu theo UID, có kiểm soát phiên bản và không chia sẻ giữa các tài khoản. Nếu mất kết nối hoặc xảy ra xung đột đồng bộ, hãy xuất JSON để giữ lại thay đổi. Luôn xác minh đề án, cơ sở, năm, phương thức và điều kiện của từng trường trước khi đăng ký trên hệ thống chính thức.</p>
   </section>;
 }
