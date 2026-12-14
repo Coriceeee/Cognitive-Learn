@@ -20,7 +20,7 @@
   overflow-y: auto;
   color: var(--cla-reference-ink);
   background-color: #f6f8ff;
-  background-image: url("/login-background.avif"), url("/login-background.webp");
+  background-image: url("/login-background.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
