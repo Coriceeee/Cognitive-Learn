@@ -8,9 +8,10 @@ import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 import { isCurrentAccountInspection } from "./services/realtimeReadPolicy";
+import { isCurrentPushDeviceRegistered } from "../../lib/companionWebPush";
 
 type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm tra" | "Chưa thể đồng bộ" };
-type Source={label:string;collection:string;child?:string;queryField?:string;relatedCollection?:string};
+type Source={label:string;collection?:string;child?:string;queryField?:string;relatedCollection?:string;check?:"current-push-device"};
 type UserDataExportResponse = { filename:string; json:string; sha256:string; documentCount:number; byteLength:number; exportedAt:string; storageStatus:string };
 type UserDataErasureResponse = { status:"DELETED"; requestId:string; deletedDocumentCount:number; storageStatus:string };
 const userDataExportEnabled = import.meta.env.VITE_CLA_USER_DATA_EXPORT_ENABLED === "true";
@@ -32,6 +33,7 @@ const sources:Source[]=[
   {label:"Tiến độ hướng dẫn và tùy chọn",collection:"student_preferences"},
   {label:"Lịch sử trò chuyện CLA",collection:"advisor_conversations",child:"turns"},
   {label:"Đồng hành học tập",collection:"daily_companion"},
+  {label:"Thiết bị này nhận nhắc nền",collection:"companion_push_devices",check:"current-push-device"},
   {label:"Thiết bị nhận nhắc nền",collection:"companion_push_devices",child:"subscriptions"},
   {label:"Chu kỳ hành trình",collection:"learning_journeys",child:"cycles"},
   {label:"Trạng thái hành trình",collection:"learning_journeys",child:"state"},
@@ -81,6 +83,11 @@ export default function StudentStorageStatusPage() {
     try {
       const results=await Promise.all(sources.map(async (source:Source):Promise<Row>=>{
         try{
+          if(source.check==="current-push-device"){
+            const active=await isCurrentPushDeviceRegistered(uid);
+            return {label:source.label,status:active?"Đã lưu":"Chưa lưu"};
+          }
+          if(!source.collection)return {label:source.label,status:"Chưa thể đồng bộ"};
           if(source.child){
             const snap=await getDocsFromServer(query(collection(db,source.collection,uid,source.child),limit(1)));
             return {label:source.label,status:snap.empty?"Chưa lưu":"Đã lưu"};
