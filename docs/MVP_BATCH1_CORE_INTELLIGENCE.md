@@ -47,8 +47,7 @@ Vocational programme codes must be crosswalked against Thông tư 77/2026/TT-BGD
 Implemented in:
 - `src/lib/atlasAspirationDraftRepository.ts`
 - `src/page/atlas/components/AtlasAspirationDraftEditor.tsx`
-- `firestore.rules.CANDIDATE`
-- `firestore.rules.CANDIDATE_CP21`
+- `firestore.rules.CANDIDATE_CP21` (isolated emulator candidate; historical CP31 `firestore.rules.CANDIDATE` remains frozen)
 - `tests/firestore.rules.cp21.test.mjs`
 
 The 2026 worksheet is now explicitly historical/reference-only. Drafts are stored under the authenticated UID in `atlas_aspiration_drafts/{uid}`, with:
