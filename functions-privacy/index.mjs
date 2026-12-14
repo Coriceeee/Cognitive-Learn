@@ -313,8 +313,13 @@ export const claDeleteStudentAccount = onCall({
       const [lockSnapshot, auditSnapshot] = await Promise.all([
         transaction.get(lockRef), transaction.get(auditRef),
       ]);
-      if (lockSnapshot.exists && lockSnapshot.data().requestId !== command.requestId
-        && !["RETRYABLE", "AUTH_DELETE_RETRY"].includes(lockSnapshot.data().status)) {
+      const lockData = lockSnapshot.exists ? lockSnapshot.data() : null;
+      const lockUpdatedAt = lockData?.updatedAt?.toMillis?.() ?? 0;
+      const staleRunningRequest = lockData?.status === "RUNNING"
+        && lockUpdatedAt > 0 && Date.now() - lockUpdatedAt > 15 * 60 * 1000;
+      if (lockData && lockData.requestId !== command.requestId
+        && !["RETRYABLE", "AUTH_DELETE_RETRY"].includes(lockData.status)
+        && !staleRunningRequest) {
         throw new HttpsError("already-exists", "ANOTHER_ERASURE_REQUEST_IS_PENDING");
       }
       transaction.set(lockRef, {
