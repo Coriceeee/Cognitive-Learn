@@ -131,7 +131,8 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
   return <section className="atlas-aspiration-editor" id="atlas-nguyen-vong-nhap" aria-labelledby="atlas-aspiration-draft-title">
     <div className="atlas-aspiration-editor-head">
       <div><span>ATLAS · HỌC SINH TỰ CHỌN</span><h3 id="atlas-aspiration-draft-title">Sổ tay nguyện vọng nháp 2026</h3>
-        <p>Chọn ngành thực sự muốn học, đổi thứ tự theo <strong>mức yêu thích của bạn</strong>, không theo điểm số hoặc thuật toán. Khi kết nối thành công, bản nháp được lưu theo tài khoản và có thể khôi phục sau khi đăng nhập lại; <strong>không phải hồ sơ đăng ký chính thức</strong>.</p></div>
+        <p>Chọn ngành thực sự muốn học, đổi thứ tự theo <strong>mức yêu thích của bạn</strong>, không theo điểm số hoặc thuật toán. Khi kết nối thành công, bản nháp được lưu theo tài khoản và có thể khôi phục sau khi đăng nhập lại; <strong>không phải hồ sơ đăng ký chính thức</strong>.</p>
+        <p className="atlas-aspiration-editor-status" role="status">{storageStatus==='loading'?'Đang tải bản nháp từ tài khoản…':storageStatus==='saving'?'Đang lưu thay đổi lên tài khoản…':storageStatus==='ready'?'Đã đồng bộ bản nháp với tài khoản.':storageStatus==='error'?'Chưa đồng bộ được. Bản nháp hiện tại chỉ còn ở phiên này; hãy xuất JSON.':'Đăng nhập để lưu và khôi phục bản nháp theo tài khoản.'}</p></div>
       <strong>{items.length}/{ADMISSION_POLICY_2026.maxAspirations} NV</strong>
     </div>
     <div className="atlas-aspiration-editor-inputs">
@@ -202,7 +203,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
     </div>
     <div className="atlas-aspiration-editor-actions"><button type="button" disabled={!items.length} onClick={exportJson}>Xuất bản nháp JSON (không có điểm)</button>
       <label className="atlas-aspiration-editor-import">Nhập lại bản nháp đã xuất <input type="file" accept=".json,application/json" aria-label="Nhập bản nháp nguyện vọng JSON" onChange={e=>{void importJson(e.target.files?.[0]);e.target.value='';}} /></label>
-      <button type="button" disabled={!items.length} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên trang?')){commitItems([]);setNotice('Đã xóa danh sách nháp trong phiên hiện tại.');}}}>Xóa bản nháp</button></div>
+      <button type="button" disabled={!items.length} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên trang?')){commitItems([]);setNotice('Đã xóa danh sách nháp; trạng thái đồng bộ hiển thị phía trên.');}}}>Xóa bản nháp</button></div>
     <p className="atlas-aspiration-editor-foot">Bản nháp 2026 chỉ là tài liệu tham khảo lịch sử, không thay thế đề án tuyển sinh của kỳ tiếp theo và không phải hồ sơ đăng ký chính thức. Khi Firestore đồng bộ thành công, bản nháp được lưu theo UID, có kiểm soát phiên bản và không chia sẻ giữa các tài khoản. Nếu mất kết nối hoặc xảy ra xung đột đồng bộ, hãy xuất JSON để giữ lại thay đổi. Luôn xác minh đề án, cơ sở, năm, phương thức và điều kiện của từng trường trước khi đăng ký trên hệ thống chính thức.</p>
   </section>;
 }
