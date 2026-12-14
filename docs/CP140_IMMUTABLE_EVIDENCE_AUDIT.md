@@ -156,3 +156,22 @@ The next slice defines the consent registry data contract and fail-closed server
 - Collection policy requires approved governance, active consent, matching protocol and an allowlisted data scope.
 
 No Firestore collection, endpoint, UI, write adapter, security-rule grant or deployment is introduced. Guardian authority and participant category remain trusted-verification prerequisites, not client booleans.
+
+
+## 12. CP140.2 verification evidence — 14/12/2026
+
+GitHub Actions run **#13** completed successfully on the CP140.2 code and test state:
+
+- CP140 governance + evidence-integrity + consent-registry tests: **38 passed, 0 failed**.
+- CP139 NOESIS transparency tests: **8 passed, 0 failed**.
+- CP138 transparency regressions: **7 passed, 0 failed**.
+- Existing product-consent tests: **17 passed, 0 failed**.
+- Existing share-revocation tests: **9 passed, 0 failed**.
+- Existing server-cleanup tests: **25 passed, 0 failed**.
+- Frontend/API production build: **passed**.
+
+Total focused test cases: **104 passed, 0 failed**.
+
+Verified code commit: `b2f5f0f1493d1198b7772413d60a9159a94a1146`. The later branch-head commit `fd2f1ad052e137c2d89579b392f9fd924264c823` changes only this audit document.
+
+This is focused CI verification, not a claim that every repository test or any production deployment has passed.
