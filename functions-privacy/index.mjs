@@ -106,6 +106,9 @@ async function requireRecentStudent(request) {
 function serializeFirestoreValue(value) {
   if (value === null || typeof value === "string" || typeof value === "number" || typeof value === "boolean") return value;
   if (Buffer.isBuffer(value)) return { encoding: "base64", data: value.toString("base64") };
+  if (value && typeof value.toUint8Array === "function") {
+    return { encoding: "base64", data: Buffer.from(value.toUint8Array()).toString("base64") };
+  }
   if (value instanceof Date) return value.toISOString();
   if (Array.isArray(value)) return value.map(serializeFirestoreValue);
   if (value && typeof value.toDate === "function") {
