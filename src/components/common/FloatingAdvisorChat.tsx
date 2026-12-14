@@ -87,23 +87,23 @@ export default function FloatingAdvisorChat() {
       try{
         const local=answerPersonalLearningAdvice(studentContext,uid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
-          additionalDailyHours:additionalDailyStudyHours(message)??undefined,question:message,
+          additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
-        await storeLocal(local.answer,{privateIntent:"learning",destination:local.destination,linkLabel:local.linkLabel});
+        await storeLocal(local.answer,{privateIntent: "learning",destination:local.destination,linkLabel:local.linkLabel});
       }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
       return;
     }
 
     const localIntent=advisorLocalIntent(message);
-    const previousPrivate=turns[turns.length-1]?.privateIntent;
+    const previousPrivate = turns[turns.length - 1]?.privateIntent;
     const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\b/i.test(message.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
-    if(previousPrivate==="learning"&&privateFollowup){
+    if (previousPrivate === "learning" && privateFollowup) {
       try{
         const local=answerPersonalLearningAdvice(studentContext,uid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
-          additionalDailyHours:additionalDailyStudyHours(message)??undefined,question:message,
+          additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
-        await storeLocal(local.answer,{privateIntent:"learning",destination:local.destination,linkLabel:local.linkLabel});
+        await storeLocal(local.answer,{privateIntent: "learning",destination:local.destination,linkLabel:local.linkLabel});
       }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
       return;
     }
