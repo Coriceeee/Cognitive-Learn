@@ -19,6 +19,7 @@
     "actorRole",
     "actorRef",
     "verificationMethod",
+    "verificationPolicyVersion",
     "verificationRef",
     "evidenceRef",
     "recordedAt",
@@ -118,6 +119,11 @@
     "integrityHash": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
+    },
+    "verificationPolicyVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
     }
   },
   "oneOf": [
