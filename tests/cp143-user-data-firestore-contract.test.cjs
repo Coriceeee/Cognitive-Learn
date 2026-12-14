@@ -1,0 +1,94 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+
+test('CP143 makes Firestore the canonical store and distinguishes binary files',()=>{
+  const policy=read('docs/CP143_FIRESTORE_USER_DATA_POLICY.md');
+  assert.match(policy,/Firestore is the canonical source of truth/);
+  assert.match(policy,/Binary in Firebase Storage/);
+  assert.match(policy,/No localStorage or IndexedDB fallback may be reported as a saved user record/);
+  assert.match(policy,/user-owned file metadata/);
+});
+
+test('CP143 exam reminders are loaded and saved only through Firestore',()=>{
+  const board=read('src/components/student/ExamReminderBoard.tsx');
+  const horizon=read('src/components/student/ExamHorizon.tsx');
+  const repository=read('src/lib/examCalendarRepository.ts');
+  assert.match(board,/watchExamCalendar\(owner/);
+  assert.match(board,/saveExamCalendar\(owner,next,revisionRef\.current\)/);
+  assert.match(horizon,/watchExamCalendar\(uid/);
+  assert.doesNotMatch(board,/localStorage|indexedDB/);
+  assert.doesNotMatch(horizon,/localStorage|indexedDB/);
+  assert.match(repository,/runTransaction\(db/);
+  assert.match(repository,/getDocFromServer/);
+  assert.match(repository,/window\.localStorage\.removeItem\(key\)/);
+});
+
+test('CP143 guided-tour progress is restored from and saved to Firestore',()=>{
+  const tour=read('src/components/common/StudentGuidedTour.tsx');
+  const repository=read('src/lib/studentPreferencesRepository.ts');
+  assert.match(tour,/watchStudentGuideState\(uid/);
+  assert.match(tour,/saveStudentGuideState\(owner,next,revisionRef\.current\)/);
+  assert.doesNotMatch(tour,/localStorage|indexedDB/);
+  assert.match(repository,/student_preferences/);
+  assert.match(repository,/runTransaction\(db/);
+  assert.match(repository,/getDocFromServer/);
+  assert.match(repository,/window\.localStorage\.removeItem\(key\)/);
+});
+
+test('CP143 Orion cannot downgrade a Firestore save to IndexedDB or local-only status',()=>{
+  const hook=read('src/lib/useModuleDraft.ts');
+  const page=read('src/page/orion/OrionPage.tsx');
+  assert.match(hook,/runTransaction\(db/);
+  assert.doesNotMatch(hook,/localOrionDraftStore|indexedDB|setStatus\("local"\)/);
+  assert.doesNotMatch(page,/isLocalOnly|saveStatus.*local/);
+  assert.match(page,/Đã lưu vào Firestore và đồng bộ với tài khoản của bạn/);
+});
+
+test('CP143 CLA Assistant persists every sent question and answer and restores the cloud history',()=>{
+  const component=read('src/components/common/FloatingAdvisorChat.tsx');
+  const repository=read('src/lib/advisorConversationRepository.ts');
+  assert.match(component,/watchAdvisorConversation\(sessionUid/);
+  assert.match(component,/createAdvisorTurn\(uid,message,pageContext/);
+  assert.match(component,/completeAdvisorTurn\(uid,turnId/);
+  assert.match(component,/clearAdvisorConversation\(owner/);
+  assert.match(repository,/addDoc\(turnsFor\(uid\)/);
+  assert.match(repository,/onSnapshot\(q/);
+  assert.match(repository,/getDocsFromServer/);
+  assert.match(repository,/writeBatch\(db\)/);
+  assert.doesNotMatch(component,/setTurns\(current => \[\.\.\.current/);
+});
+
+test('CP143 Atlas legacy import deletes its browser copy only after server verification',()=>{
+  const atlas=read('src/page/atlas/hooks/useAtlasKnowledge.ts');
+  const start=atlas.indexOf('async function importLegacyAtlasData');
+  const end=atlas.indexOf('\n  }',start)+4;
+  const migration=atlas.slice(start,end);
+  assert.ok(start>=0&&end>start);
+  assert.match(migration,/await persist\(legacy\)/);
+  assert.match(migration,/getDocFromServer/);
+  assert.match(migration,/draftPayloadSignature\(saved\)!==draftPayloadSignature\(legacy\)/);
+  assert.ok(migration.indexOf('getDocFromServer')<migration.indexOf('localStorage.removeItem'));
+});
+
+test('CP143 user data status screen covers the new durable Firestore domains',()=>{
+  const status=read('src/page/seed/StudentStorageStatusPage.tsx');
+  for(const collection of ['exam_calendars','student_preferences','advisor_conversations','atlas_aspiration_drafts','orion_drafts','pulse_drafts','haven_drafts','learning_profiles','student_transcripts'])
+    assert.ok(status.includes(collection),collection);
+  assert.match(status,/getDocFromServer/);
+  assert.match(status,/getDocsFromServer/);
+});
+
+test('CP143 Firestore candidate defines all new user-data paths and isolated authorization tests',()=>{
+  const rules=read('firestore.rules.CANDIDATE_CP143');
+  const tests=read('tests/firestore.rules.cp143.test.mjs');
+  for(const path of ['exam_calendars','student_preferences','advisor_conversations'])
+    assert.ok(rules.includes(path),path);
+  for(const id of ['P143-01','P143-04','P143-06','P143-08'])
+    assert.ok(tests.includes(id),id);
+  assert.match(rules,/allow list: if selfAcademicOwner\(uid\) && request\.query\.limit != null && request\.query\.limit <= 50/);
+});
