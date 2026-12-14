@@ -81,6 +81,8 @@ jobs:
         run: npm run test:cp125:atlas-draft-continuity
       - name: MVP Batch 1 — Career Intelligence, National Admission Directory and Aspiration Persistence
         run: npm run test:batch1:core-intelligence
+      - name: CP143 — Firestore as canonical store for all user data
+        run: npm run test:cp143:user-data
       - name: CP126 — Cognitive Observatory login experience and auth invariants
         run: npm run test:cp77:login-copy
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
