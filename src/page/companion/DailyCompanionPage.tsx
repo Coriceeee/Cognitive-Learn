@@ -23,7 +23,20 @@ export default function DailyCompanionPage() {
   const [browserPermission, setBrowserPermission] = useState(notificationStatus());
   const [clock, setClock] = useState(() => new Date());
   const [pushActive, setPushActive] = useState(false);
-  useEffect(() => {setPushActive(!!companion.uid && localPushOwner(companion.uid));}, [companion.uid]);
+  useEffect(() => {
+    let active=true;
+    setPushActive(false);
+    if (companion.uid) {
+      void localPushOwner(companion.uid).then(owned => {
+        if (active) setPushActive(owned);
+      }).catch(() => {
+        if (active) setPushActive(false);
+      });
+    } else if (companion.status === "signed-out") {
+      void localPushOwner("").catch(() => {});
+    }
+    return () => {active=false;};
+  }, [companion.uid, companion.status]);
   useEffect(() => {
     if (companion.status === "ready" && !companion.consentAccepted && pushActive) {
       void disableCompanionWebPush(companion.uid).finally(()=>setPushActive(false));
@@ -45,8 +58,8 @@ export default function DailyCompanionPage() {
       const key = `cla-companion-reminder-v1-${companion.uid}-${kind}`;
       const marker = `${localDateKey(clock)}:${companion.settings.schedule[kind]}`;
       try {
-        if (window.localStorage.getItem(key) === marker) continue;
-        window.localStorage.setItem(key, marker);
+        if (window.sessionStorage.getItem(key) === marker) continue;
+        window.sessionStorage.setItem(key, marker);
       } catch { /* Private browsing may disable localStorage. */ }
       setNotice(REMINDER_LABELS[kind]);
       if (notificationStatus() === "granted" && !pushActive) {
