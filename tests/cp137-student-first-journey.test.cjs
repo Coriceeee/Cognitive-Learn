@@ -47,8 +47,9 @@ test('CP137 routes Haven guidance to Haven rather than reusing the Atlas guide',
   assert.match(tour, /brand: "HAVEN"/);
   assert.ok(tour.includes('href: "/haven"'));
   assert.ok(tour.includes('if (/^\\/haven(\\/|$)/.test(path)) return "haven";'));
-  assert.ok(tour.includes("const allGuidesAcknowledged = ALL_MODULES.every(module =>"));
-  assert.ok(tour.includes("autoCompleted: parsed.autoCompleted === true && allGuidesAcknowledged"));
+  const preferences = read('src/lib/studentPreferencesRepository.ts');
+  assert.ok(preferences.includes('const allDone=GUIDE_MODULES.every'));
+  assert.ok(preferences.includes('autoCompleted:raw.autoCompleted===true&&allDone'));
   assert.ok(nav.includes('haven: "haven"'));
 });
 
