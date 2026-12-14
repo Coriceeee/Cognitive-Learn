@@ -119,6 +119,7 @@ test('CP143 push-device ownership is verified from Firestore and no durable brow
   const push=read('src/lib/companionWebPush.ts');
   const companion=read('src/page/companion/DailyCompanionPage.tsx');
   const menu=read('src/components/common/UserMenu.tsx');
+  const status=read('src/page/seed/StudentStorageStatusPage.tsx');
   assert.match(push,/getDocFromServer/);
   assert.match(push,/crypto\.subtle\.digest/);
   assert.match(push,/getSubscription\(\)/);
@@ -128,4 +129,6 @@ test('CP143 push-device ownership is verified from Firestore and no durable brow
   assert.match(companion,/window\.sessionStorage\.setItem/);
   assert.doesNotMatch(companion,/localStorage|indexedDB/);
   assert.match(menu,/disableCompanionWebPush\(auth\.currentUser\?\.uid\)/);
+  assert.match(status,/check:"current-push-device"/);
+  assert.match(status,/isCurrentPushDeviceRegistered\(uid\)/);
 });
