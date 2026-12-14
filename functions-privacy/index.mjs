@@ -303,6 +303,9 @@ export const claDeleteStudentAccount = onCall({
   const auditRef = db.doc(`privacy_deletion_audit/${command.requestId}`);
   const userRef = db.doc(`users/${uid}`);
   let authDeleted = false;
+  let lockAcquired = false;
+  let userRootDeletionStarted = false;
+  let originalUserData = account;
   let deletedDocumentCount = 0;
   let storageStatus = "NOT_CONFIGURED";
   try {
@@ -310,7 +313,8 @@ export const claDeleteStudentAccount = onCall({
       const [lockSnapshot, auditSnapshot] = await Promise.all([
         transaction.get(lockRef), transaction.get(auditRef),
       ]);
-      if (lockSnapshot.exists && lockSnapshot.data().requestId !== command.requestId) {
+      if (lockSnapshot.exists && lockSnapshot.data().requestId !== command.requestId
+        && !["RETRYABLE", "AUTH_DELETE_RETRY"].includes(lockSnapshot.data().status)) {
         throw new HttpsError("already-exists", "ANOTHER_ERASURE_REQUEST_IS_PENDING");
       }
       transaction.set(lockRef, {
@@ -323,9 +327,11 @@ export const claDeleteStudentAccount = onCall({
         requestedAt: FieldValue.serverTimestamp(),
       });
     });
+    lockAcquired = true;
 
     const userSnapshot = await userRef.get();
-    const originalUserData = userSnapshot.exists ? userSnapshot.data() : account;
+    if (!userSnapshot.exists) throw new HttpsError("failed-precondition", "USER_ROOT_MISSING");
+    originalUserData = userSnapshot.data();
     const rootPaths = getUserDataRootPaths(uid).filter(path => path !== `users/${uid}`);
     for (const path of rootPaths) {
       deletedDocumentCount += await db.recursiveDelete(db.doc(path));
@@ -334,17 +340,10 @@ export const claDeleteStudentAccount = onCall({
       deletedDocumentCount += await deleteQueryScope(scope);
     }
     storageStatus = await deleteStudentStorageObjects(uid);
+    userRootDeletionStarted = true;
     deletedDocumentCount += await db.recursiveDelete(userRef);
-
-    try {
-      await getAuth().deleteUser(uid);
-      authDeleted = true;
-    } catch (error) {
-      // Restore only the minimal account root so the authenticated owner can retry.
-      // All other user records have already been erased; the request remains retryable.
-      await userRef.set(originalUserData);
-      throw error;
-    }
+    await getAuth().deleteUser(uid);
+    authDeleted = true;
 
     try {
       await auditRef.set({
@@ -367,7 +366,19 @@ export const claDeleteStudentAccount = onCall({
       storageStatus,
     };
   } catch (error) {
-    if (!authDeleted) {
+    if (!authDeleted && lockAcquired) {
+      if (userRootDeletionStarted && originalUserData) {
+        try {
+          // Restore only the minimal account root so the authenticated owner can retry.
+          // Other records already deleted remain erased; this is a retryable partial state.
+          await userRef.set(originalUserData);
+        } catch (restoreError) {
+          console.error("CP143 account root restoration failed", {
+            requestId: command.requestId,
+            code: restoreError?.code ?? "unknown",
+          });
+        }
+      }
       await Promise.allSettled([
         lockRef.set({
           schemaVersion: 1, requestId: command.requestId,
