@@ -164,7 +164,7 @@ test('EX30 unsafe or modified date inputs cannot be persisted via save',()=>{
 
 test('EX31 valid calendar edits autosave immediately without requiring the manual save button',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
-  assert.match(board,/function updateDraft\(nextDraft: ExamReminder\)/);
+  assert.match(board,/function updateDraft\\(nextDraft:ExamReminder\\)/);
   assert.match(board,/persist\(upsertExamReminder\(eventsRef\.current,nextDraft\)/);
   assert.match(board,/Đã tự động lưu thay đổi lên Firestore/);
   for (const field of ['title','examDate','registrationDeadline','sourceUrl','registrationDone']) {
