@@ -105,3 +105,27 @@ test("CP140-10: governance pack preserves voluntary participation and product/re
   assert.match(governance, /pseudonymization/i);
   assert.match(governance, /withdrawal/i);
 });
+
+
+test("CP140-11: research registry schemas separate identity, participant and consent event records", () => {
+  const participant = JSON.parse(read("research/03_data/schema/research_participant.schema.json"));
+  const identity = JSON.parse(read("research/03_data/schema/research_identity_map.schema.json"));
+  const event = JSON.parse(read("research/08_evidence/research_consent_event.schema.json"));
+  assert.equal(participant.additionalProperties, false);
+  assert.equal(identity.additionalProperties, false);
+  assert.equal(event.additionalProperties, false);
+  assert.equal(Object.hasOwn(participant.properties, "authUid"), false);
+  assert.equal(Object.hasOwn(participant.properties, "email"), false);
+  assert.equal(Object.hasOwn(event.properties, "authUid"), false);
+  assert.equal(Object.hasOwn(event.properties, "signature"), false);
+  assert.equal(Object.hasOwn(identity.properties, "authUid"), true);
+  assert.equal(event.oneOf.length, 3);
+});
+
+test("CP140-12: proposed research collections are not exposed through client code or Rules", () => {
+  const rules = read("firestore.rules.CANDIDATE");
+  const appSource = ["src", "api", "server", "functions", "functions-admin", "functions-gemini"]
+    .flatMap(root => collectSourceFiles(root)).map(path => read(path)).join("\\n");
+  assert.doesNotMatch(rules, /match \\/research_(?:identity_map|participants|consent_events)\\//);
+  assert.doesNotMatch(appSource, /research_(?:identity_map|participants|consent_events)/);
+});
