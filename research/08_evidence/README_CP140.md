@@ -27,7 +27,7 @@ The `evidenceClass` values are T (technical), S (synthetic/demo), O (observation
 
 - `inputSnapshotHash` is the SHA-256 digest of a canonical serialization of the exact allowlisted input snapshot.
 - `integrityHash` is the SHA-256 digest of the canonical immutable record envelope, excluding the `integrityHash` field itself.
-- Canonical serialization algorithm and version must be frozen before implementation. Do not assume ordinary `JSON.stringify` is canonical across languages/runtimes.
+- The proposed version is `cla-json-c14n-v1`, implemented in `functions-privacy/src/evidenceIntegrity.mjs`. It sorts plain-object keys by JavaScript UTF-16 code-unit order, preserves array order, normalizes negative zero to zero, uses JSON primitive serialization, and rejects non-finite numbers, undefined, BigInt, functions, symbols, dates/non-plain objects, sparse arrays, accessors, cycles and unpaired UTF-16 surrogates. Do not describe this as RFC 8785/JCS. Cross-language golden vectors and independent review are still required before production use.
 - A hash can detect a changed payload when recomputed against a trusted digest. It does not prove that the source data was true, independently verified, consented, scientifically valid or causally meaningful.
 - `previousRecordHash` is optional. Do not implement a chain until transaction ordering, concurrent writes, recovery and verification are tested.
 
@@ -51,3 +51,17 @@ The `evidenceClass` values are T (technical), S (synthetic/demo), O (observation
 This schema does not authorize writes. No Firestore collection, client write path, API endpoint, consent registry, participant pseudonymization service or Research/Admin UI is created by this commit.
 
 The existing CP139 view remains `LIVE_SESSION_VIEW / NOT_PERSISTED`. The existing `pipeline_evidence` is a technical lineage record and must not be repurposed.
+
+
+## 6. Integrity helper (implementation draft)
+
+`functions-privacy/src/evidenceIntegrity.mjs` contains pure Node.js hashing helpers:
+
+- `canonicalizeEvidenceValue(value)`
+- `computeSha256(value)`
+- `computeEvidenceIntegrityHash(record)`
+- `verifyEvidenceIntegrityHash(record)`
+
+The helper has no Firestore dependency and performs no writes. The record hash excludes only `integrityHash`; all other envelope fields, including schema and canonicalization versions, remain covered. Hash verification detects payload changes relative to a trusted stored digest; it is not authentication, source verification or a digital signature.
+
+Run `node --test tests/cp140-evidence-integrity.test.mjs` in the project environment. Tests have been authored but must be executed before this helper is marked PASS. A production implementation also requires schema validation, trusted server-side metadata, authorization, idempotency, storage preconditions and withdrawal/retention controls.
