@@ -8,11 +8,7 @@ import { isResearchPseudonym } from "./researchPseudonym.mjs";
 
 export const RESEARCH_REGISTRY_SCHEMA_VERSION = 1;
 export const RESEARCH_CONSENT_STATUS = Object.freeze([
-  "PENDING",
-  "ACTIVE",
-  "DECLINED",
-  "WITHDRAWN",
-  "RECONSENT_REQUIRED"
+  "PENDING", "ACTIVE", "DECLINED", "WITHDRAWN", "RECONSENT_REQUIRED"
 ]);
 
 const CONSENT_TYPES = new Set(["student_assent", "guardian_permission", "adult_self_consent"]);
@@ -20,6 +16,7 @@ const DECISIONS = new Set(["GRANTED", "DECLINED", "WITHDRAWN"]);
 const CATEGORIES = new Set(["MINOR", "ADULT"]);
 const OPAQUE_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,159}$/;
 const VERSION = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,79}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const UTC_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/;
 
 function isUtcTimestamp(value) {
@@ -30,12 +27,32 @@ function isOpaqueRef(value) {
   return typeof value === "string" && OPAQUE_REF.test(value);
 }
 
+function isVersion(value) {
+  return typeof value === "string" && VERSION.test(value);
+}
+
 function requireOpaqueRef(value, code) {
   if (!isOpaqueRef(value)) throw new Error(code);
 }
 
 function requireVersion(value, code) {
-  if (typeof value !== "string" || !VERSION.test(value)) throw new Error(code);
+  if (!isVersion(value)) throw new Error(code);
+}
+
+function assertPlainDataObject(value, allowedKeys, code) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(code);
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw new Error(code);
+  const keys = Reflect.ownKeys(value);
+  if (keys.some(key => typeof key !== "string" || !allowedKeys.has(key))) {
+    throw new Error("RESEARCH_CONSENT_UNAPPROVED_FIELD");
+  }
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !descriptor.enumerable || !Object.hasOwn(descriptor, "value")) {
+      throw new Error(code);
+    }
+  }
 }
 
 export function isResearchGovernanceApproved(approval) {
@@ -59,12 +76,12 @@ export function isResearchGovernanceApproved(approval) {
   return approval.status === "APPROVED"
     && ["APPROVED", "NOT_REQUIRED"].includes(approval.ethicsDecision)
     && refs.every(isOpaqueRef)
-    && versions.every(value => typeof value === "string" && VERSION.test(value))
+    && versions.every(isVersion)
     && ["research_lead", "institutional_reviewer"].includes(approval.approvedByRole)
     && isUtcTimestamp(approval.approvedAt)
     && Array.isArray(approval.approvedDataScopes)
     && approval.approvedDataScopes.length > 0
-    && approval.approvedDataScopes.every(value => typeof value === "string" && VERSION.test(value))
+    && approval.approvedDataScopes.every(isVersion)
     && new Set(approval.approvedDataScopes).size === approval.approvedDataScopes.length;
 }
 
@@ -76,16 +93,38 @@ export function assertResearchGovernanceApproved(approval) {
 
 function expectedConsentContract(consentType, participantCategory) {
   if (participantCategory === "MINOR" && consentType === "student_assent") {
-    return { actorRole: "student", verificationMethod: "AUTHENTICATED_STUDENT_SESSION", formVersionKey: "studentAssentVersion", requiresVerificationRef: false };
+    return {
+      actorRole: "student",
+      verificationMethod: "AUTHENTICATED_STUDENT_SESSION",
+      formVersionKey: "studentAssentVersion",
+      requiresVerificationRef: false
+    };
   }
   if (participantCategory === "MINOR" && consentType === "guardian_permission") {
-    return { actorRole: "verified_guardian", verificationMethod: "APPROVED_GUARDIAN_VERIFICATION", formVersionKey: "guardianPermissionVersion", requiresVerificationRef: true };
+    return {
+      actorRole: "verified_guardian",
+      verificationMethod: "APPROVED_GUARDIAN_VERIFICATION",
+      formVersionKey: "guardianPermissionVersion",
+      requiresVerificationRef: true
+    };
   }
   if (participantCategory === "ADULT" && consentType === "adult_self_consent") {
-    return { actorRole: "adult_participant", verificationMethod: "AUTHENTICATED_ADULT_SESSION", formVersionKey: "adultConsentVersion", requiresVerificationRef: false };
+    return {
+      actorRole: "adult_participant",
+      verificationMethod: "AUTHENTICATED_ADULT_SESSION",
+      formVersionKey: "adultConsentVersion",
+      requiresVerificationRef: false
+    };
   }
   throw new Error("RESEARCH_CONSENT_TYPE_CATEGORY_MISMATCH");
 }
+
+const EVENT_KEYS = new Set([
+  "schemaVersion", "canonicalizationVersion", "eventId", "participantPseudonym",
+  "participantCategory", "consentType", "decision", "protocolVersion",
+  "noticeVersion", "formVersion", "actorRole", "actorRef", "verificationMethod",
+  "verificationRef", "evidenceRef", "recordedAt", "integrityHash"
+]);
 
 /**
  * Builds an append-only decision event. Call only from a trusted server after
@@ -98,18 +137,11 @@ export function createResearchConsentEvent(input, {
   governanceApproval
 } = {}) {
   assertResearchGovernanceApproved(governanceApproval);
-  if (!input || typeof input !== "object" || Array.isArray(input)) {
-    throw new Error("RESEARCH_CONSENT_INPUT_INVALID");
-  }
-
-  const allowedKeys = new Set([
+  assertPlainDataObject(input, new Set([
     "participantPseudonym", "participantCategory", "consentType", "decision",
     "actorRole", "actorRef", "verificationMethod", "verificationRef",
     "evidenceRef", "recordedAt", "eventId"
-  ]);
-  if (Object.keys(input).some(key => !allowedKeys.has(key))) {
-    throw new Error("RESEARCH_CONSENT_UNAPPROVED_FIELD");
-  }
+  ]), "RESEARCH_CONSENT_INPUT_INVALID");
 
   const {
     participantPseudonym, participantCategory, consentType, decision,
@@ -134,11 +166,11 @@ export function createResearchConsentEvent(input, {
   } else if (verificationRef !== null) {
     throw new Error("RESEARCH_CONSENT_UNEXPECTED_VERIFICATION_REF");
   }
-  if ((consentType === "student_assent" || consentType === "adult_self_consent") && actorRef !== participantPseudonym) {
+  if ((consentType === "student_assent" || consentType === "adult_self_consent")
+    && actorRef !== participantPseudonym) {
     throw new Error("RESEARCH_PARTICIPANT_ACTOR_MISMATCH");
   }
 
-  const formVersion = governanceApproval[expected.formVersionKey];
   const event = {
     schemaVersion: RESEARCH_REGISTRY_SCHEMA_VERSION,
     canonicalizationVersion: EVIDENCE_CANONICALIZATION_VERSION,
@@ -149,7 +181,7 @@ export function createResearchConsentEvent(input, {
     decision,
     protocolVersion: governanceApproval.protocolVersion,
     noticeVersion: governanceApproval.privacyNoticeVersion,
-    formVersion,
+    formVersion: governanceApproval[expected.formVersionKey],
     actorRole,
     actorRef,
     verificationMethod,
@@ -158,7 +190,7 @@ export function createResearchConsentEvent(input, {
     recordedAt
   };
 
-  if (typeof event.eventId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(event.eventId)) {
+  if (typeof event.eventId !== "string" || !UUID.test(event.eventId)) {
     throw new Error("RESEARCH_CONSENT_EVENT_ID_INVALID");
   }
   event.integrityHash = computeEvidenceIntegrityHash(event);
@@ -167,13 +199,16 @@ export function createResearchConsentEvent(input, {
 
 export function verifyResearchConsentEvent(event) {
   try {
-    if (!event || typeof event !== "object" || Array.isArray(event)) return false;
+    assertPlainDataObject(event, EVENT_KEYS, "RESEARCH_CONSENT_EVENT_INVALID");
+    if (Object.keys(event).length !== EVENT_KEYS.size) return false;
     if (event.schemaVersion !== RESEARCH_REGISTRY_SCHEMA_VERSION) return false;
     if (event.canonicalizationVersion !== EVIDENCE_CANONICALIZATION_VERSION) return false;
+    if (typeof event.eventId !== "string" || !UUID.test(event.eventId)) return false;
     if (!isResearchPseudonym(event.participantPseudonym)) return false;
     if (!CATEGORIES.has(event.participantCategory) || !CONSENT_TYPES.has(event.consentType)) return false;
     if (!DECISIONS.has(event.decision) || !isUtcTimestamp(event.recordedAt)) return false;
-    if (!isUtcTimestamp(event.recordedAt) || !isOpaqueRef(event.evidenceRef) || !isOpaqueRef(event.actorRef)) return false;
+    if (!isVersion(event.protocolVersion) || !isVersion(event.noticeVersion) || !isVersion(event.formVersion)) return false;
+    if (!isOpaqueRef(event.evidenceRef) || !isOpaqueRef(event.actorRef)) return false;
     const expected = expectedConsentContract(event.consentType, event.participantCategory);
     if (event.actorRole !== expected.actorRole || event.verificationMethod !== expected.verificationMethod) return false;
     if (expected.requiresVerificationRef ? !isOpaqueRef(event.verificationRef) : event.verificationRef !== null) return false;
@@ -189,24 +224,35 @@ export function deriveResearchConsentStatus({
   participantPseudonym,
   participantCategory,
   events,
-  activeProtocolVersion
+  governanceApproval
 }) {
+  assertResearchGovernanceApproved(governanceApproval);
   if (!isResearchPseudonym(participantPseudonym)) throw new Error("RESEARCH_PSEUDONYM_INVALID");
   if (!CATEGORIES.has(participantCategory)) throw new Error("RESEARCH_PARTICIPANT_CATEGORY_INVALID");
   if (!Array.isArray(events)) throw new Error("RESEARCH_CONSENT_EVENTS_INVALID");
-  requireVersion(activeProtocolVersion, "RESEARCH_PROTOCOL_VERSION_INVALID");
 
   const latest = new Map();
-  let hasHistoricalProtocolEvent = false;
+  const historicalByType = new Set();
+  const requiredTypes = participantCategory === "MINOR"
+    ? ["student_assent", "guardian_permission"]
+    : ["adult_self_consent"];
+
   for (const event of events) {
     if (!verifyResearchConsentEvent(event)) throw new Error("RESEARCH_CONSENT_EVENT_INTEGRITY_FAILED");
     if (event.participantPseudonym !== participantPseudonym || event.participantCategory !== participantCategory) {
       throw new Error("RESEARCH_CONSENT_EVENT_PARTICIPANT_MISMATCH");
     }
-    if (event.protocolVersion !== activeProtocolVersion) {
-      hasHistoricalProtocolEvent = true;
+    if (!requiredTypes.includes(event.consentType)) throw new Error("RESEARCH_CONSENT_TYPE_CATEGORY_MISMATCH");
+
+    const expected = expectedConsentContract(event.consentType, participantCategory);
+    const versionsMatch = event.protocolVersion === governanceApproval.protocolVersion
+      && event.noticeVersion === governanceApproval.privacyNoticeVersion
+      && event.formVersion === governanceApproval[expected.formVersionKey];
+    if (!versionsMatch) {
+      historicalByType.add(event.consentType);
       continue;
     }
+
     const previous = latest.get(event.consentType);
     if (!previous || Date.parse(event.recordedAt) > Date.parse(previous.recordedAt)
       || (event.recordedAt === previous.recordedAt && event.eventId > previous.eventId)) {
@@ -214,15 +260,13 @@ export function deriveResearchConsentStatus({
     }
   }
 
-  const requiredTypes = participantCategory === "MINOR"
-    ? ["student_assent", "guardian_permission"]
-    : ["adult_self_consent"];
   const decisions = requiredTypes.map(type => latest.get(type)).filter(Boolean);
-
   if (decisions.some(event => event.decision === "WITHDRAWN")) return "WITHDRAWN";
   if (decisions.some(event => event.decision === "DECLINED")) return "DECLINED";
-  if (decisions.length !== requiredTypes.length) {
-    return hasHistoricalProtocolEvent ? "RECONSENT_REQUIRED" : "PENDING";
+
+  const missingTypes = requiredTypes.filter(type => !latest.has(type));
+  if (missingTypes.length) {
+    return missingTypes.some(type => historicalByType.has(type)) ? "RECONSENT_REQUIRED" : "PENDING";
   }
   return decisions.every(event => event.decision === "GRANTED") ? "ACTIVE" : "PENDING";
 }
@@ -230,7 +274,7 @@ export function deriveResearchConsentStatus({
 export function buildResearchParticipantRecord({
   participantPseudonym,
   participantCategory,
-  consentStatus,
+  consentEvents,
   governanceApproval,
   createdAt,
   updatedAt
@@ -238,8 +282,12 @@ export function buildResearchParticipantRecord({
   assertResearchGovernanceApproved(governanceApproval);
   if (!isResearchPseudonym(participantPseudonym)) throw new Error("RESEARCH_PSEUDONYM_INVALID");
   if (!CATEGORIES.has(participantCategory)) throw new Error("RESEARCH_PARTICIPANT_CATEGORY_INVALID");
-  if (!RESEARCH_CONSENT_STATUS.includes(consentStatus)) throw new Error("RESEARCH_CONSENT_STATUS_INVALID");
-  if (!isUtcTimestamp(createdAt) || !isUtcTimestamp(updatedAt)) throw new Error("RESEARCH_PARTICIPANT_TIMESTAMP_INVALID");
+  if (!isUtcTimestamp(createdAt) || !isUtcTimestamp(updatedAt)) {
+    throw new Error("RESEARCH_PARTICIPANT_TIMESTAMP_INVALID");
+  }
+  const consentStatus = deriveResearchConsentStatus({
+    participantPseudonym, participantCategory, events: consentEvents, governanceApproval
+  });
   return Object.freeze({
     schemaVersion: RESEARCH_REGISTRY_SCHEMA_VERSION,
     participantPseudonym,
@@ -268,19 +316,46 @@ export function buildResearchIdentityMapRecord({ authUid, participantPseudonym, 
   });
 }
 
+/**
+ * Recomputes eligibility from consent events at the collection boundary so a
+ * stale participant summary cannot override a later withdrawal or re-consent.
+ */
 export function canCollectResearchData({
   registryEnabled,
   governanceApproval,
   participantRecord,
+  consentEvents,
   requestedDataScope
 }) {
   if (registryEnabled !== true) return { allowed: false, reason: "REGISTRY_DISABLED" };
-  if (!isResearchGovernanceApproved(governanceApproval)) return { allowed: false, reason: "GOVERNANCE_NOT_APPROVED" };
-  if (!participantRecord || participantRecord.consentStatus !== "ACTIVE") {
-    return { allowed: false, reason: "PARTICIPANT_NOT_CONSENTED" };
+  if (!isResearchGovernanceApproved(governanceApproval)) {
+    return { allowed: false, reason: "GOVERNANCE_NOT_APPROVED" };
   }
-  if (participantRecord.protocolVersion !== governanceApproval.protocolVersion) {
-    return { allowed: false, reason: "PROTOCOL_VERSION_MISMATCH" };
+  if (!participantRecord
+    || !isResearchPseudonym(participantRecord.participantPseudonym)
+    || !CATEGORIES.has(participantRecord.participantCategory)
+    || participantRecord.protocolVersion !== governanceApproval.protocolVersion) {
+    return { allowed: false, reason: "PARTICIPANT_RECORD_INVALID" };
+  }
+
+  let currentStatus;
+  try {
+    currentStatus = deriveResearchConsentStatus({
+      participantPseudonym: participantRecord.participantPseudonym,
+      participantCategory: participantRecord.participantCategory,
+      events: consentEvents,
+      governanceApproval
+    });
+  } catch {
+    return { allowed: false, reason: "CONSENT_STATE_UNVERIFIED" };
+  }
+  if (currentStatus !== "ACTIVE" || participantRecord.consentStatus !== currentStatus) {
+    return {
+      allowed: false,
+      reason: currentStatus === "WITHDRAWN" ? "CONSENT_WITHDRAWN"
+        : currentStatus === "RECONSENT_REQUIRED" ? "RECONSENT_REQUIRED"
+          : "PARTICIPANT_NOT_CONSENTED"
+    };
   }
   if (typeof requestedDataScope !== "string"
     || !governanceApproval.approvedDataScopes.includes(requestedDataScope)) {
