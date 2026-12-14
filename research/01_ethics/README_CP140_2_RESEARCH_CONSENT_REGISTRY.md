@@ -45,7 +45,7 @@ Consent events are append-only. A new decision creates a new event; do not overw
 
 ## Governance gate
 
-A registry event cannot be constructed unless the server has an approved governance manifest containing protocol, institution authorization, ethics decision (including a documented `NOT_REQUIRED` determination when applicable), notice/form versions, retention policy, withdrawal SOP, data-dictionary version, approver reference and a non-empty allowlist of approved data scopes.
+A registry event cannot be constructed unless the server has an approved governance manifest containing protocol, institution authorization, ethics decision (including a documented `NOT_REQUIRED` determination when applicable), participant-eligibility policy version, actor-authentication policy version, guardian-verification workflow version, notice/form versions, retention policy, withdrawal SOP, data-dictionary version, approver reference and a non-empty allowlist of approved data scopes.
 
 This code cannot create its own approval. Draft files, environment flags, product consent or an Admin account do not constitute ethics/institutional approval.
 
