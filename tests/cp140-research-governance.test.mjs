@@ -81,8 +81,14 @@ test("CP140-08: no research Evidence Record write path is introduced in applicat
   const sourceRoots = ["src", "api", "server", "functions", "functions-admin", "functions-gemini", "functions-privacy"];
   const source = sourceRoots.flatMap(root => collectSourceFiles(root))
     .map(path => read(path)).join("\n");
-  assert.doesNotMatch(source, /noesis_evidence_records/);
-  assert.doesNotMatch(source, /research_consent_records/);
+  // The owner-scoped NOESIS product archive is distinct from research evidence.
+  // Research evidence remains session-only until ethics, participant consent and
+  // the trusted server workflow are approved.
+  assert.match(read("src/lib/noesisEvidenceArchiveRepository.ts"), /noesis_evidence_records/);
+  assert.doesNotMatch(read("src/lib/researchEvidenceRecord.ts"), /noesis_evidence_records|research_evidence_records|research_consent_records/);
+  for (const collection of ["research_evidence_records", "research_consent_records", "research_identity_map", "research_participants", "research_consent_events"]) {
+    assert.doesNotMatch(source, new RegExp(collection));
+  }
 });
 
 test("CP140-09: participant-facing consent materials remain clearly marked as drafts", () => {
