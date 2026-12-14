@@ -1,0 +1,101 @@
+/* CP143 — explicit user-controlled export and erasure controls. */
+.cla-my-data-actions {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--cla-border-subtle, #d8e1ea);
+  border-radius: 18px;
+  background: var(--cla-surface, #ffffff);
+  color: var(--cla-text, #172b3a);
+}
+.cla-my-data-actions h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.cla-my-data-actions > p {
+  margin: 0;
+  color: var(--cla-text-muted, #5d6d7d);
+  line-height: 1.55;
+}
+.cla-my-data-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid var(--cla-border-subtle, #d8e1ea);
+  border-radius: 14px;
+  background: var(--cla-surface-soft, #f7f9fb);
+}
+.cla-my-data-action-row > div:first-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.cla-my-data-action-row strong { font-size: .94rem; }
+.cla-my-data-action-row small {
+  color: var(--cla-text-muted, #5d6d7d);
+  line-height: 1.45;
+}
+.cla-my-data-actions button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cla-primary, #155f83);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cla-my-data-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+.cla-my-data-delete-control {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto;
+  gap: 8px;
+  width: min(100%, 430px);
+}
+.cla-my-data-delete-control label {
+  grid-column: 1 / -1;
+  color: var(--cla-text-muted, #5d6d7d);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.cla-my-data-delete-control input {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--cla-border-strong, #b9c7d5);
+  border-radius: 10px;
+  background: var(--cla-surface, #fff);
+  color: var(--cla-text, #172b3a);
+  font: inherit;
+}
+.cla-my-data-action-row--danger {
+  border-color: color-mix(in srgb, #b42318 22%, var(--cla-border-subtle, #d8e1ea));
+}
+.cla-my-data-action-row--danger button {
+  background: var(--cla-danger, #a52a2a);
+}
+.cla-my-data-actions :focus-visible {
+  outline: 3px solid var(--cla-focus, #2878a8);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .cla-my-data-action-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .cla-my-data-action-row > button { width: 100%; }
+  .cla-my-data-delete-control { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .cla-my-data-delete-control label { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-my-data-actions * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
