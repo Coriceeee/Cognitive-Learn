@@ -165,5 +165,5 @@
 @import "./styles/73-cp139-noesis-evidence-record.css";
 
 
-/* CP140 repair: activate the selected full-bleed login background on current markup. */
+/* CP141: CSS/SVG-native login composition; no raster background artwork. */
 @import "./styles/74-cla-login-reference-background.css";
