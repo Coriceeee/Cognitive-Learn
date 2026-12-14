@@ -60,7 +60,7 @@ export default function DailyCompanionPage() {
       try {
         if (window.sessionStorage.getItem(key) === marker) continue;
         window.sessionStorage.setItem(key, marker);
-      } catch { /* Private browsing may disable localStorage. */ }
+      } catch { /* Private browsing may disable session storage. */ }
       setNotice(REMINDER_LABELS[kind]);
       if (notificationStatus() === "granted" && !pushActive) {
         const body = "Mở CLA để xem kế hoạch và ghi nhận tiến độ. Nội dung cá nhân không xuất hiện trên màn hình khóa.";
