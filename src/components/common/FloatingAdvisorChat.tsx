@@ -65,7 +65,7 @@ export default function FloatingAdvisorChat() {
     const uid=auth.currentUser?.uid;
     if(!authenticated||!uid||uid!==sessionUid){setNotice("Bạn cần đăng nhập để trò chuyện với trợ lý CLA.");return;}
     if(historyStatus!=="ready"){setNotice("Lịch sử chưa được xác nhận trên Firestore. Chưa gửi câu hỏi.");return;}
-    const ownerUid = uid;
+    const ownerUid = uid!; // Guard above requires a verified, non-empty UID.
 
     async function storeLocal(answer:string,options:{privateIntent?:string;source?:string;destination?:string;linkLabel?:string}={}){
       setLoading(true);

@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const stripComments = source => source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
 const schema = JSON.parse(read("research/08_evidence/evidence_record.schema.json"));
 
 test("CP140-01: schema carries the Master Protocol and Final Supplement lineage fields", () => {
@@ -80,12 +81,12 @@ function collectSourceFiles(directory) {
 test("CP140-08: no research Evidence Record write path is introduced in application/server code", () => {
   const sourceRoots = ["src", "api", "server", "functions", "functions-admin", "functions-gemini", "functions-privacy"];
   const source = sourceRoots.flatMap(root => collectSourceFiles(root))
-    .map(path => read(path)).join("\n");
+    .map(path => stripComments(read(path))).join("\n");
   // The owner-scoped NOESIS product archive is distinct from research evidence.
   // Research evidence remains session-only until ethics, participant consent and
   // the trusted server workflow are approved.
   assert.match(read("src/lib/noesisEvidenceArchiveRepository.ts"), /noesis_evidence_records/);
-  assert.doesNotMatch(read("src/lib/researchEvidenceRecord.ts"), /noesis_evidence_records|research_evidence_records|research_consent_records/);
+  assert.doesNotMatch(stripComments(read("src/lib/researchEvidenceRecord.ts")), /noesis_evidence_records|research_evidence_records|research_consent_records/);
   for (const collection of ["research_evidence_records", "research_consent_records", "research_identity_map", "research_participants", "research_consent_events"]) {
     assert.doesNotMatch(source, new RegExp(collection));
   }

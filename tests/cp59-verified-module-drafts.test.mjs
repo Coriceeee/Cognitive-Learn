@@ -44,11 +44,12 @@ test('CP59.5: primary, legacy and explicit reload validate current UID before di
   assert.match(hook,/if \(legacy\.exists\(\) && !isMatchingAccountRecord\(legacy\.data\(\), ownerUid\)\)/);
 });
 
-test('CP59.6: cloud saves require verified status; only an active Orion local fallback may save locally', () => {
-  assert.match(hook,/const localFallbackReady = moduleName === "orion" && status === "local" && localOnly\.current/);
-  assert.match(hook,/status !== "ready" && status !== "empty" && !localFallbackReady/);
+test('CP59.6: module drafts save only to verified Firestore and never fall back to browser-only storage', () => {
+  assert.match(hook,/if \(!uid \|\| auth\.currentUser\?\.uid !== uid \|\| \(status !== "ready" && status !== "empty"\)\)/);
+  assert.match(hook,/Không ghi đè bản nháp/);
   assert.match(hook,/await runTransaction\(db, async transaction => \{/);
   assert.match(hook,/assertDraftUnchanged\(expected, draftVersion\(stored\)\)/);
+  assert.doesNotMatch(hook,/localFallbackReady|localStorage|sessionStorage/);
 });
 
 test('CP59.7: Orion, Pulse and Haven disable save and explain server-sync state', () => {
