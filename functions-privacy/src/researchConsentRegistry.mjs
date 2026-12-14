@@ -35,10 +35,6 @@ function requireOpaqueRef(value, code) {
   if (!isOpaqueRef(value)) throw new Error(code);
 }
 
-function requireVersion(value, code) {
-  if (!isVersion(value)) throw new Error(code);
-}
-
 function assertPlainDataObject(value, allowedKeys, code) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(code);
   const prototype = Object.getPrototypeOf(value);
@@ -84,6 +80,7 @@ export function isResearchGovernanceApproved(approval) {
     && isUtcTimestamp(approval.approvedAt)
     && Array.isArray(approval.approvedDataScopes)
     && approval.approvedDataScopes.length > 0
+    && Object.keys(approval.approvedDataScopes).length === approval.approvedDataScopes.length
     && approval.approvedDataScopes.every(isVersion)
     && new Set(approval.approvedDataScopes).size === approval.approvedDataScopes.length;
 }
@@ -326,18 +323,26 @@ export function buildResearchParticipantRecord({
 }
 
 /** Identity mapping is stored separately and is created only after full consent. */
-export function buildResearchIdentityMapRecord({ authUid, participantRecord, governanceApproval, createdAt }) {
+export function buildResearchIdentityMapRecord({ authUid, participantRecord, consentEvents, governanceApproval, createdAt }) {
   assertResearchGovernanceApproved(governanceApproval);
   if (typeof authUid !== "string" || !/^[A-Za-z0-9_-]{6,128}$/.test(authUid)) {
     throw new Error("RESEARCH_IDENTITY_UID_INVALID");
   }
   if (!participantRecord || !isResearchPseudonym(participantRecord.participantPseudonym)
-    || participantRecord.consentStatus !== "ACTIVE"
     || participantRecord.protocolVersion !== governanceApproval.protocolVersion
     || participantRecord.eligibilityPolicyVersion !== governanceApproval.participantEligibilityPolicyVersion
     || !isOpaqueRef(participantRecord.eligibilityVerificationRef)
     || !isUtcTimestamp(participantRecord.eligibilityVerifiedAt)
     || !["school_authorized_staff", "institutional_reviewer"].includes(participantRecord.eligibilityVerifiedByRole)) {
+    throw new Error("RESEARCH_IDENTITY_REQUIRES_ACTIVE_CONSENT");
+  }
+  const currentConsentStatus = deriveResearchConsentStatus({
+    participantPseudonym: participantRecord.participantPseudonym,
+    participantCategory: participantRecord.participantCategory,
+    events: consentEvents,
+    governanceApproval
+  });
+  if (currentConsentStatus !== "ACTIVE" || participantRecord.consentStatus !== "ACTIVE") {
     throw new Error("RESEARCH_IDENTITY_REQUIRES_ACTIVE_CONSENT");
   }
   if (!isUtcTimestamp(createdAt)) throw new Error("RESEARCH_IDENTITY_TIMESTAMP_INVALID");
