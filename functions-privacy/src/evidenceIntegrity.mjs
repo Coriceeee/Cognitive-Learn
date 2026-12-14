@@ -97,6 +97,10 @@ function evidencePayloadWithoutHash(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) {
     throw new TypeError("Evidence record must be a plain object.");
   }
+  const prototype = Object.getPrototypeOf(record);
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new TypeError("Evidence record must be a plain object.");
+  }
   const payload = Object.create(null);
   const keys = Reflect.ownKeys(record);
   if (keys.some(key => typeof key !== "string")) {
