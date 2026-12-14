@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
+import claLogo from "../../assets/logo cla.png";
 import { ArrowRight, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
@@ -323,7 +324,7 @@ export default function LoginPage() {
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <header className="cla-login-topbar">
           <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
-            <img src="/logo%20cla.png" alt="" aria-hidden="true" className="cla-login-brand__mark" />
+            <img src={claLogo} alt="" aria-hidden="true" className="cla-login-brand__mark" />
             <span className="cla-login-brand__wordmark" aria-hidden="true">
               <span>COGNITIVE</span>
               <strong>LEARN</strong>
@@ -500,10 +501,11 @@ export default function LoginPage() {
                     aria-pressed={passwordVisible}
                   >
                     <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 48 22" aria-hidden="true">
-                      <path className="cla-password-eyes__outline" d="M2 11c2.5-4.2 6.3-6.5 10.5-6.5S20.5 6.8 23 11c-2.5 4.2-6.3 6.5-10.5 6.5S4.5 15.2 2 11Z" />
-                      <circle className="cla-password-eyes__pupil" cx="15" cy="11" r="3" />
-                      <path className="cla-password-eyes__outline" d="M25 11c2.5-4.2 6.3-6.5 10.5-6.5S43.5 6.8 46 11c-2.5 4.2-6.3 6.5-10.5 6.5S27.5 15.2 25 11Z" />
-                      <circle className="cla-password-eyes__pupil" cx="38" cy="11" r="3" />
+                      <path className="cla-password-eyes__closed" d="M3 13c3.2-4.6 8.8-4.6 12 0M25 13c3.2-4.6 8.8-4.6 12 0" />
+                      <circle className="cla-password-eyes__open" cx="9" cy="10.5" r="6.1" />
+                      <circle className="cla-password-eyes__open" cx="31" cy="10.5" r="6.1" />
+                      <circle className="cla-password-eyes__pupil" cx="9" cy="10.5" r="2.2" />
+                      <circle className="cla-password-eyes__pupil" cx="31" cy="10.5" r="2.2" />
                     </svg>
                   </button>
                 </div>
