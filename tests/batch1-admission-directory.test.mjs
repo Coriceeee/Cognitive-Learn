@@ -49,7 +49,7 @@ test("Batch 1 CP141 UI distinguishes 2027 source status and the partial universi
   const ui=readFileSync("src/page/atlas/components/OfficialAdmissionsExplorer.tsx","utf8");
   const coverage=readFileSync("src/lib/nationalCoverageAudit.ts","utf8");
   const tool=readFileSync("tools/atlas_national_coverage.mjs","utf8");
-  assert.match(ui,/<AdmissionYear>/);
+  assert.match(ui,/useState<AdmissionYear>\(2027\)/);
   assert.match(ui,/getAdmissionYearStatus\(year\)/);
   assert.match(ui,/không phải mẫu số toàn quốc/);
   assert.match(ui,/không bao gồm đầy đủ các trường cao đẳng/);
