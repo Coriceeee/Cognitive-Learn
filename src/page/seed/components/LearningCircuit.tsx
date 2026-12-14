@@ -120,8 +120,10 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
                   <p>{stage.studentAction}</p>
                 </div>
 
-                <details className="cla-student-journey-card__details">
-                  <summary><span>CLA XỬ LÝ GÌ?</span><span aria-hidden="true">＋</span></summary>
+                <div className="cla-student-journey-card__details">
+                  <div className="cla-student-journey-card__details-heading">
+                    <span>CLA XỬ LÝ GÌ?</span>
+                  </div>
                   <div className="cla-student-journey-card__details-content">
                     <p>{stage.claAction}</p>
                     <div className="cla-student-journey-card__outcome">
@@ -129,7 +131,7 @@ export default function LearningCircuit({ profilePath, reviewPath, hasProfile, g
                       <strong>{stage.outcome}</strong>
                     </div>
                   </div>
-                </details>
+                </div>
 
                 <Link className={`cla-student-journey-card__link${current ? " is-current" : ""}`} href={stage.href} isStandalone type="inherit" color="inherit" aria-current={current?"step":undefined}>
                   {stage.action}<span aria-hidden="true">↗</span>
