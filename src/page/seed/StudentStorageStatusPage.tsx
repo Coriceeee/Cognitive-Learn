@@ -11,7 +11,7 @@ import { isCurrentAccountInspection } from "./services/realtimeReadPolicy";
 
 type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm tra" | "Chưa thể đồng bộ" };
 type Source={label:string;collection:string;child?:string;queryField?:string;relatedCollection?:string};
-type UserDataExportResponse = { filename:string; json:string; sha256:string; documentCount:number; exportedAt:string; storageStatus:string };
+type UserDataExportResponse = { filename:string; json:string; sha256:string; documentCount:number; byteLength:number; exportedAt:string; storageStatus:string };
 type UserDataErasureResponse = { status:"DELETED"; requestId:string; deletedDocumentCount:number; storageStatus:string };
 const userDataExportEnabled = import.meta.env.VITE_CLA_USER_DATA_EXPORT_ENABLED === "true";
 const accountErasureEnabled = import.meta.env.VITE_CLA_ACCOUNT_ERASURE_ENABLED === "true";
@@ -116,8 +116,15 @@ export default function StudentStorageStatusPage() {
       const result = await callable({schemaVersion:1});
       const payload = result.data;
       if (typeof payload.json !== "string" || !payload.json.trim()
-        || payload.json.length > 4 * 1024 * 1024 || typeof payload.sha256 !== "string") {
+        || payload.json.length > 4 * 1024 * 1024 || typeof payload.sha256 !== "string"
+        || !Number.isSafeInteger(payload.byteLength)) {
         throw new Error("INVALID_EXPORT_RESPONSE");
+      }
+      const exportBytes = new TextEncoder().encode(payload.json);
+      const digest = await crypto.subtle.digest("SHA-256",exportBytes);
+      const localHash = Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");
+      if (exportBytes.byteLength !== payload.byteLength || localHash !== payload.sha256.toLowerCase()) {
+        throw new Error("EXPORT_INTEGRITY_CHECK_FAILED");
       }
       const blob = new Blob([payload.json],{type:"application/json;charset=utf-8"});
       const objectUrl = URL.createObjectURL(blob);
