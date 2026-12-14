@@ -63,7 +63,7 @@ export default function StudentStorageStatusPage() {
       uid, auth.currentUser?.uid, requestGeneration, generation.current);
     setBusy(true);
     try {
-      const results=await Promise.all(sources.map(async source:Source):Promise<Row>=>{
+      const results=await Promise.all(sources.map(async (source:Source):Promise<Row>=>{
         try{
           if(source.child){
             const snap=await getDocsFromServer(query(collection(db,source.collection,uid,source.child),limit(1)));
