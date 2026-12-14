@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../lib/firebase";
 import {
-  examMilestones, formatExamDate, isExamCalendarDocument, localDayKey,
+  examMilestones, formatExamDate, localDayKey,
   type ExamReminder,
 } from "../../lib/examCalendar";
 import { watchExamCalendar } from "../../lib/examCalendarRepository";
