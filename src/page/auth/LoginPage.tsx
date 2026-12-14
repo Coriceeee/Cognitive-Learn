@@ -323,7 +323,7 @@ export default function LoginPage() {
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <header className="cla-login-topbar">
           <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
-            <img src="/logo%20cla.png" alt="" aria-hidden="true" className="cla-login-brand__mark" />
+            <img src="/cla-icon-512.png" alt="" aria-hidden="true" className="cla-login-brand__mark" />
             <span className="cla-login-brand__wordmark" aria-hidden="true">
               <span>COGNITIVE</span>
               <strong>LEARN</strong>
