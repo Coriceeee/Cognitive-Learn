@@ -38,9 +38,9 @@ Consent events are append-only. A new decision creates a new event; do not overw
 ## Trusted verification requirements
 
 - Student assent must be recorded only after the authenticated student actor is verified by the server.
-- Guardian permission requires an independently verified guardian-authority result from an approved workflow. A client checkbox, role label, parent sharing link or caller-supplied `guardianVerified=true` is not sufficient.
+- Guardian permission requires an independently verified guardian-authority result from an approved workflow. The event records the version of that verification workflow and an opaque verification reference. A client checkbox, role label, parent sharing link or caller-supplied `guardianVerified=true` is not sufficient.
 - Adult consent requires an authenticated adult-participant path; do not infer adulthood from a student role or an unverified client field.
-- Participant category (`MINOR` / `ADULT`) must come from a documented, approved eligibility-verification process. Do not collect a full date of birth merely to drive this state machine.
+- Participant category (`MINOR` / `ADULT`) must come from a documented, approved eligibility-verification process. The participant record stores only the category, policy version, opaque verification reference, verification time and verifier role; it does not store date of birth. Do not collect a full date of birth merely to drive this state machine.
 - Consent artifact content, signature images, guardian names, phone numbers, email addresses and identity documents are not stored in the research event. `evidenceRef` and `verificationRef` are opaque references to separately governed records.
 
 ## Governance gate
