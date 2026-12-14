@@ -114,3 +114,18 @@ test('CP143 student privacy controls are disabled unless both frontend gates are
   assert.ok(page.includes('window.confirm'));
   assert.ok(page.includes('signOut(auth)'));
 });
+
+test('CP143 push-device ownership is verified from Firestore and no durable browser storage remains',()=>{
+  const push=read('src/lib/companionWebPush.ts');
+  const companion=read('src/page/companion/DailyCompanionPage.tsx');
+  const menu=read('src/components/common/UserMenu.tsx');
+  assert.match(push,/getDocFromServer/);
+  assert.match(push,/crypto\\.subtle\\.digest/);
+  assert.match(push,/getSubscription\\(\\)/);
+  assert.match(push,/companion_push_devices/);
+  assert.doesNotMatch(push,/localStorage|sessionStorage|indexedDB/);
+  assert.match(companion,/window\\.sessionStorage\\.getItem/);
+  assert.match(companion,/window\\.sessionStorage\\.setItem/);
+  assert.doesNotMatch(companion,/localStorage|indexedDB/);
+  assert.match(menu,/disableCompanionWebPush\\(auth\\.currentUser\\?\\.uid\\)/);
+});
