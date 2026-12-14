@@ -14,7 +14,7 @@ import StudentPlanPanel from "./components/StudentPlanPanel";
 import StudentRecommendationGrid from "./components/StudentRecommendationGrid";
 import ExamHorizon from "../../components/student/ExamHorizon";
 import LearningCircuit from "./components/LearningCircuit";
-import StudentIntentStart from "./components/StudentIntentStart";
+import StudentIntentGuide from "./components/StudentIntentGuide";
 
 import { useVerifiedStudentProfile } from "./hooks/StudentProfileProvider";
 import { useAcademicGpaIntegrity } from "./hooks/useAcademicGpaIntegrity";
@@ -101,20 +101,6 @@ export default function StudentPage() {
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
     : gpaCheckUnavailable ? "Chưa xác minh" : "Đang kiểm tra";
   const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
-  const analysisIntentAction = !hasProfile ? "Tạo hồ sơ học tập"
-    : gpaCheckPending ? "Xem trạng thái xác minh"
-    : needsTranscriptReview ? "Rà soát bảng điểm"
-    : gpaCheckUnavailable ? "Kiểm tra kết nối"
-    : "Mở phân tích năng lực";
-  const analysisIntentDescription = !hasProfile
-    ? "Bắt đầu bằng điểm số bạn đang có; học kỳ hoặc môn chưa có điểm cứ để trống."
-    : gpaCheckPending
-      ? "CLA đang xác minh học lực từ máy chủ. Chưa mở phân tích cho đến khi đối soát hoàn tất."
-      : needsTranscriptReview
-        ? "Hồ sơ hoặc bảng điểm cần được rà soát trước khi dùng kết quả phân tích."
-        : gpaCheckUnavailable
-          ? "Chưa xác minh được học lực. Kiểm tra kết nối rồi thử lại."
-          : "Xem điểm mạnh, khoảng trống và giới hạn của các chỉ báo từ hồ sơ đã đối soát.";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -166,27 +152,23 @@ export default function StudentPage() {
               <span>COGNITIVE LEARN AI</span><span className="cla-student-home-hero__eyebrow-pill">BẮT ĐẦU TỪ ĐÂY</span>
             </div>
             {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
-            <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay mình bắt đầu từ một bước nhỏ nhé.</p>
-            <h1 id="student-dash-title">Hiểu học lực.<br/><span>Chọn ngành, trường có căn cứ.</span></h1>
-            <p className="cla-student-home-hero__description">Từ học bạ và mục tiêu của bạn, CLA hỗ trợ phân tích năng lực học tập, khám phá ngành nghề, đối chiếu trường đại học và phương thức xét tuyển, rồi mô phỏng các phương án để xây dựng kế hoạch hướng tới nguyện vọng.</p>
+            <p className="cla-student-home-hero__greeting">Chào {displayName}, hãy bắt đầu từ điều bạn đang cần.</p>
+            <h1 id="student-dash-title">Hiểu năng lực.<br/><span>Chọn ngành, trường có căn cứ.</span></h1>
+            <p className="cla-student-home-hero__description">Cognitive Learn AI giúp bạn phân tích học bạ, khám phá ngành và trường, đối chiếu thông tin tuyển sinh và lập kế hoạch học tập. Dự báo chỉ hiển thị khi dữ liệu đáp ứng điều kiện; bạn luôn là người quyết định.</p>
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
-              <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>
+              <a className="cla-student-home-hero__secondary" href="#cla-student-intents">Chọn nhu cầu của bạn <span aria-hidden="true">↓</span></a>
             </div>
             <div className="cla-student-home-hero__assurances" aria-label="Nguyên tắc sử dụng">
-              <span><i aria-hidden="true">✓</i> Bắt đầu từ học bạ bạn đang có</span>
-              <span><i aria-hidden="true">✓</i> Thông tin tuyển sinh gắn với năm và nguồn</span>
+              <span><i aria-hidden="true">✓</i> Có thể bắt đầu với điểm đang có</span>
+              <span><i aria-hidden="true">✓</i> Điểm thiếu không tự thành 0</span>
             </div>
           </div>
           <aside className="cla-student-home-hero__visual" aria-label="Tình trạng hồ sơ hiện tại">
-            <div className="cla-student-home-orbit" aria-hidden="true">
-              <span className="cla-student-home-orbit__ring cla-student-home-orbit__ring--outer"/>
-              <span className="cla-student-home-orbit__ring cla-student-home-orbit__ring--inner"/>
-              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--one">01</span>
-              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--two">02</span>
-              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--three">03</span>
-              <span className="cla-student-home-orbit__node cla-student-home-orbit__node--four">04</span>
-              <span className="cla-student-home-orbit__core"><strong>CLA</strong><small>YOUR PATH</small></span>
+            <div className="cla-student-home-outcomes" aria-label="Những kết quả Cognitive Learn AI hỗ trợ">
+              <div className="cla-student-home-outcome"><span>01</span><div><strong>Hiểu năng lực học tập</strong><small>Điểm mạnh, phần cần cải thiện và dự báo khi đủ dữ liệu</small></div></div>
+              <div className="cla-student-home-outcome"><span>02</span><div><strong>Khám phá ngành và trường</strong><small>Đối chiếu tổ hợp, phương thức, năm và nguồn tuyển sinh</small></div></div>
+              <div className="cla-student-home-outcome"><span>03</span><div><strong>Lập kế hoạch và theo dõi</strong><small>So sánh kịch bản, ghi nhận tiến độ và điều chỉnh</small></div></div>
             </div>
             <div className="cla-student-home-status">
               <div className="cla-student-home-status__head"><span>TÌNH TRẠNG CỦA BẠN</span><span className={hasProfile ? "is-ready" : "is-start"}>{hasProfile ? "ĐÃ CÓ HỒ SƠ" : "BẮT ĐẦU TẠI ĐÂY"}</span></div>
@@ -205,17 +187,19 @@ export default function StudentPage() {
             </div>
           </aside>
         </section>
-        <StudentIntentStart
-          analysisHref={nextActionHref}
-          analysisAction={analysisIntentAction}
-          analysisDescription={analysisIntentDescription}
-        />
-        <LearningCircuit
-          profilePath={profilePath}
-          reviewPath={reviewHref}
-          hasProfile={hasProfile}
-          gpaStatus={gpaIntegrity.status}
-        />
+        <StudentIntentGuide />
+        <details className="cla-student-home-method">
+          <summary>
+            <span><strong>Muốn hiểu cách CLA hoạt động?</strong><small>Xem hành trình 4 bước từ học bạ đến quyết định</small></span>
+            <span aria-hidden="true">＋</span>
+          </summary>
+          <LearningCircuit
+            profilePath={profilePath}
+            reviewPath={reviewHref}
+            hasProfile={hasProfile}
+            gpaStatus={gpaIntegrity.status}
+          />
+        </details>
         </>}
         {view !== "/student" && <ModuleSectionNav moduleKey="seed" />}
         {view === "/student" && <>

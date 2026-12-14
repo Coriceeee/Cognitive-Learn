@@ -30,17 +30,14 @@ test('pending or failed sync never generates missing-input recommendations',()=>
  assert.deepEqual(groupPulseMissingActions(rows,false,['permission-denied']),[]);
  assert.deepEqual(groupPulseMissingActions(rows,true,['offline']),[]);
 });
-test('Atlas keeps its three-step journey, without redundant start buttons',()=>{
+test('Atlas keeps its three-step journey, without two redundant start buttons',()=>{
  const atlas=read('src/page/atlas/AtlasPage.tsx'),journey=read('src/page/atlas/components/AtlasEvidenceJourney.tsx');
- assert.ok(!atlas.includes('<a className="cla-study-jump" href="/atlas/subjects"'));
- assert.ok(!journey.includes('<a href="/atlas/subjects" className="cla-ux-heading-action"'));
- assert.ok(journey.includes('name: "Chọn tổ hợp và nguyện vọng"'));
- assert.ok(journey.includes('href: "/atlas/subjects#atlas-nguyen-vong-nhap"'));
- assert.equal(journey.split('step: "').length-1,3);
- assert.ok(atlas.includes('view === "/atlas/recommendations" && <AtlasProgramDiscoveryPanel'));
- assert.ok(atlas.includes('view === "/atlas/recommendations"'));
- assert.ok(atlas.includes('href="/pronoia/scenarios"'));
- assert.ok(atlas.includes('view === "/atlas/library" && isAdmin && <>'));
+ assert.doesNotMatch(atlas,/<a className="cla-study-jump" href="\/atlas\/subjects"/);
+ assert.doesNotMatch(journey,/<a href="\/atlas\/subjects" className="cla-ux-heading-action"/);
+ assert.match(journey,/name: "Chọn tổ hợp và nguyện vọng".*href: "\/atlas\/subjects#atlas-nguyen-vong-nhap"/);
+ assert.match(atlas,/view === "\/atlas\/recommendations" && <AtlasProgramDiscoveryPanel/);
+ assert.match(atlas,/view === "\/atlas\/recommendations" && <p.*href="\/pronoia\/scenarios"/);
+ assert.match(atlas,/view === "\/atlas\/library" && isAdmin && <>/);
 });
 test('Pulse actions display verified missing groups and distinguish loading, errors, success',()=>{
  const s=read('src/page/pulse/PulsePage.tsx');

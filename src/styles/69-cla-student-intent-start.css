@@ -1,0 +1,91 @@
+/* CP128 — intent-first wayfinding. Existing CLA brand and module routes remain canonical. */
+.cla-student-home-hero__visual { min-height: 0; align-content: center; justify-items: stretch; }
+.cla-student-home-outcomes { display: grid; width: min(370px, 100%); gap: 9px; margin: 0 auto 12px; }
+.cla-student-home-outcome {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 11px;
+  min-width: 0; padding: 11px 13px; border: 1px solid rgba(202, 220, 238, .9);
+  border-radius: 13px; background: rgba(255, 255, 255, .76);
+}
+.cla-student-home-outcome > span {
+  display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px;
+  background: #eaf3ff; color: #3977aa; font-size: 9px; font-weight: 900; font-variant-numeric: tabular-nums;
+}
+.cla-student-home-outcome > div { display: grid; gap: 3px; min-width: 0; }
+.cla-student-home-outcome strong { color: #214967; font-size: 11px; line-height: 1.35; }
+.cla-student-home-outcome small { color: #6d8297; font-size: 9px; line-height: 1.45; }
+.cla-student-home-status { margin: 0 auto; }
+
+.cla-student-intent {
+  margin: 0 0 31px; padding: clamp(20px, 2.6vw, 29px); border: 1px solid #dce7f2;
+  border-radius: 22px; background: rgba(255, 255, 255, .82);
+  box-shadow: 0 18px 42px -38px rgba(31, 79, 128, .34); color: #193c59;
+}
+.cla-student-intent__header { max-width: 760px; margin: 0 0 17px; }
+.cla-student-intent__header > span { color: #37818a; font-size: 9px; font-weight: 900; letter-spacing: .12em; }
+.cla-student-intent__header h2 {
+  margin: 7px 0 6px; color: #193d5a; font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 850; line-height: 1.18; letter-spacing: -.035em;
+}
+.cla-student-intent__header p { margin: 0; color: #637b91; font-size: 12px; line-height: 1.65; }
+.cla-student-intent__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cla-student-intent-card {
+  --intent-accent: #397bb4; --intent-soft: #f1f7fd; --intent-border: #d8e6f3;
+  display: flex; min-width: 0; min-height: 184px; flex-direction: column; padding: 17px;
+  border: 1px solid var(--intent-border); border-radius: 15px;
+  background: linear-gradient(150deg, var(--intent-soft), #fff 76%);
+  color: inherit; text-decoration: none;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.cla-student-intent-card[data-intent="admissions"] { --intent-accent: #9a6b31; --intent-soft: #fbf6ed; --intent-border: #ebdfca; }
+.cla-student-intent-card[data-intent="plan"] { --intent-accent: #7659a5; --intent-soft: #f6f2fb; --intent-border: #e3d9ef; }
+.cla-student-intent-card:hover {
+  transform: translateY(-2px); border-color: var(--intent-accent);
+  box-shadow: 0 14px 30px -25px color-mix(in srgb, var(--intent-accent) 48%, transparent); text-decoration: none;
+}
+.cla-student-intent-card:focus-visible { outline: 3px solid rgba(52, 128, 226, .48); outline-offset: 3px; }
+.cla-student-intent-card__number {
+  display: grid; width: 31px; height: 31px; place-items: center; margin-bottom: 13px;
+  border-radius: 10px; background: rgba(255, 255, 255, .82); color: var(--intent-accent);
+  font-size: 9px; font-weight: 900;
+}
+.cla-student-intent-card h3 { margin: 0 0 7px; color: #1e4563; font-size: 14px; font-weight: 850; line-height: 1.35; }
+.cla-student-intent-card p { margin: 0 0 15px; color: #60788e; font-size: 10px; line-height: 1.6; }
+.cla-student-intent-card__action {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto;
+  padding-top: 10px; border-top: 1px solid var(--intent-border); color: var(--intent-accent);
+  font-size: 10px; font-weight: 850;
+}
+.cla-student-intent-card__action > span { font-size: 14px; }
+.cla-student-intent__note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #f1f7fb; color: #5d758b; font-size: 10px; line-height: 1.6; }
+
+:root[data-theme="dark"] .cla-student-home-outcome,
+:root[data-theme="dark"] .cla-student-intent { border-color: #30485d; background: rgba(25, 39, 55, .96); }
+:root[data-theme="dark"] .cla-student-home-outcome strong,
+:root[data-theme="dark"] .cla-student-intent__header h2,
+:root[data-theme="dark"] .cla-student-intent-card h3 { color: #e0edf8; }
+:root[data-theme="dark"] .cla-student-home-outcome small,
+:root[data-theme="dark"] .cla-student-intent__header p,
+:root[data-theme="dark"] .cla-student-intent-card p { color: #a9bfd2; }
+:root[data-theme="dark"] .cla-student-intent-card {
+  border-color: var(--intent-border);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--intent-accent) 13%, #192d42), #192d42 76%);
+}
+:root[data-theme="dark"] .cla-student-intent__note { background: #1d3042; color: #b2c6d8; }
+:root[data-theme="dark"] .cla-student-home-outcome > span,
+:root[data-theme="dark"] .cla-student-intent-card__number { background: #243d55; }
+
+@media (max-width: 900px) {
+  .cla-student-intent__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cla-student-intent-card:last-child { grid-column: 1 / -1; min-height: 150px; }
+}
+@media (max-width: 640px) {
+  .cla-student-home-outcomes { width: 100%; }
+  .cla-student-intent { padding: 18px 15px; border-radius: 17px; }
+  .cla-student-intent__grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .cla-student-intent-card, .cla-student-intent-card:last-child { grid-column: auto; min-height: 0; padding: 14px; }
+  .cla-student-intent-card__number { margin-bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-student-intent-card { transition: none; }
+  .cla-student-intent-card:hover { transform: none; }
+}

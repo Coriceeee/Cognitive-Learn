@@ -1,0 +1,43 @@
+name: CLA CP128 isolated student-first verification
+
+on:
+  push:
+    branches: [cp128-user-first-dashboard]
+    paths:
+      - "src/page/seed/**"
+      - "src/styles.css"
+      - "src/styles/**"
+      - "tests/**"
+      - "package.json"
+      - ".github/workflows/cla-cp128-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: CP128 focused UX, repository regression and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify CP128 and focused decision gates
+        run: |
+          npm run test:cp128:student-first-use
+          npm run test:decision-p5
+          npm run test:cp109:student-experience
+      - name: Run full repository tests
+        run: npm test
+      - name: Verify repository layout and static Firestore rules
+        run: |
+          npm run check:layout
+          npm run test:rules:static
+      - name: Build frontend and API (no deployment)
+        run: npm run build
