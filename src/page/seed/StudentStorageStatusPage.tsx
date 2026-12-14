@@ -32,6 +32,7 @@ const sources:Source[]=[
   {label:"Tiến độ hướng dẫn và tùy chọn",collection:"student_preferences"},
   {label:"Lịch sử trò chuyện CLA",collection:"advisor_conversations",child:"turns"},
   {label:"Đồng hành học tập",collection:"daily_companion"},
+  {label:"Thiết bị nhận nhắc nền",collection:"companion_push_devices",child:"subscriptions"},
   {label:"Chu kỳ hành trình",collection:"learning_journeys",child:"cycles"},
   {label:"Trạng thái hành trình",collection:"learning_journeys",child:"state"},
   {label:"Khai báo đo lường",collection:"learning_journeys",child:"measurement_declarations"},
