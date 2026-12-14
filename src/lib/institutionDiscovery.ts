@@ -1,5 +1,23 @@
 import { institutionDiscoveryCrosswalk, institutionDiscoveryNames, institutionDiscoverySource } from '../data/institutionDiscovery2026.ts';
 import { officialUniversities, type OfficialUniversity } from '../data/officialAdmissionSources.ts';
+/** Ministry admissions portal snapshot metadata. The count is the portal's
+ * displayed unit total, not a verified unique-school denominator imported into CLA. */
+export const officialMoetDirectorySource = {
+  name: "Cổng thông tin tuyển sinh Bộ Giáo dục và Đào tạo",
+  url: "https://tuyensinh.moet.gov.vn/ts/thong-tin",
+  asOf: "2026-11-25",
+  reportedUnits: 405,
+  scope: "MINISTRY_PORTAL_REPORTED_UNITS_NOT_YET_IMPORTED",
+} as const;
+
+/** Vocational-college programme codes require a current regulatory crosswalk. */
+export const vocationalProgrammeCatalogSource = {
+  name: "Thông tư 77/2026/TT-BGDĐT",
+  url: "https://baochinhphu.vn/danh-muc-nganh-nghe-dao-tao-trong-giao-duc-nghe-nghiep-102260928083810846.htm",
+  effectiveFrom: "2026-12-01",
+  scope: "COLLEGE_INTERMEDIATE_AND_UPPER_SECONDARY_VOCATIONAL_PROGRAMME_CODES",
+} as const;
+
 export type DiscoveryInstitution = {id:string;name:string;registryId:string|null;admissionCode:string|null;aliases:string[];directoryRow:number|null;portal:string|null;source:string;status:'REGISTRY_SOURCE'|'DISCOVERY_ONLY'};
 export function foldInstitution(s:string){return s.normalize('NFD').toLocaleLowerCase('vi').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();}
 export function buildInstitutionDiscovery(registry:readonly OfficialUniversity[]=officialUniversities,names:readonly string[]=institutionDiscoveryNames,crosswalk:Readonly<Record<number,string>>=institutionDiscoveryCrosswalk):DiscoveryInstitution[]{
