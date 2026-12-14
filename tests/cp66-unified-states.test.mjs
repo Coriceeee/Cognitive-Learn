@@ -13,7 +13,7 @@ const baseline = { status:'ready', conflict:false, saving:false };
 const status = x => resolveDraftUiStatus({...baseline,...x});
 
 describe('CP66 pure and deterministic Firestore status UI',()=>{
- it('shows verified status only on confirmed ready',()=>assert.deepEqual(status({}),{tone:'success',label:'Đã đồng bộ',message:'Bản nháp đã được Firestore xác minh từ máy chủ.'}));
+ it('shows verified status only on confirmed ready',()=>assert.deepEqual(status({}),{tone:'success',label:'Đã đồng bộ',message:'Bản nháp đã được máy chủ xác minh.'}));
  it('never calls cache-backed syncing saved',()=>{
    const s=status({status:'syncing',notice:'Đã lưu vào hồ sơ',noticeTone:'success'});
    assert.equal(s.tone,'loading');assert.match(s.message,/cache chưa phải dữ liệu đã đồng bộ/);
