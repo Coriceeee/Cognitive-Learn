@@ -44,3 +44,21 @@ test('CP143 emulator is isolated to loopback, fixed demo project and candidate R
   assert.match(gate,/productionDeploymentPerformed: false/);
   assert.doesNotMatch(gate,/firebase deploy/);
 });
+
+
+test('CP143 user preferences and guided-tour state use the current seven product module IDs',()=>{
+  const rules=read('firestore.rules.CANDIDATE_CP143');
+  const preferences=read('src/lib/studentPreferencesRepository.ts');
+  const tour=read('src/components/common/StudentGuidedTour.tsx');
+  const nav=read('src/components/common/ModuleSectionNav.tsx');
+  const ids=['origo','noesis','atlas','pronoia','evidentia','praxis','haven'];
+  for(const id of ids){
+    assert.ok(preferences.includes(`"${id}"`),id);
+    assert.ok(tour.includes(`brand: "${id.toUpperCase()}"`),id);
+    assert.ok(rules.includes(`'${id}'`),id);
+  }
+  for(const brand of ['ORIGO','NOESIS','ATLAS','PRONOIA','EVIDENTIA','PRAXIS'])
+    assert.ok(nav.includes(`brandName: "${brand}"`),brand);
+  assert.ok(nav.includes('brandName: "Hành trang thế giới"'));
+  assert.doesNotMatch(tour,/brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
+});
