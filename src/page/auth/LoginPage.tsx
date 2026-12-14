@@ -310,8 +310,8 @@ export default function LoginPage() {
                 <stop offset="100%" stopColor="#a34fe7" />
               </linearGradient>
             </defs>
-            <path className="cla-login-journey-track-shadow" d="M12 184 C92 146 150 139 228 132 S350 145 430 116 S574 76 742 28" />
-            <path className="cla-login-journey-track-line" d="M12 184 C92 146 150 139 228 132 S350 145 430 116 S574 76 742 28" />
+            <path className="cla-login-journey-track-shadow" d="M12 184 C92 150 152 130 228 132 C302 134 354 144 430 116 C516 83 612 59 742 28" />
+            <path className="cla-login-journey-track-line" d="M12 184 C92 150 152 130 228 132 C302 134 354 144 430 116 C516 83 612 59 742 28" />
             <circle cx="42" cy="169" r="8" />
             <circle cx="207" cy="133" r="8" />
             <circle cx="438" cy="113" r="8" />
