@@ -14,7 +14,7 @@ import { useRef } from "react";
 import { readNumber, isBlankOrValid } from "../../lib/inputValidation";
 
 import { getLatestSubjectGrades } from "../seed/services/transcriptData";
-import { canPrefillFromVerifiedTranscript } from "../../lib/transcriptPrefillEligibility";
+import { canImportSeedSnapshotOnce } from "../../lib/transcriptPrefillEligibility";
 import { buildOrionSubjectCatalog, getOrionSubjectKey } from "../../lib/orionSeedSubjectCatalog";
 import { useEffect, useLayoutEffect } from "react";
 import { useModuleDraft } from "../../lib/useModuleDraft";
@@ -40,9 +40,23 @@ function getOrionSubjectImportance(label: string): number {
   return 1;
 }
 
+function canSaveSeedSnapshotWithoutWeeks(weeksLeft: string, syncVersion: number, subjects: string[]): boolean {
+  return weeksLeft.trim() === "" && syncVersion === 1 && subjects.length > 0;
+}
+
 const defaultScores: Record<ScoreKey, string> = { math: "", literature: "", english: "", physics: "", chemistry: "", biology: "" };
 
 const defaultTargets: Record<ScoreKey, string> = { math: "", literature: "", english: "", physics: "", chemistry: "", biology: "" };
+
+function normalizeSubjectValues(raw: unknown): Record<ScoreKey, string> {
+  const result: Record<ScoreKey, string> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return result;
+  for (const [subject, value] of Object.entries(raw)) {
+    if (typeof value === "string") result[subject] = value;
+    else if (typeof value === "number" && Number.isFinite(value)) result[subject] = String(value);
+  }
+  return result;
+}
 
 function getRiskLabel(riskLevel: OrionRiskLevel) {
   if (riskLevel === "LOW") return "Ổn định";
@@ -76,17 +90,26 @@ export default function OrionPage() {
   const [targets, setTargets] =
     useState<Record<ScoreKey, string>>(defaultTargets);
 
-  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>}>("orion");
+  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>;seedSyncVersion?:number;seedSubjectsSnapshot?:string[]}>("orion");
   const verifiedProfile = useVerifiedStudentProfile();
   const transcript = verifiedProfile.transcript;
+  const seedSubjectGrades = useMemo(() => transcript.data ? getLatestSubjectGrades(transcript.data) : [], [transcript.data]);
+  const seedSubjectNames = useMemo(() => seedSubjectGrades.map(grade => grade.subject), [seedSubjectGrades]);
+  const [seedSyncVersion, setSeedSyncVersion] = useState(0);
+  const [seedSubjectsSnapshot, setSeedSubjectsSnapshot] = useState<string[]>([]);
   // A server-verified empty transcript still carries the student's locked nine-subject curriculum.
   // Show that catalog so the learner can set targets; score prefill remains gated to status="ready".
-  const activeSubjectLabels = useMemo<Record<ScoreKey, string>>(() => buildOrionSubjectCatalog({
-    draftOwnerUid,
-    transcriptOwnerUid: transcript.userId,
-    transcriptStatus: transcript.status,
-    currentSubjects: transcript.data?.currentSubjects ?? null,
-  }), [draftOwnerUid, transcript.userId, transcript.status, transcript.data]);
+  const activeSubjectLabels = useMemo<Record<ScoreKey, string>>(() => {
+    if (seedSyncVersion === 1 && seedSubjectsSnapshot.length > 0) {
+      return Object.fromEntries(seedSubjectsSnapshot.map(subject => [getOrionSubjectKey(subject), subject]));
+    }
+    return buildOrionSubjectCatalog({
+      draftOwnerUid,
+      transcriptOwnerUid: transcript.userId,
+      transcriptStatus: transcript.status,
+      currentSubjects: transcript.data?.currentSubjects ?? null,
+    });
+  }, [draftOwnerUid, transcript.userId, transcript.status, transcript.data, seedSyncVersion, seedSubjectsSnapshot]);
   const activeSubjectKeys = Object.keys(activeSubjectLabels);
   const [gapSubjects,setGapSubjects]=useState<ScoreKey[]>([]);
   const [gapTotal,setGapTotal]=useState("");
@@ -112,32 +135,38 @@ export default function OrionPage() {
     setAdmissionGoal(readAdmissionGoal(draftOwnerUid));
   }, [draftOwnerUid]);
   const seededFromTranscript = useRef<string | null>(null);
+  const manuallyEditedSubjects = useRef<Set<string>>(new Set());
   useEffect(() => {
     if (!transcript.data) return;
-    const keyBySubject: Record<string, ScoreKey> = Object.fromEntries(
-      (transcript.data?.currentSubjects ?? []).map(subject => [subject, getOrionSubjectKey(subject)])
-    );
-    const grades = getLatestSubjectGrades(transcript.data);
-    // An empty transcript must not consume the one-time prefill.
-    // A later Firestore snapshot with observed grades can still populate Orion.
-    const supportedGrades = grades.filter(grade => keyBySubject[grade.subject] && grade.provisional !== null);
-    if (!canPrefillFromVerifiedTranscript({
+    const supportedGrades = seedSubjectGrades.filter(grade => grade.provisional !== null);
+    if (!canImportSeedSnapshotOnce({
       draftOwnerUid, transcriptOwnerUid: transcript.userId,
       draftStatus: saveStatus, transcriptStatus: transcript.status,
       seededOwnerUid: seededFromTranscript.current,
-      hasSupportedGrades: supportedGrades.length > 0,
+      // A selected subject list is useful even when one or more grades are missing.
+      hasSupportedGrades: seedSubjectNames.length > 0,
       hasLocalEdits: dirtyRevision.current,
+      hasSnapshotMarker: savedDraft?.seedSyncVersion === 1,
     })) return;
+
+    // Import the verified Seed curriculum once. Preserve existing PRONOIA edits
+    // and fill only scores that are still empty; later Seed changes never overwrite this snapshot.
     seededFromTranscript.current = draftOwnerUid;
-    setScores(current => {
-      const next = { ...current };
-      for (const grade of supportedGrades) {
-        const key = keyBySubject[grade.subject];
-        if (key && !next[key] && grade.provisional !== null) next[key] = String(grade.provisional);
+    const nextScores = { ...normalizeSubjectValues(savedDraft?.scores), ...normalizeSubjectValues(scores) };
+    for (const grade of supportedGrades) {
+      const key = getOrionSubjectKey(grade.subject);
+      if (!manuallyEditedSubjects.current.has(key) && !nextScores[key]?.trim()) {
+        nextScores[key] = String(grade.provisional);
       }
-      return next;
-    });
-  }, [transcript.data, transcript.userId, transcript.status, draftOwnerUid, saveStatus]);
+    }
+    setScores(nextScores);
+    setTargets({ ...normalizeSubjectValues(savedDraft?.targets), ...normalizeSubjectValues(targets) });
+    setSeedSyncVersion(1);
+    setSeedSubjectsSnapshot(seedSubjectNames);
+    markLocalEdit();
+    setSaveNoticeTone("success");
+    setSaveNotice("Đã lấy điểm và danh sách môn từ ORIGO một lần. PRONOIA lưu bản riêng, không tự đồng bộ lại.");
+  }, [transcript.data, transcript.userId, transcript.status, draftOwnerUid, saveStatus, savedDraft, seedSubjectGrades, seedSubjectNames, hasLocalEdits, scores, targets]);
 
   const [saveNotice, setSaveNotice] = useState("");
   const [saveNoticeTone, setSaveNoticeTone] = useState<"success" | "warning" | "error">("success");
@@ -161,6 +190,10 @@ export default function OrionPage() {
     setWeeksLeft("");
     setScores(defaultScores);
     setTargets(defaultTargets);
+    setSeedSyncVersion(0);
+    setSeedSubjectsSnapshot([]);
+    seededFromTranscript.current = null;
+    manuallyEditedSubjects.current.clear();
     dirtyRevision.current = false;
     editRevision.current += 1;
     setHasLocalEdits(false);
@@ -168,7 +201,7 @@ export default function OrionPage() {
     setSaveNotice("");
   }, [draftOwnerUid]);
 
-  const currentDraft = { targetMajor, weeksLeft, scores, targets };
+  const currentDraft = { targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot };
   const currentDraftRef = useRef(currentDraft);
   currentDraftRef.current = currentDraft;
 
@@ -177,8 +210,10 @@ export default function OrionPage() {
     if (!savedDraft || dirtyRevision.current) return;
     setTargetMajor(savedDraft.targetMajor);
     setWeeksLeft(savedDraft.weeksLeft);
-    setScores(savedDraft.scores);
-    setTargets(savedDraft.targets);
+    setScores(normalizeSubjectValues(savedDraft.scores));
+    setTargets(normalizeSubjectValues(savedDraft.targets));
+    setSeedSyncVersion(savedDraft.seedSyncVersion === 1 ? 1 : 0);
+    setSeedSubjectsSnapshot(Array.isArray(savedDraft.seedSubjectsSnapshot) ? savedDraft.seedSubjectsSnapshot.filter((item): item is string => typeof item === "string") : []);
   }, [savedDraft]);
 
   // Debounced Firestore draft persistence protects work when students move between modules.
@@ -191,7 +226,8 @@ export default function OrionPage() {
       autosaveTimer.current = null;
       setAutosaveState("saving");
       try {
-        if (!isBlankOrValid(payload.weeksLeft, 1, 104, true) ||
+        if ((!isBlankOrValid(payload.weeksLeft, 1, 104, true) &&
+             !canSaveSeedSnapshotWithoutWeeks(payload.weeksLeft, payload.seedSyncVersion ?? 0, payload.seedSubjectsSnapshot ?? [])) ||
             ![...Object.values(payload.scores), ...Object.values(payload.targets)].every(v => isBlankOrValid(v, 0, 10))) {
           throw new Error("Invalid Orion draft: scores or weeks outside supported range");
         }
@@ -213,7 +249,7 @@ export default function OrionPage() {
       if (autosaveTimer.current !== null) window.clearTimeout(autosaveTimer.current);
       autosaveTimer.current = null;
     };
-  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets]);
+  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot]);
 
   function markLocalEdit() {
     markEditing();
@@ -231,11 +267,12 @@ export default function OrionPage() {
     setSaveNotice("");
     const revision = editRevision.current;
     try {
-      if (!isBlankOrValid(weeksLeft, 1, 104, true) ||
+      if ((!isBlankOrValid(weeksLeft, 1, 104, true) &&
+           !canSaveSeedSnapshotWithoutWeeks(weeksLeft, seedSyncVersion, seedSubjectsSnapshot)) ||
           ![...Object.values(scores), ...Object.values(targets)].every(v => isBlankOrValid(v, 0, 10))) {
         throw new Error("Điểm phải từ 0–10; số tuần phải là số nguyên từ 1–104.");
       }
-      await saveDraft({targetMajor, weeksLeft, scores, targets});
+      await saveDraft({targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot});
       if (editRevision.current === revision) {
         dirtyRevision.current = false;
         setHasLocalEdits(false);
@@ -263,8 +300,12 @@ export default function OrionPage() {
       setAutosaveState("idle");
       setTargetMajor(remote?.targetMajor ?? "");
       setWeeksLeft(remote?.weeksLeft ?? "");
-      setScores(remote?.scores ?? defaultScores);
-      setTargets(remote?.targets ?? defaultTargets);
+      setScores(normalizeSubjectValues(remote?.scores));
+      setTargets(normalizeSubjectValues(remote?.targets));
+      setSeedSyncVersion(remote?.seedSyncVersion === 1 ? 1 : 0);
+      setSeedSubjectsSnapshot(Array.isArray(remote?.seedSubjectsSnapshot) ? remote.seedSubjectsSnapshot.filter((item): item is string => typeof item === "string") : []);
+      seededFromTranscript.current = remote?.seedSyncVersion === 1 ? draftOwnerUid : null;
+      manuallyEditedSubjects.current.clear();
       setSaveNoticeTone("success");
       setSaveNotice("Đã tải bản nháp mới nhất từ Firestore.");
     } catch (error) {
@@ -304,6 +345,7 @@ export default function OrionPage() {
     .filter(row => row.reasons.length === 0).map(row => row.scenario), [strategy.scenarios, decisionHours, decisionRisk]);
 
   function updateScore(key: ScoreKey, value: string) {
+    manuallyEditedSubjects.current.add(key);
     markLocalEdit();
     setScores((current) => ({
       ...current,
@@ -404,7 +446,9 @@ export default function OrionPage() {
             </p>
           ) : (
             <p className="cla-transcript-hint" role="status">
-              Đang sử dụng {activeSubjectKeys.length} môn học đã được xác minh từ hồ sơ ORIGO. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.
+              {seedSyncVersion === 1
+                ? `Đang sử dụng ${activeSubjectKeys.length} môn đã chụp từ ORIGO một lần. PRONOIA giữ bản riêng; thay đổi mới ở hồ sơ không tự ghi đè.`
+                : `Đang sử dụng ${activeSubjectKeys.length} môn đã được xác minh từ hồ sơ ORIGO. Tổ hợp môn đã xác nhận sẽ được khóa sau lần lưu hồ sơ đầu tiên.`}
             </p>
           )}
           <div className="orion-score-table">
@@ -413,7 +457,7 @@ export default function OrionPage() {
                 <strong>{activeSubjectLabels[key]}</strong>
 
                 <label>
-                  <span>Hiện tại</span>
+                  <span>{seedSyncVersion === 1 ? "Hiện tại · lấy từ ORIGO một lần" : "Hiện tại"}</span>
                   <input
                     value={scores[key] ?? ""}
                     onChange={(event) => updateScore(key, event.target.value)}
