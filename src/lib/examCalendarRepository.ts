@@ -5,9 +5,8 @@ import {
 import { auth, db } from "./firebase";
 import { DraftConflictError } from "./draftRevision";
 import { isMatchingAccountRecord, isServerConfirmedSnapshot } from "../page/seed/services/realtimeReadPolicy";
-import {
-  examCalendarKey, isExamCalendarDocument, type ExamCalendarDocument, type ExamReminder,
-} from "./examCalendar";
+import { isExamCalendarDocument, type ExamCalendarDocument, type ExamReminder } from "./examCalendar";
+import { examCalendarKey } from "./examCalendarStorage";
 
 const COLLECTION = "exam_calendars";
 const refFor = (uid: string) => doc(db, COLLECTION, uid);
