@@ -305,3 +305,67 @@
     transition: none !important;
   }
 }
+
+
+/* CP148 — display the complete CLA logo lockup at its intended visual size.
+   The source artwork has transparent canvas margins, so crop the canvas rather than
+   shrinking the complete logo into a small square icon. This is a brand mark, not a button. */
+.cla-login-reference .cla-login-topbar {
+  min-height: 82px;
+}
+.cla-login-reference .cla-login-brand {
+  display: inline-flex;
+  width: 310px;
+  height: 82px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  overflow: visible;
+  pointer-events: none;
+  cursor: default;
+  user-select: none;
+  text-decoration: none;
+}
+.cla-login-reference .cla-login-brand__mark {
+  display: block;
+  width: 310px;
+  height: 82px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: center 50%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: none !important;
+  transition: none !important;
+}
+.cla-login-reference .cla-login-brand__wordmark {
+  display: none !important;
+}
+.cla-login-reference .cla-login-brand:hover .cla-login-brand__mark {
+  transform: none !important;
+  filter: none !important;
+}
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-topbar {
+    min-height: 64px;
+  }
+  .cla-login-reference .cla-login-brand,
+  .cla-login-reference .cla-login-brand__mark {
+    width: 238px;
+    height: 64px;
+  }
+}
+@media (max-width: 420px) {
+  .cla-login-reference .cla-login-brand,
+  .cla-login-reference .cla-login-brand__mark {
+    width: 210px;
+    height: 56px;
+  }
+  .cla-login-reference .cla-login-topbar {
+    min-height: 56px;
+  }
+}
