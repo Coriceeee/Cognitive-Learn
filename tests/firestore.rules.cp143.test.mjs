@@ -12,7 +12,7 @@ import {
   setDoc, updateDoc, where, writeBatch, runTransaction,
 } from 'firebase/firestore';
 
-const PROJECT_ID = 'demo-cla-cp143-security';
+const PROJECT_ID = 'demo-cla-cp143-user-data';
 const UID = Object.freeze({
   student: 'student_001', other: 'student_002',
   teacher: 'teacher_001', parent: 'parent_001', admin: 'admin_001',
