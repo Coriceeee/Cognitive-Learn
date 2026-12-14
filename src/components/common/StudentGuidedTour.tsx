@@ -181,9 +181,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     if (!uid || loadedUid !== uid || storageStatus !== "ready" || !currentModule ||
         state.visitedModules.includes(currentModule)) return;
     const visitedModules = [...state.visitedModules, currentModule];
-    const allDone = ALL_MODULES.every(module =>
-      visitedModules.includes(module) && state.seenModuleGuides.includes(module)
-    );
+    const allDone = ALL_MODULES.every(module => visitedModules.includes(module) && state.seenModuleGuides.includes(module));
     void persist({ ...state, visitedModules, autoCompleted: state.autoCompleted || allDone });
   }, [uid, loadedUid, storageStatus, currentModule, state]);
 
@@ -280,7 +278,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     if(active==="welcome")return finishWelcome();
     const module=active as ModuleId;
     const seenModuleGuides=[...new Set([...state.seenModuleGuides,module])];
-    const allDone=ALL_MODULES.every(item=>state.visitedModules.includes(item)&&seenModuleGuides.includes(item));
+    const allDone = ALL_MODULES.every(item => state.visitedModules.includes(item) && seenModuleGuides.includes(item));
     if(!await persist({...state,seenModuleGuides,autoCompleted:state.autoCompleted||allDone}))return;
     setManualOpen(false);setActive(null);
   };
