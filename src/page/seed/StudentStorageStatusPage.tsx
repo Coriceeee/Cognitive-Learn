@@ -1,7 +1,7 @@
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import { useEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { doc, getDocFromServer } from "firebase/firestore";
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, query } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
 import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
@@ -9,17 +9,31 @@ import "../../styles.css";
 import { isCurrentAccountInspection } from "./services/realtimeReadPolicy";
 
 type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm tra" | "Chưa thể đồng bộ" };
-const sources = [
-  ["Thông tin tài khoản", "users"], ["Hồ sơ học tập", "learning_profiles"],
-  ["Bảng điểm", "student_transcripts"], ["Nguyện vọng & tra cứu", "atlas_workspaces"],
-  ["Kế hoạch học tập", "orion_drafts"], ["Theo dõi tiến độ", "pulse_drafts"],
-  ["Hỗ trợ tài chính", "haven_drafts"], ["Bản nháp cũ", "module_drafts"],
-] as const;
+type Source={label:string;collection:string;child?:string};
+const sources:Source[]=[
+  {label:"Thông tin tài khoản",collection:"users"},
+  {label:"Hồ sơ học tập",collection:"learning_profiles"},
+  {label:"Bảng điểm",collection:"student_transcripts"},
+  {label:"Lịch sử phân tích",collection:"learning_profiles",child:"cognitive_history"},
+  {label:"Kho ngành và trường cá nhân",collection:"atlas_workspaces"},
+  {label:"Bản nháp nguyện vọng",collection:"atlas_aspiration_drafts"},
+  {label:"Kế hoạch học tập",collection:"orion_drafts"},
+  {label:"Theo dõi tiến độ",collection:"pulse_drafts"},
+  {label:"Hỗ trợ tài chính",collection:"haven_drafts"},
+  {label:"Lịch thi cá nhân",collection:"exam_calendars"},
+  {label:"Tiến độ hướng dẫn và tùy chọn",collection:"student_preferences"},
+  {label:"Lịch sử trò chuyện CLA",collection:"advisor_conversations",child:"turns"},
+  {label:"Đồng hành học tập",collection:"daily_companion"},
+  {label:"Chu kỳ hành trình",collection:"learning_journeys",child:"cycles"},
+  {label:"Trạng thái hành trình",collection:"learning_journeys",child:"state"},
+  {label:"Khai báo đo lường",collection:"learning_journeys",child:"measurement_declarations"},
+  {label:"Bằng chứng quy trình",collection:"pipeline_evidence",child:"checks"},
+];
 
 /** Student-friendly status view. Technical collection names and project identifiers stay private. */
 export default function StudentStorageStatusPage() {
   const [user, setUser] = useState<User | null>(auth.currentUser);
-  const [rows, setRows] = useState<Row[]>(sources.map(([label]): Row => ({ label, status: "Chưa kiểm tra" })));
+  const [rows, setRows] = useState<Row[]>(sources.map(({label}): Row => ({ label, status: "Chưa kiểm tra" })));
   const [busy, setBusy] = useState(false);
   const [checkedAt, setCheckedAt] = useState<string>("");
   const generation = useRef(0);
@@ -30,12 +44,12 @@ export default function StudentStorageStatusPage() {
       ++generation.current;
       setUser(next);
       // Do not display one student's saved-record statuses to the next student.
-      setRows(sources.map(([label]): Row => ({ label, status: "Chưa kiểm tra" })));
+      setRows(sources.map(({label}): Row => ({ label, status: "Chưa kiểm tra" })));
       setCheckedAt("");
       setBusy(false);
     }, () => {
       ++generation.current;
-      setUser(null); setRows(sources.map(([label]): Row => ({ label, status: "Chưa kiểm tra" })));
+      setUser(null); setRows(sources.map(({label}): Row => ({ label, status: "Chưa kiểm tra" })));
       setCheckedAt(""); setBusy(false);
     });
     return () => { mounted.current = false; ++generation.current; stop(); };
@@ -49,13 +63,15 @@ export default function StudentStorageStatusPage() {
       uid, auth.currentUser?.uid, requestGeneration, generation.current);
     setBusy(true);
     try {
-      const results = await Promise.all(sources.map(async ([label, collectionName]): Promise<Row> => {
-        try {
-          const snap = await getDocFromServer(doc(db, collectionName, uid));
-          return { label, status: snap.exists() ? "Đã lưu" : "Chưa lưu" };
-        } catch {
-          return { label, status: "Chưa thể đồng bộ" };
-        }
+      const results=await Promise.all(sources.map(async source:Source):Promise<Row>=>{
+        try{
+          if(source.child){
+            const snap=await getDocsFromServer(query(collection(db,source.collection,uid,source.child),limit(1)));
+            return {label:source.label,status:snap.empty?"Chưa lưu":"Đã lưu"};
+          }
+          const snap=await getDocFromServer(doc(db,source.collection,uid));
+          return {label:source.label,status:snap.exists()?"Đã lưu":"Chưa lưu"};
+        }catch{return {label:source.label,status:"Chưa thể đồng bộ"};}
       }));
       if (!isCurrent()) return;
       setRows(results);
@@ -77,7 +93,7 @@ export default function StudentStorageStatusPage() {
         <header className="profile-head">
           <span>HỒ SƠ CỦA BẠN · ĐỒNG BỘ DỮ LIỆU</span>
           <h1>Dữ liệu của tôi</h1>
-          <p>Kiểm tra những phần thông tin đã lưu trong tài khoản của bạn. Chỉ dữ liệu thuộc tài khoản đang đăng nhập mới được kiểm tra.</p>
+          <p>Kiểm tra các nhóm dữ liệu cá nhân được lưu trên Firestore. Chỉ dữ liệu thuộc tài khoản đang đăng nhập mới được kiểm tra; nhóm chưa phát sinh dữ liệu sẽ hiển thị “Chưa lưu”.</p>
         </header>
         <div className="cla-my-data-summary">
           <strong>{savedCount}/{rows.length}</strong>
