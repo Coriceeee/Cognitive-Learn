@@ -1,8 +1,9 @@
 import { pushAppNotice } from "../../lib/appNotices";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../lib/firebase";
-import { EXAM_CALENDAR_UPDATED, examCalendarKey } from "../../lib/examCalendarStorage";
+import { watchExamCalendar, saveExamCalendar } from "../../lib/examCalendarRepository";
+import { DraftConflictError } from "../../lib/draftRevision";
 import {
   EXAM_CATALOG, EXAM_CALENDAR_MAX_ITEMS, createExamReminder, daysUntil, examAlerts,
   formatExamDate, isExamCalendarDocument, isExamReminder, isValidDay, localDayKey,
@@ -10,20 +11,25 @@ import {
   type ExamCode, type ExamReminder, type ExamCalendarDocument,
 } from "../../lib/examCalendar";
 
-const storageKey = examCalendarKey;
 const catalogFor = (code: ExamCode) => EXAM_CATALOG.find(e => e.code === code);
 const makeId = () => typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
   ? crypto.randomUUID() : `exam_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
 
 export default function ExamReminderBoard() {
-  const [uid, setUid] = useState("");
-  const [ready, setReady] = useState(false);
-  const [blockedStorage, setBlockedStorage] = useState(false);
-  const [events, setEvents] = useState<ExamReminder[]>([]);
-  const [notice, setNotice] = useState("");
-  const [editId, setEditId] = useState<string | null>(null);
-  const [draft, setDraft] = useState<ExamReminder | null>(null);
-  const [today, setToday] = useState(() => localDayKey(new Date()));
+  const [uid,setUid]=useState("");
+  const [ready,setReady]=useState(false);
+  const [storageStatus,setStorageStatus]=useState<"loading"|"ready"|"error"|"signed-out">("loading");
+  const [storageError,setStorageError]=useState("");
+  const [saving,setSaving]=useState(false);
+  const [events,setEvents]=useState<ExamReminder[]>([]);
+  const [notice,setNotice]=useState("");
+  const [editId,setEditId]=useState<string|null>(null);
+  const [draft,setDraft]=useState<ExamReminder|null>(null);
+  const [today,setToday]=useState(()=>localDayKey(new Date()));
+  const eventsRef=useRef<ExamReminder[]>([]);
+  const revisionRef=useRef(0);
+  const saveQueue=useRef(Promise.resolve());
+  const authEpoch=useRef(0);
 
   useEffect(() => {
     const interval = window.setInterval(() => setToday(localDayKey(new Date())), 60_000);
@@ -31,45 +37,58 @@ export default function ExamReminderBoard() {
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, user => {
-      setReady(false); setUid(""); setEvents([]); setEditId(null); setDraft(null); setNotice(""); setBlockedStorage(false);
-      if (!user) { setReady(true); return; }
-      const key = storageKey(user.uid);
-      try {
-        const raw = window.localStorage.getItem(key);
-        if (raw) {
-          const data: unknown = JSON.parse(raw);
-          if (isExamCalendarDocument(data, user.uid)) setEvents(data.events);
-          else {setBlockedStorage(true);setNotice("Lịch đã lưu không đúng định dạng; CLA không tự ghi đè. Nếu muốn bắt đầu lại, hãy xác nhận xóa lịch lỗi.");}
-        }
-      } catch {
-        setNotice("Không đọc được lịch đã lưu trên trình duyệt. Kiểm tra chế độ riêng tư hoặc dung lượng bộ nhớ.");
-      }
-      setUid(user.uid); setReady(true);
+    let mounted=true;
+    let stopCalendar:(()=>void)|undefined;
+    const stopAuth=onAuthStateChanged(auth,user=>{
+      const epoch=++authEpoch.current;
+      stopCalendar?.();stopCalendar=undefined;
+      setReady(false);setUid(user?.uid??"");setEvents([]);eventsRef.current=[];
+      revisionRef.current=0;setEditId(null);setDraft(null);setNotice("");setStorageError("");
+      if(!user){setStorageStatus("signed-out");setReady(true);return;}
+      const owner=user.uid;
+      setStorageStatus("loading");
+      stopCalendar=watchExamCalendar(owner,state=>{
+        if(!mounted||epoch!==authEpoch.current||auth.currentUser?.uid!==owner)return;
+        if(state.status==="syncing"){setReady(false);setStorageStatus("loading");return;}
+        if(state.status==="error"){setReady(true);setStorageStatus("error");setStorageError(state.message);return;}
+        eventsRef.current=state.events;setEvents(state.events);revisionRef.current=state.revision;
+        setStorageError("");setStorageStatus("ready");setReady(true);
+      });
     });
-    return unsubscribe;
-  }, []);
+    return ()=>{mounted=false;authEpoch.current++;stopCalendar?.();stopAuth();};
+  },[]);
 
-  function persist(next: ExamReminder[], message = "Đã lưu lịch trên trình duyệt này."): boolean {
-    if (!uid || auth.currentUser?.uid !== uid) { setNotice("Cần đăng nhập đúng tài khoản học sinh."); return false; }
-    if (blockedStorage) { setNotice("Lịch lưu bị lỗi. Xác nhận xóa dữ liệu lỗi trước khi thêm hoặc sửa."); return false; }
-    const data: ExamCalendarDocument = {schemaVersion: 1, userId: uid, events: next};
-    if (!isExamCalendarDocument(data, uid)) { setNotice("Dữ liệu lịch không hợp lệ; chưa lưu."); return false; }
-    try {
-      window.localStorage.setItem(storageKey(uid), JSON.stringify(data));
-      window.dispatchEvent(new Event(EXAM_CALENDAR_UPDATED));
-      setEvents(next); setNotice(message);
-      pushAppNotice({kind:"success", title:"Đã cập nhật lịch thi", detail:message});
+  async function persist(next:ExamReminder[],message="Đã lưu lịch thi vào Firestore."):Promise<boolean>{
+    const owner=uid,epoch=authEpoch.current;
+    if(!owner||auth.currentUser?.uid!==owner){setNotice("Cần đăng nhập đúng tài khoản học sinh.");return false;}
+    if(storageStatus!=="ready"){setNotice("Firestore chưa xác nhận dữ liệu. Lịch chưa được lưu.");return false;}
+    const data:ExamCalendarDocument={schemaVersion:1,userId:owner,events:next};
+    if(!isExamCalendarDocument(data,owner)){setNotice("Dữ liệu lịch không hợp lệ; chưa lưu.");return false;}
+    const task=saveQueue.current.then(async()=>{
+      if(epoch!==authEpoch.current||auth.currentUser?.uid!==owner)throw new Error("Phiên tài khoản đã thay đổi; hủy lưu lịch.");
+      setSaving(true);
+      const revision=await saveExamCalendar(owner,next,revisionRef.current);
+      if(epoch!==authEpoch.current||auth.currentUser?.uid!==owner)return false;
+      revisionRef.current=revision;eventsRef.current=next;setEvents(next);
+      setNotice(message);pushAppNotice({kind:"success",title:"Đã cập nhật lịch thi",detail:message});
       return true;
-    } catch { setNotice("Trình duyệt không cho lưu dữ liệu. Không thể lưu lịch trên thiết bị này."); return false; }
+    }).catch(error=>{
+      if(epoch===authEpoch.current&&auth.currentUser?.uid===owner){
+        if(error instanceof DraftConflictError){setStorageStatus("error");setStorageError("Lịch thi đã được thay đổi trên thiết bị khác. Tải lại trang để lấy phiên bản mới nhất.");}
+        setNotice(error instanceof Error?error.message:"Không lưu được lịch thi vào Firestore.");
+      }
+      return false;
+    }).finally(()=>{if(epoch===authEpoch.current)setSaving(false);});
+    saveQueue.current=task.then(()=>undefined,()=>undefined);
+    return task;
   }
 
-  function add(code: ExamCode) {
-    try {
-      const item = createExamReminder(code, makeId());
-      const next = upsertExamReminder(events, item);
-      if (persist(next, "Đã thêm kỳ thi. Hãy nhập ngày theo thông báo của đơn vị tổ chức.")) {setEditId(item.id);setDraft(item);}
-    } catch (e) { setNotice(e instanceof Error ? e.message : "Không thêm được kỳ thi."); }
+  async function add(code:ExamCode){
+    try{
+      const item=createExamReminder(code,makeId());
+      const next=upsertExamReminder(eventsRef.current,item);
+      if(await persist(next,"Đã thêm kỳ thi vào Firestore. Hãy nhập ngày theo thông báo của đơn vị tổ chức.")){setEditId(item.id);setDraft(item);}
+    }catch(error){setNotice(error instanceof Error?error.message:"Không thêm được kỳ thi.");}
   }
 
   function edit(item: ExamReminder) {
@@ -81,37 +100,22 @@ export default function ExamReminderBoard() {
 
   // Save every valid edit immediately so navigating away never discards a completed field.
   // Invalid intermediate values stay in the editor and are not written over the last valid record.
-  function updateDraft(nextDraft: ExamReminder) {
+  function updateDraft(nextDraft:ExamReminder){
     setDraft(nextDraft);
-    if (!uid || auth.currentUser?.uid !== uid || blockedStorage || !isExamReminder(nextDraft)) return;
-    try {
-      const next = upsertExamReminder(events, nextDraft);
-      const data: ExamCalendarDocument = {schemaVersion: 1, userId: uid, events: next};
-      if (!isExamCalendarDocument(data, uid)) return;
-      const serialized = JSON.stringify(data);
-      if (window.localStorage.getItem(storageKey(uid)) === serialized) return;
-      window.localStorage.setItem(storageKey(uid), serialized);
-      window.dispatchEvent(new Event(EXAM_CALENDAR_UPDATED));
-      setEvents(next);
-      setNotice("Đã tự động lưu thay đổi trên trình duyệt này.");
-    } catch {
-      setNotice("Không thể tự lưu lịch thi. Hãy kiểm tra bộ nhớ trình duyệt và thử lại.");
-    }
+    if(!uid||auth.currentUser?.uid!==uid||storageStatus!=="ready"||!isExamReminder(nextDraft))return;
+    try{void persist(upsertExamReminder(eventsRef.current,nextDraft),"Đã tự động lưu thay đổi lên Firestore.");}
+    catch(error){setNotice(error instanceof Error?error.message:"Không cập nhật được lịch thi.");}
   }
 
-  function saveDraft() {
-    if (!draft) return;
-    if (!isExamReminder(draft)) {
-      setNotice("Chưa lưu: kiểm tra tên, ngày thi, hạn đăng ký (không sau ngày thi) và đường dẫn phải bắt đầu bằng HTTPS.");
-      return;
-    }
-    try {
-      if (persist(upsertExamReminder(events, draft))) {setEditId(null);setDraft(null);}
-    } catch (e) { setNotice(e instanceof Error ? e.message : "Không lưu được thay đổi."); }
+  async function saveDraft(){
+    if(!draft)return;
+    if(!isExamReminder(draft)){setNotice("Chưa lưu: kiểm tra tên, ngày thi, hạn đăng ký (không sau ngày thi) và đường dẫn phải bắt đầu bằng HTTPS.");return;}
+    try{if(await persist(upsertExamReminder(eventsRef.current,draft))){setEditId(null);setDraft(null);}}
+    catch(error){setNotice(error instanceof Error?error.message:"Không lưu được thay đổi.");}
   }
 
-  function remove(item: ExamReminder) {
-    if (persist(events.filter(x => x.id !== item.id), `Đã ẩn ${item.title} khỏi lịch của bạn.`)) {setEditId(null);setDraft(null);}
+  async function remove(item:ExamReminder){
+    if(await persist(eventsRef.current.filter(x=>x.id!==item.id),`Đã xóa ${item.title} khỏi lịch thi trên Firestore.`)){setEditId(null);setDraft(null);}
   }
 
   const sorted = useMemo(() => [...events].sort((a,b) => {
@@ -171,7 +175,7 @@ export default function ExamReminderBoard() {
             </div>
             <div className="cla-exam-actions">
               <button type="button" onClick={() => edit(item)} aria-expanded={active}>{active ? "Thu gọn" : "Sửa lịch / đợt thi"}</button>
-              <button type="button" className="cla-exam-remove" onClick={() => remove(item)} aria-label={`Ẩn ${item.title}`}>Ẩn khỏi bảng</button>
+              <button type="button" className="cla-exam-remove" onClick={() => void remove(item)} aria-label={`Ẩn ${item.title}`}>Ẩn khỏi bảng</button>
               {officialPortal && <a href={officialPortal} target="_blank" rel="noopener noreferrer">Tra cứu cổng kỳ thi</a>}
               {safeExamUrl(item.sourceUrl) && <a href={safeExamUrl(item.sourceUrl)} target="_blank" rel="noopener noreferrer">Mở nguồn bạn lưu</a>}
             </div>
@@ -182,7 +186,7 @@ export default function ExamReminderBoard() {
               <label>Link thông báo (HTTPS, nếu có)<input aria-label={`Nguồn ${item.title}`} type="url" placeholder="https://..." maxLength={600} value={draft.sourceUrl} onChange={e => updateDraft({...draft,sourceUrl:e.target.value})}/></label>
               <label className="cla-exam-done"><input type="checkbox" checked={draft.registrationDone} onChange={e => updateDraft({...draft,registrationDone:e.target.checked})}/> Đã hoàn tất đăng ký kỳ thi này</label>
               <div className="cla-exam-editor-actions"><button type="button" onClick={saveDraft}>Lưu thay đổi</button><button type="button" className="cancel" onClick={() => {setEditId(null);setDraft(null);}}>Hủy</button></div>
-              <p className="cla-exam-help">Các thay đổi hợp lệ được tự động lưu trên trình duyệt này. Bạn vẫn có thể bấm “Lưu thay đổi” để hoàn tất chỉnh sửa. Ngày và link do bạn nhập, chưa được CLA xác minh. Nếu thi nhiều đợt, hãy thêm nhiều lần cùng loại kỳ thi.</p>
+              <p className="cla-exam-help">Các thay đổi hợp lệ được tự động lưu lên Firestore khi máy chủ xác nhận. Bạn vẫn có thể bấm “Lưu thay đổi” để hoàn tất chỉnh sửa. Ngày và link do bạn nhập, chưa được CLA xác minh. Nếu thi nhiều đợt, hãy thêm nhiều lần cùng loại kỳ thi.</p>
             </div>}
           </article>;
         })}
@@ -190,18 +194,15 @@ export default function ExamReminderBoard() {
       <details className="cla-exam-chooser" open={events.length === 0 ? true : undefined}>
         <summary>+ Thêm kỳ thi / đợt thi cần theo dõi ({events.length}/{EXAM_CALENDAR_MAX_ITEMS})</summary>
         <div className="cla-exam-catalog">
-          {EXAM_CATALOG.map(option => <button type="button" key={option.code} disabled={events.length >= EXAM_CALENDAR_MAX_ITEMS} onClick={() => add(option.code)}>
+          {EXAM_CATALOG.map(option => <button type="button" key={option.code} disabled={events.length >= EXAM_CALENDAR_MAX_ITEMS} onClick={() => void add(option.code)}>
             <strong>+ {option.label}</strong><small>{option.detail}</small>
           </button>)}
         </div>
       </details>
+      {saving && <p role="status" className="cla-exam-notice">Đang lưu thay đổi lên Firestore…</p>}
       {notice && <p role="status" className="cla-exam-notice">{notice}</p>}
-      {blockedStorage && <button type="button" className="cla-exam-reset" onClick={() => {
-        if (!window.confirm("Xóa bản lịch thi lỗi trên thiết bị này? Hành động không khôi phục được.")) return;
-        try {window.localStorage.removeItem(storageKey(uid));window.dispatchEvent(new Event(EXAM_CALENDAR_UPDATED));setBlockedStorage(false);setNotice("Đã xóa bản lịch lỗi. Bạn có thể bắt đầu lại.");}
-        catch {setNotice("Không thể xóa dữ liệu lỗi trên trình duyệt này.");}
-      }}>Xóa lịch lỗi và bắt đầu lại</button>}
-      <p className="cla-exam-privacy">Lịch cá nhân V1 tự động lưu riêng theo tài khoản <strong>trên trình duyệt này</strong>, chưa đồng bộ nhiều thiết bị. CLA chỉ nhắc khi bạn mở trang; <strong>chưa gửi push nền cho lịch thi</strong>. Ngày thi/hạn đăng ký có thể thay đổi theo đợt và địa điểm — đối chiếu thông báo chính thức trước khi đăng ký.</p>
+      {storageError && <p role="alert" className="cla-exam-notice">{storageError} Tải lại trang để đồng bộ phiên bản máy chủ.</p>}
+      <p className="cla-exam-privacy">Lịch cá nhân được lưu và đồng bộ trên Firestore theo tài khoản của bạn. CLA chỉ nhắc khi bạn mở trang; <strong>chưa gửi push nền cho lịch thi</strong>. Ngày thi/hạn đăng ký do bạn nhập, chưa được CLA xác minh — hãy đối chiếu thông báo chính thức trước khi đăng ký.</p>
     </>}
   </section>;
 }
