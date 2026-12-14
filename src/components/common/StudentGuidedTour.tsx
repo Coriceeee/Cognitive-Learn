@@ -175,6 +175,43 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     return task;
   }
 
+  // Record that the learner has entered a module, but only after the Firestore
+  // preference document is server-confirmed. Browser state is not a save.
+  useEffect(() => {
+    if (!uid || loadedUid !== uid || storageStatus !== "ready" || !currentModule ||
+        state.visitedModules.includes(currentModule)) return;
+    const visitedModules = [...state.visitedModules, currentModule];
+    const allDone = ALL_MODULES.every(module =>
+      visitedModules.includes(module) && state.seenModuleGuides.includes(module)
+    );
+    void persist({ ...state, visitedModules, autoCompleted: state.autoCompleted || allDone });
+  }, [uid, loadedUid, storageStatus, currentModule, state]);
+
+  useEffect(() => {
+    if (!uid || loadedUid !== uid || storageStatus !== "ready" || deferred || manualOpen) return;
+    if (!isStudentJourneyPath(path)) { setActive(null); return; }
+    if (state.permanentlyDisabled || state.autoCompleted) { setActive(null); return; }
+    if (!state.welcomeSeen) { setActive("welcome"); setStep(0); return; }
+    if (currentModule && !state.seenModuleGuides.includes(currentModule)) {
+      setActive(currentModule); setStep(0); return;
+    }
+    setActive(null);
+  }, [uid, loadedUid, storageStatus, path, currentModule, state, deferred, manualOpen]);
+
+  useEffect(() => {
+    const handleManualOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ module?: ModuleId }>).detail;
+      if (!detail?.module || !ALL_MODULES.includes(detail.module)) return;
+      if (!uid || loadedUid !== uid || storageStatus !== "ready" || auth.currentUser?.uid !== uid) return;
+      setActive(detail.module);
+      setStep(0);
+      setDeferred(false);
+      setManualOpen(true);
+    };
+    window.addEventListener("cla:open-module-guide", handleManualOpen);
+    return () => window.removeEventListener("cla:open-module-guide", handleManualOpen);
+  }, [uid, loadedUid, storageStatus]);
+
   useEffect(() => {
     if (!active) return;
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
