@@ -134,6 +134,7 @@ export default function OrionPage() {
     if (!draftOwnerUid || auth.currentUser?.uid !== draftOwnerUid) { setAdmissionGoal(null); return; }
     setAdmissionGoal(readAdmissionGoal(draftOwnerUid));
   }, [draftOwnerUid]);
+  const [hasLocalEdits, setHasLocalEdits] = useState(false);
   const seededFromTranscript = useRef<string | null>(null);
   const manuallyEditedSubjects = useRef<Set<string>>(new Set());
   useEffect(() => {
@@ -171,7 +172,6 @@ export default function OrionPage() {
   const [saveNotice, setSaveNotice] = useState("");
   const [saveNoticeTone, setSaveNoticeTone] = useState<"success" | "warning" | "error">("success");
   const [saving, setSaving] = useState(false);
-  const [hasLocalEdits, setHasLocalEdits] = useState(false);
   const [autosaveState, setAutosaveState] = useState<"idle" | "saving" | "saved" | "pending">("idle");
   const editRevision = useRef(0);
   const dirtyRevision = useRef(false);
