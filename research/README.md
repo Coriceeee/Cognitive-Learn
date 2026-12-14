@@ -103,3 +103,10 @@ python research/src/uci_ml_comparison.py --acknowledge-source-rights --publish-r
 ```
 
 A PENDING template is never sufficient for publication. Do not commit the private review file or raw dataset.
+
+
+## CP140 — Immutable Research Evidence contract (not yet persisted)
+
+See `docs/CP140_IMMUTABLE_RESEARCH_EVIDENCE.md` for the versioned snapshot/result contracts, SHA-256 integrity checks, research-only consent gate, and client-deny candidate Rules.
+
+The current code validates and fingerprints records only. It does not write research records, create pseudonyms, verify guardian consent, or enroll students. Product consent (`researchConsent: false`) is never treated as research consent. Real-student research intake remains blocked until ethics, consent/assent, retention, withdrawal, privacy and server-access controls are approved.

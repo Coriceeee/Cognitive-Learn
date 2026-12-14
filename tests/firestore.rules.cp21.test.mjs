@@ -1085,3 +1085,29 @@ test('J23 adaptive lineage fails after revocation; manual legacy cycle still nee
  await assertFails(createCycleAtomic(UID.student,'cycle_002',nextOverrides(lineage())));
  await assertFails(createCycleAtomic(UID.student,'cycle_002'));
 });
+
+
+// CP140: no browser principal may access the research-only immutable store.
+// A future trusted server must independently verify research consent and ethics.
+test('CP140-R01 research evidence records are inaccessible to student, admin and anonymous clients', async () => {
+  const studentDb = dbAs(UID.student);
+  const adminDb = dbAs(UID.admin);
+  const anonymousDb = anonymous();
+  const evidence = {
+    schemaVersion: 'cla-research-evidence-v1',
+    resultId: '00000000-0000-4000-8000-000000000001',
+    resultType: 'score',
+    participantPseudonym: 'rp_123456789012345678901234',
+    inputSnapshotId: '00000000-0000-4000-8000-000000000002',
+    inputSnapshotDigest: 'a'.repeat(64),
+  };
+  for (const db of [studentDb, adminDb, anonymousDb]) {
+    const record = doc(db, 'research_evidence_records', evidence.resultId);
+    await assertFails(getDoc(record));
+    await assertFails(setDoc(record, evidence));
+    await assertFails(getDocs(collection(db, 'research_evidence_records')));
+    const snapshot = doc(db, 'research_input_snapshots', evidence.inputSnapshotId);
+    await assertFails(getDoc(snapshot));
+    await assertFails(setDoc(snapshot, { ...evidence, dataScope: 'research' }));
+  }
+});
