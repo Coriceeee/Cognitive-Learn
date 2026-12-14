@@ -1,7 +1,7 @@
 /**
- * CLA Checkpoint 21 — Firestore Security Rules tests.
+ * CLA CP142 — isolated Firestore aspiration Rules tests.
  * Run ONLY with Firebase Firestore Emulator. No production project is contacted.
- * npm run test:rules (inside firebase emulators:exec)
+ * npm run test:rules:cp142:emulator (fixed demo emulator only)
  */
 import { before, after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
