@@ -1,0 +1,45 @@
+/* CP142: align the path to the four real steps and remove decorative noise. */
+.cla-login-shell.cla-login-minimal.cla-login-reference{background:linear-gradient(128deg,#f7fbff 0%,#fff 54%,#faf8ff 100%)}
+.cla-login-shell.cla-login-minimal.cla-login-reference::before,
+.cla-login-shell.cla-login-minimal.cla-login-reference::after{display:none!important;content:none!important}
+.cla-login-reference .cla-login-journey{position:relative;z-index:1;width:min(100%,780px);height:190px;flex:0 0 auto;margin-top:auto;padding:0}
+.cla-login-reference .cla-login-journey-track{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cla-login-reference .cla-login-journey-track-shadow{fill:none;stroke:rgba(255,255,255,.92);stroke-width:9;stroke-linecap:round;opacity:.82}
+.cla-login-reference .cla-login-journey-track-line{fill:none;stroke:url(#claJourneyGradient);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(67,116,183,.12))}
+.cla-login-reference .cla-login-journey-step{position:absolute;z-index:2;display:flex;width:88px;min-width:88px;flex-direction:column;align-items:center;gap:8px;color:#25436f;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:12px;font-weight:750;line-height:1.25;letter-spacing:-.015em;text-align:center;white-space:nowrap;transform:translateX(-50%)}
+.cla-login-reference .cla-login-journey-icon{display:grid;width:46px;height:46px;flex:0 0 auto;place-items:center;border:1px solid rgba(255,255,255,.98);border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 5px 17px rgba(47,91,145,.085),inset 0 1px 0 #fff}
+.cla-login-reference .cla-login-journey-icon svg{display:block;width:24px;height:24px;fill:none;stroke:#2784cb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cla-login-reference .step-profile{left:9%;top:112px}
+.cla-login-reference .step-analysis{left:31%;top:72px}
+.cla-login-reference .step-forecast{left:69%;top:51px}
+.cla-login-reference .step-direction{left:91%;top:8px}
+.cla-login-reference .cla-login-journey-compass{position:absolute;z-index:3;top:50px;left:calc(50% - 36px);display:grid;width:72px;height:72px;place-items:center;border:1px solid rgba(255,255,255,.98);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0%,#fbfdff 68%,#f1f6ff 100%);box-shadow:0 7px 22px rgba(58,98,158,.105),inset 0 1px 0 #fff}
+.cla-login-reference .cla-login-journey-compass svg{display:block;width:62px;height:62px;overflow:visible}
+.cla-login-reference .compass-outer{fill:rgba(255,255,255,.32);stroke:#c5d9f1;stroke-width:2.4}
+.cla-login-reference .compass-inner{fill:rgba(238,246,255,.5);stroke:#e0eaf7;stroke-width:1.2}
+.cla-login-reference .compass-ticks{fill:none;stroke:#9ab5d9;stroke-width:1.6;stroke-linecap:round}
+.cla-login-reference .compass-center{fill:#fff;stroke:#438fe2;stroke-width:1.8}
+.cla-login-reference .cla-login-message-slot,.cla-login-reference .cla-login-compass-decoration,.cla-login-reference .cla-login-wave-art{display:none!important}
+@media(max-width:1180px){.cla-login-reference .cla-login-journey{margin-top:22px}}
+@media(max-width:760px){
+ .cla-login-reference .cla-login-journey{width:100%;height:190px;margin-top:18px}
+ .cla-login-reference .cla-login-journey-step{width:64px;min-width:64px;gap:7px;font-size:9.5px}
+ .cla-login-reference .cla-login-journey-icon{width:40px;height:40px;border-radius:12px}
+ .cla-login-reference .cla-login-journey-icon svg{width:21px;height:21px}
+ .cla-login-reference .step-profile{top:115px}
+ .cla-login-reference .step-analysis{top:75px}
+ .cla-login-reference .step-forecast{top:54px}
+ .cla-login-reference .step-direction{top:11px}
+ .cla-login-reference .cla-login-journey-compass{top:58px;left:calc(50% - 28px);width:56px;height:56px}
+ .cla-login-reference .cla-login-journey-compass svg{width:48px;height:48px}
+}
+@media(max-width:520px){
+ .cla-login-reference .cla-login-journey-step{width:64px;min-width:64px;gap:6px;font-size:9px}
+ .cla-login-reference .cla-login-journey-icon{width:38px;height:38px;border-radius:11px}
+ .cla-login-reference .cla-login-journey-icon svg{width:20px;height:20px}
+ .cla-login-reference .step-profile{top:116px}
+ .cla-login-reference .step-analysis{top:76px}
+ .cla-login-reference .step-forecast{top:55px}
+ .cla-login-reference .step-direction{top:12px}
+}
+@media(prefers-reduced-motion:reduce){.cla-login-reference .cla-login-journey *,.cla-login-reference .cla-login-journey *::before,.cla-login-reference .cla-login-journey *::after{animation:none!important;transition:none!important}}
