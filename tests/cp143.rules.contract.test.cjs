@@ -15,8 +15,15 @@ test('CP143 rules candidate extends the frozen CP142 candidate without editing i
   assert.match(rules,/function validExamCalendar\(uid\)/);
   assert.match(rules,/function validStudentPreferences\(uid\)/);
   assert.match(rules,/function validAdvisorTurn\(uid\)/);
-  const added=rules.slice(rules.indexOf('    // CP143:'),rules.indexOf('    // CP142:'));
-  assert.equal(rules.replace(added,''),previous);
+  const addedCP143=rules.slice(rules.indexOf('    // CP143:'),rules.indexOf('    // CP142:'));
+  const cp140Start=rules.indexOf('    // CP140 — one owner-scoped immutable NOESIS document');
+  const systemStart=rules.indexOf('    match /system_health/{document} {',cp140Start);
+  const addedCP140=rules.slice(cp140Start,systemStart);
+  const cp140Baseline=read('firestore.rules.CANDIDATE_CP140');
+  const baselineStart=cp140Baseline.indexOf('    // CP140 — one owner-scoped immutable NOESIS document');
+  const baselineEnd=cp140Baseline.indexOf('    match /system_health/{document} {',baselineStart);
+  assert.equal(addedCP140,cp140Baseline.slice(baselineStart,baselineEnd));
+  assert.equal(rules.replace(addedCP143,'').replace(addedCP140,''),previous);
 });
 
 test('CP143 calendar, preferences and chat rules are owner-scoped, bounded and consent-gated',()=>{

@@ -84,3 +84,14 @@ test("CP140-R08 product evidence cannot grant research participation", () => {
   assert.match(block, /reasonCode == 'USER_REQUEST'/);
   assert.match(block, /allow update: if false/);
 });
+
+
+test("CP140 immutable evidence authorization is included in the integrated CP143 user-data candidate", () => {
+  const integrated = fs.readFileSync("firestore.rules.CANDIDATE_CP143", "utf8");
+  const start = integrated.indexOf("    // CP140 — one owner-scoped immutable NOESIS document");
+  const end = integrated.indexOf("    match /system_health/{document} {", start);
+  const baselineStart = rules.indexOf("    // CP140 — one owner-scoped immutable NOESIS document");
+  const baselineEnd = rules.indexOf("    match /system_health/{document} {", baselineStart);
+  assert.ok(start >= 0 && end > start, "CP143 candidate must include the complete CP140 immutable evidence rules");
+  assert.equal(integrated.slice(start, end), rules.slice(baselineStart, baselineEnd));
+});

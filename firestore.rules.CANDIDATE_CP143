@@ -962,6 +962,178 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // CP140 — one owner-scoped immutable NOESIS document embeds its identified input snapshot.
+    // Product explanation only. Client builder validates numeric fields and SHA-256; Rules
+    // enforce owner/scope, fixed document shape, research exclusion and create-only mutation.
+    function validNoesisArchiveId(value) {
+      return value is string && value.size() == 36;
+    }
+
+    function canCreateNoesisArchive(uid, scope) {
+      return (scope == 'student' && studentMayPersist(uid))
+        || (scope == 'demo' && adminOwnsDemo(uid));
+    }
+
+    function noesisRecordPath(uid, recordId) {
+      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_records/$(recordId);
+    }
+    function noesisErasureReceiptPath(uid, receiptId) {
+      return /databases/$(database)/documents/users/$(uid)/noesis_evidence_erasure_receipts/$(receiptId);
+    }
+
+    function validNoesisSnapshot(snapshot, data, recordId) {
+      return snapshot is map && snapshot.keys().size() == 18
+        && snapshot.schemaVersion == 1
+        && snapshot.archiveVersion == data.archiveVersion
+        && snapshot.snapshotId == data.inputSnapshotId
+        && snapshot.recordId == recordId
+        && snapshot.recordKind == 'NOESIS_INPUT_SNAPSHOT'
+        && snapshot.dataScope == data.dataScope
+        && snapshot.purpose == 'PRODUCT_EXPLANATION'
+        && snapshot.researchConsent == false
+        && snapshot.researchUse == 'NOT_AUTHORIZED'
+        && snapshot.mappingVersion == data.engine.mappingVersion
+        && snapshot.specificationVersion == 'cla-noesis-transparency-v1'
+        && snapshot.inputFieldSchemaVersion == 'cla-noesis-input-fields-v1'
+        && snapshot.inputValues is list && snapshot.inputValues.size() == 24
+        && snapshot.indices is map && snapshot.indices.keys().size() == 7
+        && (snapshot.get('capturedAt', 'MISSING') == null
+          || (snapshot.get('capturedAt', 'MISSING') is string
+            && snapshot.get('capturedAt', 'MISSING').size() <= 40))
+        && snapshot.capturedAtMeaning == 'VECTOR_GENERATED_NOT_RAW_INPUT_CAPTURE'
+        && snapshot.hashAlgorithm == 'SHA-256'
+        && snapshot.snapshotHash == data.inputSnapshotHash
+        && snapshot.snapshotHash is string && snapshot.snapshotHash.size() == 64;
+    }
+
+    function validNoesisEngine(engine) {
+      return engine is map && engine.keys().size() == 7
+        && engine.name == 'CognitiveEngine'
+        && engine.mappingVersion is string && engine.mappingVersion.size() > 0
+        && engine.specificationVersion == 'cla-noesis-transparency-v1'
+        && engine.featureVersion == engine.specificationVersion
+        && engine.get('datasetVersion', 'MISSING') == null
+        && engine.get('modelVersion', 'MISSING') == null
+        && (engine.get('codeCommitHash', 'MISSING') == null
+          || (engine.get('codeCommitHash', 'MISSING') is string
+            && (engine.get('codeCommitHash', 'MISSING').size() == 40
+              || engine.get('codeCommitHash', 'MISSING').size() == 64)));
+    }
+
+    function validNoesisResult(data) {
+      return data.output is map && data.output.keys().size() == 4
+        && (data.output.value == null
+          || (data.output.value is number && data.output.value >= 0 && data.output.value <= 100))
+        && data.output.unit == 'điểm trên thang 0–100'
+        && data.output.status in ['AVAILABLE','INSUFFICIENT_DATA']
+        && data.output.traceStatus in ['TRACE_MATCH','INCONSISTENT','INSUFFICIENT_DATA']
+        && ((data.output.status == 'AVAILABLE' && data.output.value is number)
+          || (data.output.status == 'INSUFFICIENT_DATA' && data.output.value == null))
+        && data.factors is map
+        && ((data.output.traceStatus == 'TRACE_MATCH' && data.factors.keys().size() == 4)
+          || (data.output.traceStatus != 'TRACE_MATCH' && data.factors.keys().size() == 0))
+        && data.uncertainty is map && data.uncertainty.keys().size() == 2
+        && data.uncertainty.status == 'NOT_CALIBRATED'
+        && data.uncertainty.value == null
+        && data.evidenceRefs is list && data.evidenceRefs.size() == 3
+        && data.evidenceRefs.hasOnly(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE'])
+        && data.evidenceRefs.hasAll(['NOESIS_INPUT_SNAPSHOT','NOESIS_INDEX_SPEC','NOESIS_COMPOSITE_TRACE'])
+        && data.limitations is list && (data.limitations.size() == 6 || data.limitations.size() == 7)
+        && data.limitations.hasOnly([
+          'PROXY_NOT_VALIDATED','SOURCE_NOT_INDEPENDENTLY_VERIFIED',
+          'CONFIDENCE_NOT_CALIBRATED','DATASET_VERSION_UNAVAILABLE',
+          'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED',
+          'CODE_COMMIT_HASH_UNAVAILABLE'])
+        && data.limitations.hasAll([
+          'PROXY_NOT_VALIDATED','SOURCE_NOT_INDEPENDENTLY_VERIFIED',
+          'CONFIDENCE_NOT_CALIBRATED','DATASET_VERSION_UNAVAILABLE',
+          'RESEARCH_CONSENT_NOT_GRANTED','CAUSAL_CLAIM_NOT_SUPPORTED']);
+    }
+
+    function validNoesisRecordEnvelope(data, recordId) {
+      return validNoesisArchiveId(recordId)
+        && data.keys().size() == 22
+        && data.schemaVersion == 1
+        && data.archiveVersion == 'cla-noesis-evidence-archive-v1'
+        && data.recordId == recordId
+        && data.resultId == recordId
+        && data.recordKind == 'NOESIS_PRODUCT_EVIDENCE'
+        && data.purpose == 'PRODUCT_EXPLANATION'
+        && data.researchConsent == false
+        && data.researchUse == 'NOT_AUTHORIZED'
+        && validNoesisArchiveId(data.inputSnapshotId)
+        && data.inputSnapshotHash is string
+        && data.inputSnapshotHash.size() == 64;
+    }
+
+    function validNoesisRecordIntegrity(data) {
+      return data.hashAlgorithm == 'SHA-256'
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.get('humanOverride', 'MISSING') == null
+        && data.createdAt == request.time;
+    }
+
+    function validNoesisEvidenceRecord(uid, recordId) {
+      let data = request.resource.data;
+      return canCreateNoesisArchive(uid, data.dataScope)
+        && validNoesisRecordEnvelope(data, recordId)
+        && validNoesisSnapshot(data.inputSnapshot, data, recordId)
+        && validNoesisEngine(data.engine)
+        && validNoesisResult(data)
+        && validNoesisRecordIntegrity(data);
+    }
+
+    function validNoesisErasureReceiptEnvelope(data, receiptId) {
+      return validNoesisArchiveId(receiptId)
+        && data.keys().size() == 9
+        && data.schemaVersion == 1
+        && data.receiptId == receiptId
+        && data.recordId == receiptId
+        && validNoesisArchiveId(data.recordId)
+        && validNoesisArchiveId(data.snapshotId)
+        && data.reasonCode == 'USER_REQUEST'
+        && data.recordHash is string && data.recordHash.size() == 64
+        && data.snapshotHash is string && data.snapshotHash.size() == 64
+        && data.dataScope in ['student','demo'];
+    }
+
+    function validNoesisErasureReceiptLink(data, recordPath) {
+      return exists(recordPath)
+        && get(recordPath).data.recordHash == data.recordHash
+        && get(recordPath).data.inputSnapshotId == data.snapshotId
+        && get(recordPath).data.inputSnapshotHash == data.snapshotHash
+        && get(recordPath).data.dataScope == data.dataScope;
+    }
+
+    function validNoesisErasureReceipt(uid, receiptId) {
+      let data = request.resource.data;
+      let recordPath = noesisRecordPath(uid, data.recordId);
+      return (studentOwns(uid) || adminOwnsDemo(uid))
+        && validNoesisErasureReceiptEnvelope(data, receiptId)
+        && validNoesisErasureReceiptLink(data, recordPath)
+        && data.createdAt == request.time;
+    }
+
+    match /users/{uid}/noesis_evidence_records/{recordId} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if selfAcademicOwner(uid) && request.query.limit != null && request.query.limit <= 20;
+      allow create: if validNoesisEvidenceRecord(uid, recordId);
+      allow update: if false;
+      allow delete: if (studentOwns(uid) || adminOwnsDemo(uid))
+        && existsAfter(noesisErasureReceiptPath(uid, recordId))
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordId == recordId
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotId == resource.data.inputSnapshotId
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.recordHash == resource.data.recordHash
+        && getAfter(noesisErasureReceiptPath(uid, recordId)).data.snapshotHash == resource.data.inputSnapshotHash;
+    }
+
+    match /users/{uid}/noesis_evidence_erasure_receipts/{receiptId} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if selfAcademicOwner(uid) && request.query.limit != null && request.query.limit <= 50;
+      allow create: if validNoesisErasureReceipt(uid, receiptId);
+      allow update, delete: if false;
+    }
+
     match /system_health/{document} {
       allow read, write: if false;
     }
