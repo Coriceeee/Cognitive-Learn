@@ -22,6 +22,7 @@
     "typecheck:api": "tsc -p tsconfig.api.json",
     "test:rules": "node --test tests/firestore.rules.cp21.test.mjs",
     "test:rules:emulator": "node tools/firestoreSecurityGate.cjs",
+    "test:rules:cp142:emulator": "node tools/firestoreSecurityGateCP142.cjs",
     "test:rules:static": "node --test tests/cp21.rules.contract.test.cjs",
     "check:layout": "node tools/check-cla-layout.cjs",
     "verify:cp24": "node tools/verify-cp24.cjs",
