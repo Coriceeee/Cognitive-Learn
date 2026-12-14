@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import claLogo from "../../assets/logo cla.png";
+import claLogo from "../../assets/logo cla.webp";
 import { ArrowRight, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
@@ -323,13 +323,9 @@ export default function LoginPage() {
       </svg>
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <header className="cla-login-topbar">
-          <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
+          <div className="cla-login-brand" role="img" aria-label="Cognitive Learn AI">
             <img src={claLogo} alt="" aria-hidden="true" className="cla-login-brand__mark" />
-            <span className="cla-login-brand__wordmark" aria-hidden="true">
-              <span>COGNITIVE</span>
-              <strong>LEARN</strong>
-            </span>
-          </a>
+          </div>
         </header>
 
         <div className="cla-login-hero-content">
