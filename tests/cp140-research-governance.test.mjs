@@ -124,8 +124,8 @@ test("CP140-11: research registry schemas separate identity, participant and con
 
 test("CP140-12: proposed research collections are not exposed through client code or Rules", () => {
   const rules = read("firestore.rules.CANDIDATE");
-  const appSource = ["src", "api", "server", "functions", "functions-admin", "functions-gemini"]
-    .flatMap(root => collectSourceFiles(root)).map(path => read(path)).join("\\n");
-  assert.doesNotMatch(rules, /match \\/research_(?:identity_map|participants|consent_events)\\//);
+  const appSource = ["src", "api", "server", "functions", "functions-admin", "functions-gemini", "functions-privacy"]
+    .flatMap(root => collectSourceFiles(root)).map(path => read(path)).join("\n");
+  assert.doesNotMatch(rules, /match \/research_(?:identity_map|participants|consent_events)\//);
   assert.doesNotMatch(appSource, /research_(?:identity_map|participants|consent_events)/);
 });
