@@ -1,0 +1,475 @@
+/* CP130 — Approved full-bleed login artwork.
+   The original slogan, journey rail and compass are part of the background asset.
+   Existing authentication markup and the CP126/CP127 source contracts remain intact. */
+.cla-login-shell.cla-login-minimal.cla-login-reference {
+  --cla-reference-ink: #17345f;
+  --cla-reference-muted: #667d9b;
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center !important;
+  gap: clamp(18px, 2.2vw, 38px);
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(22px, 3vw, 48px) clamp(24px, 4vw, 68px);
+  padding-right: clamp(112px, 11vw, 180px);
+  overflow-x: clip;
+  overflow-y: auto;
+  color: var(--cla-reference-ink);
+  background-color: #f6f8ff;
+  background-image: url("/login-background.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+.cla-login-reference::before,
+.cla-login-reference::after {
+  display: none !important;
+  content: none !important;
+}
+.cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+  display: none !important;
+}
+.cla-login-reference .cla-login-right-column {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: stretch;
+  gap: 14px;
+  width: min(100%, 420px);
+  max-width: 420px;
+  min-width: 0;
+  margin: 0;
+  justify-self: end;
+  align-self: center;
+}
+.cla-login-reference .cla-login-topbar {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+.cla-login-reference .cla-login-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  text-decoration: none;
+}
+.cla-login-reference .cla-login-brand__mark {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 11px;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 4px 9px rgba(50, 110, 190, .12));
+}
+.cla-login-reference .cla-login-brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  line-height: 1;
+}
+.cla-login-reference .cla-login-brand__wordmark span {
+  color: #1768c8;
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: .13em;
+}
+.cla-login-reference .cla-login-brand__wordmark strong {
+  color: #16a9d1;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .27em;
+}
+.cla-login-reference .cla-login-product-heading {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 2px;
+  color: #486b94;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: .025em;
+  text-align: center;
+  text-wrap: balance;
+}
+.cla-login-reference .cla-login-auth {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.cla-login-reference .cla-login-auth .login-card {
+  position: relative;
+  width: 100%;
+  padding: clamp(23px, 2.2vw, 30px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .94);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .91);
+  box-shadow:
+    0 24px 68px rgba(64, 91, 151, .16),
+    0 3px 14px rgba(76, 137, 190, .045),
+    inset 0 1px 0 rgba(255, 255, 255, .98);
+  -webkit-backdrop-filter: blur(18px) saturate(1.16);
+  backdrop-filter: blur(18px) saturate(1.16);
+}
+.cla-login-reference .login-card-head {
+  margin: 0;
+}
+.cla-login-reference .login-card-head p {
+  margin: 0 0 9px;
+  color: #2869b5;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .13em;
+}
+.cla-login-reference .login-card-head h2 {
+  max-width: 380px;
+  margin: 0;
+  color: #16365f;
+  font-size: clamp(27px, 2vw, 32px);
+  font-weight: 950;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.cla-login-reference .cla-login-intro {
+  margin: 10px 0 0;
+  color: #5b718d;
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.55;
+}
+.cla-login-reference .cla-login-account-note {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 12px;
+  padding: 9px 11px;
+  border: 1px solid rgba(208, 226, 246, .9);
+  border-radius: 12px;
+  background: rgba(239, 247, 255, .82);
+  color: #536e8b;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.48;
+}
+.cla-login-reference .cla-login-account-note svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: #347ec7;
+}
+.cla-login-reference .cla-login-form {
+  display: grid;
+  gap: 11px;
+  margin-top: 2px;
+}
+.cla-login-reference .cla-login-field {
+  display: grid;
+  gap: 6px;
+  color: #244a74;
+  font-size: 11px;
+  font-weight: 900;
+}
+.cla-login-reference .cla-login-input-shell {
+  display: flex;
+  min-width: 0;
+  min-height: 47px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #d5e1ef;
+  border-radius: 12px;
+  background: rgba(252, 254, 255, .96);
+  color: #7893af;
+  box-shadow: inset 0 1px 2px rgba(23, 57, 95, .025);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.cla-login-reference .cla-login-input-shell:focus-within {
+  border-color: #80b5ef;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(51, 143, 222, .11);
+}
+.cla-login-reference .cla-login-input-shell input {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #193e6e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cla-login-reference .cla-login-input-shell input::placeholder {
+  color: #9aadc2;
+}
+.cla-login-reference .cla-login-password-field {
+  padding-right: 7px;
+}
+.cla-login-reference .cla-login-password-field .peek-toggle {
+  position: static;
+  display: grid;
+  width: 56px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #2d70ec 0%, #24a9ed 100%);
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(42, 127, 219, .16);
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-password-field .peek-toggle svg {
+  display: block;
+  width: 41px;
+  height: 19px;
+}
+.cla-login-reference .cla-login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -1px;
+}
+.cla-login-reference .auth-reset-button {
+  padding: 1px 0;
+  border: 0;
+  background: transparent;
+  color: #214a76;
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-submit {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #2868e9 0%, #258de8 56%, #26b5e8 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 950;
+  box-shadow: 0 10px 22px rgba(55, 119, 220, .17);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.cla-login-reference .cla-login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.06);
+  box-shadow: 0 14px 26px rgba(55, 119, 220, .22);
+}
+.cla-login-reference .google-button {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #d8e4f1;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .96);
+  color: #24496d;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 5px 15px rgba(35, 90, 143, .045);
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-google-mark {
+  display: inline-flex;
+  width: 19px;
+  height: 19px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: #4285f4;
+}
+.cla-login-reference .cla-login-google-mark svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.cla-login-reference .cla-login-auth-switch {
+  margin: 1px 0 0;
+  color: #71859e;
+  font-size: 10px;
+  text-align: center;
+}
+.cla-login-reference .cla-login-auth-switch button {
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid rgba(35, 120, 207, .3);
+  background: transparent;
+  color: #2177cc;
+  font-size: inherit;
+  font-weight: 950;
+  cursor: pointer;
+}
+.cla-login-reference .cla-login-resume-button {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid #d8e8f6;
+  border-radius: 10px;
+  background: #f3f8fd;
+  color: #557795;
+  font-size: 9px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.cla-login-reference .login-message {
+  margin: 0;
+  padding: 10px 11px;
+  border: 1px solid #dce8f4;
+  border-radius: 11px;
+  background: rgba(244, 249, 255, .95);
+  color: #315c83;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.cla-login-reference .cla-auth-network-help {
+  display: grid;
+  gap: 7px;
+  color: #587694;
+  font-size: 10px;
+}
+.cla-login-reference .cla-auth-network-help button {
+  border: 0;
+  background: transparent;
+  color: #2177cc;
+  font-weight: 850;
+  text-align: left;
+  cursor: pointer;
+}
+.cla-login-reference .cla-auth-network-help p {
+  margin: 0;
+  line-height: 1.5;
+}
+.cla-login-reference .cla-login-auth button:focus-visible,
+.cla-login-reference .cla-login-auth input:focus-visible,
+.cla-login-reference .cla-login-brand:focus-visible {
+  outline: 3px solid rgba(69, 137, 225, .48);
+  outline-offset: 3px;
+}
+@media (max-width: 1024px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: center;
+    gap: 0;
+    padding: 230px 20px 32px;
+    background-position: left top;
+    background-size: auto 390px;
+  }
+  .cla-login-reference .cla-login-right-column {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 430px);
+    max-width: 430px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+}
+@media (max-width: 760px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    padding: 220px 16px 28px;
+    background-size: auto 360px;
+  }
+  .cla-login-reference .cla-login-right-column {
+    gap: 12px;
+  }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 41px;
+    height: 41px;
+  }
+  .cla-login-reference .cla-login-product-heading {
+    max-width: 36ch;
+    font-size: 10px;
+  }
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 25px 22px;
+    border-radius: 23px;
+  }
+  .cla-login-reference .login-card-head h2 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 520px) {
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    padding: 210px 12px 24px;
+    background-size: auto 330px;
+  }
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 22px 18px;
+    border-radius: 21px;
+  }
+  .cla-login-reference .login-card-head h2 {
+    font-size: 26px;
+  }
+  .cla-login-reference .cla-login-intro {
+    font-size: 10px;
+  }
+  .cla-login-reference .cla-login-account-note {
+    padding: 8px 9px;
+    font-size: 8px;
+  }
+  .cla-login-reference .cla-login-form {
+    gap: 10px;
+  }
+  .cla-login-reference .cla-login-field {
+    font-size: 10px;
+  }
+  .cla-login-reference .cla-login-input-shell {
+    min-height: 45px;
+  }
+  .cla-login-reference .cla-login-input-shell input {
+    height: 43px;
+    font-size: 11px;
+  }
+  .cla-login-reference .cla-login-submit {
+    min-height: 46px;
+    font-size: 11px;
+  }
+  .cla-login-reference .google-button {
+    min-height: 44px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference *,
+  .cla-login-reference *::before,
+  .cla-login-reference *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

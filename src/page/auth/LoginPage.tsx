@@ -277,7 +277,7 @@ export default function LoginPage() {
 
 
   return (
-    <main className="login-page cla-login-shell cla-login-minimal">
+    <main className="login-page cla-login-shell cla-login-minimal cla-login-reference">
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <div className="cla-login-hero-minimal__copy">
           <span className="cla-login-hero-badge">COGNITIVE LEARN AI</span>
