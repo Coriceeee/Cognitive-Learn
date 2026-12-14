@@ -120,99 +120,85 @@
       "pattern": "^[a-f0-9]{64}$"
     }
   },
-  "allOf": [
+  "oneOf": [
     {
-      "if": {
-        "properties": {
-          "consentType": {
-            "const": "student_assent"
-          },
-          "participantCategory": {
-            "const": "MINOR"
-          }
+      "properties": {
+        "participantCategory": {
+          "const": "MINOR"
         },
-        "required": [
-          "consentType",
-          "participantCategory"
-        ]
-      },
-      "then": {
-        "properties": {
-          "actorRole": {
-            "const": "student"
-          },
-          "verificationMethod": {
-            "const": "AUTHENTICATED_STUDENT_SESSION"
-          },
-          "verificationRef": {
-            "type": "null"
-          },
-          "actorRef": {
-            "const": {
-              "$data": "1/participantPseudonym"
-            }
-          }
+        "consentType": {
+          "const": "student_assent"
+        },
+        "actorRole": {
+          "const": "student"
+        },
+        "verificationMethod": {
+          "const": "AUTHENTICATED_STUDENT_SESSION"
+        },
+        "verificationRef": {
+          "type": "null"
         }
-      }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
     },
     {
-      "if": {
-        "properties": {
-          "consentType": {
-            "const": "guardian_permission"
-          },
-          "participantCategory": {
-            "const": "MINOR"
-          }
+      "properties": {
+        "participantCategory": {
+          "const": "MINOR"
         },
-        "required": [
-          "consentType",
-          "participantCategory"
-        ]
-      },
-      "then": {
-        "properties": {
-          "actorRole": {
-            "const": "verified_guardian"
-          },
-          "verificationMethod": {
-            "const": "APPROVED_GUARDIAN_VERIFICATION"
-          },
-          "verificationRef": {
-            "type": "string",
-            "minLength": 8
-          }
+        "consentType": {
+          "const": "guardian_permission"
+        },
+        "actorRole": {
+          "const": "verified_guardian"
+        },
+        "verificationMethod": {
+          "const": "APPROVED_GUARDIAN_VERIFICATION"
+        },
+        "verificationRef": {
+          "type": "string",
+          "minLength": 8
         }
-      }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
     },
     {
-      "if": {
-        "properties": {
-          "consentType": {
-            "const": "adult_self_consent"
-          },
-          "participantCategory": {
-            "const": "ADULT"
-          }
+      "properties": {
+        "participantCategory": {
+          "const": "ADULT"
         },
-        "required": [
-          "consentType",
-          "participantCategory"
-        ]
-      },
-      "then": {
-        "properties": {
-          "actorRole": {
-            "const": "adult_participant"
-          },
-          "verificationMethod": {
-            "const": "AUTHENTICATED_ADULT_SESSION"
-          },
-          "verificationRef": {
-            "type": "null"
-          }
+        "consentType": {
+          "const": "adult_self_consent"
+        },
+        "actorRole": {
+          "const": "adult_participant"
+        },
+        "verificationMethod": {
+          "const": "AUTHENTICATED_ADULT_SESSION"
+        },
+        "verificationRef": {
+          "type": "null"
         }
-      }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
     }
   ]
 }
