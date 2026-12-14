@@ -90,9 +90,14 @@ test('CP125 editor restores, persists changes in memory, and clears the draft on
   assert.ok(ui.includes('clearAtlasAspirationDraft(ownerUidRef.current || undefined)'));
   assert.ok(ui.includes('commitItems(moveDraftChoice(items,item.id,-1))'));
   assert.ok(ui.includes('commitItems(removeDraftChoice(items,item.id))'));
-  assert.ok(ui.includes('Các nguyện vọng còn lại được giữ tạm trong phiên hiện tại'));
-  assert.ok(ui.includes('Khi tải lại trang, đóng tab, đăng xuất, đổi tài khoản hoặc quá 30 phút không cập nhật'));
+  assert.ok(ui.includes('loadAtlasAspirationDraft(nextUid)'));
+  assert.ok(ui.includes('saveAtlasAspirationDraft(uid,next,revisionRef.current)'));
+  assert.ok(ui.includes('Bản nháp được lưu theo tài khoản'));
   assert.doesNotMatch(ui, /localStorage|sessionStorage|setDoc\(|addDoc\(/);
+  const repository = read('src/lib/atlasAspirationDraftRepository.ts');
+  assert.ok(repository.includes('getDocFromServer'));
+  assert.ok(repository.includes('runTransaction'));
+  assert.ok(repository.includes('atlas_aspiration_drafts'));
   const bridge = read('src/lib/atlasAspirationDraftAuthBridge.ts');
   assert.ok(ui.includes("import '../../../lib/atlasAspirationDraftAuthBridge'"));
   assert.ok(bridge.includes('onAuthStateChanged(auth,user=>') || bridge.includes('onAuthStateChanged(auth, user =>'));
