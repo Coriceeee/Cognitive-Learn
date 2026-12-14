@@ -65,6 +65,9 @@ export function isResearchGovernanceApproved(approval) {
   ];
   const versions = [
     approval.protocolVersion,
+    approval.participantEligibilityPolicyVersion,
+    approval.actorVerificationPolicyVersion,
+    approval.guardianVerificationWorkflowVersion,
     approval.privacyNoticeVersion,
     approval.studentAssentVersion,
     approval.guardianPermissionVersion,
@@ -97,7 +100,8 @@ function expectedConsentContract(consentType, participantCategory) {
       actorRole: "student",
       verificationMethod: "AUTHENTICATED_STUDENT_SESSION",
       formVersionKey: "studentAssentVersion",
-      requiresVerificationRef: false
+      requiresVerificationRef: false,
+      verificationPolicyVersionKey: "actorVerificationPolicyVersion"
     };
   }
   if (participantCategory === "MINOR" && consentType === "guardian_permission") {
@@ -105,7 +109,8 @@ function expectedConsentContract(consentType, participantCategory) {
       actorRole: "verified_guardian",
       verificationMethod: "APPROVED_GUARDIAN_VERIFICATION",
       formVersionKey: "guardianPermissionVersion",
-      requiresVerificationRef: true
+      requiresVerificationRef: true,
+      verificationPolicyVersionKey: "guardianVerificationWorkflowVersion"
     };
   }
   if (participantCategory === "ADULT" && consentType === "adult_self_consent") {
@@ -113,7 +118,8 @@ function expectedConsentContract(consentType, participantCategory) {
       actorRole: "adult_participant",
       verificationMethod: "AUTHENTICATED_ADULT_SESSION",
       formVersionKey: "adultConsentVersion",
-      requiresVerificationRef: false
+      requiresVerificationRef: false,
+      verificationPolicyVersionKey: "actorVerificationPolicyVersion"
     };
   }
   throw new Error("RESEARCH_CONSENT_TYPE_CATEGORY_MISMATCH");
@@ -123,7 +129,7 @@ const EVENT_KEYS = new Set([
   "schemaVersion", "canonicalizationVersion", "eventId", "participantPseudonym",
   "participantCategory", "consentType", "decision", "protocolVersion",
   "noticeVersion", "formVersion", "actorRole", "actorRef", "verificationMethod",
-  "verificationRef", "evidenceRef", "recordedAt", "integrityHash"
+  "verificationPolicyVersion", "verificationRef", "evidenceRef", "recordedAt", "integrityHash"
 ]);
 
 /**
@@ -185,6 +191,7 @@ export function createResearchConsentEvent(input, {
     actorRole,
     actorRef,
     verificationMethod,
+    verificationPolicyVersion: governanceApproval[expected.verificationPolicyVersionKey],
     verificationRef: verificationRef ?? null,
     evidenceRef,
     recordedAt
@@ -207,7 +214,8 @@ export function verifyResearchConsentEvent(event) {
     if (!isResearchPseudonym(event.participantPseudonym)) return false;
     if (!CATEGORIES.has(event.participantCategory) || !CONSENT_TYPES.has(event.consentType)) return false;
     if (!DECISIONS.has(event.decision) || !isUtcTimestamp(event.recordedAt)) return false;
-    if (!isVersion(event.protocolVersion) || !isVersion(event.noticeVersion) || !isVersion(event.formVersion)) return false;
+    if (!isVersion(event.protocolVersion) || !isVersion(event.noticeVersion)
+      || !isVersion(event.formVersion) || !isVersion(event.verificationPolicyVersion)) return false;
     if (!isOpaqueRef(event.evidenceRef) || !isOpaqueRef(event.actorRef)) return false;
     const expected = expectedConsentContract(event.consentType, event.participantCategory);
     if (event.actorRole !== expected.actorRole || event.verificationMethod !== expected.verificationMethod) return false;
@@ -247,7 +255,8 @@ export function deriveResearchConsentStatus({
     const expected = expectedConsentContract(event.consentType, participantCategory);
     const versionsMatch = event.protocolVersion === governanceApproval.protocolVersion
       && event.noticeVersion === governanceApproval.privacyNoticeVersion
-      && event.formVersion === governanceApproval[expected.formVersionKey];
+      && event.formVersion === governanceApproval[expected.formVersionKey]
+      && event.verificationPolicyVersion === governanceApproval[expected.verificationPolicyVersionKey];
     if (!versionsMatch) {
       historicalByType.add(event.consentType);
       continue;
@@ -273,7 +282,7 @@ export function deriveResearchConsentStatus({
 
 export function buildResearchParticipantRecord({
   participantPseudonym,
-  participantCategory,
+  eligibilityAttestation,
   consentEvents,
   governanceApproval,
   createdAt,
@@ -281,10 +290,22 @@ export function buildResearchParticipantRecord({
 }) {
   assertResearchGovernanceApproved(governanceApproval);
   if (!isResearchPseudonym(participantPseudonym)) throw new Error("RESEARCH_PSEUDONYM_INVALID");
-  if (!CATEGORIES.has(participantCategory)) throw new Error("RESEARCH_PARTICIPANT_CATEGORY_INVALID");
+  assertPlainDataObject(eligibilityAttestation, new Set([
+    "participantPseudonym", "participantCategory", "policyVersion",
+    "verificationRef", "verifiedAt", "verifiedByRole"
+  ]), "RESEARCH_ELIGIBILITY_ATTESTATION_INVALID");
+  if (eligibilityAttestation.participantPseudonym !== participantPseudonym
+    || !CATEGORIES.has(eligibilityAttestation.participantCategory)
+    || eligibilityAttestation.policyVersion !== governanceApproval.participantEligibilityPolicyVersion
+    || !isOpaqueRef(eligibilityAttestation.verificationRef)
+    || !isUtcTimestamp(eligibilityAttestation.verifiedAt)
+    || !["school_authorized_staff", "institutional_reviewer"].includes(eligibilityAttestation.verifiedByRole)) {
+    throw new Error("RESEARCH_ELIGIBILITY_ATTESTATION_INVALID");
+  }
   if (!isUtcTimestamp(createdAt) || !isUtcTimestamp(updatedAt)) {
     throw new Error("RESEARCH_PARTICIPANT_TIMESTAMP_INVALID");
   }
+  const participantCategory = eligibilityAttestation.participantCategory;
   const consentStatus = deriveResearchConsentStatus({
     participantPseudonym, participantCategory, events: consentEvents, governanceApproval
   });
@@ -292,6 +313,10 @@ export function buildResearchParticipantRecord({
     schemaVersion: RESEARCH_REGISTRY_SCHEMA_VERSION,
     participantPseudonym,
     participantCategory,
+    eligibilityPolicyVersion: eligibilityAttestation.policyVersion,
+    eligibilityVerificationRef: eligibilityAttestation.verificationRef,
+    eligibilityVerifiedAt: eligibilityAttestation.verifiedAt,
+    eligibilityVerifiedByRole: eligibilityAttestation.verifiedByRole,
     consentStatus,
     protocolVersion: governanceApproval.protocolVersion,
     dataDictionaryVersion: governanceApproval.dataDictionaryVersion,
@@ -300,17 +325,26 @@ export function buildResearchParticipantRecord({
   });
 }
 
-/** Identity mapping is stored separately from research participant/event data. */
-export function buildResearchIdentityMapRecord({ authUid, participantPseudonym, createdAt }) {
+/** Identity mapping is stored separately and is created only after full consent. */
+export function buildResearchIdentityMapRecord({ authUid, participantRecord, governanceApproval, createdAt }) {
+  assertResearchGovernanceApproved(governanceApproval);
   if (typeof authUid !== "string" || !/^[A-Za-z0-9_-]{6,128}$/.test(authUid)) {
     throw new Error("RESEARCH_IDENTITY_UID_INVALID");
   }
-  if (!isResearchPseudonym(participantPseudonym)) throw new Error("RESEARCH_PSEUDONYM_INVALID");
+  if (!participantRecord || !isResearchPseudonym(participantRecord.participantPseudonym)
+    || participantRecord.consentStatus !== "ACTIVE"
+    || participantRecord.protocolVersion !== governanceApproval.protocolVersion
+    || participantRecord.eligibilityPolicyVersion !== governanceApproval.participantEligibilityPolicyVersion
+    || !isOpaqueRef(participantRecord.eligibilityVerificationRef)
+    || !isUtcTimestamp(participantRecord.eligibilityVerifiedAt)
+    || !["school_authorized_staff", "institutional_reviewer"].includes(participantRecord.eligibilityVerifiedByRole)) {
+    throw new Error("RESEARCH_IDENTITY_REQUIRES_ACTIVE_CONSENT");
+  }
   if (!isUtcTimestamp(createdAt)) throw new Error("RESEARCH_IDENTITY_TIMESTAMP_INVALID");
   return Object.freeze({
     schemaVersion: RESEARCH_REGISTRY_SCHEMA_VERSION,
     authUid,
-    participantPseudonym,
+    participantPseudonym: participantRecord.participantPseudonym,
     mappingVersion: "research-identity-map-v1",
     createdAt
   });
