@@ -138,7 +138,7 @@ export default function FloatingAdvisorChat() {
     let turnId="";
     setNotice("");setLoading(true);
     const controller=new AbortController();controllerRef.current=controller;
-    const isCurrent=()=>controllerRef.current===controller&&!controller.signal.aborted&&auth.currentUser?.uid===uid;
+    const isCurrent = () => controllerRef.current === controller && !controller.signal.aborted && auth.currentUser?.uid === uid;
     try{
       turnId=await createAdvisorTurn(uid,message,pageContext,{remote:true});
       if(!isCurrent())return;
