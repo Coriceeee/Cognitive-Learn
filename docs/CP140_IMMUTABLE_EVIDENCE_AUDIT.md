@@ -126,9 +126,10 @@ The first CP140 implementation slice adds reviewable governance artifacts, not a
 - `research/01_ethics/withdrawal_sop_draft.md`: withdrawal and data-lifecycle SOP draft.
 - `research/08_evidence/evidence_record.schema.json`: draft machine-readable schema.
 - `research/08_evidence/README_CP140.md`: field mapping, integrity and privacy boundaries.
-- `tests/cp140-research-governance.test.mjs`: regression guards for consent separation, schema and no-write boundary.
+- `functions-privacy/src/evidenceIntegrity.mjs`: pure canonicalization and SHA-256 helpers; no storage dependency or writes.
+- `tests/cp140-research-governance.test.mjs` and `tests/cp140-evidence-integrity.test.mjs`: regression guards for consent separation, schema, no-write boundary and hash behavior.
 
-The schema preserves the Master Protocol's EvidenceRecord lineage fields and the Final Supplement's result categories. It adds CP140 integrity hashes and makes evidence class explicit (T/S/O/E). Observational records require a pseudonym and consent reference; technical, synthetic/demo and external records must not carry participant identity. A numeric probability requires a calibration evidence reference.
+The schema pins `canonicalizationVersion = cla-json-c14n-v1`; the corresponding hashing helper is an implementation draft and still requires local test execution and cross-language golden vectors. The schema preserves the Master Protocol's EvidenceRecord lineage fields and the Final Supplement's result categories. It adds CP140 integrity hashes and makes evidence class explicit (T/S/O/E). Observational records require a pseudonym and consent reference; technical, synthetic/demo and external records must not carry participant identity. A numeric probability requires a calibration evidence reference.
 
 **This slice is not a production research-consent workflow.** The drafts contain unresolved placeholders and are not approved for use. No Firestore collection, consent enrollment, pseudonymization service, score persistence, research export, Rules change or deployment has been added. The current CP139 viewer remains session-only.
 
