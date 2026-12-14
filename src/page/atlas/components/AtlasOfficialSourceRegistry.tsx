@@ -62,6 +62,7 @@ export default function AtlasOfficialSourceRegistry() {
         <h3>Độ phủ theo mùa tuyển sinh</h3>
         {audit.summary.map(y=><div key={y.year} className="cla-source-year-list"><strong>{y.year}</strong>{([['Có nguồn',y.sourceSchools],['Nhóm phương thức',y.methodSchools],['Điểm chuẩn',y.cutoffSchools],['Mã ngành',y.programSchools],['Tổ hợp',y.combinationSchools]] as const).map(([label,n])=><div key={label} style={{display:'grid',gridTemplateColumns:'minmax(100px, 1fr) 2fr auto',alignItems:'center',gap:'8px'}}><small>{label}</small>{n===null?<small>Chưa kiểm kê</small>:<div className="cla-source-coverage-track"><span className="is-method" style={{width:`${n/y.registrySchools*100}%`}}/></div>}<small>{n===null?'—':`${n}/${y.registrySchools}`}</small></div>)}</div>)}
         <p>Các nhóm bằng chứng độc lập, có thể chồng lấp; không cộng thành tỷ lệ hoàn thành toàn quốc.</p>
+        <p>Năm 2027 là kỳ đang được theo dõi. Giá trị 0 nguồn trong registry CLA chỉ có nghĩa là hiện chưa có bản ghi được xác minh trong kho; không có nghĩa các trường không tuyển sinh hoặc chưa công bố thông tin ở nơi khác.</p>
       </div>
       <div className="cla-source-coverage" aria-label="Độ phủ tổ hợp trong danh mục 2026">
         <h3>Tổ hợp 2026 · nguồn và khả năng đối chiếu</h3>
