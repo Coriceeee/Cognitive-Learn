@@ -6,7 +6,7 @@ import {
   examMilestones, formatExamDate, isExamCalendarDocument, localDayKey,
   type ExamReminder,
 } from "../../lib/examCalendar";
-import { EXAM_CALENDAR_UPDATED, examCalendarKey } from "../../lib/examCalendarStorage";
+import { watchExamCalendar } from "../../lib/examCalendarRepository";
 
 type CalendarView = { ready: boolean; uid: string; events: ExamReminder[]; damaged: boolean };
 const emptyView: CalendarView = { ready: false, uid: "", events: [], damaged: false };
@@ -21,32 +21,21 @@ export default function ExamHorizon() {
   }, []);
 
   useEffect(() => {
-    let activeUid = "";
-    function readCalendar(uid: string) {
-      if (!uid || auth.currentUser?.uid !== uid) { setCalendar({ ready: true, uid: "", events: [], damaged: false }); return; }
-      try {
-        const raw = window.localStorage.getItem(examCalendarKey(uid));
-        if (!raw) { setCalendar({ ready: true, uid, events: [], damaged: false }); return; }
-        const data: unknown = JSON.parse(raw);
-        if (isExamCalendarDocument(data, uid)) setCalendar({ ready: true, uid, events: data.events, damaged: false });
-        else setCalendar({ ready: true, uid, events: [], damaged: true });
-      } catch { setCalendar({ ready: true, uid, events: [], damaged: true }); }
-    }
-    const unsub = onAuthStateChanged(auth, user => {
-      activeUid = user?.uid ?? "";
-      setCalendar(emptyView);
-      readCalendar(activeUid);
+    let mounted=true;
+    let stopCalendar:(()=>void)|undefined;
+    const stopAuth=onAuthStateChanged(auth,user=>{
+      stopCalendar?.();stopCalendar=undefined;setCalendar(emptyView);
+      const uid=user?.uid??"";
+      if(!uid){setCalendar({ready:true,uid:"",events:[],damaged:false});return;}
+      stopCalendar=watchExamCalendar(uid,state=>{
+        if(!mounted||auth.currentUser?.uid!==uid)return;
+        if(state.status==="syncing"){setCalendar(emptyView);return;}
+        if(state.status==="error"){setCalendar({ready:true,uid,events:[],damaged:true});return;}
+        setCalendar({ready:true,uid,events:state.events,damaged:false});
+      });
     });
-    const onStorage = (event: StorageEvent) => {
-      if (activeUid && (event.key === examCalendarKey(activeUid) || event.key === null)) readCalendar(activeUid);
-    };
-    const onLocalUpdate = () => { if (activeUid) readCalendar(activeUid); };
-    const onVisible = () => { if (document.visibilityState === "visible" && activeUid) readCalendar(activeUid); };
-    window.addEventListener("storage", onStorage);
-    window.addEventListener(EXAM_CALENDAR_UPDATED, onLocalUpdate);
-    document.addEventListener("visibilitychange", onVisible);
-    return () => { unsub(); window.removeEventListener("storage", onStorage); window.removeEventListener(EXAM_CALENDAR_UPDATED, onLocalUpdate); document.removeEventListener("visibilitychange", onVisible); };
-  }, []);
+    return ()=>{mounted=false;stopCalendar?.();stopAuth();};
+  },[]);
 
   const upcoming = useMemo(() => examMilestones(calendar.events, today).filter(m => m.days >= 0).slice(0, 3), [calendar.events, today]);
   const next = upcoming[0];
