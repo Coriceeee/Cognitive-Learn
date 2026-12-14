@@ -25,7 +25,7 @@ test("CP127: journey and decorative elements are native SVG, not a baked-in imag
 });
 
 test("CP127: header uses the official CLA mark and original wordmark",()=>{
- assert.match(login,/<img src="\/cla-icon-512\.png" alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
+ assert.match(login,/<img src="\/logo%20cla\.png" alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
  assert.match(login,/<span className="cla-login-brand__wordmark" aria-hidden="true">/);
  assert.match(login,/<span>COGNITIVE<\/span>/);
  assert.match(login,/<strong>LEARN<\/strong>/);
