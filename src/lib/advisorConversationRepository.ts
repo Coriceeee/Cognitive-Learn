@@ -44,7 +44,7 @@ export function watchAdvisorConversation(uid:string,onState:(state:AdvisorConver
     if(auth.currentUser?.uid!==uid)return;
     if(!isServerConfirmedSnapshot(snapshot.metadata)){onState({status:"syncing"});return;}
     try{
-      const turns=snapshot.docs.flatMap(item=>mapDocument(item.id,item.data(),uid)).reverse();
+      const turns=snapshot.docs.slice().reverse().flatMap(item=>mapDocument(item.id,item.data(),uid));
       onState({status:"ready",turns});
     }catch(error){onState({status:"error",message:error instanceof Error?error.message:"Không thể xác minh lịch sử trợ lý."});}
   },error=>{
