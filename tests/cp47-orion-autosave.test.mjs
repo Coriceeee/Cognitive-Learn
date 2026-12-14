@@ -27,10 +27,12 @@ test('CP47-03: autosave retains the authenticated Firestore ownership guard', ()
   assert.match(draftHook, /isServerConfirmedSnapshot\(snap\.metadata\)/);
 });
 
-test('CP47-04: Orion avoids insecure Web Storage and labels the local fallback honestly', () => {
+test('CP47-04: Orion uses only server-confirmed Firestore drafts and has no Web Storage fallback', () => {
   assert.doesNotMatch(source, /localStorage|sessionStorage/);
-  assert.match(draftHook, /writeLocalOrionDraft/);
-  assert.ok(draftHook.includes('moduleName === "orion" && canUseLocalOrionDraftFallback()'));
+  assert.doesNotMatch(draftHook, /localStorage|sessionStorage|writeLocalOrionDraft|readLocalOrionDraft|canUseLocalOrionDraftFallback/);
+  assert.match(draftHook, /onSnapshot\(doc\(db, collections\[moduleName\], user\.uid\)/);
+  assert.match(draftHook, /getDocFromServer/);
+  assert.match(draftHook, /runTransaction\(db, async transaction =>/);
   assert.match(source, /không mang ý nghĩa nhân quả/);
   const sharedStatus = readFileSync(new URL('../src/lib/moduleUiStatus.ts', import.meta.url), 'utf8');
   assert.match(source, /autosave=\{autosaveState\}/);
