@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../lib/firebase";
+import { EMPTY_GUIDE_STATE, watchStudentGuideState, saveStudentGuideState } from "../../lib/studentPreferencesRepository";
 
 type ModuleId = "origo" | "noesis" | "atlas" | "pronoia" | "evidentia" | "praxis" | "haven";
 type GuideId = "welcome" | ModuleId;
@@ -101,16 +102,7 @@ const MODULES: Record<ModuleId, { brand: string; title: string; purpose: string;
 };
 
 const ALL_MODULES = Object.keys(MODULES) as ModuleId[];
-const STORAGE_PREFIX = "cla-guided-help:v1:";
-
-const EMPTY_STATE: GuideState = {
-  version: 1,
-  permanentlyDisabled: false,
-  welcomeSeen: false,
-  visitedModules: [],
-  seenModuleGuides: [],
-  autoCompleted: false,
-};
+const EMPTY_STATE: GuideState = EMPTY_GUIDE_STATE;
 
 function moduleForPath(path: string): ModuleId | null {
   if (/^\/(origo|student\/(profile|transcript|storage))(\/|$)/.test(path)) return "origo";
@@ -130,40 +122,6 @@ function isStudentJourneyPath(path: string): boolean {
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function readGuideState(uid: string): GuideState {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_PREFIX + uid);
-    if (!raw) return EMPTY_STATE;
-    const parsed = JSON.parse(raw) as Partial<GuideState>;
-    const valid = (items: unknown): ModuleId[] => Array.isArray(items)
-      ? items.filter((item): item is ModuleId => typeof item === "string" && ALL_MODULES.includes(item as ModuleId))
-      : [];
-    const visitedModules = valid(parsed.visitedModules);
-    const seenModuleGuides = valid(parsed.seenModuleGuides);
-    const allGuidesAcknowledged = ALL_MODULES.every(module =>
-      visitedModules.includes(module) && seenModuleGuides.includes(module)
-    );
-    return {
-      version: 1,
-      permanentlyDisabled: parsed.permanentlyDisabled === true,
-      welcomeSeen: parsed.welcomeSeen === true,
-      visitedModules,
-      seenModuleGuides,
-      autoCompleted: parsed.autoCompleted === true && allGuidesAcknowledged,
-    };
-  } catch {
-    return EMPTY_STATE;
-  }
-}
-
-function writeGuideState(uid: string, value: GuideState) {
-  try {
-    window.localStorage.setItem(STORAGE_PREFIX + uid, JSON.stringify(value));
-  } catch {
-    // The guide remains usable for this session if browser storage is unavailable.
-  }
-}
-
 export default function StudentGuidedTour({ path }: { path: string }) {
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [loadedUid, setLoadedUid] = useState<string | null>(null);
@@ -172,68 +130,50 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   const [step, setStep] = useState(0);
   const [deferred, setDeferred] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const [storageStatus,setStorageStatus]=useState<"loading"|"ready"|"error">("loading");
+  const [storageError,setStorageError]=useState("");
+  const revisionRef=useRef(0);
+  const saveQueue=useRef(Promise.resolve());
+  const authEpoch=useRef(0);
   const dialogRef = useRef<HTMLElement | null>(null);
   const currentModule = useMemo(() => moduleForPath(path), [path]);
 
-  useEffect(() => onAuthStateChanged(auth, user => setUid(user?.uid ?? null)), []);
+  useEffect(() => onAuthStateChanged(auth,user=>setUid(user?.uid??null)),[]);
 
-  useEffect(() => {
-    setActive(null);
-    setDeferred(false);
-    setManualOpen(false);
-    if (!uid) {
-      setState(EMPTY_STATE);
-      setLoadedUid(null);
-      return;
-    }
-    setState(readGuideState(uid));
-    setLoadedUid(uid);
-  }, [uid]);
+  useEffect(()=>{
+    setActive(null);setDeferred(false);setManualOpen(false);
+    setState(EMPTY_STATE);setLoadedUid(null);setStorageError("");revisionRef.current=0;
+    const epoch=++authEpoch.current;
+    if(!uid){setStorageStatus("loading");return;}
+    setStorageStatus("loading");
+    const stop=watchStudentGuideState(uid,result=>{
+      if(epoch!==authEpoch.current||auth.currentUser?.uid!==uid)return;
+      if(result.status==="syncing"){setStorageStatus("loading");return;}
+      if(result.status==="error"){setStorageStatus("error");setStorageError(result.message);return;}
+      revisionRef.current=result.revision;setState(result.guide);setLoadedUid(uid);
+      setStorageError("");setStorageStatus("ready");
+    });
+    return ()=>{authEpoch.current++;stop();};
+  },[uid]);
 
-  useEffect(() => {
-    if (!uid || loadedUid !== uid || !currentModule || state.visitedModules.includes(currentModule)) return;
-    const visitedModules = [...state.visitedModules, currentModule];
-    const allDone = ALL_MODULES.every(module => visitedModules.includes(module) && state.seenModuleGuides.includes(module));
-    const next = { ...state, visitedModules, autoCompleted: state.autoCompleted || allDone };
-    setState(next);
-    writeGuideState(uid, next);
-  }, [uid, loadedUid, currentModule, state]);
-
-  useEffect(() => {
-    if (!uid || loadedUid !== uid || deferred || manualOpen) return;
-    if (!isStudentJourneyPath(path)) {
-      setActive(null);
-      return;
+  async function persist(next:GuideState):Promise<boolean>{
+    const owner=uid,epoch=authEpoch.current;
+    if(!owner||loadedUid!==owner||storageStatus!=="ready"){
+      setStorageError("Chưa xác nhận được Firestore. Tiến độ hướng dẫn chưa được lưu.");return false;
     }
-    if (state.permanentlyDisabled || state.autoCompleted) {
-      setActive(null);
-      return;
-    }
-    if (!state.welcomeSeen) {
-      setActive("welcome");
-      setStep(0);
-      return;
-    }
-    if (currentModule && !state.seenModuleGuides.includes(currentModule)) {
-      setActive(currentModule);
-      setStep(0);
-      return;
-    }
-    setActive(null);
-  }, [uid, loadedUid, path, currentModule, state, deferred, manualOpen]);
-
-  useEffect(() => {
-    const handleManualOpen = (event: Event) => {
-      const detail = (event as CustomEvent<{ module?: ModuleId }>).detail;
-      if (!detail?.module || !ALL_MODULES.includes(detail.module)) return;
-      setActive(detail.module);
-      setStep(0);
-      setDeferred(false);
-      setManualOpen(true);
-    };
-    window.addEventListener("cla:open-module-guide", handleManualOpen);
-    return () => window.removeEventListener("cla:open-module-guide", handleManualOpen);
-  }, []);
+    const task=saveQueue.current.then(async()=>{
+      if(epoch!==authEpoch.current||auth.currentUser?.uid!==owner)throw new Error("Phiên tài khoản đã thay đổi; hủy lưu tiến độ.");
+      const revision=await saveStudentGuideState(owner,next,revisionRef.current);
+      if(epoch!==authEpoch.current||auth.currentUser?.uid!==owner)return false;
+      revisionRef.current=revision;setState(next);setStorageError("");return true;
+    }).catch(error=>{
+      if(epoch===authEpoch.current&&auth.currentUser?.uid===owner)
+        setStorageError(error instanceof Error?error.message:"Không thể lưu tiến độ hướng dẫn lên Firestore.");
+      return false;
+    });
+    saveQueue.current=task.then(()=>undefined,()=>undefined);
+    return task;
+  }
 
   useEffect(() => {
     if (!active) return;
@@ -277,12 +217,10 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     };
   }, [active]);
 
-  if (!uid || loadedUid !== uid || !active) return null;
-
-  const persist = (next: GuideState) => {
-    setState(next);
-    writeGuideState(uid, next);
-  };
+  if (!uid) return null;
+  if (storageStatus==="loading" || loadedUid!==uid) return null;
+  if (storageStatus==="error") return <p role="alert" className="cla-guided-tour-storage-error">{storageError}</p>;
+  if (!active) return null;
 
   const defer = () => {
     setDeferred(true);
@@ -290,27 +228,24 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     setActive(null);
   };
 
-  const disableForever = () => {
-    persist({ ...state, permanentlyDisabled: true });
-    setManualOpen(false);
-    setActive(null);
+  const disableForever = async () => {
+    if(!await persist({ ...state, permanentlyDisabled:true }))return;
+    setManualOpen(false);setActive(null);
   };
 
-  const finishWelcome = (destination?: string) => {
-    persist({ ...state, welcomeSeen: true });
-    setManualOpen(false);
-    setActive(null);
-    if (destination) window.location.href = destination;
+  const finishWelcome = async (destination?:string) => {
+    if(!await persist({ ...state,welcomeSeen:true }))return;
+    setManualOpen(false);setActive(null);
+    if(destination)window.location.href=destination;
   };
 
-  const finishModule = () => {
-    if (active === "welcome") return finishWelcome();
-    const module = active as ModuleId;
-    const seenModuleGuides = [...new Set([...state.seenModuleGuides, module])];
-    const allDone = ALL_MODULES.every(item => state.visitedModules.includes(item) && seenModuleGuides.includes(item));
-    persist({ ...state, seenModuleGuides, autoCompleted: state.autoCompleted || allDone });
-    setManualOpen(false);
-    setActive(null);
+  const finishModule = async () => {
+    if(active==="welcome")return finishWelcome();
+    const module=active as ModuleId;
+    const seenModuleGuides=[...new Set([...state.seenModuleGuides,module])];
+    const allDone=ALL_MODULES.every(item=>state.visitedModules.includes(item)&&seenModuleGuides.includes(item));
+    if(!await persist({...state,seenModuleGuides,autoCompleted:state.autoCompleted||allDone}))return;
+    setManualOpen(false);setActive(null);
   };
 
   const module = active === "welcome" ? null : MODULES[active];
@@ -342,7 +277,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <article><b>03</b><strong>Lập chiến lược</strong><span>Mô phỏng, hành động và theo dõi</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
-              <a className="is-primary" href="/origo/profile" onClick={() => finishWelcome()}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
+              <a className="is-primary" href="/origo/profile" onClick={() => void finishWelcome()}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
               <a href="/atlas/recommendations" onClick={() => finishWelcome()}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
               <a href="/atlas/study-abroad" onClick={() => finishWelcome()}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
             </div>
@@ -359,7 +294,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <p>{steps[step]}</p>
             </article>
             <div className="cla-guided-tour-actions">
-              {isLast && <a className="is-primary" href={module.href} onClick={finishModule}>{module.action} <span aria-hidden="true">↗</span></a>}
+              {isLast && <a className="is-primary" href={module.href} onClick={() => void finishModule()}>{module.action} <span aria-hidden="true">↗</span></a>}
               <div className="cla-guided-tour-step-actions">
                 <button type="button" disabled={step === 0} onClick={() => setStep(value => Math.max(0, value - 1))}>Quay lại</button>
                 {isLast
@@ -371,7 +306,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
         ) : null}
 
         <div className="cla-guided-tour-footer">
-          <button type="button" onClick={disableForever}>Tắt hướng dẫn vĩnh viễn trên thiết bị này</button>
+          <button type="button" onClick={() => void disableForever()}>Tắt hướng dẫn vĩnh viễn trên thiết bị này</button>
           <span>Được lưu theo tài khoản trên trình duyệt này. Bạn vẫn có thể mở thủ công bằng nút “Hướng dẫn”.</span>
         </div>
       </section>
