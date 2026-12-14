@@ -338,6 +338,28 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // CP142: account-scoped aspiration worksheet. The 2026 source year is explicit;
+    // these records are drafts only and are never official Ministry submissions.
+    function validAspirationDraftData() {
+      let data = request.resource.data.data;
+      return data is map
+        && data.keys().hasOnly(['schema', 'year', 'entries'])
+        && data.keys().hasAll(['schema', 'year', 'entries'])
+        && data.schema == 'cla-atlas-aspiration-draft-v1'
+        && data.year == 2026
+        && data.entries is list
+        && data.entries.size() <= 15;
+    }
+
+    match /atlas_aspiration_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validDraftCreate() && validAspirationDraftData();
+      allow update: if ownerRecord(uid) && validDraftUpdate() && validAspirationDraftData();
+      // A learner may clear their own worksheet even after product-consent withdrawal.
+      allow delete: if selfAcademicOwner(uid);
+    }
+
     // CLA Closed-Loop v1: student-owned, self-reported cycles, not verified research outcomes.
     // Read remains available after consent withdrawal, but no new writes are allowed.
     function validJourneySubject(subject) {
