@@ -136,12 +136,13 @@ export default function FloatingAdvisorChat() {
 
     const past=normaliseAdvisorHistory(remoteAdvisorTurns(turns));
     let turnId="";
-    setQuestion("");setNotice("");setLoading(true);
+    setNotice("");setLoading(true);
     const controller=new AbortController();controllerRef.current=controller;
     const isCurrent=()=>controllerRef.current===controller&&!controller.signal.aborted&&auth.currentUser?.uid===uid;
     try{
       turnId=await createAdvisorTurn(uid,message,pageContext,{remote:true});
       if(!isCurrent())return;
+      setQuestion("");
       const user=auth.currentUser;
       if(!user||user.uid!==uid)throw new Error("Phiên đăng nhập đã hết hạn.");
       const token=await getIdToken(user);
@@ -197,7 +198,7 @@ export default function FloatingAdvisorChat() {
         <textarea id="cla-chat-input" ref={inputRef} rows={2} maxLength={1500} value={question} onChange={e => setQuestion(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }} placeholder={authenticated ? "Hỏi về ngành, trường, tuyển sinh…" : "Đăng nhập để trò chuyện"} disabled={loading || !authenticated || historyStatus!=="ready"} />
         <button type="submit" disabled={loading || !authenticated || historyStatus!=="ready" || question.trim().length < 2}>{loading ? "Đang gửi" : "Gửi"}</button>
       </form>
-      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/atlas/scholarships">Học bổng</a><button type="button" onClick={() => { const owner=sessionUid; if(!owner||auth.currentUser?.uid!==owner)return; controllerRef.current?.abort();controllerRef.current=null;setLoading(false);setQuestion("");void clearAdvisorConversation(owner).then(()=>setNotice("Đã xóa lịch sử trò chuyện khỏi Firestore.")).catch(error=>setNotice(error instanceof Error?error.message:"Không xóa được lịch sử trên Firestore.")); }}>Xóa hội thoại</button></div>
+      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/atlas/scholarships">Học bổng</a><button type="button" disabled={loading} onClick={() => { const owner=sessionUid; if(!owner||auth.currentUser?.uid!==owner)return; controllerRef.current?.abort();controllerRef.current=null;setLoading(false);setQuestion("");void clearAdvisorConversation(owner).then(()=>setNotice("Đã xóa lịch sử trò chuyện khỏi Firestore.")).catch(error=>setNotice(error instanceof Error?error.message:"Không xóa được lịch sử trên Firestore.")); }}>Xóa hội thoại</button></div>
     </section>}
     <button
       className={`cla-chat-launcher${open ? " is-open" : ""}`}
