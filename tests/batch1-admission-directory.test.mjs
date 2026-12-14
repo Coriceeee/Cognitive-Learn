@@ -7,6 +7,7 @@ import {
 } from "../src/data/officialAdmissionSources.ts";
 import {
   institutionDiscovery, institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
+  officialMoetDirectorySource, vocationalProgrammeCatalogSource,
 } from "../src/lib/institutionDiscovery.ts";
 
 test("Batch 1 CP141 tracks 2027 without fabricating source records",()=>{
@@ -35,6 +36,14 @@ test("Batch 1 CP141 institution discovery remains a partial survey index, not a 
   assert.equal(institutionDiscoverySource.scope,"PARTIAL_SURVEY_INSTITUTION_LIST");
   assert.ok(summary.discoveryOnly>0);
   assert.ok(searchInstitutions("", "DISCOVERY_ONLY").length>0);
+});
+
+test("Batch 1 CP141 records the Ministry portal's 405-unit snapshot without claiming local import",()=>{
+  assert.equal(officialMoetDirectorySource.reportedUnits,405);
+  assert.equal(officialMoetDirectorySource.asOf,"2026-11-25");
+  assert.equal(officialMoetDirectorySource.scope,"MINISTRY_PORTAL_REPORTED_UNITS_NOT_YET_IMPORTED");
+  assert.equal(vocationalProgrammeCatalogSource.name,"Thông tư 77/2026/TT-BGDĐT");
+  assert.equal(vocationalProgrammeCatalogSource.effectiveFrom,"2026-12-01");
 });
 
 test("Batch 1 CP141 does not promote discovery-only names to verified admission records",()=>{
