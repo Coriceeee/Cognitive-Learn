@@ -29,7 +29,7 @@ test("Orion saves are accepted only from server-confirmed ready or empty states"
 test("Verified transcript prefill requires a server-confirmed draft state",()=>{
   const state={
     draftOwnerUid:"student-a",transcriptOwnerUid:"student-a",
-    draftStatus:"ready",transcriptStatus:"ready",
+    draftStatus:"empty",transcriptStatus:"ready",
     seededOwnerUid:null,hasSupportedGrades:true,hasLocalEdits:false,
   };
   assert.equal(canPrefillFromVerifiedTranscript(state),true);
