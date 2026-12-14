@@ -78,7 +78,8 @@ function collectSourceFiles(directory) {
 }
 
 test("CP140-08: no research Evidence Record write path is introduced in application/server code", () => {
-  const source = [...collectSourceFiles("src"), ...collectSourceFiles("functions-privacy")]
+  const sourceRoots = ["src", "api", "server", "functions", "functions-admin", "functions-gemini", "functions-privacy"];
+  const source = sourceRoots.flatMap(root => collectSourceFiles(root))
     .map(path => read(path)).join("\n");
   assert.doesNotMatch(source, /noesis_evidence_records/);
   assert.doesNotMatch(source, /research_consent_records/);
