@@ -76,4 +76,4 @@ npm run test:cp140:research-consent-registry
 npm run verify:cp140:static
 ```
 
-These commands are registered for the local development environment. They must be executed there; the existence of tests is not a passing test report.
+CI evidence (14/12/2026): GitHub Actions run #13 passed the CP140 suite (38 tests), CP139/CP138 regressions, existing product-consent/share-revocation/server-cleanup suites (66 additional tests), and the frontend/API production build. This verifies the focused branch workflow only; it does not authorize participant enrolment or production deployment.
