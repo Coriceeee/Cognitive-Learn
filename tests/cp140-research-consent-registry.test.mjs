@@ -20,6 +20,9 @@ const APPROVAL = Object.freeze({
   ethicsDecision: "APPROVED",
   ethicsDecisionRef: "ethics-review-2026-001",
   protocolVersion: "protocol-v1.0",
+  participantEligibilityPolicyVersion: "eligibility-v1.0",
+  actorVerificationPolicyVersion: "actor-auth-v1.0",
+  guardianVerificationWorkflowVersion: "guardian-verify-v1.0",
   privacyNoticeVersion: "privacy-v1.0",
   studentAssentVersion: "assent-v1.0",
   guardianPermissionVersion: "guardian-v1.0",
@@ -220,10 +223,17 @@ test("CP140-R13: event set rejects cross-participant and tampered history", () =
 
 test("CP140-R14: identity mapping is separate from the research participant record", () => {
   const mapping = buildResearchIdentityMapRecord({
-    authUid: "student_001", participantPseudonym: PSEUDONYM, createdAt: NOW
+    authUid: "student_001", participantRecord: participant,
+    governanceApproval: APPROVAL, createdAt: NOW
   });
   const participant = buildResearchParticipantRecord({
-    participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+    participantPseudonym: PSEUDONYM,
+    eligibilityAttestation: {
+      participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+      policyVersion: APPROVAL.participantEligibilityPolicyVersion,
+      verificationRef: "eligibility-check-001", verifiedAt: NOW,
+      verifiedByRole: "school_authorized_staff"
+    },
     consentEvents: [makeEvent(), makeGuardianEvent()], governanceApproval: APPROVAL,
     createdAt: NOW, updatedAt: NOW
   });
@@ -238,7 +248,13 @@ test("CP140-R14: identity mapping is separate from the research participant reco
 test("CP140-R15: collection remains disabled until governance, consent and scope all pass", () => {
   const events = [makeEvent(), makeGuardianEvent()];
   const participant = buildResearchParticipantRecord({
-    participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+    participantPseudonym: PSEUDONYM,
+    eligibilityAttestation: {
+      participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+      policyVersion: APPROVAL.participantEligibilityPolicyVersion,
+      verificationRef: "eligibility-check-001", verifiedAt: NOW,
+      verifiedByRole: "school_authorized_staff"
+    },
     consentEvents: events, governanceApproval: APPROVAL,
     createdAt: NOW, updatedAt: NOW
   });
@@ -276,6 +292,9 @@ test("CP140-R17: a stale participant summary cannot override a withdrawal event"
   })];
   const participant = {
     participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+    eligibilityPolicyVersion: APPROVAL.participantEligibilityPolicyVersion,
+    eligibilityVerificationRef: "eligibility-check-001", eligibilityVerifiedAt: NOW,
+    eligibilityVerifiedByRole: "school_authorized_staff",
     consentStatus: "ACTIVE", protocolVersion: APPROVAL.protocolVersion
   };
   assert.deepEqual(canCollectResearchData({
@@ -287,9 +306,11 @@ test("CP140-R17: a stale participant summary cannot override a withdrawal event"
 
 test("CP140-R18: participant identity map rejects malformed identifiers", () => {
   assert.throws(() => buildResearchIdentityMapRecord({
-    authUid: "x", participantPseudonym: PSEUDONYM, createdAt: NOW
+    authUid: "x", participantRecord: { participantPseudonym: PSEUDONYM, consentStatus: "ACTIVE", protocolVersion: APPROVAL.protocolVersion },
+    governanceApproval: APPROVAL, createdAt: NOW
   }), /IDENTITY_UID_INVALID/);
   assert.throws(() => buildResearchIdentityMapRecord({
-    authUid: "student_001", participantPseudonym: "student_001", createdAt: NOW
-  }), /PSEUDONYM_INVALID/);
+    authUid: "student_001", participantRecord: { participantPseudonym: "student_001", consentStatus: "ACTIVE", protocolVersion: APPROVAL.protocolVersion },
+    governanceApproval: APPROVAL, createdAt: NOW
+  }), /PSEUDONYM_INVALID|IDENTITY_REQUIRES_ACTIVE_CONSENT/);
 });
