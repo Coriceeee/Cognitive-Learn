@@ -291,7 +291,7 @@ export default function LumenPage() {
               </div></>}
 
               {view === "/lumen/insights" && <details className="cla-focus-disclosure"><summary>Nhận xét chi tiết theo từng chỉ số</summary><CognitiveInsightPanel cognitive={cognitive} hasProfile={hasProfile} onCreateProfile={() => {navigateTo("/origo/profile");}} /></details>}
-              {view === "/lumen/evidence" && <NoesisEvidenceRecord cognitive={cognitive} />}
+              {view === "/lumen/evidence" && <NoesisEvidenceRecord cognitive={cognitive} uid={auth.currentUser?.uid ?? null} dataScope={dynamicState?.scope ?? null} />}
               {view === "/lumen/evidence" && <LumenEvidencePanel
                 hasHistory={intelligence.growthEvidence.status === "OBSERVED"}
                 growthEvidence={intelligence.growthEvidence}

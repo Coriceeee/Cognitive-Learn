@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record, mvp-batch1-core-intelligence]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record, mvp-batch1-core-intelligence, cp140-immutable-evidence-audit-trail]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -15,6 +15,7 @@ on:
       - "tools/**"
       - "functions-gemini/**"
       - "firebase*.json"
+      - "firestore.rules*"
       - "vercel.json"
       - ".env.example"
       - "docs/**"
@@ -44,6 +45,15 @@ jobs:
         run: npm run test:cp138:noesis-transparency
       - name: CP139 — NOESIS Evidence Record provenance, trace integrity and uncertainty (focused)
         run: npm run test:cp139:noesis-evidence-record
+      - name: CP140 — Immutable NOESIS archive schema, hash integrity and Firestore Rules static contracts
+        run: npm run test:cp140:archive && npm run test:cp140:rules:static
+      - name: Set up Java 21 for Firestore Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: CP140 — Firestore Emulator authorization and atomic erasure tests
+        run: npx --yes firebase-tools@15.39.0 emulators:exec --project demo-cla-cp140-evidence --config firebase.emulator.cp140.json --only firestore "npm run test:cp140:rules:emulator"
       - name: P2 — Goal Gap Optimizer and Decision Snapshot
         run: npm run test:decision-p2
       - name: P3 — Personal decision context and admission handoff
@@ -166,6 +176,8 @@ jobs:
       - name: CP143 all-user-data Firestore Rules authorization acceptance (isolated demo emulator only)
         run: npm run test:rules:cp143:emulator
       - name: TypeScript API and production build
+        env:
+          VITE_CLA_NOESIS_EVIDENCE_ARCHIVE_ENABLED: "false"
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
         run: npm run test:cp98:spark-vercel

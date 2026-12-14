@@ -1,0 +1,124 @@
+.noesis-evidence-archive {
+  margin: 16px 0 4px;
+  padding: 16px;
+  border: 1px solid #d8e5ed;
+  border-radius: 14px;
+  background: #fbfdff;
+}
+.noesis-evidence-archive > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.noesis-evidence-archive h3 { margin: 5px 0; color: #244e6b; font-size: 16px; }
+.noesis-evidence-archive header p { max-width: 82ch; margin: 5px 0 0; color: #61798b; font-size: 11px; line-height: 1.65; }
+.noesis-evidence-archive-status {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid #e6d8b9;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: #80612b;
+  font-size: 10px;
+  font-weight: 800;
+}
+.noesis-evidence-archive-governance,
+.noesis-evidence-archive-locked {
+  margin: 12px 0;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1px solid #e7dfc8;
+  background: #fffaf0;
+  color: #6c5734;
+}
+.noesis-evidence-archive-governance strong,
+.noesis-evidence-archive-locked strong { display: block; margin-bottom: 4px; font-size: 11px; }
+.noesis-evidence-archive-governance p,
+.noesis-evidence-archive-locked p { margin: 4px 0; font-size: 11px; line-height: 1.65; }
+.noesis-evidence-archive-governance code { font-size: 10px; }
+.noesis-evidence-archive-locked small { display: block; margin-top: 7px; color: #806b48; font-size: 10px; }
+.noesis-evidence-archive-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  color: #5e7587;
+  font-size: 11px;
+}
+.noesis-evidence-archive-toolbar button,
+.noesis-evidence-archive-list button {
+  border: 1px solid #b9d0df;
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: #edf5fa;
+  color: #285b7a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.noesis-evidence-archive-toolbar button:disabled,
+.noesis-evidence-archive-list button:disabled { opacity: .45; cursor: not-allowed; }
+.noesis-evidence-archive-list { display: grid; gap: 8px; }
+.noesis-evidence-archive-list article {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: start;
+  gap: 5px 12px;
+  padding: 11px 12px;
+  border: 1px solid #dce7ee;
+  border-radius: 10px;
+  background: #fff;
+}
+.noesis-evidence-archive-list article > div { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.noesis-evidence-archive-list article > div strong { color: #245879; font-size: 14px; }
+.noesis-evidence-archive-list article > div small { color: #708597; font-size: 10px; }
+.noesis-evidence-archive-list article p { grid-column: 1 / -1; margin: 0; color: #60788a; font-size: 10px; overflow-wrap: anywhere; }
+.noesis-evidence-archive-list article code { color: #42657c; font-size: 10px; }
+.noesis-evidence-archive-list article > span { align-self: center; color: #647d8d; font-size: 10px; }
+.noesis-evidence-archive-list article > span.is-verified { color: #26734e; }
+.noesis-evidence-archive-list article > span.is-invalid { color: #a33e37; }
+.noesis-evidence-archive-list button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.noesis-evidence-archive-empty,
+.noesis-evidence-archive-notice,
+.noesis-evidence-archive-footnote { margin: 9px 0; color: #62798a; font-size: 11px; line-height: 1.65; }
+.noesis-evidence-archive-notice { padding: 9px 11px; border-radius: 8px; background: #eef6fb; color: #315d79; }
+.noesis-evidence-archive-footnote { color: #788b98; font-size: 10px; }
+:root[data-theme="dark"] .noesis-evidence-archive,
+[data-theme="dark"] .noesis-evidence-archive { background: #1c3041; border-color: #39566c; }
+:root[data-theme="dark"] .noesis-evidence-archive h3,
+[data-theme="dark"] .noesis-evidence-archive h3 { color: #d6eafa; }
+:root[data-theme="dark"] .noesis-evidence-archive header p,
+[data-theme="dark"] .noesis-evidence-archive header p,
+:root[data-theme="dark"] .noesis-evidence-archive-toolbar,
+[data-theme="dark"] .noesis-evidence-archive-toolbar,
+:root[data-theme="dark"] .noesis-evidence-archive-empty,
+[data-theme="dark"] .noesis-evidence-archive-empty,
+:root[data-theme="dark"] .noesis-evidence-archive-footnote,
+[data-theme="dark"] .noesis-evidence-archive-footnote { color: #c1d3e0; }
+:root[data-theme="dark"] .noesis-evidence-archive-list article,
+[data-theme="dark"] .noesis-evidence-archive-list article { background: #21394c; border-color: #39566c; }
+:root[data-theme="dark"] .noesis-evidence-archive-list article > div strong,
+[data-theme="dark"] .noesis-evidence-archive-list article > div strong { color: #d6eafa; }
+:root[data-theme="dark"] .noesis-evidence-archive-list article p,
+[data-theme="dark"] .noesis-evidence-archive-list article p,
+:root[data-theme="dark"] .noesis-evidence-archive-list article > span,
+[data-theme="dark"] .noesis-evidence-archive-list article > span { color: #c1d3e0; }
+:root[data-theme="dark"] .noesis-evidence-archive-toolbar button,
+[data-theme="dark"] .noesis-evidence-archive-toolbar button,
+:root[data-theme="dark"] .noesis-evidence-archive-list button,
+[data-theme="dark"] .noesis-evidence-archive-list button { background: #29485e; border-color: #52738a; color: #d6eafa; }
+:root[data-theme="dark"] .noesis-evidence-archive-governance,
+[data-theme="dark"] .noesis-evidence-archive-governance,
+:root[data-theme="dark"] .noesis-evidence-archive-locked,
+[data-theme="dark"] .noesis-evidence-archive-locked { background: #332e24; border-color: #65543a; color: #ead8b7; }
+:root[data-theme="dark"] .noesis-evidence-archive-notice,
+[data-theme="dark"] .noesis-evidence-archive-notice { background: #243f54; color: #d6eafa; }
+@media(max-width: 620px) {
+  .noesis-evidence-archive > header { flex-direction: column; }
+  .noesis-evidence-archive-list article { grid-template-columns: 1fr; }
+  .noesis-evidence-archive-list button { grid-column: 1; grid-row: auto; justify-self: start; }
+}
