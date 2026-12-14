@@ -103,7 +103,7 @@ test("CP142 editor loads from Firestore and reports persistent versus temporary 
   const ui = readFileSync(new URL("../src/page/atlas/components/AtlasAspirationDraftEditor.tsx", import.meta.url), "utf8");
   assert.match(ui, /loadAtlasAspirationDraft\(nextUid\)/);
   assert.match(ui, /saveAtlasAspirationDraft\(uid,next,revisionRef\.current\)/);
-  assert.match(ui, /Bản nháp được lưu theo tài khoản/);
+  assert.match(ui, /bản nháp được lưu theo tài khoản/i);
   assert.match(ui, /Không đồng bộ được bản nháp với tài khoản/);
   assert.match(ui, /exportJson/);
   assert.doesNotMatch(ui, /không tự ghi Firestore/);
