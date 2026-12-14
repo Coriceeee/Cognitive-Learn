@@ -113,3 +113,29 @@ Never promise that a record is deleted everywhere unless backup, export and down
 CP140 may be called **implemented** only when the consent/ethics gate, backend persistence, append-only enforcement, read-back/hash verification, withdrawal/retention workflow and full security test matrix are implemented and evidenced.
 
 Until then, status remains **DESIGN_AND_SECURITY_GATE — NOT IMPLEMENTED / NOT DEPLOYABLE**. The safe next engineering action is to implement and test the distinct research-consent and privacy-governance workflow before enabling score persistence.
+
+
+## 10. CP140 implementation progress — governance foundation
+
+The first CP140 implementation slice adds reviewable governance artifacts, not a live collection pipeline:
+
+- `research/01_ethics/README_CP140_RESEARCH_GOVERNANCE.md`: readiness gates and source alignment.
+- `research/01_ethics/student_assent_draft.md`: student-facing assent draft.
+- `research/01_ethics/parent_guardian_permission_draft.md`: separate parent/guardian permission draft.
+- `research/01_ethics/privacy_notice_research_draft.md`: research-specific privacy notice draft.
+- `research/01_ethics/withdrawal_sop_draft.md`: withdrawal and data-lifecycle SOP draft.
+- `research/08_evidence/evidence_record.schema.json`: draft machine-readable schema.
+- `research/08_evidence/README_CP140.md`: field mapping, integrity and privacy boundaries.
+- `tests/cp140-research-governance.test.mjs`: regression guards for consent separation, schema and no-write boundary.
+
+The schema preserves the Master Protocol's EvidenceRecord lineage fields and the Final Supplement's result categories. It adds CP140 integrity hashes and makes evidence class explicit (T/S/O/E). Observational records require a pseudonym and consent reference; technical, synthetic/demo and external records must not carry participant identity. A numeric probability requires a calibration evidence reference.
+
+**This slice is not a production research-consent workflow.** The drafts contain unresolved placeholders and are not approved for use. No Firestore collection, consent enrollment, pseudonymization service, score persistence, research export, Rules change or deployment has been added. The current CP139 viewer remains session-only.
+
+Targeted local command:
+
+```powershell
+npm run verify:cp140:static
+```
+
+The command has been added to the repository scripts. It must be run on the development environment; creating the test file is not evidence that it passed.
