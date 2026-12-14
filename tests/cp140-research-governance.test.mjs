@@ -100,7 +100,7 @@ test("CP140-09: all participant-facing governance materials remain clearly marke
 test("CP140-10: governance pack preserves voluntary participation and product/research separation", () => {
   const governance = read("research/01_ethics/README_CP140_RESEARCH_GOVERNANCE.md");
   assert.match(governance, /Product consent is not research consent/);
-  assert.match(governance, /không được làm mất quyền sử dụng chức năng cốt lõi/i);
+  assert.match(governance, /must not remove access to core product functions/i);
   assert.match(governance, /pseudonymization/i);
   assert.match(governance, /withdrawal/i);
 });
