@@ -130,6 +130,8 @@ test('CP143 push-device ownership is verified from Firestore and no durable brow
   assert.doesNotMatch(companion,/localStorage|indexedDB/);
   assert.match(menu,/disableCompanionWebPush\(auth\.currentUser\?\.uid\)/);
   assert.match(menu,/await disableCompanionWebPush\(noticeAccount\.current \?\? undefined\)/);
+  assert.match(menu,/authInitialized\.current/);
+  assert.match(menu,/await localPushOwner\(nextUid\)/);
   assert.match(status,/check:"current-push-device"/);
   assert.match(status,/isCurrentPushDeviceRegistered\(uid\)/);
 });
