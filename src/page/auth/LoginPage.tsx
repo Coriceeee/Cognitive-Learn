@@ -295,7 +295,12 @@ export default function LoginPage() {
             kiến tạo <em>ngày mai.</em>
           </h1>
 
-                  </div>
+                  
+          <div className="cla-login-message-slot" aria-hidden="true">
+            <span className="cla-login-message-accent" />
+            <span className="cla-login-message-space" />
+          </div>
+</div>
 
         <div className="cla-login-journey" aria-label="Hành trình từ hồ sơ đến định hướng">
           <svg className="cla-login-journey-track" viewBox="0 0 760 190" preserveAspectRatio="none" aria-hidden="true">
