@@ -80,13 +80,14 @@ test('CP137 intent cards preserve focus, mobile stacking, dark theme and reduced
 });
 
 
+
 test('student dashboard keeps intent copy full-width and all four journey explanations visible', () => {
-  const cardRule = css.match(/\\.cla-student-intent-card\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? '';
-  assert.match(cardRule, /display:\\s*flex/);
-  assert.match(cardRule, /flex-direction:\\s*column/);
-  assert.doesNotMatch(cardRule, /display:\\s*grid/);
-  assert.match(css, /\\.cla-student-intent-card h3,[\\s\\S]*?width:\\s*100%/);
+  const cardRule = css.match(/\.cla-student-intent-card\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+  assert.match(cardRule, /display:\s*flex/);
+  assert.match(cardRule, /flex-direction:\s*column/);
+  assert.doesNotMatch(cardRule, /display:\s*grid/);
+  assert.match(css, /\.cla-student-intent-card h3,[\s\S]*?width:\s*100%/);
   assert.match(circuit, /className="cla-student-journey-card__details-heading"/);
   assert.doesNotMatch(circuit, /<details className="cla-student-journey-card__details"/);
-  assert.match(journeyCss, /\\.cla-student-journey-card__details-heading/);
+  assert.match(journeyCss, /\.cla-student-journey-card__details-heading/);
 });
