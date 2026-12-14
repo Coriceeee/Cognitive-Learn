@@ -1,0 +1,48 @@
+name: CLA CP140 research consent registry checks
+
+on:
+  push:
+    branches: [cp140-immutable-evidence-audit]
+    paths:
+      - "functions-privacy/src/**"
+      - "research/01_ethics/**"
+      - "research/03_data/schema/**"
+      - "research/08_evidence/**"
+      - "tests/cp140-*.test.mjs"
+      - "tests/cp140-research-consent-registry.test.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cla-cp140-research-consent.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "functions-privacy/src/**"
+      - "research/01_ethics/**"
+      - "research/03_data/schema/**"
+      - "research/08_evidence/**"
+      - "tests/cp140-*.test.mjs"
+      - "tests/cp140-research-consent-registry.test.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cla-cp140-research-consent.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-consent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify CP140 research governance and consent state machine
+        run: npm run verify:cp140:static
+      - name: Build frontend and API (no deployment)
+        run: npm run build
