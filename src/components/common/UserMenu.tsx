@@ -13,7 +13,7 @@ import { auth, db } from "../../lib/firebase";
 import "../../styles.css";
 import { NotificationBell } from "./AppNotificationCenter";
 import { clearAppNotices } from "../../lib/appNotices";
-import { disableCompanionWebPush } from "../../lib/companionWebPush";
+import { disableCompanionWebPush, localPushOwner } from "../../lib/companionWebPush";
 import { canNavigate } from "../../lib/draftNavigationGuard";
 
 export default function UserMenu({ compact = false }: { compact?: boolean }) {
@@ -35,6 +35,7 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
     };
   }, [open]);
   const noticeAccount = useRef(auth.currentUser?.uid ?? null);
+  const authInitialized = useRef(false);
   const [userEmail, setUserEmail] = useState("");
   const [userName, setUserName] = useState("");
   const [adminMode, setAdminMode] = useState(false);
@@ -54,7 +55,17 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
       if (!active) return;
       // Prevent messages from a different signed-in student appearing in this menu.
       const nextUid = user?.uid ?? null;
-      if (noticeAccount.current !== nextUid) {
+      if (!authInitialized.current) {
+        // Firebase may restore a signed-in session after the first render.
+        // Verify that browser's subscription against the restored owner instead
+        // of blindly unsubscribing a valid device on every page reload.
+        authInitialized.current = true;
+        try {
+          if (nextUid) await localPushOwner(nextUid);
+          else await disableCompanionWebPush();
+        } catch { /* Unverified or signed-out browser subscriptions fail closed. */ }
+        noticeAccount.current = nextUid;
+      } else if (noticeAccount.current !== nextUid) {
         // A shared browser must not keep a previous student's push endpoint
         // after sign-out or account replacement.
         try { await disableCompanionWebPush(noticeAccount.current ?? undefined); }
