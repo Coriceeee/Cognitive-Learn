@@ -118,17 +118,20 @@ test('EX23 student overview shows exam horizon; dedicated route is settings-only
 test('EX24 student selects visible exams, can remove or edit their own calendar',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
   assert.match(board,/EXAM_CATALOG\.map\(option => <button/);
-  assert.match(board,/onClick=\{\(\) => add\(option\.code\)\}/);
-  assert.match(board,/events\.filter\(x => x\.id !== item\.id\)/);
-  assert.match(board,/storageKey\(user\.uid\)/);
+  assert.match(board,/onClick=\{\(\) => void add\(option\.code\)\}/);
+  assert.match(board,/eventsRef\.current\.filter\(x=>x\.id!==item\.id\)/);
+  assert.match(board,/watchExamCalendar\(owner/);
   assert.match(board,/auth\.currentUser\?\.uid !== uid/);
 });
-test('EX25 browser storage is explicit, versioned, cannot overwrite corrupt source silently',()=>{
+test('EX25 Firestore is the canonical calendar store; legacy browser data is migration-only',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
-  assert.match(board,/setBlockedStorage\(true\)/);
-  assert.match(board,/if \(blockedStorage\)/);
-  assert.match(board,/isExamCalendarDocument\(data, uid\)/);
-  assert.match(board,/window\.confirm\(/);
+  const repository=src('../src/lib/examCalendarRepository.ts');
+  assert.match(board,/saveExamCalendar\(owner,next,revisionRef\.current\)/);
+  assert.match(board,/watchExamCalendar\(owner/);
+  assert.match(repository,/migrateLegacyExamCalendar/);
+  assert.match(repository,/getDocFromServer/);
+  assert.match(repository,/window\.localStorage\.removeItem\(key\)/);
+  assert.doesNotMatch(board,/localStorage|indexedDB/);
 });
 test('EX26 reminder board never claims background push works',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
@@ -156,14 +159,14 @@ test('EX30 unsafe or modified date inputs cannot be persisted via save',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
   assert.match(board,/if \(!isExamReminder\(draft\)\)/);
   assert.match(board,/function saveDraft\(\)/);
-  assert.match(board,/window\.localStorage\.setItem/);
+  assert.match(board,/saveExamCalendar\(owner,next,revisionRef\.current\)/);
 });
 
 test('EX31 valid calendar edits autosave immediately without requiring the manual save button',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
   assert.match(board,/function updateDraft\(nextDraft: ExamReminder\)/);
-  assert.match(board,/window\.localStorage\.setItem\(storageKey\(uid\), serialized\)/);
-  assert.match(board,/window\.dispatchEvent\(new Event\(EXAM_CALENDAR_UPDATED\)\)/);
+  assert.match(board,/persist\(upsertExamReminder\(eventsRef\.current,nextDraft\)/);
+  assert.match(board,/Đã tự động lưu thay đổi lên Firestore/);
   for (const field of ['title','examDate','registrationDeadline','sourceUrl','registrationDone']) {
     assert.match(board,new RegExp('updateDraft\\(\\{\\.\\.\\.draft,'+field+':'));
   }
