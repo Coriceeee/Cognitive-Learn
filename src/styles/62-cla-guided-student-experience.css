@@ -85,28 +85,18 @@
 }
 .cla-student-journey-card__details {
   margin-top: 10px;
+  padding-top: 0;
   border-top: 1px solid #e7edf3;
 }
-.cla-student-journey-card__details > summary {
+.cla-student-journey-card__details-heading {
   display: flex;
   min-height: 34px;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   color: #5a7890;
-  cursor: pointer;
   font-size: 9px;
   font-weight: 850;
-  list-style: none;
 }
-.cla-student-journey-card__details > summary::-webkit-details-marker { display: none; }
-.cla-student-journey-card__details > summary span:last-child {
-  color: #4c8aa9;
-  font-size: 15px;
-  font-weight: 600;
-}
-.cla-student-journey-card__details[open] > summary { border-bottom: 1px solid #e7edf3; }
-.cla-student-journey-card__details-content { padding-top: 9px; }
+.cla-student-journey-card__details-content { padding-top: 0; }
 .cla-student-journey-card__details-content > p {
   margin: 0;
   color: #536d82;
@@ -152,8 +142,7 @@
   font-size: 9px;
   font-weight: 760;
 }
-.cla-student-journey-v2 a:focus-visible,
-.cla-student-journey-card__details > summary:focus-visible {
+.cla-student-journey-v2 a:focus-visible {
   outline: 3px solid rgba(52,128,226,.48);
   outline-offset: 3px;
   border-radius: 7px;
@@ -177,7 +166,7 @@
 :root[data-theme="dark"] .cla-student-journey-card__task > span { color: #9cc7df; }
 :root[data-theme="dark"] .cla-student-journey-card__task p { color: #d0e0ed; }
 :root[data-theme="dark"] .cla-student-journey-card__details { border-color: #30485d; }
-:root[data-theme="dark"] .cla-student-journey-card__details > summary { color: #a8c2d6; }
+:root[data-theme="dark"] .cla-student-journey-card__details-heading { color: #a8c2d6; }
 :root[data-theme="dark"] .cla-student-journey-card__outcome {
   border-color: #4f927f;
   background: #1e3b39;
