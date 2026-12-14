@@ -55,6 +55,10 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
       // Prevent messages from a different signed-in student appearing in this menu.
       const nextUid = user?.uid ?? null;
       if (noticeAccount.current !== nextUid) {
+        // A shared browser must not keep a previous student's push endpoint
+        // after sign-out or account replacement.
+        try { await disableCompanionWebPush(noticeAccount.current ?? undefined); }
+        catch { /* Local unsubscribe is attempted even if the old owner record is inaccessible. */ }
         clearAppNotices();
         noticeAccount.current = nextUid;
       }
