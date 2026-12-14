@@ -177,6 +177,7 @@
 @import "./styles/76-cla-login-journey-refinement.css";
 @import "./styles/77-cla-login-motion.css";
 @import "./styles/78-cla-login-color-ribbons.css";
+@import "./styles/79-cla-login-hero-balance.css";
 
 /* CP143: explicit student data export and erasure controls. */
 @import "./styles/78-cla-user-data-privacy.css";

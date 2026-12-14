@@ -1,0 +1,203 @@
+/* CP145 — rebalance the login hero, use the approved CLA logo, and enlarge the journey.
+   Presentation-only changes; authentication and account behavior remain untouched. */
+
+/* Use the repository's approved logo asset and give the left composition more presence. */
+.cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+  align-self: stretch;
+  min-height: min(760px, calc(100svh - 64px));
+}
+.cla-login-reference .cla-login-topbar {
+  margin-bottom: clamp(28px, 3.8vh, 42px);
+}
+.cla-login-reference .cla-login-brand__mark {
+  width: 66px;
+  height: 66px;
+  border-radius: 15px;
+}
+.cla-login-reference .cla-login-brand__wordmark span {
+  font-size: 29px;
+}
+
+/* The welcome message is now easier to read without competing with the headline. */
+.cla-login-reference .cla-login-message-slot {
+  min-height: 108px;
+  margin-top: clamp(24px, 3.3vh, 36px);
+}
+.cla-login-reference .cla-login-message-accent {
+  min-height: 108px;
+}
+.cla-login-reference .cla-login-message-copy {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.62;
+}
+
+/* Give the four-step pathway and its compass a little more scale. */
+.cla-login-reference .cla-login-journey {
+  width: min(100%, 900px);
+  height: 245px;
+}
+.cla-login-reference .cla-login-journey-step {
+  min-width: 88px;
+  gap: 9px;
+  font-size: 15.5px;
+}
+.cla-login-reference .cla-login-journey-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+.cla-login-reference .cla-login-journey-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.cla-login-reference .step-profile { top: 144px; }
+.cla-login-reference .step-analysis { top: 93px; }
+.cla-login-reference .step-forecast { top: 66px; }
+.cla-login-reference .step-direction { top: 10px; }
+.cla-login-reference .cla-login-journey-compass {
+  top: 69px;
+  left: calc(50% - 44px);
+  width: 88px;
+  height: 88px;
+}
+.cla-login-reference .cla-login-journey-compass svg {
+  width: 76px;
+  height: 76px;
+}
+
+/* Tablet: keep the composition substantial while preserving a comfortable stack. */
+@media (max-width: 1180px) {
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: min(620px, calc(100svh - 64px));
+  }
+  .cla-login-reference .cla-login-topbar {
+    margin-bottom: clamp(24px, 3.5vh, 36px);
+  }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 58px;
+    height: 58px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark span {
+    font-size: 26px;
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 94px;
+    margin-top: 26px;
+  }
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 94px;
+  }
+  .cla-login-reference .cla-login-message-copy {
+    font-size: clamp(15px, 1.45vw, 17px);
+  }
+  .cla-login-reference .cla-login-journey {
+    width: min(100%, 860px);
+    height: 220px;
+    margin-top: 22px;
+  }
+  .cla-login-reference .cla-login-journey-step {
+    min-width: 80px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .cla-login-reference .cla-login-journey-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+  }
+  .cla-login-reference .cla-login-journey-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .cla-login-reference .step-profile { top: 130px; }
+  .cla-login-reference .step-analysis { top: 83px; }
+  .cla-login-reference .step-forecast { top: 59px; }
+  .cla-login-reference .step-direction { top: 9px; }
+  .cla-login-reference .cla-login-journey-compass {
+    top: 61px;
+    left: calc(50% - 40px);
+    width: 80px;
+    height: 80px;
+  }
+  .cla-login-reference .cla-login-journey-compass svg {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* Mobile: scale down deliberately, rather than letting the enlarged desktop artwork overflow. */
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-topbar {
+    margin-bottom: 28px;
+  }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 48px;
+    height: 48px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark span {
+    font-size: 23px;
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 78px;
+    gap: 13px;
+    margin-top: 22px;
+  }
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 78px;
+  }
+  .cla-login-reference .cla-login-message-copy {
+    font-size: clamp(13.5px, 2.1vw, 15px);
+    line-height: 1.5;
+  }
+  .cla-login-reference .cla-login-journey {
+    width: 100%;
+    height: 190px;
+    margin-top: 18px;
+  }
+  .cla-login-reference .cla-login-journey-step {
+    min-width: 64px;
+    gap: 7px;
+    font-size: 9.5px;
+  }
+  .cla-login-reference .cla-login-journey-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .cla-login-reference .cla-login-journey-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .cla-login-reference .step-profile { top: 115px; }
+  .cla-login-reference .step-analysis { top: 75px; }
+  .cla-login-reference .step-forecast { top: 54px; }
+  .cla-login-reference .step-direction { top: 11px; }
+  .cla-login-reference .cla-login-journey-compass {
+    top: 58px;
+    left: calc(50% - 29px);
+    width: 58px;
+    height: 58px;
+  }
+  .cla-login-reference .cla-login-journey-compass svg {
+    width: 50px;
+    height: 50px;
+  }
+}
+@media (max-width: 520px) {
+  .cla-login-reference .cla-login-topbar {
+    margin-bottom: 24px;
+  }
+  .cla-login-reference .cla-login-brand__mark {
+    width: 42px;
+    height: 42px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark span {
+    font-size: 20px;
+  }
+  .cla-login-reference .cla-login-brand__wordmark strong {
+    font-size: 9px;
+  }
+  .cla-login-reference .cla-login-message-copy {
+    font-size: 13.5px;
+  }
+}
