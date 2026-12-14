@@ -127,7 +127,7 @@ export default function FloatingAdvisorChat() {
       catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
       return;
     }
-    const localRedirect=routeAdvisorQuestion(message);
+    const localRedirect = routeAdvisorQuestion(message);
     if(localRedirect){
       try{await storeLocal(localRedirect.answer,{source:localRedirect.source,destination:localRedirect.destination,linkLabel:localRedirect.label});}
       catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
