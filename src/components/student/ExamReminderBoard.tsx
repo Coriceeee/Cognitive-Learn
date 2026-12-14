@@ -64,6 +64,9 @@ export default function ExamReminderBoard() {
     if(storageStatus!=="ready"){setNotice("Firestore chưa xác nhận dữ liệu. Lịch chưa được lưu.");return false;}
     const data:ExamCalendarDocument={schemaVersion:1,userId:owner,events:next};
     if(!isExamCalendarDocument(data,owner)){setNotice("Dữ liệu lịch không hợp lệ; chưa lưu.");return false;}
+    // Keep the latest queued edit as the base for the next keystroke/add/remove
+    // while earlier Firestore transactions are still awaiting acknowledgement.
+    eventsRef.current=next;
     const task=saveQueue.current.then(async()=>{
       if(epoch!==authEpoch.current||auth.currentUser?.uid!==owner)throw new Error("Phiên tài khoản đã thay đổi; hủy lưu lịch.");
       setSaving(true);
