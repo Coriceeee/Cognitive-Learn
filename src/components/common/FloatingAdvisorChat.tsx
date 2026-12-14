@@ -141,19 +141,19 @@ export default function FloatingAdvisorChat() {
     const isCurrent = () => controllerRef.current === controller && !controller.signal.aborted && auth.currentUser?.uid === uid;
     try{
       turnId=await createAdvisorTurn(uid,message,pageContext,{remote:true});
-      if(!isCurrent())return;
+      if (!isCurrent()) return;
       setQuestion("");
       const user=auth.currentUser;
       if(!user||user.uid!==uid)throw new Error("Phiên đăng nhập đã hết hạn.");
       const token=await getIdToken(user);
-      if(!isCurrent())return;
+      if (!isCurrent()) return;
       const response=await fetch(`${getClaApiBaseUrl()}/api/gemini-chat`,{
         method:"POST",signal:controller.signal,
         headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},
-        body:JSON.stringify({version:1,message,history:past,pageContext}),
+        body: JSON.stringify({ version: 1, message, history: past, pageContext }),
       });
       const rawResponse=await response.text();
-      if(!isCurrent())return;
+      if (!isCurrent()) return;
       if(rawResponse.length>15000)throw new Error("Phản hồi trợ lý vượt giới hạn an toàn.");
       let payload:{ok?:boolean;answer?:string;message?:string;destination?:unknown;linkLabel?:string;source?:unknown};
       try{payload=JSON.parse(rawResponse);}catch{throw new Error("Máy chủ trả HTML/văn bản thay vì JSON. Kiểm tra VITE_API_BASE_URL và deployment Vercel Gemini API.");}
