@@ -63,15 +63,28 @@ The 2026 worksheet is now explicitly historical/reference-only. Drafts are store
 
 The CP142 candidate Rules have not been deployed. CP21/CP31 historical candidates remain frozen. Production persistence will not work until the reviewed Rules are approved and deployed through the authorized release process. No deployment is performed by this branch.
 
-## Acceptance and remaining blockers
+## Acceptance evidence — verified 2026-12-14
 
-Focused Batch 1 tests are registered in `npm run test:batch1:core-intelligence`. The decision-roadmap workflow includes this branch and the isolated Firestore Rules emulator gate.
+Code state verified at `3fd033b6dbf4d910d741240bf77cd53207662e87`.
 
-Batch 1 is not complete until:
-- the current workflow run passes all Batch 1 and regression tests;
-- Firestore emulator authorization tests pass;
-- a Ministry CSV export is imported and reviewed, with no invented or ambiguous crosswalks;
-- browser QA confirms the student-facing career, institution directory and aspiration flows;
-- 2027 admission sources are added only when officially published and verified.
+- MVP Batch 1 focused tests: **PASS**.
+- Full offline regression suite: **PASS**.
+- Isolated CP142 Firestore Rules emulator: **PASS**.
+- TypeScript/API and production build: **PASS**.
+- CP21 source/security workflow: **PASS**; frozen CP21/CP31 rules and tests remain byte-for-byte unchanged.
+- CP140 research consent registry workflow: **PASS**.
+- Full source ZIP artifact: uploaded by the CI run.
+- Vercel production status/API preflight: **SKIPPED**; no production deployment was performed.
+
+Decision-roadmap evidence: https://github.com/Coriceeee/Cognitive-Learn/actions/runs/49272295998
+
+## Remaining blockers — Batch 1 is not closed yet
+
+- Import and human-review the Ministry's reported 405-unit directory export. CLA currently has only a partial 99-name discovery list and 32 institutions in the admission-source registry; do not claim national coverage.
+- Crosswalk university/college unit codes and vocational programme codes; keep unmatched records in discovery-only state.
+- Add year-specific 2027 admission methods, programmes, combinations, quotas, cutoffs, tuition and conditions only from verified official sources.
+- Complete structured personal-condition handling and career-path comparison; current career rubric remains an exploratory aid, not a validated occupational assessment.
+- The persistent aspiration worksheet is explicitly 2026 historical/reference data. A 2027 strategy cannot be treated as verified until 2027 policy and source records are available.
+- Complete real-browser Student/Admin QA for the career, institution-directory and aspiration flows. CI build and offline tests are not browser acceptance.
 
 No merge to `main`, Firebase deployment, Vercel deployment, or production data migration is included.
