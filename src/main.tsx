@@ -9,7 +9,7 @@ import { clearExamProjection } from './lib/examProjectionHandoff';
 import { advisorDecisionStore } from './lib/advisorDecisionContext';
 import { studentDecisionLedger } from './lib/studentDecisionSnapshot';
 import { clearAdmissionGoal } from './lib/admissionGoalHandoff';
-import { revokeForeignPushOwner } from './lib/companionWebPush';
+import { localPushOwner as revokeForeignPushOwner } from './lib/companionWebPush';
 // Prevent a shared browser from retaining an old student's push subscription after a switch.
 let previousSessionUid: string | null | undefined;
 onAuthStateChanged(auth, user => {
