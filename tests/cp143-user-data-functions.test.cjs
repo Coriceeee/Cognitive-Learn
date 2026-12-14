@@ -34,3 +34,13 @@ test("CP143 Storage cleanup is scoped to the authenticated UID prefix and is exp
   assert.ok(functions.includes('return "NOT_CONFIGURED"'));
   assert.ok(policy.includes("binaryFilesIncluded: false"));
 });
+
+test("CP143 privacy deployment flags remain disabled in committed examples", () => {
+  const frontendEnv = read(".env.example");
+  const backendEnv = read("functions-privacy/.env.example");
+  assert.ok(frontendEnv.includes("VITE_CLA_USER_DATA_EXPORT_ENABLED=false"));
+  assert.ok(frontendEnv.includes("VITE_CLA_ACCOUNT_ERASURE_ENABLED=false"));
+  assert.ok(backendEnv.includes("CLA_USER_DATA_EXPORT_ENABLED=false"));
+  assert.ok(backendEnv.includes("CLA_ACCOUNT_ERASURE_ENABLED=false"));
+  assert.ok(backendEnv.includes("CLA_STORAGE_BUCKET="));
+});

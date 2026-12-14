@@ -2,7 +2,7 @@
 
 **Status:** mandatory architecture requirement; implementation and release gate in progress.  
 **Product module names:** ORIGO · NOESIS · ATLAS · PRONOIA · EVIDENTIA · PRAXIS · HAVEN.  
-**Branch:** `mvp-batch1-core-intelligence`  
+**Baseline:** `main`  
 **No production deployment is authorized by this change.**
 
 ## 1. Non-negotiable rule
@@ -94,3 +94,24 @@ Before calling this requirement complete:
 ## 8. Deployment boundary
 
 This document and candidate Rules do not deploy anything. Production Firestore Rules, Firebase Storage Rules, Storage bucket configuration, indexes, and any migration must be reviewed and explicitly released. No Firebase or Vercel deployment is part of CP143 implementation work unless separately authorized.
+
+
+## 7. Export and account erasure
+
+The dedicated optional Functions codebase in `functions-privacy/` provides two server-side callables:
+
+- `claExportStudentData`: verifies the Firebase ID token (including revocation), requires a recently authenticated active Student account, and returns a bounded JSON snapshot of UID-owned root documents, nested subcollections and shared records. The export is limited to 2,500 documents and 4 MiB; it fails closed rather than returning a partial export.
+- `claDeleteStudentAccount`: requires the same recent-authentication gate, a UUID request ID and an explicit typed confirmation. It recursively deletes the account's known Firestore roots and nested subcollections, shared records on both sides of a link, matching audit references, configured Storage objects under `users/{uid}/`, and the Firebase Authentication account. A retryable request lock is UID-scoped; the completion audit record contains the request ID and counts but no UID.
+
+Both callables are **disabled by default** and the privacy Functions codebase is not part of the default `firebase.json`. They must not be deployed or enabled until the isolated emulator and staging acceptance, privacy review, and explicit deployment approval are complete.
+
+The JSON export includes Firestore data and SHA-256 integrity metadata. It does not embed binary files. The current project environment has no configured Storage bucket and no active user-upload workflow. If Storage is enabled later, the canonical object prefix must be `users/{uid}/`; account erasure deletes that prefix when `CLA_STORAGE_BUCKET` is configured. A complete binary-file export and Storage Rules acceptance remain release gates.
+
+Environment defaults:
+- `CLA_USER_DATA_EXPORT_ENABLED=false`
+- `CLA_ACCOUNT_ERASURE_ENABLED=false`
+- `CLA_STORAGE_BUCKET=`
+- `VITE_CLA_USER_DATA_EXPORT_ENABLED=false`
+- `VITE_CLA_ACCOUNT_ERASURE_ENABLED=false`
+
+No production deployment is authorized by this implementation.

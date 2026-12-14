@@ -102,3 +102,15 @@ test('CP143 uses the canonical HAVEN product name in the module directory',()=>{
   assert.doesNotMatch(modules,/name: "Haven Support"/);
   assert.doesNotMatch(submodules,/Haven · Công cụ tài chính cũ/);
 });
+
+
+test('CP143 student privacy controls are disabled unless both frontend gates are explicitly enabled',()=>{
+  const page=read('src/page/seed/StudentStorageStatusPage.tsx');
+  assert.match(page,/VITE_CLA_USER_DATA_EXPORT_ENABLED === "true"/);
+  assert.match(page,/VITE_CLA_ACCOUNT_ERASURE_ENABLED === "true"/);
+  assert.ok(page.includes('claExportStudentData'));
+  assert.ok(page.includes('claDeleteStudentAccount'));
+  assert.ok(page.includes('XÓA TÀI KHOẢN'));
+  assert.ok(page.includes('window.confirm'));
+  assert.ok(page.includes('signOut(auth)'));
+});
