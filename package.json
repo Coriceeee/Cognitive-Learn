@@ -276,8 +276,9 @@
     "test:cp137:student-first-journey": "node --test tests/cp137-student-first-journey.test.cjs",
     "test:cp138:noesis-transparency": "node --test tests/cp138-noesis-transparency.test.cjs",
     "test:cp139:noesis-evidence-record": "node --experimental-strip-types --test tests/cp139-noesis-evidence-record.test.mjs",
-    "test:cp140:research-governance": "node --test tests/cp140-research-governance.test.mjs tests/cp140-evidence-integrity.test.mjs",
-    "verify:cp140:static": "npm run test:cp140:research-governance && npm run test:cp139:noesis-evidence-record && npm run test:cp138:noesis-transparency && npm run test:student-consent && npm run test:consent-share-revocation && npm run test:consent-server-cleanup"
+    "test:cp140:research-governance": "node --test tests/cp140-research-governance.test.mjs tests/cp140-evidence-integrity.test.mjs tests/cp140-research-consent-registry.test.mjs",
+    "verify:cp140:static": "npm run test:cp140:research-governance && npm run test:cp139:noesis-evidence-record && npm run test:cp138:noesis-transparency && npm run test:student-consent && npm run test:consent-share-revocation && npm run test:consent-server-cleanup",
+    "test:cp140:research-consent-registry": "node --test tests/cp140-research-consent-registry.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
