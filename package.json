@@ -279,6 +279,7 @@
     "test:cp140:research-governance": "node --test tests/cp140-research-governance.test.mjs tests/cp140-evidence-integrity.test.mjs tests/cp140-research-consent-registry.test.mjs",
     "verify:cp140:static": "npm run test:cp140:research-governance && npm run test:cp139:noesis-evidence-record && npm run test:cp138:noesis-transparency && npm run test:student-consent && npm run test:consent-share-revocation && npm run test:consent-server-cleanup",
     "test:cp140:research-consent-registry": "node --test tests/cp140-research-consent-registry.test.mjs",
+    "atlas:prepare:moet-directory": "node --experimental-strip-types tools/prepare_moet_directory_review.mjs",
     "test:batch1:core-intelligence": "node --experimental-strip-types --test tests/batch1-career-guidance.test.mjs tests/batch1-admission-directory.test.mjs tests/batch1-moet-directory-import.test.mjs tests/cp142-aspiration-persistence.test.mjs && npm run test:cp125:atlas-draft-continuity && npm run test:cp34:career-decision && npm run test:cp42:atlas"
   },
   "dependencies": {
