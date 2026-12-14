@@ -1,0 +1,75 @@
+# MVP Batch 1 — Core Intelligence (CP140–CP142)
+
+## Scope
+
+This branch implements the first large MVP batch without changing the six-module navigation, Firebase architecture, or production deployment state.
+
+## CP140 — Career Intelligence
+
+Implemented in:
+- `src/lib/careerExploration.ts`
+- `src/page/atlas/components/AtlasCareerExploration.tsx`
+
+The career exploration output now separates:
+1. Student self-reported interest (0–4, normalized to 0–100).
+2. Same-semester academic evidence from ORIGO, only when all mapped subjects are present.
+3. Example career areas to explore.
+4. Skills the student can try developing.
+5. Personal-condition reflection questions.
+6. Explicit limitations.
+
+The optional priority index remains a weighted exploration aid. It is not a validated career-fit scale, occupational assessment, or probability of success. Missing subject scores remain missing; non-applicable domains are not assigned a fabricated academic score. SCI/MAS/CSL are not used as career-fit probabilities.
+
+## CP141 — National Admission Database
+
+Implemented in:
+- `src/data/officialAdmissionSources.ts`
+- `src/lib/institutionDiscovery.ts`
+- `src/page/atlas/components/OfficialAdmissionsExplorer.tsx`
+- `src/lib/nationalCoverageAudit.ts`
+- `tools/prepare_moet_directory_review.mjs`
+- `tools/atlas_national_coverage.mjs`
+- `docs/CP141_NATIONAL_DIRECTORY_IMPORT.md`
+
+The UI distinguishes:
+- Source years already represented in CLA (2024–2026).
+- The 2027 planning/search option.
+- The 2027 coverage slot, which currently has no verified record in the CLA registry.
+- A partial 99-name discovery transcription.
+- The Ministry portal's reported total of 405 units as of 2026-11-25.
+
+The 405 units have **not** been imported as a verified local directory. The import tool accepts a CSV export, validates unit codes and names, rejects duplicates, and creates a review manifest. It never guesses local IDs or admission programmes. A declared-complete manifest remains labelled operator-declared and not independently verified; national coverage remains null until an appropriate independent denominator and review exist.
+
+Vocational programme codes must be crosswalked against Thông tư 77/2026/TT-BGDĐT, effective 2026-12-01. Historical codes are not silently reused.
+
+## CP142 — Aspiration Strategy
+
+Implemented in:
+- `src/lib/atlasAspirationDraftRepository.ts`
+- `src/page/atlas/components/AtlasAspirationDraftEditor.tsx`
+- `firestore.rules.CANDIDATE`
+- `firestore.rules.CANDIDATE_CP21`
+- `tests/firestore.rules.cp21.test.mjs`
+
+The 2026 worksheet is now explicitly historical/reference-only. Drafts are stored under the authenticated UID in `atlas_aspiration_drafts/{uid}`, with:
+- server-backed load;
+- monotonic revision and transaction-based compare-and-swap;
+- a maximum of 15 entries;
+- strict owner checks in the client and candidate Firestore Rules;
+- explicit sync status and JSON export fallback;
+- no automatic official application submission.
+
+The candidate Rules have not been deployed. Production persistence will not work until the reviewed Rules are approved and deployed through the authorized release process. No deployment is performed by this branch.
+
+## Acceptance and remaining blockers
+
+Focused Batch 1 tests are registered in `npm run test:batch1:core-intelligence`. The decision-roadmap workflow includes this branch and the isolated Firestore Rules emulator gate.
+
+Batch 1 is not complete until:
+- the current workflow run passes all Batch 1 and regression tests;
+- Firestore emulator authorization tests pass;
+- a Ministry CSV export is imported and reviewed, with no invented or ambiguous crosswalks;
+- browser QA confirms the student-facing career, institution directory and aspiration flows;
+- 2027 admission sources are added only when officially published and verified.
+
+No merge to `main`, Firebase deployment, Vercel deployment, or production data migration is included.
