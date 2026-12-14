@@ -385,6 +385,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['userId','schemaVersion','revision','events','updatedAt'])
         && data.keys().hasAll(['userId','schemaVersion','revision','events','updatedAt'])
         && data.revision is int && data.revision >= 1
+        && data.events is list && data.events.size() <= 20
         && validExamEvents(data.events)
         && data.updatedAt == request.time;
     }
