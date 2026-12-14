@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, onSnapshot, runTransaction, serverTimestamp } from "firebase/firestore";
+import { doc, getDocFromServer, onSnapshot, runTransaction, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../../../lib/firebase";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isMatchingAccountRecord, isServerConfirmedSnapshot } from "../../seed/services/realtimeReadPolicy";
@@ -295,13 +295,14 @@ export function useAtlasKnowledge() {
   const [storageStatus, setStorageStatus] = useState<"loading" | "syncing" | "ready" | "error" | "signed-out">("loading");
   const [storageError, setStorageError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [legacyRefresh,setLegacyRefresh]=useState(0);
   const savingRef = useRef(false);
   const authEpoch = useRef(0);
   const lastVerified = useRef<{ uid: string; version: DraftVersion } | null>(null);
   const legacyAvailable = useMemo(() => {
     const data = loadAtlasStorage(uid);
     return data.universities.length + data.sources.length + data.programs.length > 0;
-  }, [uid]);
+  }, [uid,legacyRefresh]);
 
   useEffect(() => {
     let mounted = true;
@@ -399,11 +400,21 @@ export function useAtlasKnowledge() {
   }
 
   async function importLegacyAtlasData() {
-    if (!legacyAvailable) return;
-    if (universities.length || sources.length || programs.length) {
+    if(!legacyAvailable)return;
+    if(universities.length||sources.length||programs.length)
       throw new Error("Atlas trên Firestore đã có dữ liệu. Không thể tự động ghi đè bằng bản local cũ.");
-    }
-    await persist(loadAtlasStorage(uid));
+    const legacy=loadAtlasStorage(uid);
+    await persist(legacy);
+    if(!uid||auth.currentUser?.uid!==uid)throw new Error("Phiên tài khoản đã thay đổi sau khi di chuyển dữ liệu Atlas.");
+    const verified=await getDocFromServer(doc(db,"atlas_workspaces",uid));
+    if(!verified.exists()||!isMatchingAccountRecord(verified.data(),uid))
+      throw new Error("Firestore chưa xác nhận đúng chủ sở hữu của dữ liệu Atlas đã di chuyển.");
+    const saved=atlasWorkspacePayload(verified.data());
+    if(draftPayloadSignature(saved)!==draftPayloadSignature(legacy))
+      throw new Error("Dữ liệu Atlas trên Firestore chưa khớp hoàn toàn; bản cũ trên thiết bị được giữ nguyên.");
+    try{window.localStorage.removeItem(ATLAS_STORAGE_KEY);}
+    catch{setStorageError("Đã xác nhận dữ liệu Atlas trên Firestore, nhưng chưa xóa được bản sao cũ trên thiết bị.");}
+    setLegacyRefresh(value=>value+1);
   }
 
   const universityMap = useMemo(() => {
