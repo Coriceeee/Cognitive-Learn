@@ -92,7 +92,7 @@ test('CP125 editor restores, persists changes in memory, and clears the draft on
   assert.ok(ui.includes('commitItems(removeDraftChoice(items,item.id))'));
   assert.ok(ui.includes('loadAtlasAspirationDraft(nextUid)'));
   assert.ok(ui.includes('saveAtlasAspirationDraft(uid,next,revisionRef.current)'));
-  assert.ok(ui.includes('Bản nháp được lưu theo tài khoản'));
+  assert.match(ui,/bản nháp được lưu theo tài khoản/i);
   assert.doesNotMatch(ui, /localStorage|sessionStorage|setDoc\(|addDoc\(/);
   const repository = read('src/lib/atlasAspirationDraftRepository.ts');
   assert.ok(repository.includes('getDocFromServer'));
