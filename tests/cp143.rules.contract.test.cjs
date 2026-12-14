@@ -15,7 +15,8 @@ test('CP143 rules candidate extends the frozen CP142 candidate without editing i
   assert.match(rules,/function validExamCalendar\(uid\)/);
   assert.match(rules,/function validStudentPreferences\(uid\)/);
   assert.match(rules,/function validAdvisorTurn\(uid\)/);
-  assert.ok(rules.includes(previous));
+  const added=rules.slice(rules.indexOf('    // CP143:'),rules.indexOf('    // CP142:'));
+  assert.equal(rules.replace(added,''),previous);
 });
 
 test('CP143 calendar, preferences and chat rules are owner-scoped, bounded and consent-gated',()=>{
