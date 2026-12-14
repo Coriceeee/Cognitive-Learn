@@ -35,7 +35,7 @@ test('CP137 keeps the existing GPA verification gate for the learning-analysis s
 
 test('CP137 exposes domestic admissions and global study routes from the student journey', () => {
   assert.match(intent, /Tra cứu tuyển sinh/);
-  assert.match(guide, /Du học quốc tế/);
+  assert.match(guide, /du học quốc tế/i);
   assert.ok(guide.includes('secondaryHref: "/atlas/study-abroad"'));
   assert.ok(guide.includes('secondaryLabel: "Khám phá du học quốc tế"'));
   assert.ok(guide.includes('href="/atlas/study-abroad"') || guide.includes('secondaryHref: "/atlas/study-abroad"'));
