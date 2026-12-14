@@ -24,9 +24,6 @@ export type ExamCalendarState =
 function assertOwner(uid: string) {
   if (!uid || auth.currentUser?.uid !== uid) throw new Error("Phiên đăng nhập đã thay đổi; từ chối truy cập lịch thi.");
 }
-function revisionOf(raw: Record<string, unknown> | null): number {
-  return raw && Number.isSafeInteger(raw.revision) && Number(raw.revision) >= 1 ? Number(raw.revision) : 0;
-}
 function validateStored(raw: Record<string, unknown>, uid: string): StoredExamCalendar {
   if (!isMatchingAccountRecord(raw, uid) || raw.schemaVersion !== 1 ||
       !Number.isSafeInteger(raw.revision) || Number(raw.revision) < 1 ||
@@ -76,7 +73,7 @@ export async function migrateLegacyExamCalendar(uid: string): Promise<"NONE" | "
   const saved=validateStored(verified.data(),uid);
   const savedIds=new Set(saved.events.map(item=>item.id));
   if(!legacyEvents.every(item=>savedIds.has(item.id)))
-    throw new Error("Firest​ore chưa xác nhận đủ các mục của bản lịch cũ; bản trên thiết bị được giữ nguyên.");
+    throw new Error("Firestore chưa xác nhận đủ các mục của bản lịch cũ; bản trên thiết bị được giữ nguyên.");
   try { window.localStorage.removeItem(key); }
   catch { /* Firestore is already authoritative; an old copy may remain for manual cleanup. */ }
   return "MIGRATED";
