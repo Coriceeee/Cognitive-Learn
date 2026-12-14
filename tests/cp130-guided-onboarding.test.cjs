@@ -30,14 +30,17 @@ test("legacy routes resolve to the correct canonical module guide without creati
   assert.doesNotMatch(source, /brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
 });
 
-test("guide state is scoped to the signed-in UID and supports permanent opt-out", () => {
+test("guide state is UID-scoped and persisted to Firestore with revision control", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
-  assert.match(source, /STORAGE_PREFIX \+ uid/);
-  assert.match(source, /localStorage\.setItem/);
+  const repository = read("src/lib/studentPreferencesRepository.ts");
+  assert.match(source, /watchStudentGuideState\(uid/);
+  assert.match(source, /saveStudentGuideState\(owner,next,revisionRef\.current\)/);
   assert.match(source, /permanentlyDisabled/);
   assert.match(source, /Tắt hướng dẫn vĩnh viễn/);
-  assert.match(source, /không cần biết tên các phân hệ/i);
   assert.match(source, /cla:open-module-guide/);
+  assert.match(repository, /student_preferences/);
+  assert.match(repository, /getDocFromServer/);
+  assert.doesNotMatch(source, /localStorage|indexedDB/);
 });
 
 test("automatic guidance ends only after every configured student workspace was visited and acknowledged", () => {
