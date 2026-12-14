@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record, mvp-batch1-core-intelligence]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -79,6 +79,8 @@ jobs:
         run: npm run test:cp124:admission-goal-validation
       - name: CP125 — Same-session ATLAS aspiration draft continuity
         run: npm run test:cp125:atlas-draft-continuity
+      - name: MVP Batch 1 — Career Intelligence, National Admission Directory and Aspiration Persistence
+        run: npm run test:batch1:core-intelligence
       - name: CP126 — Cognitive Observatory login experience and auth invariants
         run: npm run test:cp77:login-copy
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
