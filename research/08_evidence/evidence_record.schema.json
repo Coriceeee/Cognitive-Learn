@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": [
     "schemaVersion",
+    "canonicalizationVersion",
     "resultId",
     "resultType",
     "evidenceClass",
@@ -32,74 +33,230 @@
     "integrityHash"
   ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "resultId": { "type": "string", "format": "uuid" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "resultId": {
+      "type": "string",
+      "format": "uuid"
+    },
     "resultType": {
       "type": "string",
-      "enum": ["CognitiveScore", "Prediction", "Simulation", "CareerFit", "AdmissionFit", "Recommendation"]
+      "enum": [
+        "CognitiveScore",
+        "Prediction",
+        "Simulation",
+        "CareerFit",
+        "AdmissionFit",
+        "Recommendation"
+      ]
     },
     "evidenceClass": {
       "type": "string",
-      "enum": ["T", "S", "O", "E"],
+      "enum": [
+        "T",
+        "S",
+        "O",
+        "E"
+      ],
       "description": "Technical, synthetic/demo, observational participant data, or external source."
     },
     "participantPseudonym": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "minLength": 16,
       "maxLength": 80,
       "pattern": "^[A-Za-z0-9_-]+$"
     },
-    "consentRef": { "type": ["string", "null"], "maxLength": 160 },
-    "inputSnapshotId": { "type": "string", "format": "uuid" },
-    "inputSnapshotHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "consentRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "inputSnapshotId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "inputSnapshotHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
     "engine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version"],
+      "required": [
+        "name",
+        "version"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "mappingVersion": { "type": ["string", "null"], "maxLength": 80 },
-        "specificationVersion": { "type": ["string", "null"], "maxLength": 80 }
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "mappingVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "specificationVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        }
       }
     },
-    "datasetVersion": { "type": "string", "minLength": 1, "maxLength": 120 },
-    "featureVersion": { "type": "string", "minLength": 1, "maxLength": 120 },
-    "modelVersion": { "type": ["string", "null"], "maxLength": 120 },
+    "datasetVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "featureVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "modelVersion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
     "formulaOrModel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "name", "version"],
+      "required": [
+        "kind",
+        "name",
+        "version"
+      ],
       "properties": {
-        "kind": { "type": "string", "enum": ["formula", "model", "rule-based", "strategy"] },
-        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "version": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "configurationHash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+        "kind": {
+          "type": "string",
+          "enum": [
+            "formula",
+            "model",
+            "rule-based",
+            "strategy"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "configurationHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
     "output": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "probability", "unit", "status"],
+      "required": [
+        "value",
+        "probability",
+        "unit",
+        "status"
+      ],
       "properties": {
-        "value": { "type": ["number", "string", "object", "null"] },
-        "probability": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
-        "unit": { "type": ["string", "null"], "maxLength": 80 },
-        "status": { "type": "string", "enum": ["AVAILABLE", "INSUFFICIENT_DATA", "NOT_APPLICABLE"] }
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "AVAILABLE",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        }
       }
     },
-    "probabilityCalibrationRef": { "type": ["string", "null"], "maxLength": 200 },
+    "probabilityCalibrationRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
     "uncertainty": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "value", "method"],
+      "required": [
+        "type",
+        "value",
+        "method"
+      ],
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["NOT_CALIBRATED", "PREDICTION_INTERVAL", "ENSEMBLE_UNCERTAINTY", "EMPIRICAL_ERROR_BAND", "NOT_APPLICABLE"]
+          "enum": [
+            "NOT_CALIBRATED",
+            "PREDICTION_INTERVAL",
+            "ENSEMBLE_UNCERTAINTY",
+            "EMPIRICAL_ERROR_BAND",
+            "NOT_APPLICABLE"
+          ]
         },
-        "value": { "type": ["number", "string", "object", "null"] },
-        "method": { "type": ["string", "null"], "maxLength": 160 }
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160
+        }
       }
     },
     "factors": {
@@ -107,69 +264,247 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "value", "direction"],
+        "required": [
+          "name",
+          "value",
+          "direction"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-          "value": { "type": ["number", "string", "null"] },
-          "direction": { "type": "string", "enum": ["positive", "negative", "neutral", "unknown"] },
-          "weight": { "type": ["number", "null"] },
-          "attribution": { "type": ["number", "string", "null"] },
-          "explanationMethod": { "type": ["string", "null"], "maxLength": 120 }
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "neutral",
+              "unknown"
+            ]
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "attribution": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "explanationMethod": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          }
         }
       }
     },
-    "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 240 } },
-    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
-    "sourceVersions": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 160 } },
-    "codeCommitHash": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" },
-    "createdAt": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "sourceVersions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "codeCommitHash": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
     "humanOverride": {
       "oneOf": [
-        { "type": "null" },
+        {
+          "type": "null"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["actorRef", "reason", "createdAt", "beforeValue", "afterValue"],
+          "required": [
+            "actorRef",
+            "reason",
+            "createdAt",
+            "beforeValue",
+            "afterValue"
+          ],
           "properties": {
-            "actorRef": { "type": "string", "minLength": 1, "maxLength": 120 },
-            "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
-            "createdAt": { "type": "string", "format": "date-time", "pattern": "Z$" },
-            "beforeValue": { "type": ["number", "string", "object", "null"] },
-            "afterValue": { "type": ["number", "string", "object", "null"] }
+            "actorRef": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "beforeValue": {
+              "type": [
+                "number",
+                "string",
+                "object",
+                "null"
+              ]
+            },
+            "afterValue": {
+              "type": [
+                "number",
+                "string",
+                "object",
+                "null"
+              ]
+            }
           }
         }
       ]
     },
-    "integrityHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-    "previousRecordHash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
-    "supersedesRecordId": { "type": ["string", "null"], "format": "uuid" }
+    "integrityHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "previousRecordHash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "supersedesRecordId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "canonicalizationVersion": {
+      "const": "cla-json-c14n-v1"
+    }
   },
   "allOf": [
     {
-      "if": { "properties": { "evidenceClass": { "const": "O" } }, "required": ["evidenceClass"] },
+      "if": {
+        "properties": {
+          "evidenceClass": {
+            "const": "O"
+          }
+        },
+        "required": [
+          "evidenceClass"
+        ]
+      },
       "then": {
         "properties": {
-          "participantPseudonym": { "type": "string", "minLength": 16, "maxLength": 80 },
-          "consentRef": { "type": "string", "minLength": 1 }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "evidenceClass": { "enum": ["T", "S", "E"] } }, "required": ["evidenceClass"] },
-      "then": {
-        "properties": {
-          "participantPseudonym": { "type": "null" },
-          "consentRef": { "type": "null" }
+          "participantPseudonym": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 80
+          },
+          "consentRef": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
     {
       "if": {
-        "properties": { "output": { "properties": { "probability": { "type": "number" } }, "required": ["probability"] } },
-        "required": ["output"]
+        "properties": {
+          "evidenceClass": {
+            "enum": [
+              "T",
+              "S",
+              "E"
+            ]
+          }
+        },
+        "required": [
+          "evidenceClass"
+        ]
       },
-      "then": { "properties": { "probabilityCalibrationRef": { "type": "string", "minLength": 1 } } },
-      "else": { "properties": { "probabilityCalibrationRef": { "type": "null" } } }
+      "then": {
+        "properties": {
+          "participantPseudonym": {
+            "type": "null"
+          },
+          "consentRef": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "output": {
+            "properties": {
+              "probability": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "probability"
+            ]
+          }
+        },
+        "required": [
+          "output"
+        ]
+      },
+      "then": {
+        "properties": {
+          "probabilityCalibrationRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "probabilityCalibrationRef": {
+            "type": "null"
+          }
+        }
+      }
     }
   ]
 }
