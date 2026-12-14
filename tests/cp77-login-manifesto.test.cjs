@@ -11,7 +11,7 @@ const nativeStyles=read("src/styles/74-cla-login-reference-background.css");
 
 test("CP77: login uses the newly approved Cognitive Learn statement and leaves message copy space",()=>{
  for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","cla-login-message-slot","cla-login-message-accent","COGNITIVE","LEARN"])assert.ok(login.includes(phrase),phrase);
- assert.match(login,/<div className="cla-login-message-slot" aria-hidden="true">\s*<span className="cla-login-message-accent" \/>\s*<span className="cla-login-message-space" \/><\/div>/);
+ assert.match(login,/<div className="cla-login-message-slot">[\\s\\S]*?<p className="cla-login-message-copy">[\\s\\S]*?Bạn có thể chưa biết mình sẽ đi đâu,[\\s\\S]*?tin vào chính mình\\.[\\s\\S]*?<\\/p>[\\s\\S]*?<\\/div>/);
  assert.doesNotMatch(login,/cla-login-student-preview|Hiểu học lực\./);
 });
 
