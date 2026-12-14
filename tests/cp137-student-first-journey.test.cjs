@@ -93,8 +93,8 @@ test('student dashboard keeps intent copy full-width and all four journey explan
 });
 
 test('CP137 renders the four-stage journey directly without a collapsible dashboard wrapper', () => {
-  assert.match(page, /<StudentIntentGuide \/>[\\s\\S]*?<LearningCircuit/);
+  assert.match(page, /<StudentIntentGuide \/>[\s\S]*?<LearningCircuit/);
   assert.doesNotMatch(page, /<details className="cla-student-home-method">/);
-  assert.doesNotMatch(page, /Muốn hiểu cách CLA hoạt động\\?/);
-  assert.match(page, /<LearningCircuit[\\s\\S]*?gpaStatus=\\{gpaIntegrity\\.status\\}/);
+  assert.doesNotMatch(page, /Muốn hiểu cách CLA hoạt động\?/);
+  assert.match(page, /<LearningCircuit[\s\S]*?gpaStatus=\{gpaIntegrity\.status\}/);
 });
