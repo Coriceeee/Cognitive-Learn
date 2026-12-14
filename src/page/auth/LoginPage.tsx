@@ -504,8 +504,12 @@ export default function LoginPage() {
                       <path className="cla-password-eyes__closed" d="M3 13c3.2-4.6 8.8-4.6 12 0M25 13c3.2-4.6 8.8-4.6 12 0" />
                       <circle className="cla-password-eyes__open" cx="9" cy="10.5" r="6.1" />
                       <circle className="cla-password-eyes__open" cx="31" cy="10.5" r="6.1" />
-                      <circle className="cla-password-eyes__pupil" cx="9" cy="10.5" r="2.2" />
-                      <circle className="cla-password-eyes__pupil" cx="31" cy="10.5" r="2.2" />
+                      <circle className="cla-password-eyes__iris" cx="9" cy="10.5" r="3.45" />
+                      <circle className="cla-password-eyes__iris" cx="31" cy="10.5" r="3.45" />
+                      <circle className="cla-password-eyes__pupil" cx="9" cy="10.5" r="1.65" />
+                      <circle className="cla-password-eyes__pupil" cx="31" cy="10.5" r="1.65" />
+                      <circle className="cla-password-eyes__glint" cx="8" cy="9.4" r=".9" />
+                      <circle className="cla-password-eyes__glint" cx="30" cy="9.4" r=".9" />
                     </svg>
                   </button>
                 </div>
