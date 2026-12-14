@@ -9,47 +9,47 @@ const css=read("src/styles/74-cla-login-reference-background.css");
 const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
 
 test("CP127: approved login composition has one hero, one sign-in card and the reserved message space",()=>{
- assert.equal((login.match(/<h1\\b/g)||[]).length,1);
- assert.equal((login.match(/<h2\\b/g)||[]).length,1);
+ assert.equal((login.match(/<h1\b/g)||[]).length,1);
+ assert.equal((login.match(/<h2\b/g)||[]).length,1);
  for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-message-slot","Hiểu rõ hôm nay,","kiến tạo","ngày mai.","Đăng nhập","ĐĂNG NHẬP HỆ THỐNG","Tiếp tục hành trình của bạn."])assert.ok(login.includes(phrase),phrase);
 });
 
 test("CP127: journey and decorative elements are native SVG, not a baked-in image",()=>{
  for(const phrase of ["cla-login-journey-track","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art","Hồ sơ","Phân tích","Dự báo","Định hướng"])assert.ok(login.includes(phrase),phrase);
- assert.doesNotMatch(login,/cla-login-student-preview|login-background\\.webp/);
- assert.doesNotMatch(css,/background(?:-image)?\\s*:[^;]*url\\(/i);
+ assert.doesNotMatch(login,/cla-login-student-preview|login-background\.webp/);
+ assert.doesNotMatch(css,/background(?:-image)?\s*:[^;]*url\(/i);
  assert.match(css,/cla-login-journey-track-line/);
  assert.match(css,/cla-login-wave-art/);
 });
 
 test("CP127: header uses the official CLA mark and original wordmark",()=>{
- assert.match(login,/<img src="\\/cla-icon-512\\.png" alt="" aria-hidden="true" className="cla-login-brand__mark" \\/>/);
+ assert.match(login,/<img src="\/cla-icon-512\.png" alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
  assert.match(login,/<span className="cla-login-brand__wordmark" aria-hidden="true">/);
- assert.match(login,/<span>COGNITIVE<\\/span>/);
- assert.match(login,/<strong>LEARN<\\/strong>/);
- assert.doesNotMatch(login,/logo cla\\.png|appLogo/);
- assert.match(css,/\\.cla-login-brand__mark/);
- assert.match(css,/\\.cla-login-brand__wordmark strong/);
+ assert.match(login,/<span>COGNITIVE<\/span>/);
+ assert.match(login,/<strong>LEARN<\/strong>/);
+ assert.doesNotMatch(login,/logo cla\.png|appLogo/);
+ assert.match(css,/\.cla-login-brand__mark/);
+ assert.match(css,/\.cla-login-brand__wordmark strong/);
 });
 
 test("CP127: desktop proportions give the login card sufficient width and keep the hero fluid",()=>{
- assert.match(css,/grid-template-columns: minmax\\(0, 1\\.12fr\\) minmax\\(460px, \\.88fr\\)/);
- assert.match(css,/width: min\\(100%, 570px\\)/);
+ assert.match(css,/grid-template-columns: minmax\(0, 1\.12fr\) minmax\(460px, \.88fr\)/);
+ assert.match(css,/width: min\(100%, 570px\)/);
  assert.match(css,/height: auto !important/);
- assert.match(css,/min-height: min\\(740px, calc\\(100svh - 96px\\)\\)/);
- assert.match(css,/padding: clamp\\(30px, 4\\.8vw, 72px\\) clamp\\(28px, 5\\.2vw, 92px\\)/);
+ assert.match(css,/min-height: min\(740px, calc\(100svh - 96px\)\)/);
+ assert.match(css,/padding: clamp\(30px, 4\.8vw, 72px\) clamp\(28px, 5\.2vw, 92px\)/);
 });
 
 test("CP127: responsive layout preserves hierarchy on tablet and mobile",()=>{
- assert.match(css,/@media \\(max-width: 1180px\\)/);
- assert.match(css,/@media \\(max-width: 760px\\)/);
- assert.match(css,/@media \\(max-width: 520px\\)/);
+ assert.match(css,/@media \(max-width: 1180px\)/);
+ assert.match(css,/@media \(max-width: 760px\)/);
+ assert.match(css,/@media \(max-width: 520px\)/);
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/overflow-x: clip/);
 });
 
 test("CP127: two-eye password control remains accessible",()=>{
  assert.match(login,/cla-password-eyes is-visible/);
- assert.match(login,/aria-label=\\{passwordVisible \\? "Ẩn mật khẩu" : "Hiện mật khẩu"\\}/);
- assert.match(baseCss,/\\.cla-password-eyes\\.is-visible \\.cla-password-eyes__pupil/);
+ assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
+ assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
 });
