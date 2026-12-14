@@ -147,6 +147,8 @@ The command has been added to the repository scripts. It must be run on the deve
 The next slice defines the consent registry data contract and fail-closed server policy without enabling participant enrolment:
 
 - Separate identity mapping, pseudonymized participant record and append-only consent events.
+- Eligibility category is backed by a versioned institutional verification attestation; no date of birth is stored.
+- Guardian-verification and authenticated-actor policies are versioned in the approved governance manifest.
 - Random 192-bit research pseudonym; the account UID is not embedded in the research participant record.
 - Minor participants require both student assent and independently verified guardian permission; adults use a separate self-consent path.
 - A current-protocol withdrawal or decline blocks research collection; older protocol consent requires re-consent.
