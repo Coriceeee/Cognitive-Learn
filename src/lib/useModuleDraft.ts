@@ -275,5 +275,5 @@ export function useModuleDraft<T extends Record<string, unknown>>(moduleName: Mo
       }
     });
   }
-  return { draft, status, error, uid, conflict, save, markEditing, acceptRemote, isLocalOnly: () => false };
+  return { draft, status, error, uid, conflict, save, markEditing, acceptRemote };
 }
