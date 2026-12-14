@@ -221,7 +221,7 @@ export default function StudentStorageStatusPage() {
           <div className="cla-my-data-action-row">
             <div>
               <strong>Xuất dữ liệu của tôi</strong>
-              <small>Tải bản JSON từ dữ liệu đã được hệ thống xác nhận.</small>
+              <small>Tải bản JSON từ dữ liệu đã được hệ thống xác nhận. Bản xuất không nhúng tệp đính kèm dạng nhị phân.</small>
             </div>
             <button type="button" disabled={!user || !userDataExportEnabled || exportBusy} onClick={() => void exportUserData()}>
               {exportBusy ? "Đang tạo bản xuất…" : "Xuất dữ liệu"}
