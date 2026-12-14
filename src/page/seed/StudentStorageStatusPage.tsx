@@ -12,6 +12,7 @@ type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm t
 type Source={label:string;collection:string;child?:string};
 const sources:Source[]=[
   {label:"Thông tin tài khoản",collection:"users"},
+  {label:"Đồng ý và quyền riêng tư",collection:"student_consents"},
   {label:"Hồ sơ học tập",collection:"learning_profiles"},
   {label:"Bảng điểm",collection:"student_transcripts"},
   {label:"Lịch sử phân tích",collection:"learning_profiles",child:"cognitive_history"},
