@@ -11,7 +11,7 @@ import {
   admissionCombinations,
   getAdmissionCombination,
   getAdmissionMethodRule,
-} from "./examMethodRules";
+} from "./examMethodRules.ts";
 
 function clamp(value: number, min = 0, max = 100) {
   if (!Number.isFinite(value)) return min;

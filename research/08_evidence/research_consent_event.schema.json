@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cla:research:consent-event:v1",
+  "title": "CLA Research Consent Event v1",
+  "description": "Draft append-only consent event. No direct personal identifiers or consent artifact contents are stored here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "canonicalizationVersion",
+    "eventId",
+    "participantPseudonym",
+    "participantCategory",
+    "consentType",
+    "decision",
+    "protocolVersion",
+    "noticeVersion",
+    "formVersion",
+    "actorRole",
+    "actorRef",
+    "verificationMethod",
+    "verificationPolicyVersion",
+    "verificationRef",
+    "evidenceRef",
+    "recordedAt",
+    "integrityHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "canonicalizationVersion": {
+      "const": "cla-json-c14n-v1"
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "participantPseudonym": {
+      "type": "string",
+      "pattern": "^rp_[A-Za-z0-9_-]{32}$"
+    },
+    "participantCategory": {
+      "type": "string",
+      "enum": [
+        "MINOR",
+        "ADULT"
+      ]
+    },
+    "consentType": {
+      "type": "string",
+      "enum": [
+        "student_assent",
+        "guardian_permission",
+        "adult_self_consent"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "GRANTED",
+        "DECLINED",
+        "WITHDRAWN"
+      ]
+    },
+    "protocolVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "noticeVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "formVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "actorRole": {
+      "type": "string",
+      "enum": [
+        "student",
+        "verified_guardian",
+        "adult_participant"
+      ]
+    },
+    "actorRef": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160
+    },
+    "verificationMethod": {
+      "type": "string",
+      "enum": [
+        "AUTHENTICATED_STUDENT_SESSION",
+        "APPROVED_GUARDIAN_VERIFICATION",
+        "AUTHENTICATED_ADULT_SESSION"
+      ]
+    },
+    "verificationRef": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 160
+    },
+    "evidenceRef": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "integrityHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "verificationPolicyVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "participantCategory": {
+          "const": "MINOR"
+        },
+        "consentType": {
+          "const": "student_assent"
+        },
+        "actorRole": {
+          "const": "student"
+        },
+        "verificationMethod": {
+          "const": "AUTHENTICATED_STUDENT_SESSION"
+        },
+        "verificationRef": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
+    },
+    {
+      "properties": {
+        "participantCategory": {
+          "const": "MINOR"
+        },
+        "consentType": {
+          "const": "guardian_permission"
+        },
+        "actorRole": {
+          "const": "verified_guardian"
+        },
+        "verificationMethod": {
+          "const": "APPROVED_GUARDIAN_VERIFICATION"
+        },
+        "verificationRef": {
+          "type": "string",
+          "minLength": 8
+        }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
+    },
+    {
+      "properties": {
+        "participantCategory": {
+          "const": "ADULT"
+        },
+        "consentType": {
+          "const": "adult_self_consent"
+        },
+        "actorRole": {
+          "const": "adult_participant"
+        },
+        "verificationMethod": {
+          "const": "AUTHENTICATED_ADULT_SESSION"
+        },
+        "verificationRef": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "participantCategory",
+        "consentType",
+        "actorRole",
+        "verificationMethod",
+        "verificationRef"
+      ]
+    }
+  ]
+}

@@ -1,32 +1,43 @@
 import { useMemo, useState } from "react";
 import {
-  admissionYears, findOfficialUniversities, methodLabels, officialUniversities,
+  admissionYearOptions, findOfficialUniversities, getAdmissionYearStatus, methodLabels, officialUniversities,
   type AdmissionMethodTag, type AdmissionYear,
 } from "../../../data/officialAdmissionSources";
+import {
+  institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
+  officialMoetDirectorySource, vocationalProgrammeCatalogSource,
+} from "../../../lib/institutionDiscovery";
 
 const methodOptions = Object.entries(methodLabels) as [AdmissionMethodTag, string][];
 
 export default function OfficialAdmissionsExplorer() {
-  const [year, setYear] = useState<AdmissionYear>(2026);
+  const [year, setYear] = useState<AdmissionYear>(2027);
   const [field, setField] = useState("");
   const [method, setMethod] = useState<AdmissionMethodTag | "ALL">("ALL");
   const [compareAll, setCompareAll] = useState(true);
+  const [directoryQuery, setDirectoryQuery] = useState("");
+  const [directoryScope, setDirectoryScope] = useState<"ALL" | "REGISTRY_SOURCE" | "DISCOVERY_ONLY">("ALL");
+  const [showAllDirectory, setShowAllDirectory] = useState(false);
   const results = useMemo(() => findOfficialUniversities(field, year, method), [field, year, method]);
+  const yearStatus = getAdmissionYearStatus(year);
+  const directoryRows = useMemo(() => searchInstitutions(directoryQuery, directoryScope), [directoryQuery, directoryScope]);
+  const directorySummary = useMemo(() => institutionDiscoverySummary(), []);
   return (
     <section className="cla-source-explorer" id="atlas-official-admissions" aria-labelledby="atlas-source-title">
       <div className="cla-explorer-heading">
         <span className="cla-eyebrow">ATLAS · NGUỒN TUYỂN SINH ĐÃ ĐỐI CHIẾU</span>
-        <h2 id="atlas-source-title">Tra cứu trực tiếp 3 năm tuyển sinh 2024–2026</h2>
-        <p>Chọn lĩnh vực và phương thức để tìm trường đáng tìm hiểu. Những ngành cụ thể, điểm chuẩn, chỉ tiêu và điều kiện từng tổ hợp phải đối chiếu ở đề án của chính trường theo từng năm; CLA chưa tự động suy ra xác suất đỗ.</p>
+        <h2 id="atlas-source-title">Tra cứu tuyển sinh theo từng mùa 2024–2027</h2>
+        <p>Chọn lĩnh vực và phương thức để tìm trường có nguồn trong kho CLA. Những ngành cụ thể, điểm chuẩn, chỉ tiêu và điều kiện từng tổ hợp phải đối chiếu ở đề án của chính trường theo từng năm; CLA chưa tự động suy ra xác suất đỗ.</p>
       </div>
       <p><a href="https://tuyensinh.moet.gov.vn/ts/thong-tin" target="_blank" rel="noopener noreferrer">Tra cứu danh mục cơ sở đào tạo toàn quốc trên cổng Bộ GD&amp;ĐT ↗</a> · Các trường chưa có trong CLA vẫn có thể tra cứu tại đây.</p>
+      <p className="cla-source-caution" role="status">{yearStatus.message} {year === 2027 ? "Thông tin 2026 chỉ là dữ liệu lịch sử, không được tự động dùng thay điều kiện tuyển sinh 2027." : ""}</p>
       <div className="cla-explorer-filters">
         <label>Ngành / lĩnh vực muốn học
           <input type="search" value={field} placeholder="Ví dụ: CNTT, kỹ thuật, kinh doanh…" onChange={event => setField(event.target.value)} />
         </label>
         <label>Năm tham chiếu
           <select value={year} onChange={event => setYear(Number(event.target.value) as AdmissionYear)}>
-            {admissionYears.map(value => <option value={value} key={value}>{value}</option>)}
+            {admissionYearOptions.map(value => <option value={value} key={value}>{value}</option>)}
           </select>
         </label>
         <label>Phương thức xét tuyển
@@ -58,12 +69,42 @@ export default function OfficialAdmissionsExplorer() {
         })}
       </div>
       {results.length === 0 && <p className="cla-source-empty">Chưa có trường được xác minh cho bộ lọc này. Thử tìm lĩnh vực rộng hơn; không có kết quả không có nghĩa ngành/trường không tuyển.</p>}
+      <section className="cla-source-coverage" id="atlas-institution-directory" aria-labelledby="atlas-institution-directory-title">
+        <h2 id="atlas-institution-directory-title">Danh mục cơ sở đại học đang đối chiếu</h2>
+        <p>Danh mục này có {directorySummary.surveyEntries} tên cơ sở từ khảo sát Bộ GD&amp;ĐT tại thời điểm {institutionDiscoverySource.asOf}; {directorySummary.explicitlyLinked} tên đã được liên kết tường minh với registry nguồn của CLA, {directorySummary.discoveryOnly} tên mới ở mức phát hiện. Đây là danh sách khảo sát một phần, không phải mẫu số toàn quốc và không bao gồm đầy đủ các trường cao đẳng.</p>
+        <p><a href={institutionDiscoverySource.url} target="_blank" rel="noopener noreferrer">{institutionDiscoverySource.label} ↗</a>. Danh sách được chép từ văn bản PDF; chưa có xác minh trực quan từng trang và không được dùng như mã trường hay bằng chứng tuyển sinh.</p>
+        <p>Cổng tuyển sinh Bộ GD&amp;ĐT hiển thị tổng số <strong>{officialMoetDirectorySource.reportedUnits} đơn vị</strong> tại thời điểm {officialMoetDirectorySource.asOf}. CLA chưa nhập và đối chiếu độc lập đủ danh sách này; con số của cổng Bộ không được dùng làm số bản ghi đã tích hợp trong CLA. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục chính thức của Bộ ↗</a></p>
+        <p>Đối với trường cao đẳng và giáo dục nghề nghiệp, cần đối chiếu mã ngành/nghề theo <a href={vocationalProgrammeCatalogSource.url} target="_blank" rel="noopener noreferrer">{vocationalProgrammeCatalogSource.name}</a>, có hiệu lực từ {vocationalProgrammeCatalogSource.effectiveFrom}; không tự động dùng mã ngành cũ nếu chưa có bảng chuyển đổi.</p>
+        <div className="cla-explorer-filters">
+          <label>Tìm cơ sở đào tạo
+            <input type="search" value={directoryQuery} onChange={event=>{setDirectoryQuery(event.target.value);setShowAllDirectory(false);}} placeholder="Tên trường hoặc tên đại học vùng…" />
+          </label>
+          <label>Trạng thái trong CLA
+            <select value={directoryScope} onChange={event=>{setDirectoryScope(event.target.value as typeof directoryScope);setShowAllDirectory(false);}}>
+              <option value="ALL">Tất cả cơ sở trong danh sách</option>
+              <option value="REGISTRY_SOURCE">Đã có hồ sơ nguồn trong Atlas</option>
+              <option value="DISCOVERY_ONLY">Mới phát hiện, cần đối chiếu</option>
+            </select>
+          </label>
+        </div>
+        <p className="cla-source-count" role="status">{directoryRows.length} / {directorySummary.entries} cơ sở khớp tìm kiếm. Mục “đã có hồ sơ nguồn” không có nghĩa mọi ngành và phương thức đã được xác minh.</p>
+        <ul className="cla-institution-directory">
+          {(showAllDirectory?directoryRows:directoryRows.slice(0,20)).map(row=><li key={row.id}>
+            <strong>{row.name}</strong>
+            <small>{row.status==="REGISTRY_SOURCE"?"Có hồ sơ nguồn trong Atlas; cần kiểm tra dữ liệu theo từng năm.":"Mới có tên trong danh sách khảo sát; chưa đối chiếu đầy đủ mã trường và dữ liệu tuyển sinh."}</small>
+            {row.admissionCode&&<small>Mã đã đối chiếu: {row.admissionCode}</small>}
+            {row.portal&&<a href={row.portal} target="_blank" rel="noopener noreferrer">Mở cổng trường ↗</a>}
+          </li>)}
+        </ul>
+        {directoryRows.length>20&&<button type="button" className="cla-study-jump" onClick={()=>setShowAllDirectory(value=>!value)}>{showAllDirectory?"Thu gọn danh sách":`Hiển thị toàn bộ ${directoryRows.length} kết quả`}</button>}
+        <p className="cla-source-caution">Các cơ sở chỉ có tên trong danh sách khám phá chưa được coi là đã có ngành, mã ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn đã xác minh. Danh mục cao đẳng cần được đối chiếu từ một nguồn chính thức riêng.</p>
+      </section>
       <div className="cla-compare-toggle">
         <label><input type="checkbox" checked={compareAll} onChange={event => setCompareAll(event.target.checked)} /> Hiển thị nguồn ba năm của từng trường để so sánh thay đổi</label>
       </div>
       {compareAll && <div className="cla-source-compare" role="region" aria-label="Bảng đối chiếu 3 năm" tabIndex={0}>
-        <table><thead><tr><th scope="col">Trường</th>{admissionYears.map(y => <th scope="col" key={y}>Năm {y}</th>)}</tr></thead><tbody>
-          {results.map(u => <tr key={u.id}><th scope="row">{u.name}</th>{admissionYears.map(y => {
+        <table><thead><tr><th scope="col">Trường</th>{admissionYearOptions.map(y => <th scope="col" key={y}>Năm {y}</th>)}</tr></thead><tbody>
+          {results.map(u => <tr key={u.id}><th scope="row">{u.name}</th>{admissionYearOptions.map(y => {
             const record = u.years.find(item => item.year === y);
             return <td key={y}>{record ? <><a target="_blank" rel="noopener noreferrer" href={record.schemeUrl}>Xem văn bản năm {y}</a><small>{record.methods.length ? record.methods.map(tag => methodLabels[tag]).join(" · ") : "Cần đọc và chuẩn hóa đề án"}</small></> : "Chưa đối chiếu"}</td>;
           })}</tr>)}

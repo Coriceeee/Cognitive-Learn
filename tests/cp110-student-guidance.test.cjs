@@ -12,7 +12,7 @@ const entry = read("src/styles.css");
 
 test("a first-time learner sees a plain-language starting point and one state-aware next action", () => {
   assert.ok(page.includes("BẮT ĐẦU TỪ ĐÂY"));
-  assert.ok(page.includes("Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có."));
+  assert.ok(page.includes("Chưa cần chọn ngành hoặc trường ngay. Hãy bắt đầu với thông tin và điểm số bạn đang có."));
   assert.ok(page.includes("nextActionHref"));
   assert.ok(page.includes("nextActionLabel"));
   assert.ok(circuit.includes("BẮT ĐẦU TẠI ĐÂY"));

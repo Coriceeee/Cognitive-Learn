@@ -30,7 +30,7 @@ const temporal=loadPure('src/lib/temporalStudentIntelligence.ts',{
   './dynamicStudentState.ts':dynamic,
   './demoTemporalSeed.ts':demoTemporal,
 });
-function harness() {
+function harness(calculateCognitiveOverride) {
   let idx = 0, authCallback, cleanup;
   const values = [], watchers = [], requests = [];
   const auth = {currentUser:null};
@@ -53,7 +53,7 @@ function harness() {
     },
     '../../../lib/firebase':{auth,db:{}},
     '../../../engines/cognitive/cognitiveEngine':{
-      calculateCognitive:profile=>({overallScore:profile.gpa10,scoreAvailable:false,dimensions:[],nextActions:[]}),
+      calculateCognitive:calculateCognitiveOverride ?? (profile=>({overallScore:profile.gpa10,scoreAvailable:false,dimensions:[],nextActions:[]})),
     },
     '../../../engines/history/cognitiveHistoryRepository':{
       getVerifiedCognitiveHistory:uid=>new Promise((resolve,reject)=>requests.push({uid,resolve,reject})),
@@ -201,4 +201,95 @@ test('CP38 stale same-owner history cannot populate a newer state',async()=>{
  h.emit(w,raw);h.emit(w,{...raw,updatedAt:{seconds:1794960001,nanoseconds:0}});
  h.requests[1].resolve([]);await flush();assert.equal(h.values[9].status,'NO_HISTORY');
  h.requests[0].resolve([{id:'bad'}]);await flush();assert.equal(h.values[9].status,'NO_HISTORY');h.authChanged(null);assert.equal(h.values[8],null);assert.equal(h.values[9],null);h.close();
+});
+
+
+const cp136Adapter = loadPure('src/lib/cognitiveAdapter.ts');
+const cp136Composite = loadPure('src/lib/cognitiveCompositeFormula.ts');
+
+const cp136Engine = loadPure(
+  'src/engines/cognitive/cognitiveEngine.ts',
+  {
+    '../../lib/cognitiveAdapter.ts': cp136Adapter,
+    '../../lib/cognitiveCompositeFormula.ts': cp136Composite,
+  }
+);
+
+test('CP136-01 legacy missing inputs are not observed zero', () => {
+  const h = harness(cp136Engine.calculateCognitive);
+  try {
+    h.authChanged(uidA);
+    h.emit(h.latest(uidA), {
+      userId: uidA,
+      dataScope: 'student',
+      profile: {fullName: 'Synthetic QA'},
+      behavior: {
+        planCompletionRate: null,
+        motivationLevel: '',
+      },
+    });
+
+    assert.equal(h.values[4], true);
+
+    const result = h.values[1];
+
+    assert.equal(result.scoreAvailable, false);
+    assert.deepEqual(result.vector.availableDimensions, []);
+
+    for (const code of ['SCI','MAS','CSL','GVI','BDI','FRI','CRI']) {
+      assert.equal(result.vector.sourceDetails[code].status, 'MISSING');
+    }
+  } finally {
+    h.close();
+  }
+});
+
+test('CP136-02 explicitly entered zero remains observed', () => {
+  const h = harness(cp136Engine.calculateCognitive);
+  try {
+    h.authChanged(uidA);
+    h.emit(h.latest(uidA), {
+      userId: uidA,
+      dataScope: 'student',
+      profile: {fullName: 'Synthetic QA'},
+      behavior: {
+        planCompletionRate: 0,
+        motivationLevel: 0,
+        learningStrategy: 0,
+        goalSwitchFrequency: 0,
+        taskAbandonmentRate: 0,
+        contextSwitchRate: 0,
+      },
+    });
+
+    const result = h.values[1];
+
+    assert.equal(result.scoreAvailable, true);
+
+    for (const code of ['SCI','MAS','CSL','GVI','FRI','CRI']) {
+      assert.ok(result.vector.availableDimensions.includes(code));
+      assert.equal(result[code], 0);
+      assert.notEqual(result.vector.sourceDetails[code].status, 'MISSING');
+    }
+
+    assert.ok(result.missingDimensions.includes('BDI'));
+  } finally {
+    h.close();
+  }
+});
+
+test('CP136-03 persisted measurement is not silently recalculated', () => {
+  const h = harness(() => {
+    throw new Error('Unexpected recalculation');
+  });
+
+  try {
+    h.authChanged(uidA);
+    h.emit(h.latest(uidA), profile(uidA, 'Synthetic QA', 8));
+
+    assert.equal(h.values[4], true);
+    assert.equal(h.values[1].overallScore, 8);
+  } finally {
+    h.close();
+  }
 });

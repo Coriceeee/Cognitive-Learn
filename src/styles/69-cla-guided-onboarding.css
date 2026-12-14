@@ -1,0 +1,84 @@
+.cla-guided-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 32, 49, .48);
+  backdrop-filter: blur(7px);
+}
+.cla-guided-tour {
+  width: min(590px, 100%);
+  max-height: min(780px, calc(100dvh - 40px));
+  overflow: auto;
+  padding: clamp(20px, 4vw, 30px);
+  border: 1px solid #d8e5ef;
+  border-radius: 22px;
+  background: #fff;
+  color: #1c3448;
+  box-shadow: 0 28px 90px rgba(16, 42, 67, .25);
+}
+.cla-guided-tour-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+.cla-guided-tour-brand { display:flex; align-items:center; gap:9px; color:#5d7890; font-size:10px; font-weight:850; letter-spacing:.12em; }
+.cla-guided-tour-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:#eaf3fb; color:#28638e; font-size:12px; letter-spacing:0; }
+.cla-guided-tour-close { display:grid; place-items:center; width:36px; height:36px; border:1px solid #d9e4ed; border-radius:11px; background:#fff; color:#536b7f; font-size:23px; cursor:pointer; }
+.cla-guided-tour-eyebrow { display:block; margin-bottom:9px; color:#4c83a7; font-size:10px; font-weight:850; letter-spacing:.1em; }
+.cla-guided-tour h2 { margin:0 0 10px; color:#173b57; font-size:clamp(24px,4vw,32px); line-height:1.2; letter-spacing:-.025em; }
+.cla-guided-tour > p { margin:0 0 18px; color:#526b80; font-size:14px; line-height:1.75; }
+.cla-guided-tour-welcome-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:20px 0; }
+.cla-guided-tour-welcome-steps article { display:flex; flex-direction:column; gap:5px; min-width:0; padding:13px 11px; border:1px solid #e0eaf2; border-radius:13px; background:#f7fafc; }
+.cla-guided-tour-welcome-steps b { color:#4d91b9; font-size:11px; }
+.cla-guided-tour-welcome-steps strong { color:#254b67; font-size:12px; line-height:1.35; }
+.cla-guided-tour-welcome-steps span { color:#6a8092; font-size:10px; line-height:1.5; }
+.cla-guided-tour-progress { height:5px; overflow:hidden; margin:18px 0 8px; border-radius:999px; background:#e8eff5; }
+.cla-guided-tour-progress span { display:block; height:100%; border-radius:inherit; background:#438bb5; transition:width .2s ease; }
+.cla-guided-tour-step-count { margin-bottom:9px; color:#68839a; font-size:9px; font-weight:850; letter-spacing:.12em; }
+.cla-guided-tour-step-card { display:flex; gap:13px; align-items:flex-start; min-height:118px; padding:17px; border:1px solid #d9e7f1; border-radius:15px; background:linear-gradient(135deg,#f6faff,#fff); }
+.cla-guided-tour-step-card > span { display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; border-radius:10px; background:#e4f0f8; color:#28648d; font-size:11px; font-weight:850; }
+.cla-guided-tour-step-card p { margin:2px 0 0; color:#3f5d74; font-size:14px; line-height:1.75; }
+.cla-guided-tour-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:17px; }
+.cla-guided-tour-actions > a { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:10px 14px; border:1px solid #d8e5ef; border-radius:11px; color:#315f80; background:#f7fafc; font-size:12px; font-weight:800; text-decoration:none; }
+.cla-guided-tour-actions > a.is-primary { border-color:#2e719e; background:#286b98; color:#fff; }
+.cla-guided-tour-actions--welcome { align-items:stretch; flex-direction:column; }
+.cla-guided-tour-actions--welcome > a { width:100%; justify-content:space-between; }
+.cla-guided-tour-text-button { border:0; padding:7px 2px; background:transparent; color:#607b90; font-size:11px; font-weight:750; cursor:pointer; }
+.cla-guided-tour-step-actions { display:flex; gap:8px; margin-left:auto; }
+.cla-guided-tour-step-actions button { min-height:38px; padding:8px 12px; border:1px solid #d9e4ed; border-radius:10px; background:#fff; color:#48657d; font-size:11px; font-weight:800; cursor:pointer; }
+.cla-guided-tour-step-actions button:disabled { opacity:.42; cursor:not-allowed; }
+.cla-guided-tour-step-actions button.is-next { border-color:#2e719e; background:#286b98; color:#fff; }
+.cla-guided-tour-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; margin-top:22px; padding-top:14px; border-top:1px solid #e8eef3; }
+.cla-guided-tour-footer button { border:0; padding:4px 0; background:transparent; color:#8a5660; font-size:10px; font-weight:850; cursor:pointer; }
+.cla-guided-tour-footer span { color:#8193a2; font-size:9px; }
+.cla-guided-tour a:focus-visible, .cla-guided-tour button:focus-visible { outline:3px solid rgba(48,125,181,.42); outline-offset:3px; }
+.cla-guided-help-trigger { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:6px 10px; border:1px solid #d7e4ee; border-radius:10px; background:#f7fafc; color:#3c6b8d; font-size:10px; font-weight:850; cursor:pointer; }
+.cla-guided-help-trigger > span { display:grid; place-items:center; width:16px; height:16px; border-radius:50%; background:#e4eff7; color:#2d6e98; font-size:10px; }
+:root[data-theme="dark"] .cla-guided-tour, [data-theme="dark"] .cla-guided-tour { border-color:#39566c; background:#182c3e; color:#e6f0f7; }
+:root[data-theme="dark"] .cla-guided-tour h2, [data-theme="dark"] .cla-guided-tour h2 { color:#e6f2fb; }
+:root[data-theme="dark"] .cla-guided-tour > p, [data-theme="dark"] .cla-guided-tour > p,
+:root[data-theme="dark"] .cla-guided-tour-step-card p, [data-theme="dark"] .cla-guided-tour-step-card p { color:#bfd0de; }
+:root[data-theme="dark"] .cla-guided-tour-welcome-steps article, [data-theme="dark"] .cla-guided-tour-welcome-steps article,
+:root[data-theme="dark"] .cla-guided-tour-step-card, [data-theme="dark"] .cla-guided-tour-step-card { border-color:#3b5a71; background:#20384d; }
+:root[data-theme="dark"] .cla-guided-tour-welcome-steps strong, [data-theme="dark"] .cla-guided-tour-welcome-steps strong { color:#d7e9f5; }
+:root[data-theme="dark"] .cla-guided-tour-welcome-steps span, [data-theme="dark"] .cla-guided-tour-welcome-steps span { color:#a9bfd0; }
+:root[data-theme="dark"] .cla-guided-tour-close, [data-theme="dark"] .cla-guided-tour-close,
+:root[data-theme="dark"] .cla-guided-tour-step-actions button, [data-theme="dark"] .cla-guided-tour-step-actions button,
+:root[data-theme="dark"] .cla-guided-tour-actions > a, [data-theme="dark"] .cla-guided-tour-actions > a { border-color:#48647b; background:#20394e; color:#d9eaf6; }
+:root[data-theme="dark"] .cla-guided-tour-actions > a.is-primary, [data-theme="dark"] .cla-guided-tour-step-actions button.is-next { background:#286b98; color:#fff; }
+:root[data-theme="dark"] .cla-guided-tour-footer { border-color:#3b5368; }
+:root[data-theme="dark"] .cla-guided-tour-footer button { color:#f0b6bd; }
+:root[data-theme="dark"] .cla-guided-help-trigger, [data-theme="dark"] .cla-guided-help-trigger { border-color:#456179; background:#20394e; color:#d5e8f5; }
+@media(max-width:620px) {
+  .cla-guided-tour-backdrop { align-items:end; padding:8px; }
+  .cla-guided-tour { max-height:calc(100dvh - 16px); padding:20px 16px; border-radius:20px 20px 14px 14px; }
+  .cla-guided-tour-welcome-steps { grid-template-columns:1fr; gap:7px; }
+  .cla-guided-tour-welcome-steps article { display:grid; grid-template-columns:26px 1fr; align-items:center; gap:3px 8px; }
+  .cla-guided-tour-welcome-steps article span { grid-column:2; }
+  .cla-guided-tour-actions { align-items:stretch; flex-direction:column; }
+  .cla-guided-tour-step-actions { width:100%; margin-left:0; }
+  .cla-guided-tour-step-actions button { flex:1; }
+  .cla-guided-tour-footer { align-items:flex-start; flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cla-guided-tour-progress span { transition:none; }
+}

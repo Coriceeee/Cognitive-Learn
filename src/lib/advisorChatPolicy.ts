@@ -41,9 +41,23 @@ export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, hist
   const cleanAnswer = answer.replace(/^\s*\d+[.)]\s+/gm, "");
   if (!/[0-9]|https?:\/\/|www\./i.test(cleanAnswer)) return false;
   const current = normalisedForRouting(question).trim().replace(/[?!.]+$/g, "").trim();
-  const dependent = /^(?:(?:con|vay|the)\s+)?(?:bao nhieu|la bao nhieu|nam nao|nam nay|nam sau|truong do|nganh do|cu the hon|noi ro hon|tai sao|vi sao|the nao|nhu the nao|co khong|thi sao|con nam\s+20\d{2}|nam\s+20\d{2})(?:\s+thi sao)?$/.test(current);
-  const lastUser = [...history].reverse().find(turn => turn.role === "user");
-  if (isDomesticAdmissionQuestion(question) || (dependent && lastUser && isDomesticAdmissionQuestion(lastUser.text))) return true;
+  const isDependent = (value: string) => /^(?:(?:con|vay|the)\s+)?(?:bao nhieu|la bao nhieu|nam nao|nam nay|nam sau|truong do|nganh do|cu the hon|noi ro hon|tai sao|vi sao|the nao|nhu the nao|co khong|thi sao|con nam\s+20\d{2}|nam\s+20\d{2})(?:\s+thi sao)?$/.test(value);
+  // CP141: chained admission context
+  if (isDomesticAdmissionQuestion(question)) return true;
+
+  if (isDependent(current)) {
+    for (const turn of [...history].reverse()) {
+      if (turn.role !== "user") continue;
+
+      const prior = normalisedForRouting(turn.text)
+        .trim().replace(/[?!.]+$/g, "").trim();
+
+      if (isDependent(prior)) continue;
+
+      if (isDomesticAdmissionQuestion(turn.text)) return true;
+      break;
+    }
+  }
   // The response itself may introduce admissions facts despite a general prompt.
   // Do not treat a model version, ordinary arithmetic or a page label as a fact claim.
   const factualTerms = /\b(diem chuan|diem trung tuyen|chi tieu|hoc phi|le phi|ma nganh|ma truong|han nop|ngay nop|nguong nhan ho so|ty le trung tuyen|xac suat trung tuyen|to hop xet tuyen)\b/;
@@ -107,25 +121,28 @@ export function safeAdvisorPageContext(value: unknown): AdvisorPageContext {
 }
 
 export function advisorPageContextFromPath(pathname: string): AdvisorPageContext {
+  if (typeof pathname !== "string") return "general";
   const path = pathname.replace(/\/$/, "") || "/";
+  const inWorkspace = (base: string) =>
+    path === base || path.startsWith(base + "/");
   if (path === "/student/profile") return "student-profile";
   if (path === "/student/transcript") return "student-transcript";
   if (path === "/student/storage") return "student-storage";
   if (path === "/student/modules") return "student-modules";
   if (path === "/student" || path === "/student/exams") return "student-dashboard";
   if (path === "/admin/diagnostics") return "admin-diagnostics";
-  if (path === "/admin") return "admin";
-  if (path.startsWith("/atlas/study-abroad") || path === "/study-abroad" || path === "/haven/study-abroad") return "study-abroad";
-  if (path.startsWith("/atlas")) return "atlas";
-  if (path.startsWith("/origo")) return "origo";
-  if (path.startsWith("/noesis")) return "noesis";
-  if (path.startsWith("/lumen")) return "lumen";
-  if (path.startsWith("/pronoia")) return "pronoia";
-  if (path.startsWith("/orion")) return "orion";
-  if (path.startsWith("/evidentia")) return "evidentia";
-  if (path.startsWith("/praxis")) return "praxis";
-  if (path.startsWith("/pulse")) return "pulse";
-  if (path.startsWith("/haven")) return "haven";
+  if (path === "/admin" || path === "/admin/audit") return "admin";
+  if (inWorkspace("/atlas/study-abroad") || path === "/study-abroad" || path === "/haven/study-abroad") return "study-abroad";
+  if (inWorkspace("/atlas")) return "atlas";
+  if (inWorkspace("/origo")) return "origo";
+  if (inWorkspace("/noesis")) return "noesis";
+  if (inWorkspace("/lumen")) return "lumen";
+  if (inWorkspace("/pronoia")) return "pronoia";
+  if (inWorkspace("/orion")) return "orion";
+  if (inWorkspace("/evidentia")) return "evidentia";
+  if (inWorkspace("/praxis")) return "praxis";
+  if (inWorkspace("/pulse")) return "pulse";
+  if (inWorkspace("/haven")) return "haven";
   return "general";
 }
 

@@ -5,10 +5,10 @@ const path = require('node:path');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('CP32-01: Lumen signal radar only plots dimensions explicitly marked available', () => {
+test('CP32-01: NOESIS plain-language bars only plot dimensions explicitly marked available', () => {
   const source = read('src/page/lumen/components/LumenSignalAtlas.tsx');
   assert.match(source, /item\?\.available === true/);
-  assert.match(source, /coreValues\.length >= 3/);
+  assert.match(source, /coreValues\.length > 0/);
   assert.match(source, /không được thay bằng 0/i);
   assert.match(source, /mappingVersion/);
 });

@@ -1326,6 +1326,7 @@ export default function TrangNhapHoSoHocTap() {
               <strong>Thông tin tự đánh giá phục vụ phân tích thử nghiệm</strong>
               <p>
                 Điền 5 thông tin học tập cơ bản ở nhóm đầu. Ba chỉ báo bổ sung ở nhóm sau có thể để trống nếu bạn chưa theo dõi hoặc không chắc.
+                Các mức 0–100 là tự ước lượng, không phải điểm bài kiểm tra. Biểu mẫu hiện chưa khóa kỳ đo hoặc mốc chuẩn 0/50/100; vì vậy các con số này chỉ là proxy thử nghiệm, chưa phải thang đo chuẩn hóa.
                 Đây không phải bài kiểm tra tâm lý hay chẩn đoán; dữ liệu thiếu được ghi nhận riêng, không tự đổi thành 0.
               </p>
             </div>

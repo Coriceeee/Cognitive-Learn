@@ -1,5 +1,5 @@
 import { computeCognitiveComposite } from "../../lib/cognitiveCompositeFormula.ts";
-import { createCognitiveVector, type CognitiveVector, type CognitiveCode } from "../../lib/cognitiveAdapter.ts";
+import { createCognitiveVector, NOESIS_PRODUCTION_THRESHOLDS, type CognitiveVector, type CognitiveCode } from "../../lib/cognitiveAdapter.ts";
 
 export type CognitiveRisk = "LOW" | "MEDIUM" | "HIGH" | "UNKNOWN";
 export type CognitiveTrend = "IMPROVING" | "STABLE" | "DECLINING" | "UNKNOWN";
@@ -35,7 +35,7 @@ export type CognitiveResult = {
 
 const DESCRIPTIONS: Record<CognitiveCode, { name: string; description: string }> = {
   SCI: { name: "Self Coherence Index (proxy thử nghiệm)", description: "Chỉ báo thay thế từ nhất quán hành động/hoàn thành kế hoạch; chưa đo đầy đủ mục tiêu–kế hoạch–hành động hoặc kiểm định tâm trắc." },
-  MAS: { name: "Meaning Alignment Score (proxy thử nghiệm)", description: "Hiện mới có tín hiệu động lực tự báo cáo, chưa đo đủ kiên trì/khả năng bỏ dở; không phải thang tâm lý đã chuẩn hóa." },
+  MAS: { name: "Meaning Alignment Score (proxy thử nghiệm)", description: "Tên và ý tưởng gốc là căn chỉnh ý nghĩa; production hiện chủ yếu dùng động lực tự báo cáo, chưa đo đầy đủ ý nghĩa học tập, sự kiên trì hoặc hành vi bỏ dở; không phải thang tâm lý đã chuẩn hóa." },
   CSL: { name: "Cognitive Stability Level (proxy thử nghiệm)", description: "Biến hiện tại phản ánh chiến lược học tập, chưa đủ đo ổn định hành vi/ra quyết định; cần bổ sung đo lường và kiểm định." },
   GVI: { name: "Goal Volatility Index (proxy)", description: "Tần suất đổi mục tiêu; giá trị lớn là tín hiệu cần xem xét." },
   BDI: { name: "Behavior Drift Index (proxy)", description: "Biến động giữa hai lần đo có dữ liệu hợp lệ." },
@@ -46,8 +46,12 @@ const DESCRIPTIONS: Record<CognitiveCode, { name: string; description: string }>
 const CODES: CognitiveCode[] = ["SCI", "MAS", "CSL", "GVI", "BDI", "FRI", "CRI"];
 
 function level(value: number, riskDirection: boolean): "GOOD" | "NORMAL" | "RISK" {
-  if (riskDirection) return value >= 60 ? "RISK" : value >= 40 ? "NORMAL" : "GOOD";
-  return value >= 75 ? "GOOD" : value >= 45 ? "NORMAL" : "RISK";
+  if (riskDirection) {
+    const thresholds = NOESIS_PRODUCTION_THRESHOLDS.riskDirectionDimensions;
+    return value >= thresholds.riskAtLeast ? "RISK" : value >= thresholds.normalAtLeast ? "NORMAL" : "GOOD";
+  }
+  const thresholds = NOESIS_PRODUCTION_THRESHOLDS.ordinaryDimensions;
+  return value >= thresholds.goodAtLeast ? "GOOD" : value >= thresholds.normalAtLeast ? "NORMAL" : "RISK";
 }
 
 export function calculateCognitive(profile: unknown): CognitiveResult {
@@ -62,11 +66,13 @@ export function calculateCognitive(profile: unknown): CognitiveResult {
     : 0;
 
   let riskLevel: CognitiveRisk = "UNKNOWN";
-  if ((has("FRI") && FRI >= 70) || (has("BDI") && BDI >= 70)) {
+  if ((has("FRI") && FRI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast)
+    || (has("BDI") && BDI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.highAtLeast)) {
     riskLevel = "HIGH";
-  } else if ((has("FRI") && FRI >= 40) || (has("BDI") && BDI >= 40)) {
+  } else if ((has("FRI") && FRI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)
+    || (has("BDI") && BDI >= NOESIS_PRODUCTION_THRESHOLDS.overallRisk.mediumAtLeast)) {
     riskLevel = "MEDIUM";
-  } else if (has("FRI") && has("BDI")) {
+  } else if (NOESIS_PRODUCTION_THRESHOLDS.overallRisk.lowRequiresBothFRIAndBDI && has("FRI") && has("BDI")) {
     riskLevel = "LOW";
   }
 

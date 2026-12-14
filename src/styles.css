@@ -150,3 +150,16 @@
 @import "./styles/67-cla-login-observatory.css";
 /* CP127: concise daylight login with a single learning illustration. */
 @import "./styles/68-cla-login-minimal-daylight.css";
+
+/* CP130 — first-use welcome and one-time guide for each primary student module. */
+@import "./styles/69-cla-guided-onboarding.css";
+
+/* CP131: larger readable type, calmer hierarchy and NOESIS progressive disclosure. */
+@import "./styles/70-cla-visual-hierarchy.css";
+
+/* CP135: one shared type, logo, header and workspace layout across modules. */
+@import "./styles/71-cla-cross-module-consistency.css";
+
+/* CP137: intent-first student entry without replacing the four-stage journey. */
+@import "./styles/72-cla-student-intent-start.css";
+@import "./styles/73-cp139-noesis-evidence-record.css";

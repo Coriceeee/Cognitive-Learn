@@ -76,3 +76,30 @@ test('CP31-09 no invented production test pass or admin role escalation in audit
   assert.match(ui,/không mở rộng quyền qua query string/);
   assert.doesNotMatch(ui,/auth\.signIn|setCustomUserClaims|addDoc/);
 });
+
+
+test('CP141-04 legitimate diagnostic cannot be assigned to a wrong task', () => {
+  const altered = structuredClone(mockGroups);
+
+  const health = altered.flatMap(g=>g.tasks)
+    .find(t=>t.id==='health');
+
+  health.href='/admin/diagnostics?view=roles';
+
+  assert.throws(()=>buildNexusAudit(altered),/Unsafe/);
+});
+
+test('CP141-05 mismatched legacy diagnostic is rejected', () => {
+  const altered = structuredClone(mockGroups);
+
+  const seed = altered.flatMap(g=>g.tasks)
+    .find(t=>t.id==='seed-audit');
+
+  seed.href='/admin/diagnostics?view=atlas';
+
+  assert.throws(()=>buildNexusAudit(altered),/Unsafe/);
+
+  const valid=buildNexusAudit(mockGroups);
+  assert.equal(valid.length,22);
+  assert.equal(summarizeNexusAudit(valid).accepted,0);
+});

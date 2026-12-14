@@ -3,7 +3,18 @@
  * A single student-facing place for profile, transcript coverage and data checks.
  * Reuses the existing verified profile/transcript streams; no new persistence model.
  */
-.cla-origo-shell { max-width: 1180px; }
+.cla-origo-shell {
+  width: min(100%, 1480px);
+  max-width: 1480px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.profile-page.cla-origo-page > .cla-origo-shell {
+  width: min(100%, 1480px);
+  max-width: 1480px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
 .cla-origo-header { margin: 20px 0 18px; padding: 10px 2px 4px; }
 .cla-origo-header > span,
 .cla-origo-summary__identity > span,

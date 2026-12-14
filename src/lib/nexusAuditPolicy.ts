@@ -43,6 +43,15 @@ export const nexusAcceptance: Readonly<Record<string, readonly [string, string]>
 const permittedViews = new Set([
   "health", "roles", "accounts", "release", "seed-rules", "model-eval", "seed", "seed-migration", "cognitive", "ml", "atlas", "atlas-fresh", "orion", "pulse", "haven", "haven-sources", "atlas-approve", "orion-policy", "orion-scenarios", "pulse-evidence", "pulse-trends", "haven-finance",
 ]);
+// CP141: bind each task to its own diagnostic.
+const diagnosticViewByTask: Readonly<Record<string, string>> = {
+  "seed-audit": "seed",
+  "atlas-data": "atlas",
+  "orion-audit": "orion",
+  "pulse-audit": "pulse",
+  "haven-audit": "haven",
+};
+
 export function buildNexusAudit(groups: readonly NexusReviewGroup[]): NexusReviewItem[] {
   const seen = new Set<string>();
   const output: NexusReviewItem[] = [];
@@ -56,7 +65,9 @@ export function buildNexusAudit(groups: readonly NexusReviewGroup[]): NexusRevie
       if (task.href !== undefined) {
         // Strict allowlist: never propagate an untrusted URL into Admin navigation.
         const match = /^\/admin\/diagnostics\?view=([a-z-]+)$/.exec(task.href);
-        if (!match || !permittedViews.has(match[1]) || task.status !== "limited") {
+        const expectedView = diagnosticViewByTask[task.id] ?? task.id;
+        if (!match || !permittedViews.has(match[1]) ||
+            match[1] !== expectedView || task.status !== "limited") {
           throw new Error(`Unsafe/misleading Nexus diagnostic: ${task.id}`);
         }
         diagnosticPath = task.href;

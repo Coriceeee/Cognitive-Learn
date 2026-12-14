@@ -14,6 +14,7 @@ import StudentPlanPanel from "./components/StudentPlanPanel";
 import StudentRecommendationGrid from "./components/StudentRecommendationGrid";
 import ExamHorizon from "../../components/student/ExamHorizon";
 import LearningCircuit from "./components/LearningCircuit";
+import StudentIntentStart from "./components/StudentIntentStart";
 
 import { useVerifiedStudentProfile } from "./hooks/StudentProfileProvider";
 import { useAcademicGpaIntegrity } from "./hooks/useAcademicGpaIntegrity";
@@ -100,6 +101,20 @@ export default function StudentPage() {
     : gpaIntegrity.status === "INCOMPLETE" ? "Chưa đủ dữ liệu"
     : gpaCheckUnavailable ? "Chưa xác minh" : "Đang kiểm tra";
   const targetUniversity = hasProfile && isMeaningfulText(profile.targetUniversity) ? profile.targetUniversity : "Chưa chọn trường";
+  const analysisIntentAction = !hasProfile ? "Tạo hồ sơ học tập"
+    : gpaCheckPending ? "Xem trạng thái xác minh"
+    : needsTranscriptReview ? "Rà soát bảng điểm"
+    : gpaCheckUnavailable ? "Kiểm tra kết nối"
+    : "Mở phân tích năng lực";
+  const analysisIntentDescription = !hasProfile
+    ? "Bắt đầu bằng điểm số bạn đang có; học kỳ hoặc môn chưa có điểm cứ để trống."
+    : gpaCheckPending
+      ? "CLA đang xác minh học lực từ máy chủ. Chưa mở phân tích cho đến khi đối soát hoàn tất."
+      : needsTranscriptReview
+        ? "Hồ sơ hoặc bảng điểm cần được rà soát trước khi dùng kết quả phân tích."
+        : gpaCheckUnavailable
+          ? "Chưa xác minh được học lực. Kiểm tra kết nối rồi thử lại."
+          : "Xem điểm mạnh, khoảng trống và giới hạn của các chỉ báo từ hồ sơ đã đối soát.";
 
   if (loading) return <StudentLoading />;
   if (syncing) return (
@@ -152,15 +167,15 @@ export default function StudentPage() {
             </div>
             {isAdminPreview && <span className="cla-student-home-hero__demo">CHẾ ĐỘ XEM MINH HỌA</span>}
             <p className="cla-student-home-hero__greeting">Chào {displayName}, hôm nay mình bắt đầu từ một bước nhỏ nhé.</p>
-            <h1 id="student-dash-title">Hiểu mình trước.<br/><span>Chọn tương lai có căn cứ.</span></h1>
-            <p className="cla-student-home-hero__description">Bạn chỉ cần bắt đầu bằng hồ sơ và điểm số đang có. CLA sẽ hướng dẫn từng bước: hiểu năng lực, tìm ngành và trường, so sánh lựa chọn rồi lập kế hoạch phù hợp.</p>
+            <h1 id="student-dash-title">Hiểu học lực.<br/><span>Chọn ngành, trường có căn cứ.</span></h1>
+            <p className="cla-student-home-hero__description">Từ học bạ và mục tiêu của bạn, CLA hỗ trợ phân tích năng lực học tập, khám phá ngành nghề, đối chiếu trường đại học và phương thức xét tuyển, rồi mô phỏng các phương án để xây dựng kế hoạch hướng tới nguyện vọng.</p>
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
               <a className="cla-student-home-hero__secondary" href="#cla-student-journey">Khám phá hành trình <span aria-hidden="true">↓</span></a>
             </div>
             <div className="cla-student-home-hero__assurances" aria-label="Nguyên tắc sử dụng">
-              <span><i aria-hidden="true">✓</i> Có thể bắt đầu với điểm đang có</span>
-              <span><i aria-hidden="true">✓</i> Điểm thiếu không tự thành 0</span>
+              <span><i aria-hidden="true">✓</i> Bắt đầu từ học bạ bạn đang có</span>
+              <span><i aria-hidden="true">✓</i> Thông tin tuyển sinh gắn với năm và nguồn</span>
             </div>
           </div>
           <aside className="cla-student-home-hero__visual" aria-label="Tình trạng hồ sơ hiện tại">
@@ -190,6 +205,11 @@ export default function StudentPage() {
             </div>
           </aside>
         </section>
+        <StudentIntentStart
+          analysisHref={nextActionHref}
+          analysisAction={analysisIntentAction}
+          analysisDescription={analysisIntentDescription}
+        />
         <LearningCircuit
           profilePath={profilePath}
           reviewPath={reviewHref}

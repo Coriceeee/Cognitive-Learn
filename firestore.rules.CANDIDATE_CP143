@@ -1,0 +1,970 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function activeRole(role) {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.active == true
+        && get(userPath(request.auth.uid)).data.role == role;
+    }
+
+    function studentOwns(uid) {
+      return signedIn() && request.auth.uid == uid && activeRole('student');
+    }
+
+    // Product consent is a prerequisite to creating/changing student data.
+    // It is not consent to research and does not verify a guardian's identity.
+    function consentPath(uid) {
+      return /databases/$(database)/documents/student_consents/$(uid);
+    }
+
+    function hasProductConsent(uid) {
+      return exists(consentPath(uid))
+        && get(consentPath(uid)).data.productAccepted == true
+        && get(consentPath(uid)).data.noticeVersion == 'cla-student-privacy-v1';
+    }
+
+    function studentMayPersist(uid) {
+      return studentOwns(uid) && hasProductConsent(uid);
+    }
+
+    function academicMayPersist(uid) {
+      return studentMayPersist(uid) || adminOwnsDemo(uid);
+    }
+
+    function validStudentConsent(uid) {
+      let data = request.resource.data;
+      return studentOwns(uid)
+        && data.keys().hasOnly(['userId', 'schemaVersion', 'noticeVersion', 'productAccepted', 'researchConsent', 'updatedAt'])
+        && data.keys().hasAll(['userId', 'schemaVersion', 'noticeVersion', 'productAccepted', 'researchConsent', 'updatedAt'])
+        && data.userId == uid
+        && data.schemaVersion == 1
+        && data.noticeVersion == 'cla-student-privacy-v1'
+        && data.productAccepted is bool
+        // Research participation remains disabled until guardian/ethics workflow exists.
+        && data.researchConsent == false
+        && data.updatedAt == request.time;
+    }
+
+    match /student_consents/{uid} {
+      allow get: if studentOwns(uid);
+      allow list: if false;
+      allow create, update: if validStudentConsent(uid);
+      allow delete: if false;
+    }
+
+    function adminOwnsDemo(uid) {
+      return signedIn() && request.auth.uid == uid && activeRole('admin');
+    }
+
+    function selfAcademicOwner(uid) {
+      return studentOwns(uid) || adminOwnsDemo(uid);
+    }
+
+    function validUserCreate(uid) {
+      return signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email is string
+        && request.resource.data.keys().hasOnly(['email', 'role', 'fullName', 'active', 'createdAt'])
+        && request.resource.data.keys().hasAll(['email', 'role', 'fullName', 'active', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.role == 'student'
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 120
+        && request.resource.data.active == true
+        && request.resource.data.createdAt is string
+        && request.resource.data.createdAt.size() <= 64;
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if validUserCreate(uid);
+      allow update, delete: if false;
+    }
+
+    function validDataScope(uid, data) {
+      return data.get('dataScope', '') == (adminOwnsDemo(uid) ? 'demo' : 'student');
+    }
+
+    function validElectiveSubjects(selected) {
+      return selected is list
+        && selected.size() == 4
+        && selected.hasOnly([
+          'Vật lý', 'Hóa học', 'Sinh học', 'Địa lý',
+          'Giáo dục kinh tế và pháp luật', 'Tin học', 'Công nghệ',
+          'Âm nhạc', 'Mĩ thuật'])
+        && selected[0] != selected[1]
+        && selected[0] != selected[2]
+        && selected[0] != selected[3]
+        && selected[1] != selected[2]
+        && selected[1] != selected[3]
+        && selected[2] != selected[3];
+    }
+
+    function validAcademicCurriculum(curriculum) {
+      return curriculum is map
+        && curriculum.program == 'GDPT 2018'
+        && curriculum.foreignLanguage is string
+        && curriculum.foreignLanguage.size() > 0
+        && curriculum.foreignLanguage.size() <= 60
+        && validElectiveSubjects(curriculum.selectedElectives)
+        && !curriculum.selectedElectives.hasAny([curriculum.foreignLanguage])
+        && curriculum.get('electiveSelectionLocked', false) == true
+        && curriculum.gradedSubjects == [
+          'Toán', 'Ngữ văn', curriculum.foreignLanguage, 'Lịch sử',
+          'Giáo dục quốc phòng và an ninh',
+          curriculum.selectedElectives[0], curriculum.selectedElectives[1],
+          curriculum.selectedElectives[2], curriculum.selectedElectives[3]];
+    }
+
+    // CP29 C4/D3: the authoritative subject identity is fixed for grades 10–12.
+    // Fail closed for malformed legacy records; migration requires an audited
+    // privileged operation, not self-service overwrite.
+    function sameAcademicIdentity(previous, next) {
+      return previous is map && next is map
+        && previous.get('selectedElectives', []) is list
+        && previous.get('selectedElectives', []).size() == 4
+        && previous.get('foreignLanguage', '') is string
+        && previous.get('foreignLanguage', '').size() > 0
+        && previous.selectedElectives == next.selectedElectives
+        && previous.foreignLanguage == next.foreignLanguage
+        && previous.get('program', '') == next.program;
+    }
+
+    function preserveLockedElectives(previous, next) {
+      return previous is map && next is map
+        && previous.get('curriculum', {}) is map
+        && next.get('curriculum', {}) is map
+        && sameAcademicIdentity(previous.curriculum, next.curriculum);
+    }
+
+    function legacySelectedElectives(uid, curriculum) {
+      let path = /databases/$(database)/documents/learning_profiles/$(uid);
+      // getAfter observes all writes in this atomic batch, including first-time
+      // profile+transcript creation; plain get() could miss a mismatched pair.
+      return !existsAfter(path)
+        || (getAfter(path).data.get('curriculum', {}) is map
+          && sameAcademicIdentity(getAfter(path).data.curriculum, curriculum));
+    }
+
+    function matchesStoredTranscript(uid, curriculum) {
+      let path = /databases/$(database)/documents/student_transcripts/$(uid);
+      // getAfter observes all writes in this atomic batch, including first-time
+      // profile+transcript creation; plain get() could miss a mismatched pair.
+      return !existsAfter(path)
+        || (getAfter(path).data.get('curriculum', {}) is map
+          && sameAcademicIdentity(getAfter(path).data.curriculum, curriculum));
+    }
+
+    // All three school years refer to one locked 9-subject catalogue.
+    // Partially entered grades/terms are allowed; unknown subjects/years are not.
+    function validTranscriptYear(year, subjects) {
+      return year is map
+        && year.keys().hasOnly(['semester1', 'semester2'])
+        && year.get('semester1', {}) is map
+        && year.get('semester2', {}) is map
+        && year.get('semester1', {}).keys().hasOnly(subjects)
+        && year.get('semester2', {}).keys().hasOnly(subjects);
+    }
+
+    function validThreeYearTranscript(transcript, curriculum) {
+      return transcript is map
+        && transcript.keys().hasOnly(['grade10', 'grade11', 'grade12'])
+        && validTranscriptYear(transcript.get('grade10', {}), curriculum.gradedSubjects)
+        && validTranscriptYear(transcript.get('grade11', {}), curriculum.gradedSubjects)
+        && validTranscriptYear(transcript.get('grade12', {}), curriculum.gradedSubjects);
+    }
+
+    match /learning_profiles/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if academicMayPersist(uid)
+        && request.resource.data.get('schemaVersion', 0) == 1
+        && validAcademicCurriculum(request.resource.data.curriculum)
+        && matchesStoredTranscript(uid, request.resource.data.curriculum)
+        && request.resource.data.userId == uid
+        && validDataScope(uid, request.resource.data);
+      allow update: if academicMayPersist(uid)
+        && request.resource.data.get('schemaVersion', 0) == 1
+        && validAcademicCurriculum(request.resource.data.curriculum)
+        && preserveLockedElectives(resource.data, request.resource.data)
+        && matchesStoredTranscript(uid, request.resource.data.curriculum)
+        && request.resource.data.userId == uid
+        && validDataScope(uid, request.resource.data);
+      allow delete: if false;
+
+      match /cognitive_history/{snapshotId} {
+        allow get, list: if selfAcademicOwner(uid);
+        allow create: if academicMayPersist(uid)
+          && request.resource.data.studentId == uid
+          && validDataScope(uid, request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+
+    // Student-only scope: legacy sharing is retired. Owners may revoke old records.
+    function linkPath(linkId) {
+      return /databases/$(database)/documents/student_links/$(linkId);
+    }
+    match /student_links/{linkId} {
+      allow get: if studentOwns(resource.data.studentId);
+      allow list: if request.query.limit != null && request.query.limit <= 40
+        && studentOwns(resource.data.studentId);
+      allow create, update: if false;
+      allow delete: if studentOwns(resource.data.studentId)
+        && !exists(/databases/$(database)/documents/student_shared_reports/$(linkId));
+    }
+    match /student_shared_reports/{linkId} {
+      allow get: if studentOwns(resource.data.studentId);
+      allow list, create, update: if false;
+      allow delete: if signedIn() && exists(linkPath(linkId))
+        && studentOwns(get(linkPath(linkId)).data.studentId)
+        && (resource == null || resource.data.studentId == request.auth.uid);
+    }
+
+    function ownerRecord(uid) {
+      return academicMayPersist(uid)
+        && request.resource.data.userId == uid
+        && request.resource.data.schemaVersion == 1;
+    }
+
+    match /student_transcripts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid)
+        && validAcademicCurriculum(request.resource.data.curriculum)
+        && legacySelectedElectives(uid, request.resource.data.curriculum)
+        && validDataScope(uid, request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'userId', 'schemaVersion', 'dataScope', 'curriculum', 'transcript', 'gpaSummary', 'updatedAt'])
+        && request.resource.data.curriculum is map
+        && validThreeYearTranscript(request.resource.data.transcript, request.resource.data.curriculum)
+        && request.resource.data.gpaSummary is map
+        && request.resource.data.updatedAt == request.time;
+      allow update: if ownerRecord(uid)
+        && validAcademicCurriculum(request.resource.data.curriculum)
+        && preserveLockedElectives(resource.data, request.resource.data)
+        && legacySelectedElectives(uid, request.resource.data.curriculum)
+        && validDataScope(uid, request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'userId', 'schemaVersion', 'dataScope', 'curriculum', 'transcript', 'gpaSummary', 'updatedAt'])
+        && request.resource.data.curriculum is map
+        && validThreeYearTranscript(request.resource.data.transcript, request.resource.data.curriculum)
+        && request.resource.data.gpaSummary is map
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // CP69: prevent silent lost updates across Atlas browser tabs/devices.
+    // Legacy revision-less records are readable; their first new write upgrades to 1.
+    function validAtlasWorkspace() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'userId', 'schemaVersion', 'revision', 'universities', 'sources', 'programs', 'updatedAt'])
+        && data.keys().hasAll([
+          'userId', 'schemaVersion', 'revision', 'universities', 'sources', 'programs', 'updatedAt'])
+        && data.userId == request.auth.uid && data.schemaVersion == 1
+        && data.revision is int && data.revision >= 1
+        && data.universities is list && data.sources is list && data.programs is list
+        && data.updatedAt == request.time;
+    }
+
+    match /atlas_workspaces/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validAtlasWorkspace()
+        && request.resource.data.revision == 1;
+      allow update: if ownerRecord(uid) && validAtlasWorkspace()
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
+      allow delete: if false;
+    }
+
+    // CP54 candidate: new writes must carry a monotonic revision.
+    // Legacy revision-less records remain READABLE and can be upgraded by a
+    // revision=1 write; old clients cannot bypass concurrency protection.
+    function validDraftData() {
+      return request.resource.data.keys().hasOnly(['userId', 'schemaVersion', 'revision', 'data', 'updatedAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.data is map
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validDraftCreate() {
+      return validDraftData()
+        && request.resource.data.keys().hasAll(['revision'])
+        && request.resource.data.revision is int
+        && request.resource.data.revision == 1;
+    }
+
+    function validDraftUpdate() {
+      return validDraftData()
+        && request.resource.data.keys().hasAll(['revision'])
+        && request.resource.data.revision is int
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
+    }
+
+    match /orion_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validDraftCreate();
+      allow update: if ownerRecord(uid) && validDraftUpdate();
+      allow delete: if false;
+    }
+    match /pulse_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validDraftCreate();
+      allow update: if ownerRecord(uid) && validDraftUpdate();
+      allow delete: if false;
+    }
+    match /haven_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validDraftCreate();
+      allow update: if ownerRecord(uid) && validDraftUpdate();
+      allow delete: if false;
+    }
+
+    // CP143: durable personal data for the current seven product modules.
+    // Current module IDs: ORIGO, NOESIS, ATLAS, PRONOIA, EVIDENTIA, PRAXIS, HAVEN.
+    // Legacy collection names elsewhere in this file are internal compatibility IDs.
+    function validExamReminder(event) {
+      return event is map
+        && event.keys().hasOnly(['id','code','title','examDate','registrationDeadline','registrationDone','sourceUrl'])
+        && event.keys().hasAll(['id','code','title','examDate','registrationDeadline','registrationDone','sourceUrl'])
+        && event.id is string && event.id.matches('^[A-Za-z0-9_-]{6,90}$')
+        && event.code in ['HSA','VACT','TSA','VSAT','THPT','IELTS','TOEFL','SAT','ACT','OTHER']
+        && event.title is string && event.title.size() <= 100
+        && (event.code != 'OTHER' || event.title.size() > 0)
+        && event.examDate is string && (event.examDate == '' || event.examDate.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'))
+        && event.registrationDeadline is string && (event.registrationDeadline == '' || event.registrationDeadline.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'))
+        && (event.examDate == '' || event.registrationDeadline == '' || event.registrationDeadline <= event.examDate)
+        && event.registrationDone is bool
+        && event.sourceUrl is string && event.sourceUrl.size() <= 600
+        && (event.sourceUrl == '' || event.sourceUrl.matches('^https://.*'));
+    }
+    function validExamEvents(events) {
+      return events is list && events.size() <= 20
+        && (events.size() < 1 || validExamReminder(events[0]))
+        && (events.size() < 2 || validExamReminder(events[1]))
+        && (events.size() < 3 || validExamReminder(events[2]))
+        && (events.size() < 4 || validExamReminder(events[3]))
+        && (events.size() < 5 || validExamReminder(events[4]))
+        && (events.size() < 6 || validExamReminder(events[5]))
+        && (events.size() < 7 || validExamReminder(events[6]))
+        && (events.size() < 8 || validExamReminder(events[7]))
+        && (events.size() < 9 || validExamReminder(events[8]))
+        && (events.size() < 10 || validExamReminder(events[9]))
+        && (events.size() < 11 || validExamReminder(events[10]))
+        && (events.size() < 12 || validExamReminder(events[11]))
+        && (events.size() < 13 || validExamReminder(events[12]))
+        && (events.size() < 14 || validExamReminder(events[13]))
+        && (events.size() < 15 || validExamReminder(events[14]))
+        && (events.size() < 16 || validExamReminder(events[15]))
+        && (events.size() < 17 || validExamReminder(events[16]))
+        && (events.size() < 18 || validExamReminder(events[17]))
+        && (events.size() < 19 || validExamReminder(events[18]))
+        && (events.size() < 20 || validExamReminder(events[19]));
+    }
+    function validExamCalendar(uid) {
+      let data = request.resource.data;
+      return ownerRecord(uid)
+        && data.keys().hasOnly(['userId','schemaVersion','revision','events','updatedAt'])
+        && data.keys().hasAll(['userId','schemaVersion','revision','events','updatedAt'])
+        && data.revision is int && data.revision >= 1
+        && data.events is list && data.events.size() <= 20
+        && validExamEvents(data.events)
+        && data.updatedAt == request.time;
+    }
+    match /exam_calendars/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if validExamCalendar(uid) && request.resource.data.revision == 1;
+      allow update: if validExamCalendar(uid)
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
+      allow delete: if selfAcademicOwner(uid);
+    }
+
+    function validGuideModuleList(value) {
+      return value is list && value.size() <= 7
+        && value.hasOnly(['origo','noesis','atlas','pronoia','evidentia','praxis','haven']);
+    }
+    function validGuideState(guide) {
+      return guide is map
+        && guide.keys().hasOnly(['version','permanentlyDisabled','welcomeSeen','visitedModules','seenModuleGuides','autoCompleted'])
+        && guide.keys().hasAll(['version','permanentlyDisabled','welcomeSeen','visitedModules','seenModuleGuides','autoCompleted'])
+        && guide.version == 1
+        && guide.permanentlyDisabled is bool && guide.welcomeSeen is bool
+        && validGuideModuleList(guide.visitedModules)
+        && validGuideModuleList(guide.seenModuleGuides)
+        && guide.autoCompleted is bool;
+    }
+    function validStudentPreferences(uid) {
+      let data = request.resource.data;
+      return ownerRecord(uid)
+        && data.keys().hasOnly(['userId','schemaVersion','revision','guide','updatedAt'])
+        && data.keys().hasAll(['userId','schemaVersion','revision','guide','updatedAt'])
+        && data.revision is int && data.revision >= 1
+        && validGuideState(data.guide)
+        && data.updatedAt == request.time;
+    }
+    match /student_preferences/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if validStudentPreferences(uid) && request.resource.data.revision == 1;
+      allow update: if validStudentPreferences(uid)
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
+      allow delete: if selfAcademicOwner(uid);
+    }
+
+    function validAdvisorTurn(uid) {
+      let data = request.resource.data;
+      return ownerRecord(uid)
+        && data.keys().hasOnly(['userId','schemaVersion','question','answer','status','pageContext','privateIntent','remote','source','destination','linkLabel','createdAt','updatedAt','completedAt'])
+        && data.keys().hasAll(['userId','schemaVersion','question','answer','status','pageContext','remote','createdAt','updatedAt'])
+        && data.question is string && data.question.size() >= 2 && data.question.size() <= 1500
+        && (data.answer == null || (data.answer is string && data.answer.size() <= 4000))
+        && data.status in ['PENDING','COMPLETE','FAILED']
+        && data.pageContext is string && data.pageContext.size() <= 80
+        && data.remote is bool
+        && (!('privateIntent' in data) || data.privateIntent == null || data.privateIntent is string && data.privateIntent.size() <= 24)
+        && (!('source' in data) || data.source == null || data.source is string && data.source.size() <= 600)
+        && (!('destination' in data) || data.destination == null || data.destination is string && data.destination.size() <= 200)
+        && (!('linkLabel' in data) || data.linkLabel == null || data.linkLabel is string && data.linkLabel.size() <= 90)
+        && data.createdAt == request.time && data.updatedAt == request.time;
+    }
+    match /advisor_conversations/{uid}/turns/{turnId} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if selfAcademicOwner(uid) && request.query.limit != null && request.query.limit <= 50;
+      allow create: if validAdvisorTurn(uid) && request.resource.data.status == 'PENDING' && request.resource.data.answer == null;
+      allow update: if academicMayPersist(uid)
+        && resource.data.userId == uid
+        && resource.data.status == 'PENDING'
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.schemaVersion == resource.data.schemaVersion
+        && request.resource.data.question == resource.data.question
+        && request.resource.data.pageContext == resource.data.pageContext
+        && request.resource.data.remote == resource.data.remote
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','status','source','destination','linkLabel','updatedAt','completedAt'])
+        && request.resource.data.status in ['COMPLETE','FAILED']
+        && (request.resource.data.answer == null || request.resource.data.answer is string && request.resource.data.answer.size() <= 4000)
+        && (!('source' in request.resource.data) || request.resource.data.source == null || request.resource.data.source is string && request.resource.data.source.size() <= 600)
+        && (!('destination' in request.resource.data) || request.resource.data.destination == null || request.resource.data.destination is string && request.resource.data.destination.size() <= 200)
+        && (!('linkLabel' in request.resource.data) || request.resource.data.linkLabel == null || request.resource.data.linkLabel is string && request.resource.data.linkLabel.size() <= 90)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.completedAt == request.time;
+      allow delete: if selfAcademicOwner(uid);
+    }
+
+    // CP142: account-scoped aspiration worksheet. The 2026 source year is explicit;
+    // these records are drafts only and are never official Ministry submissions.
+    function validAspirationDraftData() {
+      let data = request.resource.data.data;
+      return data is map
+        && data.keys().hasOnly(['schema', 'year', 'entries'])
+        && data.keys().hasAll(['schema', 'year', 'entries'])
+        && data.schema == 'cla-atlas-aspiration-draft-v1'
+        && data.year == 2026
+        && data.entries is list
+        && data.entries.size() <= 15;
+    }
+
+    match /atlas_aspiration_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if false;
+      allow create: if ownerRecord(uid) && validDraftCreate() && validAspirationDraftData();
+      allow update: if ownerRecord(uid) && validDraftUpdate() && validAspirationDraftData();
+      // A learner may clear their own worksheet even after product-consent withdrawal.
+      allow delete: if selfAcademicOwner(uid);
+    }
+
+    // CLA Closed-Loop v1: student-owned, self-reported cycles, not verified research outcomes.
+    // Read remains available after consent withdrawal, but no new writes are allowed.
+    function validJourneySubject(subject) {
+      return subject is map
+        && subject.keys().hasOnly(['key', 'label', 'baseline', 'target'])
+        && subject.keys().hasAll(['key', 'label', 'baseline', 'target'])
+        && subject.key is string && subject.key.matches('[a-z]{2,20}')
+        && subject.label is string && subject.label.size() >= 1 && subject.label.size() <= 40
+        && subject.baseline is number && subject.baseline >= 0 && subject.baseline <= 10
+        && subject.target is number && subject.target >= 0 && subject.target <= 10;
+    }
+    function validJourneySubjects(subjects) {
+      return subjects is list && subjects.size() >= 1 && subjects.size() <= 6
+        && validJourneySubject(subjects[0])
+        && (subjects.size() < 2 || validJourneySubject(subjects[1]))
+        && (subjects.size() < 3 || validJourneySubject(subjects[2]))
+        && (subjects.size() < 4 || validJourneySubject(subjects[3]))
+        && (subjects.size() < 5 || validJourneySubject(subjects[4]))
+        && (subjects.size() < 6 || validJourneySubject(subjects[5]));
+    }
+    function validJourneyObservation(observation) {
+      return observation is map
+        && observation.keys().hasOnly(['key', 'score'])
+        && observation.keys().hasAll(['key', 'score'])
+        && observation.key is string && observation.key.matches('[a-z]{2,20}')
+        && observation.score is number && observation.score >= 0 && observation.score <= 10;
+    }
+    function validJourneyObservations(observations) {
+      return observations is list && observations.size() >= 1 && observations.size() <= 6
+        && validJourneyObservation(observations[0])
+        && (observations.size() < 2 || validJourneyObservation(observations[1]))
+        && (observations.size() < 3 || validJourneyObservation(observations[2]))
+        && (observations.size() < 4 || validJourneyObservation(observations[3]))
+        && (observations.size() < 5 || validJourneyObservation(observations[4]))
+        && (observations.size() < 6 || validJourneyObservation(observations[5]));
+    }
+    function validJourneyCheckIn(entry, maxWeek) {
+      return entry is map
+        && entry.keys().hasOnly(['id', 'week', 'recordedAt', 'actualHours', 'completedActions', 'plannedActions', 'note', 'provenance'])
+        && entry.keys().hasAll(['id', 'week', 'recordedAt', 'actualHours', 'completedActions', 'plannedActions', 'note', 'provenance'])
+        && entry.id is string && entry.id.size() >= 8 && entry.id.size() <= 100
+        && entry.week is int && entry.week >= 1 && entry.week <= maxWeek
+        && entry.recordedAt is string && entry.recordedAt.size() <= 40
+        && entry.actualHours is number && entry.actualHours >= 0 && entry.actualHours <= 168
+        && entry.plannedActions is int && entry.plannedActions >= 1 && entry.plannedActions <= 20
+        && entry.completedActions is int && entry.completedActions >= 0 && entry.completedActions <= entry.plannedActions
+        && entry.note is string && entry.note.size() <= 240
+        && entry.provenance == 'student_self_report';
+    }
+
+    function validJourneyReassessment(result) {
+      return result is map
+        && result.keys().hasOnly(['recordedAt', 'observations', 'note', 'provenance'])
+        && result.keys().hasAll(['recordedAt', 'observations', 'note', 'provenance'])
+        && result.recordedAt is string && result.recordedAt.size() <= 40
+        && validJourneyObservations(result.observations)
+        && result.note is string && result.note.size() <= 240
+        && result.provenance == 'student_self_report';
+    }
+
+    // CP31 B10: T0 is a plan-only, non-predictive snapshot.
+    // Rules bind it to create-time plan fields. The update diff whitelist excludes
+    // both the snapshot AND all initial plan fields, so T1/T2 cannot rewrite T0.
+    function validJourneyT0Snapshot(t0, data) {
+      return t0 is map
+        && t0.keys().hasOnly(['schemaVersion', 'policyVersion', 'frozenAt', 'inputSource',
+          'scenarioId', 'subjects', 'plannedWeeklyHours', 'weeksLeft', 'planGapPoints',
+          'forecastStatus', 'predictedOutcome', 'calibratedProbability'])
+        && t0.keys().hasAll(['schemaVersion', 'policyVersion', 'frozenAt', 'inputSource',
+          'scenarioId', 'subjects', 'plannedWeeklyHours', 'weeksLeft', 'planGapPoints',
+          'forecastStatus', 'predictedOutcome', 'calibratedProbability'])
+        && t0.schemaVersion == 1 && t0.policyVersion == 'cla-t0-descriptive-gap-v1'
+        && t0.frozenAt == data.startedAt && t0.inputSource == 'student_self_report'
+        && t0.scenarioId == data.scenarioId && t0.subjects == data.subjects
+        && t0.plannedWeeklyHours == data.plannedWeeklyHours
+        && t0.weeksLeft == data.weeksLeft
+        && t0.planGapPoints is number && t0.planGapPoints >= 0 && t0.planGapPoints <= 10
+        && t0.forecastStatus == 'NOT_ESTIMATED'
+        && t0.predictedOutcome == null && t0.calibratedProbability == null;
+    }
+
+    // Fixed per-student mutex document. Every new ACTIVE cycle must be created
+    // in the same atomic transaction/batch as the metadata transition.
+    function journeyStatePath(uid) {
+      return /databases/$(database)/documents/learning_journeys/$(uid)/state/current;
+    }
+
+    function journeyCyclePath(uid, cycleId) {
+      return /databases/$(database)/documents/learning_journeys/$(uid)/cycles/$(cycleId);
+    }
+
+    function validJourneyState(uid) {
+      let state = request.resource.data;
+      return studentMayPersist(uid)
+        && state.keys().hasOnly(['userId', 'schemaVersion', 'activeCycleId', 'updatedAt'])
+        && state.keys().hasAll(['userId', 'schemaVersion', 'activeCycleId', 'updatedAt'])
+        && state.userId == uid && state.schemaVersion == 1
+        && (state.activeCycleId == null || (state.activeCycleId is string
+          && state.activeCycleId.size() >= 8 && state.activeCycleId.size() <= 100))
+        && state.updatedAt == request.time;
+    }
+
+    function validJourneyEvidence(record, cycleId, reassessment) {
+      return record is map
+        && record.keys().hasOnly(['resultId', 'resultType', 'participantPseudonym',
+          'inputSnapshotId', 'engine', 'datasetVersion', 'featureVersion', 'modelVersion',
+          'output', 'uncertainty', 'factors', 'evidenceRefs', 'limitations',
+          'sourceVersions', 'codeCommitHash', 'createdAt', 'humanOverride'])
+        && record.keys().hasAll(['resultId', 'resultType', 'participantPseudonym',
+          'inputSnapshotId', 'engine', 'datasetVersion', 'featureVersion', 'modelVersion',
+          'output', 'uncertainty', 'factors', 'evidenceRefs', 'limitations',
+          'sourceVersions', 'codeCommitHash', 'createdAt', 'humanOverride'])
+        && record.resultId == cycleId + '-review'
+        && record.inputSnapshotId == cycleId
+        && record.participantPseudonym == 'local-cycle-' + cycleId
+        && record.resultType == 'recommendation'
+        && record.engine is map && record.engine.name == 'CLA Closed-Loop Analyzer'
+        && record.engine.version == '1.1.0'
+        && record.datasetVersion == 'student-self-report-v1'
+        && record.featureVersion == 'closed-loop-v1'
+        && record.modelVersion == 'rule-based-unvalidated-v1'
+        && record.output is map
+        && record.output.keys().hasOnly(['value', 'probability', 'unit'])
+        && record.output.keys().hasAll(['value', 'probability', 'unit'])
+        && record.output.probability == null
+        && (record.output.value == null || (record.output.value is number
+          && record.output.value >= -10 && record.output.value <= 10))
+        && record.output.unit == 'score-points-0-to-10'
+        && record.uncertainty is map
+        && record.uncertainty.type == 'not_estimated'
+        && record.uncertainty.value == null
+        && record.factors is list && record.factors.size() == 2
+        && record.evidenceRefs is list && record.evidenceRefs.size() >= 2 && record.evidenceRefs.size() <= 13
+        && record.limitations is list && record.limitations.size() == 3
+        && record.sourceVersions is list && record.sourceVersions.size() == 1
+        && record.codeCommitHash == 'not_recorded'
+        && record.createdAt == reassessment.recordedAt
+        && record.humanOverride == null;
+    }
+
+    match /learning_journeys/{uid}/state/{stateId} {
+      allow get: if stateId == 'current' && studentOwns(uid);
+      allow list: if false;
+      // Create the lock atomically with the new cycle, or claim a legacy ACTIVE
+      // cycle which was created before the fixed mutex existed.
+      allow create: if stateId == 'current' && validJourneyState(uid)
+        && request.resource.data.activeCycleId is string
+        && getAfter(journeyCyclePath(uid, request.resource.data.activeCycleId)).data.status == 'ACTIVE'
+        && getAfter(journeyCyclePath(uid, request.resource.data.activeCycleId)).data.userId == uid;
+      allow update: if stateId == 'current' && validJourneyState(uid)
+        && resource.data.userId == uid && resource.data.schemaVersion == 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeCycleId', 'updatedAt'])
+        && ((resource.data.activeCycleId == null
+          && request.resource.data.activeCycleId is string
+          && getAfter(journeyCyclePath(uid, request.resource.data.activeCycleId)).data.status == 'ACTIVE'
+          && getAfter(journeyCyclePath(uid, request.resource.data.activeCycleId)).data.userId == uid)
+          || (resource.data.activeCycleId is string
+            && request.resource.data.activeCycleId == null
+            && get(journeyCyclePath(uid, resource.data.activeCycleId)).data.status == 'ACTIVE'
+            && getAfter(journeyCyclePath(uid, resource.data.activeCycleId)).data.status == 'REVIEWED'));
+      allow delete: if false;
+    }
+
+    // CP36: optional immutable selection lineage. Referential/shape checks only;
+    // policy arithmetic must be replayed by the client. Not an attestation of adherence.
+    function validAdaptiveOptionHours(value) {
+      return value == null || (value is int && value >= 1 && value <= 80);
+    }
+    function validAdaptiveSource(uid, trace) {
+      let prior = get(journeyCyclePath(uid, trace.sourceCycleId)).data;
+      return prior.userId == uid && prior.id == trace.sourceCycleId
+        && prior.status == 'REVIEWED' && prior.checkIns.size() >= 2
+        && prior.updatedAt is timestamp
+        && get(journeyStatePath(uid)).data.updatedAt == prior.updatedAt
+        && prior.evidenceRecord.inputSnapshotId == trace.inputSnapshotId
+        && prior.evidenceRecord.resultId == trace.reviewEvidenceId
+        && trace.recommendedHours <= prior.plannedWeeklyHours;
+    }
+    function validDecisionTrace(uid, data, t) {
+      return t is map && t.keys().hasOnly(['schemaVersion','policyVersion','sourceCycleId','inputSnapshotId','reviewEvidenceId','disposition','recommendedId','recommendedHours','optionHours'])
+        && t.schemaVersion == 1 && t.policyVersion == 'cla-adaptive-next-cycle-v1'
+        && t.sourceCycleId is string && t.sourceCycleId.matches('^[a-zA-Z0-9_-]{8,100}$') && t.sourceCycleId != data.id
+        && t.inputSnapshotId == t.sourceCycleId && t.reviewEvidenceId == t.sourceCycleId + '-review'
+        && t.recommendedId in ['balanced','focused','breakthrough']
+        && t.recommendedHours is int && t.recommendedHours >= 1 && t.recommendedHours <= 80
+        && t.optionHours is map && t.optionHours.keys().hasOnly(['balanced','focused','breakthrough'])
+        && validAdaptiveOptionHours(t.optionHours.balanced) && validAdaptiveOptionHours(t.optionHours.focused) && validAdaptiveOptionHours(t.optionHours.breakthrough)
+        && t.optionHours[t.recommendedId] == t.recommendedHours
+        && t.optionHours[data.scenarioId] == data.plannedWeeklyHours
+        && ((t.disposition == 'ACCEPTED' && t.recommendedId == data.scenarioId)
+          || (t.disposition == 'DECLINED' && t.recommendedId != data.scenarioId))
+        && validAdaptiveSource(uid, t);
+    }
+
+    // CP85: Firestore enforces at most 1,000 rule expressions per request.
+    // This function is used ONLY for a new cycle (`allow create` below).
+    // Rechecking status/checkIns/reassessment/evidence here duplicated exact
+    // create-only predicates evaluated in the same allow expression and pushed
+    // the two-document adaptive cycle transaction over the rule budget.
+    // Keep owner/consent, exact field allowlist, T0, subjects, lineage and
+    // timestamp checks. The create guard is mandatory for this function.
+    function validJourneyRecord(uid, cycleId) {
+      let data = request.resource.data;
+      return studentMayPersist(uid)
+        && data.keys().hasOnly(['id', 'userId', 'schemaVersion', 'origin', 'scenarioId', 'scenarioTitle',
+          'targetMajor', 'subjects', 'plannedWeeklyHours', 'weeksLeft', 'startedAt',
+          'status', 'checkIns', 'reassessment', 'evidenceRecord', 't0Snapshot', 'decisionTrace', 'createdAt', 'updatedAt'])
+        && cycleId.size() >= 8 && cycleId.size() <= 100
+        && data.id == cycleId && data.userId == uid && data.schemaVersion == 1
+        && data.origin == 'orion_simulation'
+        && data.scenarioId in ['balanced', 'focused', 'breakthrough']
+        && data.scenarioTitle is string && data.scenarioTitle.size() >= 1 && data.scenarioTitle.size() <= 100
+        && data.targetMajor is string && data.targetMajor.size() <= 120
+        && validJourneySubjects(data.subjects)
+        && validJourneyT0Snapshot(data.t0Snapshot, data)
+        && data.plannedWeeklyHours is int && data.plannedWeeklyHours >= 1 && data.plannedWeeklyHours <= 80
+        && data.weeksLeft is int && data.weeksLeft >= 1 && data.weeksLeft <= 104
+        && data.startedAt is string && data.startedAt.size() <= 40
+        && (!data.keys().hasAny(['decisionTrace']) || validDecisionTrace(uid, data, data.decisionTrace))
+        && data.updatedAt == request.time;
+    }
+
+    // Updates are intentionally separate from full creation validation.
+    // Immutable properties cannot be changed (diff whitelist), and repeating
+    // 6 subject validators and all evidence validators on every check-in
+    // exceeds Firestore's 1,000-expression evaluation budget.
+    function validJourneyUpdate(uid, cycleId) {
+      let old = resource.data;
+      let next = request.resource.data;
+      return studentMayPersist(uid)
+        && old.id == cycleId && old.userId == uid && old.schemaVersion == 1
+        && old.status == 'ACTIVE' && old.checkIns is list
+        && old.weeksLeft is int && old.weeksLeft >= 1 && old.weeksLeft <= 104
+        && next.id == cycleId && next.userId == uid && next.schemaVersion == 1
+        && next.createdAt == old.createdAt
+        && next.updatedAt == request.time
+        && next.diff(old).affectedKeys().hasOnly([
+          'status', 'checkIns', 'reassessment', 'evidenceRecord', 'updatedAt'])
+        && next.checkIns is list && next.checkIns.size() <= 12
+        && exists(journeyStatePath(uid))
+        && get(journeyStatePath(uid)).data.activeCycleId == cycleId
+        && ( (next.status == 'ACTIVE'
+          && next.reassessment == null
+          && old.reassessment == null
+          && next.get('evidenceRecord', null) == old.get('evidenceRecord', null)
+          && next.checkIns.size() == old.checkIns.size() + 1
+          && next.checkIns.hasAll(old.checkIns)
+          && validJourneyCheckIn(next.checkIns[next.checkIns.size() - 1], old.weeksLeft)
+          && getAfter(journeyStatePath(uid)).data.activeCycleId == cycleId)
+        || (next.status == 'REVIEWED'
+          && next.checkIns == old.checkIns && next.checkIns.size() >= 1
+          && validJourneyReassessment(next.reassessment)
+          && validJourneyEvidence(request.resource.data.get('evidenceRecord', null), cycleId, next.reassessment)
+          && getAfter(journeyStatePath(uid)).data.activeCycleId == null) );
+    }
+
+    match /learning_journeys/{uid}/cycles/{cycleId} {
+      allow get: if studentOwns(uid);
+      allow list: if studentOwns(uid) && request.query.limit != null && request.query.limit <= 8;
+      allow create: if validJourneyRecord(uid, cycleId)
+        && request.resource.data.status == 'ACTIVE'
+        && request.resource.data.checkIns is list
+        && request.resource.data.checkIns.size() == 0
+        && request.resource.data.reassessment == null
+        && request.resource.data.get('evidenceRecord', null) == null
+        && request.resource.data.createdAt == request.time
+        && (!exists(journeyStatePath(uid)) || get(journeyStatePath(uid)).data.activeCycleId == null)
+        && getAfter(journeyStatePath(uid)).data.activeCycleId == cycleId;
+      allow update: if validJourneyUpdate(uid, cycleId);
+      allow delete: if false;
+    }
+
+    // CP31 B14: owner-only, consent-gated, create-once student declarations.
+    // Metadata is NOT grading verification, and declaredAt is the server write time,
+    // never a trusted exam-administration timestamp.
+    function validMeasurementDeclaration(uid, declarationId) {
+      let d = request.resource.data;
+      let cycle = get(journeyCyclePath(uid, d.cycleId)).data;
+      let isT0 = d.timepoint == 'T0';
+      return studentMayPersist(uid)
+        && d.keys().hasOnly(['schemaVersion', 'userId', 'subjectIndex', 'observationIndex',
+          'cycleId', 'subjectKey', 'timepoint', 'score', 'linkedAt', 'source',
+          'instrumentId', 'instrumentVersion', 'formId', 'scoringProtocolId', 'scaleId', 'declaredAt'])
+        && d.keys().hasAll(['schemaVersion', 'userId', 'subjectIndex', 'observationIndex',
+          'cycleId', 'subjectKey', 'timepoint', 'score', 'linkedAt', 'source',
+          'instrumentId', 'instrumentVersion', 'formId', 'scoringProtocolId', 'scaleId', 'declaredAt'])
+        && d.schemaVersion == 1 && d.userId == uid
+        && d.cycleId is string && d.cycleId.matches('^[a-zA-Z0-9_-]{8,100}$')
+        && d.subjectKey is string && d.subjectKey.matches('^[a-z]{2,20}$')
+        && d.timepoint in ['T0', 'T1']
+        && declarationId == d.cycleId + '~' + d.subjectKey + '~' + d.timepoint
+        && d.subjectIndex is int && d.subjectIndex >= 0 && d.subjectIndex < 6
+        && d.observationIndex is int && d.observationIndex >= -1 && d.observationIndex < 6
+        && d.score is number && d.score >= 0 && d.score <= 10
+        && d.linkedAt is string && d.linkedAt.size() <= 40
+        && d.source == 'student_self_report'
+        && d.instrumentId is string && d.instrumentId.matches('^[a-z][a-z0-9_-]{2,63}$')
+        && d.instrumentVersion is string && d.instrumentVersion.matches('^[a-z][a-z0-9_-]{2,63}$')
+        && d.formId is string && d.formId.matches('^[a-z][a-z0-9_-]{2,63}$')
+        && d.scoringProtocolId is string && d.scoringProtocolId.matches('^[a-z][a-z0-9_-]{2,63}$')
+        && d.scaleId in ['score-0-to-10', 'score-0-to-10-rounded']
+        && d.declaredAt == request.time
+        && exists(journeyCyclePath(uid, d.cycleId))
+        && cycle.userId == uid && cycle.id == d.cycleId
+        && cycle.t0Snapshot is map
+        && cycle.subjects is list && cycle.subjects.size() > d.subjectIndex
+        && cycle.subjects[d.subjectIndex].key == d.subjectKey
+        && ( (isT0 && d.observationIndex == -1
+          && cycle.startedAt == d.linkedAt
+          && cycle.t0Snapshot.frozenAt == d.linkedAt
+          && cycle.subjects[d.subjectIndex].baseline == d.score)
+          || (!isT0 && cycle.status == 'REVIEWED'
+            && cycle.reassessment is map
+            && cycle.reassessment.observations is list
+            && cycle.reassessment.observations.size() > d.observationIndex
+            && cycle.reassessment.observations[d.observationIndex].key == d.subjectKey
+            && cycle.reassessment.observations[d.observationIndex].score == d.score
+            && cycle.reassessment.recordedAt == d.linkedAt
+            && cycle.evidenceRecord is map) );
+    }
+
+    match /learning_journeys/{uid}/measurement_declarations/{declarationId} {
+      allow get: if studentOwns(uid);
+      // Reads use an owner-bound cycleId `in` query; no arbitrary collection-group access.
+      allow list: if studentOwns(uid) && request.query.limit != null && request.query.limit <= 96;
+      allow create: if validMeasurementDeclaration(uid, declarationId);
+      allow update, delete: if false;
+    }
+
+    match /module_drafts/{uid} {
+      allow get: if selfAcademicOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // CP24: strictly schema-bound, append-only per-owner technical lineage.
+    // No arbitrary text, UID, name, academic scores, claims or model outputs are accepted.
+    function validPipelineStatus(status) {
+      return status in ['MISSING', 'LIMITED', 'PRESENT', 'INVALID'];
+    }
+
+    function validPipelineEvidence(uid) {
+      let data = request.resource.data;
+      return academicMayPersist(uid)
+        && data.keys().hasOnly([
+          'schemaVersion', 'evidenceVersion', 'recordType', 'dataScope',
+          'checkedAt', 'createdAt', 'complete', 'stages', 'historyStatus', 'historyCount'])
+        && data.keys().hasAll([
+          'schemaVersion', 'evidenceVersion', 'recordType', 'dataScope',
+          'checkedAt', 'createdAt', 'complete', 'stages', 'historyStatus', 'historyCount'])
+        && data.schemaVersion == 1
+        && data.evidenceVersion == 'cla-pipeline-evidence-v1'
+        && data.recordType == 'technical-lineage'
+        && validDataScope(uid, data)
+        && data.complete == false
+        && data.checkedAt is string
+        && data.checkedAt.size() >= 20 && data.checkedAt.size() <= 35
+        && data.createdAt == request.time
+        && data.stages is map
+        && data.stages.keys().hasOnly(['seed','lumen','orion','pulse'])
+        && data.stages.keys().hasAll(['seed','lumen','orion','pulse'])
+        && validPipelineStatus(data.stages.seed)
+        && validPipelineStatus(data.stages.lumen)
+        && validPipelineStatus(data.stages.orion)
+        && validPipelineStatus(data.stages.pulse)
+        && data.historyStatus in ['NONE', 'SINGLE', 'MULTIPLE', 'INCONSISTENT']
+        && data.historyCount is int
+        && data.historyCount >= 0 && data.historyCount <= 10
+        && (data.historyStatus != 'NONE' || data.historyCount == 0)
+        && (data.historyStatus != 'SINGLE' || data.historyCount == 1)
+        && (!(data.historyStatus in ['MULTIPLE','INCONSISTENT']) || data.historyCount >= 2);
+    }
+
+    match /pipeline_evidence/{uid}/checks/{checkId} {
+      allow get: if selfAcademicOwner(uid);
+      allow list: if selfAcademicOwner(uid) && request.query.limit != null && request.query.limit <= 20;
+      allow create: if validPipelineEvidence(uid);
+      allow update, delete: if false;
+    }
+
+
+    // Daily Companion v1: account-scoped schedule and at most 14 self-reported dates.
+    // No push token, raw grades or precise location is stored here.
+    function validCompanionClock(value) {
+      return value is string && value.matches('([01][0-9]|2[0-3]):[0-5][0-9]');
+    }
+    function validCompanionDay(value) {
+      return value is string && value.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+    function validCompanionDays(days) {
+      return days is list && days.size() <= 14
+        && (days.size() < 1 || validCompanionDay(days[0]))
+        && (days.size() < 2 || validCompanionDay(days[1]))
+        && (days.size() < 3 || validCompanionDay(days[2]))
+        && (days.size() < 4 || validCompanionDay(days[3]))
+        && (days.size() < 5 || validCompanionDay(days[4]))
+        && (days.size() < 6 || validCompanionDay(days[5]))
+        && (days.size() < 7 || validCompanionDay(days[6]))
+        && (days.size() < 8 || validCompanionDay(days[7]))
+        && (days.size() < 9 || validCompanionDay(days[8]))
+        && (days.size() < 10 || validCompanionDay(days[9]))
+        && (days.size() < 11 || validCompanionDay(days[10]))
+        && (days.size() < 12 || validCompanionDay(days[11]))
+        && (days.size() < 13 || validCompanionDay(days[12]))
+        && (days.size() < 14 || validCompanionDay(days[13]));
+    }
+    function validDailyCompanion(uid) {
+      let data = request.resource.data;
+      return studentMayPersist(uid)
+        && data.keys().hasOnly(['userId', 'schemaVersion', 'enabled', 'schedule',
+           'quietStart', 'quietEnd', 'completedDays', 'updatedAt'])
+        && data.keys().hasAll(['userId', 'schemaVersion', 'enabled', 'schedule',
+           'quietStart', 'quietEnd', 'completedDays', 'updatedAt'])
+        && data.userId == uid && data.schemaVersion == 1
+        && data.enabled is bool
+        && data.schedule is map
+        && data.schedule.keys().hasOnly(['morning', 'study', 'checkIn'])
+        && data.schedule.keys().hasAll(['morning', 'study', 'checkIn'])
+        && validCompanionClock(data.schedule.morning)
+        && validCompanionClock(data.schedule.study)
+        && validCompanionClock(data.schedule.checkIn)
+        && validCompanionClock(data.quietStart)
+        && validCompanionClock(data.quietEnd)
+        && validCompanionDays(data.completedDays)
+        && data.updatedAt == request.time;
+    }
+    match /daily_companion/{uid} {
+      allow get: if studentOwns(uid);
+      allow list: if false;
+      allow create, update: if validDailyCompanion(uid);
+      allow delete: if false;
+    }
+
+    // Web Push is an optional, per-device transport; this is NOT the learner record.
+    // Registration requires verified product consent; deletion remains available when
+    // product consent is withdrawn. The scheduler re-checks consent on every tick.
+    function validCompanionPushDevice(uid, deviceId) {
+      let data = request.resource.data;
+      return studentMayPersist(uid)
+        && deviceId.matches('^[a-f0-9]{32}$')
+        && data.keys().hasOnly(['userId','schemaVersion','enabled','timeZone',
+           'endpoint','keys','updatedAt'])
+        && data.keys().hasAll(['userId','schemaVersion','enabled','timeZone',
+           'endpoint','keys','updatedAt'])
+        && data.userId == uid && data.schemaVersion == 1
+        && data.enabled == true
+        && data.timeZone is string && data.timeZone.size() > 0
+        && data.timeZone.size() <= 64
+        && data.timeZone.matches('^[A-Za-z0-9_+\\/-]+$')
+        && data.endpoint is string && data.endpoint.size() <= 2048
+        && data.endpoint.matches('^https://(fcm\\.googleapis\\.com|android\\.googleapis\\.com|updates\\.push\\.services\\.mozilla\\.com|web\\.push\\.apple\\.com|[a-z0-9-]+\\.notify\\.windows\\.com)/.+$')
+        && data.keys is map
+        && data.keys.keys().hasOnly(['p256dh','auth'])
+        && data.keys.keys().hasAll(['p256dh','auth'])
+        && data.keys.p256dh is string
+        && data.keys.p256dh.matches('^[A-Za-z0-9_-]{40,200}$')
+        && data.keys.auth is string
+        && data.keys.auth.matches('^[A-Za-z0-9_-]{10,60}$')
+        && data.updatedAt == request.time;
+    }
+    match /companion_push_devices/{uid}/subscriptions/{deviceId} {
+      allow get: if studentOwns(uid);
+      allow list: if false;
+      allow create, update: if validCompanionPushDevice(uid, deviceId);
+      allow delete: if studentOwns(uid);
+    }
+    // Scheduler-only, accessed exclusively through the Admin SDK.
+    match /companion_push_delivery/{uid}/sent/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /system_health/{document} {
+      allow read, write: if false;
+    }
+
+  }
+}

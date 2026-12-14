@@ -10,11 +10,11 @@ const css=read("src/styles/68-cla-login-minimal-daylight.css");
 test("CP127: exact approved login composition has one hero and one sign-in card",()=>{
  assert.equal((login.match(/<h1\b/g)||[]).length,1);
  assert.equal((login.match(/<h2\b/g)||[]).length,1);
- for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-product-heading","Nền tảng AI nhận thức tối ưu học tập và tuyển sinh","Chào mừng đến với Cognitive Learn","ĐĂNG NHẬP HỆ THỐNG"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-product-heading","Trợ lý AI tư vấn tuyển sinh &amp; hướng nghiệp","Chào mừng đến với Cognitive Learn","ĐĂNG NHẬP HỆ THỐNG"])assert.ok(login.includes(phrase),phrase);
 });
 test("CP127: sample student card is complete and explicitly decorative to assistive technology",()=>{
  assert.match(login,/cla-login-student-preview" aria-hidden="true"/);
- for(const phrase of ["Nguyễn Minh Anh","Cognitive Learner","Mục tiêu: CNTT","78","64","82","25.6","SCI","MAS","CSL","Điểm dự báo","Khuyến nghị: tăng 2 buổi Toán mỗi tuần và giữ lịch học ổn định trong 14 ngày tới."])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["Hồ sơ minh họa","Dữ liệu mẫu · không phải kết quả thật","Nguyện vọng minh họa: CNTT","78","64","82","25.6","SCI","MAS","CSL","Kịch bản điểm","Gợi ý minh họa: tăng 2 buổi Toán mỗi tuần và theo dõi thay đổi sau 14 ngày."])assert.ok(login.includes(phrase),phrase);
  assert.match(css,/\.cla-login-student-card/);
  assert.match(css,/\.cla-login-student-avatar/);
  assert.match(css,/\.cla-login-student-metrics/);

@@ -1,7 +1,7 @@
 name: CLA decision roadmap verification
 on:
   push:
-    branches: [main]
+    branches: [main, cp130-noesis-clarity-guided-onboarding, cp131-noesis-visual-clarity, cp137-student-first-journey, cp138-noesis-transparency, cp139-noesis-evidence-record, mvp-batch1-core-intelligence]
     paths:
       - ".github/workflows/cla-decision-roadmap.yml"
       - "src/**"
@@ -38,6 +38,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Check source layout
         run: npm run check:layout
+      - name: CP112 — NOESIS analysis, formulas and uncertainty contract (focused)
+        run: npm run test:cp112:noesis-workspace
+      - name: CP138 — NOESIS index provenance, proxy mapping and scientific claim boundaries (focused)
+        run: npm run test:cp138:noesis-transparency
+      - name: CP139 — NOESIS Evidence Record provenance, trace integrity and uncertainty (focused)
+        run: npm run test:cp139:noesis-evidence-record
       - name: P2 — Goal Gap Optimizer and Decision Snapshot
         run: npm run test:decision-p2
       - name: P3 — Personal decision context and admission handoff
@@ -73,6 +79,10 @@ jobs:
         run: npm run test:cp124:admission-goal-validation
       - name: CP125 — Same-session ATLAS aspiration draft continuity
         run: npm run test:cp125:atlas-draft-continuity
+      - name: MVP Batch 1 — Career Intelligence, National Admission Directory and Aspiration Persistence
+        run: npm run test:batch1:core-intelligence
+      - name: CP143 — Firestore as canonical store for all user data
+        run: npm run test:cp143:user-data
       - name: CP126 — Cognitive Observatory login experience and auth invariants
         run: npm run test:cp77:login-copy
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
@@ -116,8 +126,12 @@ jobs:
         run: npm run test:cp111:admission-trace
       - name: CP112 — Six-semester transcript coverage and missingness
         run: npm run test:cp112:transcript-coverage
-      - name: CP112 — NOESIS analysis, formulas and uncertainty contract
-        run: npm run test:cp112:noesis-workspace
+      - name: CP130 — First-use welcome and student workspace guides
+        run: npm run test:cp130:guided-onboarding
+      - name: CP131 — Readable typography and NOESIS progressive disclosure
+        run: npm run test:cp131:visual-hierarchy
+      - name: CP132 — Student header About/Contact visibility and responsive navigation
+        run: npm run test:cp132:student-header
       - name: Handover CP113 — ATLAS scholarship source workspace
         run: npm run test:handover:cp113:atlas
       - name: Handover CP114 — PRONOIA decision and financial scenarios
@@ -140,6 +154,17 @@ jobs:
         run: node --experimental-strip-types --test tests/cp42-institution-discovery.test.mjs
       - name: CP97 — verified cross-module data lineage and empty Seed curriculum
         run: npm run test:cp97:integration
+      - name: Set up Java 21 for isolated Firestore Rules emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Firebase CLI for fixed demo-project emulator
+        run: npm install --global firebase-tools
+      - name: CP142 aspiration Firestore Rules authorization acceptance (isolated demo emulator only)
+        run: npm run test:rules:cp142:emulator
+      - name: CP143 all-user-data Firestore Rules authorization acceptance (isolated demo emulator only)
+        run: npm run test:rules:cp143:emulator
       - name: TypeScript API and production build
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract

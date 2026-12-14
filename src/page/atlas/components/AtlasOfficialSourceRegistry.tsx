@@ -1,10 +1,12 @@
 import {auditNationalCoverage} from "../../../lib/nationalCoverageAudit";
 import { nationalCutoffs, normalizeNational } from "../../../lib/nationalAdmissionRegistry";
 import { useMemo, useState } from "react";
-import { admissionYears, methodLabels, officialUniversities } from "../../../data/officialAdmissionSources";
+import { admissionCoverageYears, methodLabels, officialAdmissionRegistryMeta, officialUniversities } from "../../../data/officialAdmissionSources";
+import { useIsAdmin } from "../../../lib/useIsAdmin";
 
 /** Source completeness is shown as a provenance metric, not a national coverage claim. */
 export default function AtlasOfficialSourceRegistry() {
+  const isAdmin = useIsAdmin();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("ALL");
   const universities = useMemo(() => {
@@ -17,9 +19,16 @@ export default function AtlasOfficialSourceRegistry() {
   const yearRecords = officialUniversities.flatMap(university => university.years);
   const methodVerifiedCount = yearRecords.filter(record => record.detailsStatus === "institution_method_verified").length;
   const archiveOnlyCount = yearRecords.filter(record => record.detailsStatus === "official_archive_only").length;
-  const missingYearCount = officialUniversities.length * admissionYears.length - yearRecords.length;
-  const totalYearSlots = officialUniversities.length * admissionYears.length;
+  const missingYearCount = officialUniversities.length * admissionCoverageYears.length - yearRecords.length;
+  const totalYearSlots = officialUniversities.length * admissionCoverageYears.length;
   const audit = useMemo(() => auditNationalCoverage(), []);
+  const reviewedAt = new Date(`${officialAdmissionRegistryMeta.lastReviewedAt}T00:00:00Z`);
+  const freshnessLimitMs = officialAdmissionRegistryMeta.freshnessWindowDays * 24 * 60 * 60 * 1000;
+  const sourceRegistryNeedsReview = !Number.isFinite(reviewedAt.getTime())
+    || Date.now() - reviewedAt.getTime() > freshnessLimitMs;
+  const reviewedLabel = Number.isFinite(reviewedAt.getTime())
+    ? new Intl.DateTimeFormat("vi-VN", {day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}).format(reviewedAt)
+    : "Chưa xác định";
 
   return (
     <section id="atlas-source-registry" className="cla-source-explorer" aria-labelledby="atlas-source-registry-title">
@@ -29,11 +38,31 @@ export default function AtlasOfficialSourceRegistry() {
         <p>Danh mục hiện có {officialUniversities.length} trường có nguồn chính thức đã đối chiếu trong CLA. Đây là danh sách đang được xây dựng, <strong>không phải toàn bộ đại học Việt Nam</strong> và không bảo đảm đủ dữ liệu ngành/phương thức của mọi năm.</p>
       </div>
       <p><a href="https://tuyensinh.moet.gov.vn/ts/" target="_blank" rel="noopener noreferrer">Tra cứu mã trường và thông tin tại cổng tuyển sinh Bộ GD&amp;ĐT ↗</a> · Nếu trường chưa có trong CLA, kiểm tra tại cổng Bộ và trang trường. CLA chưa đồng bộ được toàn bộ danh mục của Bộ.</p>
+      <div className="cla-source-coverage" aria-label="Nguồn dữ liệu và trạng thái cập nhật">
+        <h3>Nguồn dữ liệu và nguyên tắc lựa chọn</h3>
+        <p>CLA ưu tiên nguồn sơ cấp vì thông tin tuyển sinh do Bộ GD&amp;ĐT và chính trường đào tạo công bố là căn cứ trực tiếp cho mã trường, đề án, phương thức, tổ hợp, điều kiện và điểm trúng tuyển. Trang tổng hợp bên thứ ba chỉ có thể hỗ trợ tìm kiếm, không thay thế thông báo gốc.</p>
+        <ul>
+          {officialAdmissionRegistryMeta.sourceTypes.map(source => (
+            <li key={source.name}>
+              {"url" in source && source.url
+                ? <><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>: {source.purpose}</>
+                : <><strong>{source.name}</strong>: {source.purpose}</>}
+            </li>
+          ))}
+        </ul>
+        <p><strong>Phiên bản danh mục:</strong> {officialAdmissionRegistryMeta.version} · <strong>Rà soát lần cuối:</strong> {reviewedLabel}</p>
+        <p role="status">{sourceRegistryNeedsReview
+          ? `Dữ liệu đã quá ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày kể từ lần rà soát gần nhất. Cần kiểm tra lại thông báo mới trước khi dùng cho quyết định tuyển sinh hiện tại.`
+          : `Danh mục đang trong chu kỳ rà soát ${officialAdmissionRegistryMeta.freshnessWindowDays} ngày. Vẫn cần mở thông báo gốc của trường trước khi nộp hồ sơ.`}</p>
+        <p>Đây là danh mục được rà soát thủ công, chưa phải luồng đồng bộ nội dung theo thời gian thực. Workflow theo dõi nguồn được cấu hình kiểm tra thay đổi hàng tuần sau khi kích hoạt trên nhánh mặc định; workflow chỉ phát hiện trang thay đổi hoặc không truy cập được và tạo yêu cầu rà soát, không tự xác nhận hay xuất bản phương thức tuyển sinh. Khi trường chưa công bố thông tin năm mới, CLA phải hiển thị chưa có dữ liệu xác minh thay vì sao chép phương thức năm trước.</p>
+        {isAdmin && <p><a href="/atlas/library">Mở kho Admin để nhập và đối chiếu thông báo tuyển sinh mới ↗</a></p>}
+      </div>
       <p><strong>{officialUniversities.length}</strong> đơn vị trong danh mục · <strong>{nationalCutoffs.length}</strong> giá trị điểm chuẩn · <strong>{yearRecords.length}</strong> nguồn theo năm. Chưa có mẫu số quốc gia đã xác nhận.</p>
       <div className="cla-source-coverage" aria-label="Biểu đồ nguồn theo từng năm trong kho cục bộ">
         <h3>Độ phủ theo mùa tuyển sinh</h3>
         {audit.summary.map(y=><div key={y.year} className="cla-source-year-list"><strong>{y.year}</strong>{([['Có nguồn',y.sourceSchools],['Nhóm phương thức',y.methodSchools],['Điểm chuẩn',y.cutoffSchools],['Mã ngành',y.programSchools],['Tổ hợp',y.combinationSchools]] as const).map(([label,n])=><div key={label} style={{display:'grid',gridTemplateColumns:'minmax(100px, 1fr) 2fr auto',alignItems:'center',gap:'8px'}}><small>{label}</small>{n===null?<small>Chưa kiểm kê</small>:<div className="cla-source-coverage-track"><span className="is-method" style={{width:`${n/y.registrySchools*100}%`}}/></div>}<small>{n===null?'—':`${n}/${y.registrySchools}`}</small></div>)}</div>)}
         <p>Các nhóm bằng chứng độc lập, có thể chồng lấp; không cộng thành tỷ lệ hoàn thành toàn quốc.</p>
+        <p>Năm 2027 là kỳ đang được theo dõi. Giá trị 0 nguồn trong registry CLA chỉ có nghĩa là hiện chưa có bản ghi được xác minh trong kho; không có nghĩa các trường không tuyển sinh hoặc chưa công bố thông tin ở nơi khác.</p>
       </div>
       <div className="cla-source-coverage" aria-label="Độ phủ tổ hợp trong danh mục 2026">
         <h3>Tổ hợp 2026 · nguồn và khả năng đối chiếu</h3>
@@ -81,7 +110,7 @@ export default function AtlasOfficialSourceRegistry() {
               {university.applicationUrl && <a href={university.applicationUrl} target="_blank" rel="noopener noreferrer">Cổng đăng ký ↗</a>}
             </div>
             <div className="cla-source-year-list">
-              {admissionYears.map(year => {
+              {admissionCoverageYears.map(year => {
                 const record = university.years.find(item => item.year === year);
                 const numericCount = nationalCutoffs.filter(item => item.universityId === university.id && item.year === year).length;
                 return (

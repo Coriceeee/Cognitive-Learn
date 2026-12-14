@@ -47,7 +47,8 @@ test('CP108: the dashboard and student guide do not require students to learn mo
     assert.doesNotMatch(guide,new RegExp(`\\b${acronym}\\b`),`guide exposes ${acronym}`);
   }
   for(const phrase of ['BẠN LÀM GÌ?','CLA XỬ LÝ GÌ?','BẠN NHẬN ĐƯỢC']) assert.ok(circuit.includes(phrase),phrase);
-  assert.match(guide,/Đi theo 4 chặng/);
+  assert.match(guide,/HÀNH TRÌNH CHÍNH · 4 CHẶNG/);
+  assert.match(guide,/Đi theo thứ tự này khi mới sử dụng/);
 });
 
 test('CP76: the About page and module map can still explain the six branded workspaces',()=>{

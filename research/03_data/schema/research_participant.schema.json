@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cla:research:participant:v1",
+  "title": "CLA Research Participant v1",
+  "description": "Pseudonymized research participant record. Identity is held separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "participantPseudonym",
+    "participantCategory",
+    "eligibilityPolicyVersion",
+    "eligibilityVerificationRef",
+    "eligibilityVerifiedAt",
+    "eligibilityVerifiedByRole",
+    "consentStatus",
+    "protocolVersion",
+    "dataDictionaryVersion",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "participantPseudonym": {
+      "type": "string",
+      "pattern": "^rp_[A-Za-z0-9_-]{32}$"
+    },
+    "participantCategory": {
+      "type": "string",
+      "enum": [
+        "MINOR",
+        "ADULT"
+      ]
+    },
+    "consentStatus": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "DECLINED",
+        "WITHDRAWN",
+        "RECONSENT_REQUIRED"
+      ]
+    },
+    "protocolVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "dataDictionaryVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "eligibilityPolicyVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "eligibilityVerificationRef": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160
+    },
+    "eligibilityVerifiedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "eligibilityVerifiedByRole": {
+      "type": "string",
+      "enum": [
+        "school_authorized_staff",
+        "institutional_reviewer"
+      ]
+    }
+  }
+}

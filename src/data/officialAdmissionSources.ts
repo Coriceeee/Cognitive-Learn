@@ -6,7 +6,7 @@ import {HTU_SCHEME,QNU_SCHEME} from "./officialSchemePrograms2026.ts";
  * A programme/major tag is for discovery, NOT proof that a specific major
  * was offered in each year, and NO admission cutoff is imputed.
  */
-export type AdmissionYear = 2024 | 2025 | 2026;
+export type AdmissionYear = 2024 | 2025 | 2026 | 2027;
 export type AdmissionMethodTag = "THPT" | "TAI_NANG" | "TSA" | "DGNL" | "SAT_ACT" | "NGOAI_NGU_KET_HOP" | "KHAC";
 export const methodLabels: Record<AdmissionMethodTag, string> = {
   THPT: "Điểm thi THPT", TAI_NANG: "Tuyển thẳng / tài năng / hồ sơ năng lực",
@@ -34,6 +34,36 @@ export type OfficialUniversity = {
   years: YearAdmissionSource[];
 };
 export const admissionYears: AdmissionYear[] = [2026, 2025, 2024];
+export const admissionYearOptions: AdmissionYear[] = [2027, 2026, 2025, 2024];
+export const admissionCoverageYears: AdmissionYear[] = [2026, 2025, 2024, 2027];
+
+/**
+ * Provenance for the curated local admission registry.
+ * This is a human-reviewed snapshot, not a live national feed.
+ */
+export const officialAdmissionRegistryMeta = {
+  version: "cla-admissions-source-registry-2026-11-11",
+  lastReviewedAt: "2026-11-11",
+  freshnessWindowDays: 14,
+  updateMode: "weekly_source_watch_with_human_review",
+  watchCadence: "weekly",
+  sourceTypes: [
+    {
+      name: "Cổng tuyển sinh Bộ Giáo dục và Đào tạo",
+      url: "https://tuyensinh.moet.gov.vn/ts/",
+      purpose: "Đối chiếu danh mục cơ sở đào tạo, mã trường và thông tin tuyển sinh cấp Bộ."
+    },
+    {
+      name: "Cổng tuyển sinh chính thức của từng trường",
+      purpose: "Đối chiếu đề án, ngành, phương thức, tổ hợp, điều kiện, chỉ tiêu và thông báo theo từng năm."
+    },
+    {
+      name: "Thông báo điểm trúng tuyển chính thức",
+      purpose: "Lưu dữ liệu lịch sử có năm, mã ngành/cơ sở, phương thức và thang điểm tương ứng."
+    }
+  ],
+  coverageStatement: "Danh mục chọn lọc, không phải toàn bộ đại học Việt Nam. Bản ghi có thể thiếu ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn."
+} as const;
 export const officialUniversities: OfficialUniversity[] = [
   {
     id: "tdtu", name: "Trường Đại học Tôn Đức Thắng (TDTU)", region: "Nam",
@@ -177,6 +207,34 @@ export const officialUniversities: OfficialUniversity[] = [
     {year:2025,schemeUrl:DTHU_CUTOFF_SOURCE,schemeLabel:"Bảng điểm trúng tuyển 2025",methods:["THPT","DGNL","KHAC"],methodNotes:"Bảng điểm theo THPT, học bạ, V-SAT và ĐGNL; chưa nhập đủ điều kiện từng ngành.",cutoffUrl:DTHU_CUTOFF_SOURCE,detailsStatus:"institution_method_verified"},
     {year:2024,schemeUrl:DTHU_CUTOFF_SOURCE,schemeLabel:"Bảng điểm trúng tuyển 2024",methods:["THPT","DGNL","KHAC"],methodNotes:"Bảng điểm theo THPT, học bạ, ĐGNL; không có giá trị V-SAT trong bảng năm này.",cutoffUrl:DTHU_CUTOFF_SOURCE,detailsStatus:"institution_method_verified"}]},
 ]; 
+/** Registry coverage for a requested intake year. Missing means not recorded in CLA,
+ * not proof that an institution has no admissions for that year. */
+export function getAdmissionYearStatus(year: AdmissionYear) {
+  const records = officialUniversities.flatMap(university =>
+    university.years.filter(record => record.year === year).map(record => ({
+      universityId: university.id,
+      detailsStatus: record.detailsStatus,
+    }))
+  );
+  const institutionsWithSources = new Set(records.map(record => record.universityId)).size;
+  const methodVerifiedCount = records.filter(record => record.detailsStatus === "institution_method_verified").length;
+  const status = records.length === 0
+    ? "NO_VERIFIED_SOURCE_IN_REGISTRY" as const
+    : methodVerifiedCount > 0
+      ? "PARTIAL_SOURCE_RECORDS" as const
+      : "ARCHIVE_ONLY" as const;
+  return {
+    year,
+    status,
+    sourceCount: records.length,
+    institutionsWithSources,
+    methodVerifiedCount,
+    message: records.length === 0
+      ? `CLA hiện chưa có bản ghi nguồn tuyển sinh ${year} trong registry. Đây là trạng thái của kho CLA, không khẳng định các trường chưa công bố thông tin.`
+      : `CLA hiện có ${records.length} nguồn theo năm ${year} tại ${institutionsWithSources} cơ sở; cần kiểm tra mức xác minh của từng nguồn.`,
+  };
+}
+
 export function normalizeForAdmissionSearch(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
 }

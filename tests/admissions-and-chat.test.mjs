@@ -329,3 +329,73 @@ test("CHAT-CONTEXT: arithmetic and model identifiers survive earlier admission c
   assert.ok(!server.includes('pageContext === "atlas" || isDomesticAdmissionQuestion'));
   assert.ok(server.includes("answer: answer.slice(0, 4000), model"));
 });
+
+
+test('CP141-01 chained follow-ups retain admissions evidence restrictions', async () => {
+  const {shouldAbstainFromGeneratedAdmissionAnswer: guard} =
+    await import('../src/lib/advisorChatPolicy.ts');
+
+  const cases = [
+    {
+      initial:'Diem chuan HUST nam 2026?',
+      followup:'Nam nao?',
+      question:'Bao nhieu?',
+      answer:'28 diem'
+    },
+    {
+      initial:'\u0110i\u1ec3m chu\u1ea9n HUST n\u0103m 2026?',
+      followup:'N\u0103m n\u00e0o?',
+      question:'Bao nhi\u00eau?',
+      answer:'28 \u0111i\u1ec3m'
+    }
+  ];
+
+  for (const c of cases) {
+    const history = [
+      {role:'user',text:c.initial},
+      {role:'model',text:'Specify admission method.'},
+      {role:'user',text:c.followup},
+      {role:'model',text:'Specify year.'}
+    ];
+
+    assert.equal(guard(c.initial,[],c.answer),true);
+    assert.equal(guard(c.question,history,c.answer),true,c.question);
+  }
+});
+
+test('CP141-02 unrelated topic stops inherited admission context', async () => {
+  const {shouldAbstainFromGeneratedAdmissionAnswer: guard} =
+    await import('../src/lib/advisorChatPolicy.ts');
+
+  const history = [
+    {role:'user',text:'\u0110i\u1ec3m chu\u1ea9n HUST n\u0103m 2026?'},
+    {role:'user',text:'T\u00ednh di\u1ec7n t\u00edch h\u00ecnh vu\u00f4ng'},
+    {role:'user',text:'C\u1ee5 th\u1ec3 h\u01a1n?'}
+  ];
+
+  assert.equal(
+    guard('Bao nhi\u00eau?',history,'16 cm\u00b2'),
+    false
+  );
+});
+
+test('CP141-03 page context requires an exact workspace boundary', () => {
+  for (const path of [
+    '/atlas-invalid',
+    '/origox',
+    '/noesis-other',
+    '/praxisfake',
+    '/pronoiafake',
+    '/evidentiafake',
+    null,
+    undefined
+  ]) {
+    assert.equal(advisorPageContextFromPath(path),'general');
+  }
+
+  assert.equal(advisorPageContextFromPath('/atlas/subjects'),'atlas');
+  assert.equal(advisorPageContextFromPath('/origo/profile'),'origo');
+  assert.equal(advisorPageContextFromPath('/atlas/study-abroad/JP'),'study-abroad');
+  assert.equal(advisorPageContextFromPath('/atlas/study-abroad-invalid'),'atlas');
+  assert.equal(advisorPageContextFromPath('/admin/audit'),'admin');
+});

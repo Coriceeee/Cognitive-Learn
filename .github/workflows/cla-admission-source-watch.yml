@@ -1,0 +1,100 @@
+name: CLA admission source watch
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cla-admission-source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch-official-admission-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check official admission source pages
+        id: watch
+        run: node tools/atlas_admission_source_watch.mjs
+
+      - name: Create Admin review issue when a source changes or becomes unavailable
+        if: steps.watch.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const report = JSON.parse(fs.readFileSync("reports/admission-source-watch.json", "utf8"));
+            if (!report.changes.length && !(report.status === "BOOTSTRAPPED" && report.failedSources.length)) {
+              core.info("No new source changes or availability transitions.");
+              return;
+            }
+            const rows = report.changes.map(item =>
+              `- **${item.changeType}** — [${item.url}](${item.url}) (HTTP ${item.status || "unavailable"})`
+            );
+            const failed = report.failedSources.map(item =>
+              `- [${item.url}](${item.url}) — HTTP ${item.status || "fetch error"} (${item.error || "no detail"})`
+            );
+            const body = [
+              "## ATLAS source review required",
+              "",
+              "The scheduled watcher detected a change or availability issue in a tracked admissions source.",
+              "",
+              "### Changed sources",
+              ...(rows.length ? rows : ["- None"]),
+              "",
+              "### Unavailable sources",
+              ...(failed.length ? failed : ["- None"]),
+              "",
+              "### Required human review",
+              "1. Open each official notice and confirm the institution, admission year, programme, method, combination, conditions, quota and score scale.",
+              "2. Update the Atlas registry only from the official source.",
+              "3. Record the review date and keep missing fields explicitly missing.",
+              "4. Do not copy last year's method into a new year without a new official notice.",
+              "",
+              report.limitations
+            ].join("\n");
+            const date = report.generatedAt.slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[ATLAS] Review admissions source changes — ${date}`,
+              body
+            });
+
+      - name: Commit updated source-watch baseline
+        if: steps.watch.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/admissions-source-baseline.json
+          if git diff --cached --quiet; then
+            echo "Source baseline unchanged."
+          else
+            git commit -m "chore(atlas): refresh official source watch baseline"
+            git push
+          fi
+
+      - name: Preserve source-watch report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cla-admission-source-watch
+          path: reports/admission-source-watch.json
+          if-no-files-found: ignore
+          retention-days: 30

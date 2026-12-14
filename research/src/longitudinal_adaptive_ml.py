@@ -13,6 +13,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .prediction_evidence_gate import inspect as inspect_prediction_evidence
+else:
+    from prediction_evidence_gate import inspect as inspect_prediction_evidence
+
 import numpy as np
 import sklearn
 from sklearn.ensemble import RandomForestRegressor
@@ -159,7 +164,24 @@ def main():
     try:
         if not args.acknowledge_reviewed_source:
             raise ValueError('Manual permission/source review required')
-        raw = (root/'cohort.csv').read_bytes(); manifest_bytes = (root/'manifest.json').read_bytes(); manifest=json.loads(manifest_bytes)
+        # CP138: mandatory prediction evidence gate
+        gate = inspect_prediction_evidence(
+            root, acknowledge_reviewed_source=True
+        )
+
+        if gate.get('status') != 'READY_FOR_INDEPENDENT_REVIEW':
+            raise ValueError('CP115 research intake is not ready')
+
+        raw = (root/'cohort.csv').read_bytes()
+        manifest_bytes = (root/'manifest.json').read_bytes()
+
+        if (
+            sha(raw) != gate.get('sourceSha256')
+            or sha(manifest_bytes) != gate.get('manifestSha256')
+        ):
+            raise ValueError('Research inputs changed after intake review')
+
+        manifest = json.loads(manifest_bytes)
         if manifest.get('dataset_version') == 'UNIT_TEST_ONLY':
             raise ValueError('Unit-test fixture is never report evidence')
         groups,counts,excluded = load(raw,manifest)

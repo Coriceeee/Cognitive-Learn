@@ -138,3 +138,58 @@ test('CP70.19 a new student can start an ORIGO profile even if journey read is o
   assert.equal(r.primaryHref, '/origo/profile');
   assert.equal(r.checkIns, null);
 });
+
+
+test('CP140-01 malformed metadata cannot verify a snapshot', () => {
+  for (const invalid of [
+    null,
+    undefined,
+    {},
+    {fromCache: false},
+    {fromCache: 0, hasPendingWrites: false},
+    {fromCache: false, hasPendingWrites: 'false'}
+  ]) {
+    assert.deepEqual(
+      assessJourneySnapshot(uid, record(mk()), invalid),
+      {state:'INVALID', cycles:[]}
+    );
+  }
+});
+
+test('CP140-02 duplicate cycle IDs invalidate the entire batch', () => {
+  const row = record(mk())[0];
+
+  assert.deepEqual(
+    assessJourneySnapshot(uid, [row,row], meta),
+    {state:'INVALID', cycles:[]}
+  );
+});
+
+test('CP140-03 malformed documents fail closed', () => {
+  for (const invalid of [null,undefined,{},42,'bad']) {
+    assert.deepEqual(
+      assessJourneySnapshot(uid,[invalid],meta),
+      {state:'INVALID',cycles:[]}
+    );
+  }
+});
+
+test('CP140-04 rejects unsupported snapshot window', () => {
+  const rows = Array.from(
+    {length:9}, () => record(mk())[0]
+  );
+
+  assert.deepEqual(
+    assessJourneySnapshot(uid,rows,meta),
+    {state:'INVALID',cycles:[]}
+  );
+});
+
+test('CP140-05 malformed owners cannot verify data', () => {
+  for (const owner of ['   ',42,'x'.repeat(129)]) {
+    assert.deepEqual(
+      assessJourneySnapshot(owner,record(mk()),meta),
+      {state:'INVALID',cycles:[]}
+    );
+  }
+});

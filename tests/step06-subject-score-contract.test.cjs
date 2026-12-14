@@ -19,7 +19,7 @@ function loadTs(relative, stubs = {}) {
   return moduleObject.exports;
 }
 const examRules = loadTs('src/lib/examMethodRules.ts');
-const scores = loadTs('src/lib/scoreConversionEngine.ts', {'./examMethodRules': examRules});
+const scores = loadTs('src/lib/scoreConversionEngine.ts', {'./examMethodRules': examRules, './examMethodRules.ts': examRules});
 const admission = loadTs('src/lib/admissionRules.ts');
 const {parseSubjectScore, calculateCombinationScore, buildScoreConversionReport} = scores;
 const testGrades = {math:8, literature:7, english:9};

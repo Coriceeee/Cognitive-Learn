@@ -28,7 +28,9 @@ test("CP37-03: student guide keeps practical onboarding and hides internal limit
   const guide = read("src/page/seed/StudentGuidePage.tsx");
   for (const phrase of [
     "Nạp hồ sơ demo 3 năm", "synthetic", "Từ hồ sơ đến kế hoạch hành động",
-    "Dữ liệu được chuyển qua các bước ra sao?", "Mở bảng điểm của tôi",
+    "Học bạ trở thành lựa chọn tuyển sinh như thế nào?", "Mở bảng điểm của tôi",
+    "Thông tin được lấy từ đâu và vì sao được sử dụng?", "PHƯƠNG THỨC XÉT TUYỂN",
+    "ĐIỂM CHUẨN LỊCH SỬ", "chưa tự đồng bộ trực tiếp theo thời gian thực", "UCI/OULAD",
   ]) assert.ok(guide.includes(phrase), `Missing practical guide content: ${phrase}`);
   for (const phrase of [
     "cla-ops-warning-grid", "Không có dữ liệu tự sinh cho tài khoản mới",

@@ -1,0 +1,161 @@
+/* CP137 — concise intent-first entry points, preserving the four-stage journey below. */
+.student-page:has(.cla-student-home-hero) .cla-student-intent-start {
+  margin: 0 0 30px;
+  padding: clamp(17px, 2vw, 23px);
+  border: 1px solid #dce7f1;
+  border-radius: 20px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 14px 34px -30px rgba(31,72,111,.3);
+  color: #193d59;
+}
+.cla-student-intent-start__header { margin: 0 0 14px; }
+.cla-student-intent-start__header > div > span {
+  color: #39818a;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+.cla-student-intent-start__header h2 {
+  margin: 6px 0 5px;
+  color: #193d59;
+  font-size: clamp(20px,2.2vw,27px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.cla-student-intent-start__header p {
+  margin: 0;
+  color: #657b90;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.cla-student-intent-start__grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 11px;
+}
+.cla-student-intent-card {
+  --intent-accent: #3985a5;
+  --intent-soft: #f1f8fc;
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr);
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 158px;
+  padding: 14px;
+  border: 1px solid #dfe8f1;
+  border-top: 3px solid var(--intent-accent);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.cla-student-intent-card[data-intent="explore"] { --intent-accent:#368b83; --intent-soft:#f0f8f6; }
+.cla-student-intent-card[data-intent="admissions"] { --intent-accent:#4778b9; --intent-soft:#f1f6fc; }
+.cla-student-intent-card[data-intent="learning"] { --intent-accent:#7866b3; --intent-soft:#f6f4fb; }
+.cla-student-intent-card[href]:hover {
+  border-color: var(--intent-accent);
+  background: var(--intent-soft);
+  box-shadow: 0 12px 24px -21px rgba(35,77,119,.42);
+  transform: translateY(-2px);
+}
+.cla-student-intent-card__number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--intent-soft);
+  color: var(--intent-accent);
+  font-size: 9px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.cla-student-intent-card__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cla-student-intent-card__copy > small {
+  color: var(--intent-accent);
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.cla-student-intent-card__copy > strong {
+  margin-top: 6px;
+  color: #1e405d;
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+.cla-student-intent-card__copy > span:not(.cla-student-intent-card__links) {
+  margin-top: 6px;
+  color: #60768b;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.cla-student-intent-card__copy > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--intent-accent);
+  font-size: 9px;
+  font-weight: 850;
+}
+.cla-student-intent-card__copy > b i,
+.cla-student-intent-card__links i { font-size: 12px; font-style: normal; }
+.cla-student-intent-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.cla-student-intent-card__links a {
+  color: var(--intent-accent);
+  font-size: 9px;
+  font-weight: 850;
+  text-decoration: none;
+}
+.cla-student-intent-card__links a:hover { text-decoration: underline; }
+.cla-student-intent-card:focus-visible,
+.cla-student-intent-card__links a:focus-visible {
+  outline: 3px solid rgba(52,128,226,.48);
+  outline-offset: 3px;
+}
+.cla-student-intent-start__note {
+  margin: 12px 1px 0;
+  color: #72869a;
+  font-size: 9px;
+  line-height: 1.6;
+}
+:root[data-theme="dark"] .student-page:has(.cla-student-home-hero) .cla-student-intent-start {
+  border-color:#30485d;
+  background:rgba(23,42,61,.96);
+  color:#dceaf6;
+}
+:root[data-theme="dark"] .cla-student-intent-start__header h2,
+:root[data-theme="dark"] .cla-student-intent-card__copy > strong { color:#e0edf8; }
+:root[data-theme="dark"] .cla-student-intent-start__header p,
+:root[data-theme="dark"] .cla-student-intent-card__copy > span,
+:root[data-theme="dark"] .cla-student-intent-start__note { color:#a9bfd2; }
+:root[data-theme="dark"] .cla-student-intent-card {
+  border-color:#405970;
+  background:#1b3247;
+}
+:root[data-theme="dark"] .cla-student-intent-card[href]:hover { background:#233e55; }
+:root[data-theme="dark"] .cla-student-intent-card__number { background:#29465d; }
+@media(max-width:900px) {
+  .cla-student-intent-start__grid { grid-template-columns:1fr; }
+  .cla-student-intent-card { min-height:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cla-student-intent-card { transition:none; transform:none; }
+}
