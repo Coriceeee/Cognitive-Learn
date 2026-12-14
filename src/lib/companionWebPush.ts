@@ -36,6 +36,24 @@ async function registration() {
 }
 function ref(uid:string,id:string){return doc(db,'companion_push_devices',uid,'subscriptions',id);}
 
+async function hasCurrentPushRecord(uid:string, subscription:PushSubscription):Promise<boolean> {
+  if (!uid || auth.currentUser?.uid!==uid) return false;
+  const id=await deviceId(subscription.endpoint);
+  if (auth.currentUser?.uid!==uid) return false;
+  const snapshot=await getDocFromServer(ref(uid,id));
+  const data=snapshot.exists()?snapshot.data():null;
+  return auth.currentUser?.uid===uid && data?.userId===uid
+    && data.enabled===true && data.endpoint===subscription.endpoint;
+}
+
+/** Read-only status check for the currently installed browser subscription. */
+export async function isCurrentPushDeviceRegistered(uid:string):Promise<boolean> {
+  const subscription=await currentSubscription();
+  if (!subscription || !uid || auth.currentUser?.uid!==uid) return false;
+  try {return await hasCurrentPushRecord(uid,subscription);}
+  catch {return false;}
+}
+
 /** Resolve the current browser subscription to an owner-scoped server record.
  * Unknown, foreign or unverifiable subscriptions are revoked locally (fail closed).
  */
@@ -47,15 +65,7 @@ export async function localPushOwner(uid:string):Promise<boolean> {
     return false;
   }
   try {
-    const id=await deviceId(subscription.endpoint);
-    if (auth.currentUser?.uid!==uid) {
-      await subscription.unsubscribe();
-      return false;
-    }
-    const snapshot=await getDocFromServer(ref(uid,id));
-    const data=snapshot.exists()?snapshot.data():null;
-    if (auth.currentUser?.uid===uid && data?.userId===uid
-      && data.enabled===true && data.endpoint===subscription.endpoint) return true;
+    if (await hasCurrentPushRecord(uid,subscription)) return true;
   } catch {
     // A cached or unverified ownership record must never keep another user's
     // endpoint active on this browser.
