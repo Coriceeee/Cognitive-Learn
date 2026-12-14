@@ -12,6 +12,8 @@ if(arg>=0){
  const doc=JSON.parse(readFileSync(process.argv[arg+1],'utf8'));
  if(doc.schema!=='cla-moet-directory-review-v1'||doc.source!==officialMoetDirectorySource.url||doc.sourceSnapshotDate!==officialMoetDirectorySource.asOf||doc.reportedUnits!==officialMoetDirectorySource.reportedUnits||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(doc.asOf)||typeof doc.complete!=='boolean'||!Array.isArray(doc.entries)||!doc.entries.length)throw Error('Invalid directory manifest');
  if(doc.complete&&(doc.entries.length!==doc.reportedUnits||doc.reviewStatus!=='OPERATOR_DECLARED_COMPLETE_NOT_INDEPENDENTLY_VERIFIED'))throw Error('Directory completeness must match the Ministry-reported count and remain explicitly operator-declared.');
+ if(doc.observedUnits!==doc.entries.length||doc.countMatchesReported!==(doc.entries.length===doc.reportedUnits))throw Error('Directory manifest row-count metadata does not match its entries.');
+ if(!doc.complete&&doc.reviewStatus!=='PENDING_OPERATOR_REVIEW')throw Error('Partial directory manifest must remain pending operator review.');
  const codes=new Set(),mapped=new Set(),localIds=new Set(local.rows.map(r=>r.id));
  const entries=doc.entries.map(r=>{
   if(typeof r.code!=='string'||!/^[A-Z0-9]{2,12}$/.test(r.code)||codes.has(r.code)||typeof r.name!=='string'||!r.name.trim()||r.name.length>300||!(r.localId===null||typeof r.localId==='string'&&localIds.has(r.localId)&&!mapped.has(r.localId)))throw Error('Invalid/ambiguous directory row');
