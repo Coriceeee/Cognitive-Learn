@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cla:research:identity-map:v1",
+  "title": "CLA Research Identity Map v1",
+  "description": "Restricted identity-to-pseudonym mapping. Never include in research exports or expose to client roles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "authUid",
+    "participantPseudonym",
+    "mappingVersion",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "authUid": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "participantPseudonym": {
+      "type": "string",
+      "pattern": "^rp_[A-Za-z0-9_-]{32}$"
+    },
+    "mappingVersion": {
+      "const": "research-identity-map-v1"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}
