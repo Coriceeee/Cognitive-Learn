@@ -1,6 +1,7 @@
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
 import { useEffect, useRef, useState } from "react";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { getFunctions, httpsCallable } from "firebase/functions";
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, query, where } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
 import appLogo from "../../assets/logo cla.webp";
@@ -10,6 +11,10 @@ import { isCurrentAccountInspection } from "./services/realtimeReadPolicy";
 
 type Row = { label: string; status: "Đã lưu" | "Chưa lưu" | "Chưa kiểm tra" | "Chưa thể đồng bộ" };
 type Source={label:string;collection:string;child?:string;queryField?:string;relatedCollection?:string};
+type UserDataExportResponse = { filename:string; json:string; sha256:string; documentCount:number; exportedAt:string; storageStatus:string };
+type UserDataErasureResponse = { status:"DELETED"; requestId:string; deletedDocumentCount:number; storageStatus:string };
+const userDataExportEnabled = import.meta.env.VITE_CLA_USER_DATA_EXPORT_ENABLED === "true";
+const accountErasureEnabled = import.meta.env.VITE_CLA_ACCOUNT_ERASURE_ENABLED === "true";
 const sources:Source[]=[
   {label:"Thông tin tài khoản",collection:"users"},
   {label:"Đồng ý và quyền riêng tư",collection:"student_consents"},
@@ -41,6 +46,11 @@ export default function StudentStorageStatusPage() {
   const [rows, setRows] = useState<Row[]>(sources.map(({label}): Row => ({ label, status: "Chưa kiểm tra" })));
   const [busy, setBusy] = useState(false);
   const [checkedAt, setCheckedAt] = useState<string>("");
+  const [exportBusy,setExportBusy]=useState(false);
+  const [deleteBusy,setDeleteBusy]=useState(false);
+  const [deleteConfirmation,setDeleteConfirmation]=useState("");
+  const [deleteRequestId,setDeleteRequestId]=useState("");
+  const [lifecycleNotice,setLifecycleNotice]=useState("");
   const generation = useRef(0);
   const mounted = useRef(true);
   useEffect(() => {
@@ -93,6 +103,80 @@ export default function StudentStorageStatusPage() {
     }
   }
 
+
+  async function exportUserData() {
+    const owner = auth.currentUser;
+    if (!user || !owner || owner.uid !== user.uid || exportBusy || !userDataExportEnabled) return;
+    setExportBusy(true);
+    setLifecycleNotice("");
+    try {
+      const callable = httpsCallable<{schemaVersion:number},UserDataExportResponse>(
+        getFunctions(auth.app,"asia-southeast1"),"claExportStudentData",
+      );
+      const result = await callable({schemaVersion:1});
+      const payload = result.data;
+      if (typeof payload.json !== "string" || !payload.json.trim()
+        || payload.json.length > 4 * 1024 * 1024 || typeof payload.sha256 !== "string") {
+        throw new Error("INVALID_EXPORT_RESPONSE");
+      }
+      const blob = new Blob([payload.json],{type:"application/json;charset=utf-8"});
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = payload.filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl),30000);
+      setLifecycleNotice(`Đã tạo bản xuất ${payload.documentCount} tài liệu. SHA-256: ${payload.sha256}`);
+    } catch (error) {
+      const message = String((error as {message?:string})?.message ?? "");
+      setLifecycleNotice(message.includes("RECENT_AUTH_REQUIRED")
+        ? "Phiên đăng nhập đã cũ. Hãy đăng nhập lại rồi thực hiện xuất dữ liệu."
+        : "Chưa thể xuất dữ liệu. Máy chủ có thể chưa được bật hoặc bản xuất vượt giới hạn an toàn.");
+    } finally {
+      setExportBusy(false);
+    }
+  }
+
+  async function eraseUserAccount() {
+    const owner = auth.currentUser;
+    if (!user || !owner || owner.uid !== user.uid || deleteBusy || !accountErasureEnabled
+      || deleteConfirmation.trim() !== "XÓA TÀI KHOẢN") return;
+    const confirmed = window.confirm(
+      "Thao tác này sẽ xóa tài khoản và dữ liệu cá nhân trên hệ thống, không thể hoàn tác. Hãy xuất dữ liệu trước nếu bạn cần lưu bản sao. Tiếp tục?",
+    );
+    if (!confirmed) return;
+    const requestId = deleteRequestId || crypto.randomUUID();
+    setDeleteRequestId(requestId);
+    setDeleteBusy(true);
+    setLifecycleNotice("");
+    try {
+      const callable = httpsCallable<
+        {schemaVersion:number;requestId:string;confirmation:string},
+        UserDataErasureResponse
+      >(getFunctions(auth.app,"asia-southeast1"),"claDeleteStudentAccount");
+      const result = await callable({
+        schemaVersion:1,
+        requestId,
+        confirmation:"DELETE_MY_CLA_ACCOUNT",
+      });
+      if (result.data.status !== "DELETED") throw new Error("ERASURE_NOT_CONFIRMED");
+      setLifecycleNotice("Tài khoản và dữ liệu đã được xử lý xóa. Đang đăng xuất…");
+      await signOut(auth);
+      window.location.assign("/");
+    } catch (error) {
+      const message = String((error as {message?:string})?.message ?? "");
+      setLifecycleNotice(message.includes("RECENT_AUTH_REQUIRED")
+        ? "Phiên đăng nhập đã cũ. Hãy đăng nhập lại rồi gửi yêu cầu xóa ngay."
+        : message.includes("ACCOUNT_ERASURE_DISABLED")
+          ? "Chức năng xóa tài khoản chưa được bật trên máy chủ."
+          : `Chưa thể hoàn tất xóa dữ liệu. Có thể thử lại bằng cùng mã yêu cầu ${requestId}.`);
+    } finally {
+      setDeleteBusy(false);
+    }
+  }
+
   const savedCount = rows.filter(row => row.status === "Đã lưu").length;
   return (
     <main className="profile-page cla-transcript-page">
@@ -124,6 +208,34 @@ export default function StudentStorageStatusPage() {
           ))}
         </div>
         {checkedAt && <p className="cla-my-data-footnote">Lần kiểm tra gần nhất: {checkedAt}. Trạng thái này chỉ xác nhận khả năng đọc dữ liệu, không thay thế việc kiểm tra nội dung hồ sơ.</p>}
+        <section className="cla-my-data-actions" aria-labelledby="cla-my-data-actions-title">
+          <h2 id="cla-my-data-actions-title">Quyền dữ liệu của bạn</h2>
+          <p>Xuất bản sao dữ liệu cá nhân hoặc yêu cầu xóa tài khoản. Các thao tác chỉ hoạt động khi dịch vụ quyền riêng tư đã được cấu hình và phê duyệt.</p>
+          <div className="cla-my-data-action-row">
+            <div>
+              <strong>Xuất dữ liệu của tôi</strong>
+              <small>Tải bản JSON từ dữ liệu Firestore đã xác nhận trên máy chủ.</small>
+            </div>
+            <button type="button" disabled={!user || !userDataExportEnabled || exportBusy} onClick={() => void exportUserData()}>
+              {exportBusy ? "Đang tạo bản xuất…" : "Xuất dữ liệu"}
+            </button>
+          </div>
+          <div className="cla-my-data-action-row cla-my-data-action-row--danger">
+            <div>
+              <strong>Xóa tài khoản và dữ liệu</strong>
+              <small>Không thể hoàn tác. Nên xuất dữ liệu trước khi tiếp tục.</small>
+            </div>
+            <div className="cla-my-data-delete-control">
+              <label htmlFor="cla-delete-account-confirm">Nhập chính xác: XÓA TÀI KHOẢN</label>
+              <input id="cla-delete-account-confirm" value={deleteConfirmation} onChange={event=>setDeleteConfirmation(event.target.value)} placeholder="XÓA TÀI KHOẢN" autoComplete="off" />
+              <button type="button" disabled={!user || !accountErasureEnabled || deleteBusy || deleteConfirmation.trim()!=="XÓA TÀI KHOẢN"} onClick={() => void eraseUserAccount()}>
+                {deleteBusy ? "Đang xử lý…" : "Xóa tài khoản"}
+              </button>
+            </div>
+          </div>
+          {lifecycleNotice && <p role="status" aria-live="polite" className="cla-my-data-footnote">{lifecycleNotice}</p>}
+          {(!userDataExportEnabled || !accountErasureEnabled) && <p className="cla-my-data-footnote">Một hoặc nhiều chức năng quyền dữ liệu đang bị khóa trên môi trường này; nút tương ứng sẽ không thực hiện thao tác.</p>}
+        </section>
         <p><a href="/origo/transcript">Bảng điểm</a> · <a href="/origo/profile">Hồ sơ học tập</a> · <a href="/student">Dashboard</a></p>
       </section>
     </main>
