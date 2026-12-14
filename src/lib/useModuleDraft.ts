@@ -113,17 +113,6 @@ export function useModuleDraft<T extends Record<string, unknown>>(moduleName: Mo
         if (!currentListener()) return;
         stopLegacyListener();
         if (!editing.current) setDraft(null);
-            setStatus("error");
-            setError("Firestore đang từ chối quyền Orion. Chế độ lưu local chỉ bật khi tài khoản còn hoạt động và đã chấp nhận điều khoản sản phẩm.");
-          }).catch(() => {
-            if (!currentListener()) return;
-            if (!editing.current) setDraft(null);
-            setStatus("error");
-            setError("Không mở được kho Orion cục bộ. Hãy bật IndexedDB hoặc dùng trình duyệt hiện đại.");
-          });
-          return;
-        }
-        if (!editing.current) setDraft(null);
         setStatus("error");
         setError(err.code === "permission-denied"
           ? `Firestore từ chối truy cập ${collections[moduleName]}. Kiểm tra Security Rules.`
