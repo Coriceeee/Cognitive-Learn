@@ -222,10 +222,6 @@ test("CP140-R13: event set rejects cross-participant and tampered history", () =
 });
 
 test("CP140-R14: identity mapping is separate from the research participant record", () => {
-  const mapping = buildResearchIdentityMapRecord({
-    authUid: "student_001", participantRecord: participant,
-    governanceApproval: APPROVAL, createdAt: NOW
-  });
   const participant = buildResearchParticipantRecord({
     participantPseudonym: PSEUDONYM,
     eligibilityAttestation: {
@@ -237,12 +233,22 @@ test("CP140-R14: identity mapping is separate from the research participant reco
     consentEvents: [makeEvent(), makeGuardianEvent()], governanceApproval: APPROVAL,
     createdAt: NOW, updatedAt: NOW
   });
+  const mapping = buildResearchIdentityMapRecord({
+    authUid: "student_001", participantRecord: participant,
+    consentEvents: [makeEvent(), makeGuardianEvent()],
+    governanceApproval: APPROVAL, createdAt: NOW
+  });
   assert.equal(mapping.authUid, "student_001");
   assert.equal(mapping.participantPseudonym, PSEUDONYM);
   assert.equal(Object.hasOwn(participant, "authUid"), false);
   assert.equal(Object.hasOwn(participant, "email"), false);
   assert.equal(Object.hasOwn(participant, "fullName"), false);
   assert.equal(participant.consentStatus, "ACTIVE");
+  assert.throws(() => buildResearchIdentityMapRecord({
+    authUid: "student_001", participantRecord: participant,
+    consentEvents: [makeEvent(), makeGuardianEvent({ decision: "WITHDRAWN" })],
+    governanceApproval: APPROVAL, createdAt: NOW
+  }), /REQUIRES_ACTIVE_CONSENT/);
 });
 
 test("CP140-R15: collection remains disabled until governance, consent and scope all pass", () => {
@@ -307,10 +313,10 @@ test("CP140-R17: a stale participant summary cannot override a withdrawal event"
 test("CP140-R18: participant identity map rejects malformed identifiers", () => {
   assert.throws(() => buildResearchIdentityMapRecord({
     authUid: "x", participantRecord: { participantPseudonym: PSEUDONYM, consentStatus: "ACTIVE", protocolVersion: APPROVAL.protocolVersion },
-    governanceApproval: APPROVAL, createdAt: NOW
+    consentEvents: [], governanceApproval: APPROVAL, createdAt: NOW
   }), /IDENTITY_UID_INVALID/);
   assert.throws(() => buildResearchIdentityMapRecord({
     authUid: "student_001", participantRecord: { participantPseudonym: "student_001", consentStatus: "ACTIVE", protocolVersion: APPROVAL.protocolVersion },
-    governanceApproval: APPROVAL, createdAt: NOW
+    consentEvents: [], governanceApproval: APPROVAL, createdAt: NOW
   }), /PSEUDONYM_INVALID|IDENTITY_REQUIRES_ACTIVE_CONSENT/);
 });
