@@ -8,6 +8,7 @@ const login=read("src/page/auth/LoginPage.tsx");
 const entry=read("src/styles.css");
 const baseStyles=read("src/styles/68-cla-login-minimal-daylight.css");
 const nativeStyles=read("src/styles/74-cla-login-reference-background.css");
+const ribbonStyles=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP77: login uses the newly approved Cognitive Learn statement and leaves message copy space",()=>{
  for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","cla-login-message-slot","cla-login-message-accent","COGNITIVE","LEARN"])assert.ok(login.includes(phrase),phrase);
@@ -16,10 +17,12 @@ test("CP77: login uses the newly approved Cognitive Learn statement and leaves m
 });
 
 test("CP77: journey is drawn with native SVG and CSS rather than a raster background",()=>{
- for(const phrase of ["cla-login-journey","step-profile","Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-journey","step-profile","Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-compass","cla-login-color-ribbons","cla-ribbon-layer"])assert.ok(login.includes(phrase),phrase);
  assert.doesNotMatch(nativeStyles,/background(?:-image)?\s*:[^;]*url\(/i);
  assert.doesNotMatch(nativeStyles,/login-background\.webp/);
  assert.match(nativeStyles,/linear-gradient/);
+ assert.match(ribbonStyles,/\.cla-login-color-ribbons/);
+ assert.match(ribbonStyles,/claRibbonLightTravel/);
 });
 
 test("CP77: preserves all auth paths and Firestore authorization",()=>{
@@ -35,5 +38,6 @@ test("CP77: password visibility keeps the accessible two-eye control",()=>{
 
 test("CP77: native login composition is responsive and keyboard accessible",()=>{
  assert.ok(entry.includes("74-cla-login-reference-background.css"));
+ assert.ok(entry.includes("78-cla-login-color-ribbons.css"));
  for(const selector of [".cla-login-shell.cla-login-minimal.cla-login-reference",".cla-login-hero-panel",".cla-login-journey",".cla-login-right-column",".cla-login-message-accent","focus-visible","@media (max-width: 1180px)","@media (max-width: 760px)","@media (max-width: 520px)"])assert.ok(nativeStyles.includes(selector),selector);
 });

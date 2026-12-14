@@ -8,6 +8,7 @@ const login=read("src/page/auth/LoginPage.tsx");
 const entry=read("src/styles.css");
 const css=read("src/styles/74-cla-login-reference-background.css");
 const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
+const ribbonCss=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP126: first screen uses the approved Cognitive Learn slogan and original identity",()=>{
  for(const phrase of ["Hiểu rõ hôm nay,","kiến tạo","ngày mai.","COGNITIVE","LEARN","Cognitive Learn AI","cla-login-message-slot"])assert.ok(login.includes(phrase),phrase);
@@ -15,12 +16,14 @@ test("CP126: first screen uses the approved Cognitive Learn slogan and original 
 });
 
 test("CP126: journey rail and compass are fully code-drawn",()=>{
- for(const phrase of ["Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-track","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["Hồ sơ","Phân tích","Dự báo","Định hướng","cla-login-journey-track","cla-login-journey-compass","cla-login-color-ribbons","cla-ribbon-layer"])assert.ok(login.includes(phrase),phrase);
  assert.doesNotMatch(css,/background(?:-image)?\s*:[^;]*url\(/i);
  assert.doesNotMatch(css,/login-background\.webp/);
  assert.match(css,/linear-gradient/);
  assert.match(css,/font-family:\s*"Times New Roman", Georgia, serif/);
  assert.match(css,/letter-spacing:\s*-\.025em/);
+ assert.match(ribbonCss,/claRibbonLightTravel/);
+ assert.match(ribbonCss,/prefers-reduced-motion/);
 });
 
 test("CP126: login card retains email, password, recovery, Google and registration",()=>{
@@ -34,6 +37,7 @@ test("CP126: login card retains email, password, recovery, Google and registrati
 
 test("CP126: native login layout remains daylight, responsive and image-independent",()=>{
  assert.ok(entry.includes("74-cla-login-reference-background.css"));
+ assert.ok(entry.includes("78-cla-login-color-ribbons.css"));
  for(const selector of ["cla-login-minimal","cla-login-hero-panel","cla-login-journey","cla-login-right-column","cla-login-message-accent","max-width: 1180px","max-width: 760px","max-width: 520px"])assert.ok(css.includes(selector),selector);
  assert.match(css,/radial-gradient/);
  assert.match(css,/linear-gradient/);

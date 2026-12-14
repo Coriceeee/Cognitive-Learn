@@ -7,6 +7,7 @@ const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const login=read("src/page/auth/LoginPage.tsx");
 const css=read("src/styles/74-cla-login-reference-background.css");
 const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
+const ribbonCss=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP127: approved login composition has one hero, one sign-in card and the reserved message space",()=>{
  assert.equal((login.match(/<h1\b/g)||[]).length,1);
@@ -15,11 +16,12 @@ test("CP127: approved login composition has one hero, one sign-in card and the r
 });
 
 test("CP127: journey and decorative elements are native SVG, not a baked-in image",()=>{
- for(const phrase of ["cla-login-journey-track","cla-login-journey-compass","cla-login-compass-decoration","cla-login-wave-art","Hồ sơ","Phân tích","Dự báo","Định hướng"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-journey-track","cla-login-journey-compass","cla-login-color-ribbons","cla-ribbon-layer","Hồ sơ","Phân tích","Dự báo","Định hướng"])assert.ok(login.includes(phrase),phrase);
  assert.doesNotMatch(login,/cla-login-student-preview|login-background\.webp/);
  assert.doesNotMatch(css,/background(?:-image)?\s*:[^;]*url\(/i);
  assert.match(css,/cla-login-journey-track-line/);
- assert.match(css,/cla-login-wave-art/);
+ assert.match(ribbonCss,/\.cla-login-color-ribbons/);
+ assert.match(ribbonCss,/claRibbonLightTravel/);
 });
 
 test("CP127: header uses the official CLA mark and original wordmark",()=>{
@@ -45,6 +47,7 @@ test("CP127: responsive layout preserves hierarchy on tablet and mobile",()=>{
  assert.match(css,/@media \(max-width: 760px\)/);
  assert.match(css,/@media \(max-width: 520px\)/);
  assert.match(css,/prefers-reduced-motion/);
+ assert.match(ribbonCss,/prefers-reduced-motion/);
  assert.match(css,/overflow-x: clip/);
 });
 
