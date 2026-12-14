@@ -185,7 +185,7 @@ export const studentSubmoduleDirectory: Record<StudentModuleKey, ModuleSubmodule
   },
   haven: {
     title: "HAVEN · Hỗ trợ tài chính",
-    description: "Quản lý ngân sách, chi phí, khả năng chi trả và kế hoạch hỗ trợ cá nhân.";
+    description: "Quản lý ngân sách, chi phí, khả năng chi trả và kế hoạch hỗ trợ cá nhân.",
     submodules: [
       
       { id: "finance", title: "Bài toán tài chính", description: "Ước tính học phí, sinh hoạt và khả năng chi trả từ dữ liệu nhập.", group: "Tài chính", href: "/haven/finance", status: "partial" },
