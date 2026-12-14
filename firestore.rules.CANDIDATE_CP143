@@ -2453,6 +2453,9 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','status','source','destination','linkLabel','updatedAt','completedAt'])
         && request.resource.data.status in ['COMPLETE','FAILED']
         && (request.resource.data.answer == null || request.resource.data.answer is string && request.resource.data.answer.size() <= 4000)
+        && (!('source' in request.resource.data) || request.resource.data.source == null || request.resource.data.source is string && request.resource.data.source.size() <= 600)
+        && (!('destination' in request.resource.data) || request.resource.data.destination == null || request.resource.data.destination is string && request.resource.data.destination.size() <= 200)
+        && (!('linkLabel' in request.resource.data) || request.resource.data.linkLabel == null || request.resource.data.linkLabel is string && request.resource.data.linkLabel.size() <= 90)
         && request.resource.data.updatedAt == request.time
         && request.resource.data.completedAt == request.time;
       allow delete: if selfAcademicOwner(uid);
