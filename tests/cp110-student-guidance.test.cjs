@@ -44,11 +44,14 @@ test("evidence and source inspection are available in context without becoming s
   assert.ok(circuit.includes('href="/student/guide"'));
 });
 
-test("secondary explanations are progressively disclosed and do not crowd the default view", () => {
-  assert.ok(circuit.includes('<details className="cla-student-journey-card__details">'));
-  assert.ok(circuit.includes("<summary><span>CLA XỬ LÝ GÌ?</span>"));
+test("all four journey stages show CLA processing and learner outcomes without an extra click", () => {
+  assert.ok(circuit.includes('<div className="cla-student-journey-card__details">'));
+  assert.ok(circuit.includes('className="cla-student-journey-card__details-heading"'));
+  assert.ok(!circuit.includes('<details className="cla-student-journey-card__details">'));
+  assert.ok(circuit.includes("CLA XỬ LÝ GÌ?"));
   assert.ok(circuit.includes("BẠN LÀM GÌ?"));
   assert.ok(circuit.includes("BẠN NHẬN ĐƯỢC"));
+  assert.ok(styles.includes(".cla-student-journey-card__details-heading"));
 });
 
 test("the new layout removes decorative orbit, prioritizes the real student snapshot and supports mobile/dark/accessibility", () => {
