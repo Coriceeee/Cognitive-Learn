@@ -53,8 +53,8 @@ test('CP143 CLA Assistant persists every sent question and answer and restores t
   const component=read('src/components/common/FloatingAdvisorChat.tsx');
   const repository=read('src/lib/advisorConversationRepository.ts');
   assert.match(component,/watchAdvisorConversation\(sessionUid/);
-  assert.match(component,/createAdvisorTurn\(uid,message,pageContext/);
-  assert.match(component,/completeAdvisorTurn\(uid,turnId/);
+  assert.match(component,/createAdvisorTurn\(ownerUid,message,pageContext/);
+  assert.match(component,/completeAdvisorTurn\(ownerUid,turnId/);
   assert.match(component,/clearAdvisorConversation\(owner/);
   assert.match(repository,/addDoc\(turnsFor\(uid\)/);
   assert.match(repository,/onSnapshot\(q/);
