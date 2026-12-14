@@ -157,7 +157,7 @@ test('EX29 Atlas and Companion can navigate to the student countdown board',()=>
 });
 test('EX30 unsafe or modified date inputs cannot be persisted via save',()=>{
   const board=src('../src/components/student/ExamReminderBoard.tsx');
-  assert.match(board,/if \(!isExamReminder\(draft\)\)/);
+  assert.match(board,/if\\s*\\(\\s*!isExamReminder\\(draft\\)\\s*\\)/);
   assert.match(board,/function saveDraft\(\)/);
   assert.match(board,/saveExamCalendar\(owner,next,revisionRef\.current\)/);
 });
