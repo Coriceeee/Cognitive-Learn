@@ -38,7 +38,13 @@ function canonicalize(value, ancestors) {
   try {
     if (Array.isArray(value)) {
       const keys = Reflect.ownKeys(value);
-      if (keys.some(key => typeof key !== "string" || key !== "length" && !/^(0|[1-9]\d*)$/.test(key))) {
+      if (keys.some(key => {
+        if (typeof key !== "string") return true;
+        if (key === "length") return false;
+        if (!/^(0|[1-9]\d*)$/.test(key)) return true;
+        const index = Number(key);
+        return !Number.isSafeInteger(index) || index >= value.length;
+      })) {
         throw new TypeError("Evidence arrays cannot contain symbol or non-index properties.");
       }
       if (Object.keys(value).length !== value.length) {
