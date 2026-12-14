@@ -71,6 +71,13 @@ async function migrateLegacyGuide(uid:string):Promise<void>{
   if(!raw)return;
   let parsed:unknown;
   try{parsed=JSON.parse(raw);}catch{throw new Error("Tiến độ hướng dẫn cũ bị lỗi; dữ liệu trên thiết bị được giữ nguyên.");}
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw new Error("Tiến độ hướng dẫn cũ không hợp lệ; dữ liệu trên thiết bị được giữ nguyên.");
+  const candidate=parsed as Record<string,unknown>;
+  if(candidate.version!==1||typeof candidate.permanentlyDisabled!=="boolean"||
+    typeof candidate.welcomeSeen!=="boolean"||!Array.isArray(candidate.visitedModules)||
+    !Array.isArray(candidate.seenModuleGuides)||typeof candidate.autoCompleted!=="boolean"||
+    [...candidate.visitedModules,...candidate.seenModuleGuides].some(item=>typeof item!=="string"||!(GUIDE_MODULES as readonly string[]).includes(item)))
+    throw new Error("Tiến độ hướng dẫn cũ không khớp schema; dữ liệu trên thiết bị được giữ nguyên.");
   const legacy=normalizeStudentGuideState(parsed);
   const ref=refFor(uid);
   await runTransaction(db,async transaction=>{
