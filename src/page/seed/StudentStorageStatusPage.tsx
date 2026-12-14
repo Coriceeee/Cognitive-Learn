@@ -196,7 +196,7 @@ export default function StudentStorageStatusPage() {
         <header className="profile-head">
           <span>HỒ SƠ CỦA BẠN · ĐỒNG BỘ DỮ LIỆU</span>
           <h1>Dữ liệu của tôi</h1>
-          <p>Kiểm tra các nhóm dữ liệu cá nhân được lưu trên Firestore. Chỉ dữ liệu thuộc tài khoản đang đăng nhập mới được kiểm tra; nhóm chưa phát sinh dữ liệu sẽ hiển thị “Chưa lưu”.</p>
+          <p>Kiểm tra các nhóm dữ liệu cá nhân được lưu trong tài khoản của bạn. Chỉ dữ liệu thuộc tài khoản đang đăng nhập mới được kiểm tra; nhóm chưa phát sinh dữ liệu sẽ hiển thị “Chưa lưu”.</p>
         </header>
         <div className="cla-my-data-summary">
           <strong>{savedCount}/{rows.length}</strong>
@@ -221,7 +221,7 @@ export default function StudentStorageStatusPage() {
           <div className="cla-my-data-action-row">
             <div>
               <strong>Xuất dữ liệu của tôi</strong>
-              <small>Tải bản JSON từ dữ liệu Firestore đã xác nhận trên máy chủ.</small>
+              <small>Tải bản JSON từ dữ liệu đã được hệ thống xác nhận.</small>
             </div>
             <button type="button" disabled={!user || !userDataExportEnabled || exportBusy} onClick={() => void exportUserData()}>
               {exportBusy ? "Đang tạo bản xuất…" : "Xuất dữ liệu"}
