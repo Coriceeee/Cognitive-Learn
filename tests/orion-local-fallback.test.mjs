@@ -36,3 +36,9 @@ test("Verified transcript prefill requires a server-confirmed draft state",()=>{
   assert.equal(canPrefillFromVerifiedTranscript({...state,transcriptOwnerUid:"student-b"}),false);
   assert.equal(canPrefillFromVerifiedTranscript({...state,draftStatus:"local"}),false);
 });
+
+test("Orion status UI never advertises an IndexedDB-only save state",()=>{
+  const ui=read("src/lib/moduleUiStatus.ts");
+  assert.doesNotMatch(ui,/IndexedDB|Chỉ lưu trên thiết bị|status === ['"]local['"]/);
+});
+
