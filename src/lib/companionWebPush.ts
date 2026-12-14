@@ -50,8 +50,7 @@ async function hasCurrentPushRecord(uid:string, subscription:PushSubscription):P
 export async function isCurrentPushDeviceRegistered(uid:string):Promise<boolean> {
   const subscription=await currentSubscription();
   if (!subscription || !uid || auth.currentUser?.uid!==uid) return false;
-  try {return await hasCurrentPushRecord(uid,subscription);}
-  catch {return false;}
+  return hasCurrentPushRecord(uid,subscription);
 }
 
 /** Resolve the current browser subscription to an owner-scoped server record.
