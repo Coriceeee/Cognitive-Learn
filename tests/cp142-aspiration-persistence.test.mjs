@@ -90,7 +90,7 @@ test("CP142 rejects malformed, oversized and unsafe draft entries", async () => 
 });
 
 test("CP142 Firestore candidate rules restrict draft owner, schema, year, count and revisions", () => {
-  const rules = readFileSync(new URL("../firestore.rules.CANDIDATE_CP21", import.meta.url), "utf8");
+  const rules = readFileSync(new URL("../firestore.rules.CANDIDATE_CP142", import.meta.url), "utf8");
   assert.match(rules, /match \/atlas_aspiration_drafts\/\{uid\}/);
   assert.match(rules, /allow get: if selfAcademicOwner\(uid\)/);
   assert.match(rules, /allow create: if ownerRecord\(uid\) && validDraftCreate\(\) && validAspirationDraftData\(\)/);
