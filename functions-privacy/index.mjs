@@ -10,8 +10,8 @@ import { getStorage } from 'firebase-admin/storage';
 import { createHash } from 'node:crypto';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import {
-  USER_DATA_EXPORT_MAX_BYTES, USER_DATA_EXPORT_MAX_DEPTH, USER_DATA_EXPORT_MAX_DOCUMENTS,
-  USER_DATA_EXPORT_PAGE_SIZE, USER_DATA_ROOT_COLLECTIONS, assertUserDataExportWithinLimits,
+  USER_DATA_EXPORT_MAX_DEPTH, USER_DATA_EXPORT_MAX_DOCUMENTS,
+  USER_DATA_EXPORT_PAGE_SIZE, assertUserDataExportWithinLimits,
   buildUserDataExportEnvelope, getUserDataQueryScopes, getUserDataRootPaths,
   validateStudentLifecycleActor, validateUserDataErasureRequest, validateUserDataExportRequest,
 } from './src/userDataLifecycle.mjs';
@@ -292,7 +292,12 @@ export const claDeleteStudentAccount = onCall({
   if (process.env.CLA_ACCOUNT_ERASURE_ENABLED !== "true") {
     throw new HttpsError("failed-precondition", "ACCOUNT_ERASURE_DISABLED");
   }
-  const command = validateUserDataErasureRequest(request.data);
+  let command;
+  try {
+    command = validateUserDataErasureRequest(request.data);
+  } catch {
+    throw new HttpsError("invalid-argument", "INVALID_ERASURE_REQUEST");
+  }
   const { uid, account } = await requireRecentStudent(request);
   const lockRef = db.doc(`privacy_deletion_requests/${uid}`);
   const auditRef = db.doc(`privacy_deletion_audit/${command.requestId}`);
