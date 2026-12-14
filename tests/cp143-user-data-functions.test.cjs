@@ -15,7 +15,7 @@ test("CP143 export callable is opt-in, authenticated, recent-auth and bounded", 
   assert.ok(functions.includes("USER_DATA_EXPORT_MAX_DEPTH"));
   assert.ok(functions.includes('Buffer.byteLength(json, "utf8")'));
   assert.ok(functions.includes('createHash("sha256")'));
-  assert.ok(functions.includes("Firestore server snapshot"));
+  assert.ok(policy.includes("Firestore server snapshot"));
 });
 
 test("CP143 account erasure is opt-in, explicitly confirmed and deletes owned Firestore trees", () => {
