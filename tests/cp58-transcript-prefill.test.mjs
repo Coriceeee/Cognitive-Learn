@@ -86,7 +86,10 @@ test('CP58.10: Orion snapshots all verified Seed subjects once and preserves exi
   assert.match(orion, /seedSubjectGrades\.filter\(grade => grade\.provisional !== null\)/);
   assert.match(orion, /seedSubjectsSnapshot/);
   assert.match(orion, /seedSyncVersion === 1/);
-  assert.match(orion, /if \(grade\.provisional !== null && !manuallyEditedSubjects\.current\.has\(grade\.subject\) && !nextScores\[grade\.subject\]\?\.trim\(\)\)/);
+  assert.match(orion, /const supportedGrades = seedSubjectGrades\.filter\(grade => grade\.provisional !== null\)/);
+  assert.match(orion, /for \(const grade of supportedGrades\)/);
+  assert.match(orion, /const key = getOrionSubjectKey\(grade\.subject\)/);
+  assert.match(orion, /if \(!manuallyEditedSubjects\.current\.has\(key\) && !nextScores\[key\]\?\.trim\(\)\)/);
   assert.match(orion, /normalizeSubjectValues\(savedDraft\?\.scores\)/);
   assert.match(orion, /normalizeSubjectValues\(scores\)/);
   assert.match(orion, /manuallyEditedSubjects\.current\.add\(key\)/);
