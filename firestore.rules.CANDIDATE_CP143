@@ -1845,7 +1845,7 @@ service cloud.firestore {
   }
 }
 ))
-        && (!event.examDate.size() > 0 || !event.registrationDeadline.size() > 0 || event.registrationDeadline <= event.examDate)
+        && (event.examDate == '' || event.registrationDeadline == '' || event.registrationDeadline <= event.examDate)
         && event.registrationDone is bool
         && event.sourceUrl is string && event.sourceUrl.size() <= 600
         && (event.sourceUrl == '' || event.sourceUrl.matches('^https://[^ ]+
