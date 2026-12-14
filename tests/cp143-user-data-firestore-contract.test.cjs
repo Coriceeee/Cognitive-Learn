@@ -77,7 +77,7 @@ test('CP143 Atlas legacy import deletes its browser copy only after server verif
 
 test('CP143 user data status screen covers the new durable Firestore domains',()=>{
   const status=read('src/page/seed/StudentStorageStatusPage.tsx');
-  for(const collection of ['exam_calendars','student_preferences','advisor_conversations','atlas_aspiration_drafts','orion_drafts','pulse_drafts','haven_drafts','learning_profiles','student_transcripts','noesis_evidence_records','noesis_evidence_erasure_receipts','student_links','student_shared_reports'])
+  for(const collection of ['exam_calendars','student_preferences','advisor_conversations','companion_push_devices','atlas_aspiration_drafts','orion_drafts','pulse_drafts','haven_drafts','learning_profiles','student_transcripts','noesis_evidence_records','noesis_evidence_erasure_receipts','student_links','student_shared_reports'])
     assert.ok(status.includes(collection),collection);
   assert.match(status,/getDocFromServer/);
   assert.match(status,/getDocsFromServer/);
