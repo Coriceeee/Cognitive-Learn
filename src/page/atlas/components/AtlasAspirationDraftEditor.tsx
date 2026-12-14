@@ -64,26 +64,26 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
     });
     return unsubscribe;
   },[]);
-  function commitItems(next:AspirationDraftChoice[]) {
+  function commitItems(next:AspirationDraftChoice[]):boolean {
     const uid=auth.currentUser?.uid ?? '';
     if(!uid || uid!==ownerUidRef.current) {
       clearAtlasAspirationDraft(ownerUidRef.current || undefined);
       setItems([]);
       setNotice('Phiên đăng nhập đã thay đổi. Hãy tải lại ATLAS trước khi tiếp tục.');
-      return;
+      return false;
     }
     if(storageStatus==='loading') {
       setNotice('Đang tải bản nháp từ tài khoản. Vui lòng đợi đồng bộ xong rồi chỉnh sửa.');
-      return;
+      return false;
     }
     if(!writeAtlasAspirationDraft(uid,next)) {
       setNotice('Bản nháp không hợp lệ. Hãy xuất JSON và kiểm tra lại lựa chọn.');
-      return;
+      return false;
     }
     setItems(next);
     if(storageStatus==='error') {
       setNotice('Chưa đồng bộ được với tài khoản; thay đổi hiện chỉ được giữ tạm trong phiên này. Hãy xuất JSON.');
-      return;
+      return true;
     }
     const epoch=authEpochRef.current;
     setStorageStatus('saving');
@@ -101,13 +101,15 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
         ? 'Bản nháp đã được thay đổi ở nơi khác. Hãy tải lại trang để lấy bản mới nhất; nội dung hiện tại vẫn có thể xuất JSON.'
         : 'Không đồng bộ được bản nháp với tài khoản. Nội dung hiện tại vẫn ở phiên này; hãy xuất JSON.');
     });
+    return true;
   }
   const review=useMemo(()=>reviewAspirationDraft(items),[items]);
   const selected=visible.find(item=>item.id===selectedProgramId);
   function add(choice:AspirationDraftChoice|null) {
+    if(storageStatus==='loading' || storageStatus==='signed-out') {setNotice('Đăng nhập và đợi bản nháp tải xong trước khi thêm nguyện vọng.');return;}
     const change=addDraftChoice(items,choice);
     if(change.error){setNotice(change.error);return;}
-    commitItems(change.items);setNotice('Đã thêm vào bản nháp. Thứ tự giữ theo lựa chọn của bạn.');
+    if(commitItems(change.items) && storageStatus!=='error') setNotice('Đã thêm vào bản nháp; đang đồng bộ với tài khoản. Thứ tự giữ theo lựa chọn của bạn.');
   }
   function exportJson() {
     const blob=new Blob([JSON.stringify(makeAspirationDraftExport(items),null,2)],{type:'application/json'});
@@ -124,8 +126,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
       const payload=JSON.parse(await file.text()) as unknown;
       const restored=importAspirationDraftExport(payload);
       if(restored.error){setNotice(restored.error);return;}
-      commitItems(restored.items);
-      setNotice('Đã khôi phục thứ tự từ bản nháp. Mọi chương trình nhập từ tệp được đánh dấu CHƯA XÁC MINH, dù trước đây có nguồn.');
+      if(commitItems(restored.items) && storageStatus!=='error') setNotice('Đã khôi phục thứ tự; đang đồng bộ với tài khoản. Mọi chương trình nhập từ tệp được đánh dấu CHƯA XÁC MINH, dù trước đây có nguồn.');
     } catch {setNotice('Không đọc được tệp JSON hợp lệ.');}
   }
   return <section className="atlas-aspiration-editor" id="atlas-nguyen-vong-nhap" aria-labelledby="atlas-aspiration-draft-title">
@@ -152,7 +153,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
         </select>
         {school && !entries.some(p=>p.universityId===school) && <p>Trường này có cổng nguồn nhưng chưa có bản ghi cấp ngành trong kho. <a href={schools.find(s=>s.id===school)?.source} target="_blank" rel="noopener noreferrer">Tra cứu đề án chính thức</a> rồi thêm thủ công nếu cần.</p>}
         {selected && <p>{pathwayStatusLabel(selected.status)} · {selected.matches.map(m=>m.code).join(', ')||'Chưa có tổ hợp khớp'} · <a href={selected.sourceUrl} target="_blank" rel="noopener noreferrer">Xem nguồn</a></p>}
-        <button type="button" disabled={!selected || items.length>=15} onClick={()=>{
+        <button type="button" disabled={!selected || items.length>=15 || storageStatus==='loading' || storageStatus==='signed-out'} onClick={()=>{
           if(selected) add(createNationalDraftChoice(selected.id,entries));
         }}>Thêm ngành từ nguồn tuyển sinh</button>
       </div>
@@ -180,8 +181,8 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
             {item.teacherTraining?' · Đào tạo giáo viên':''}</small>
           {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Xem nguồn trường</a>}</div>
         <div className="atlas-aspiration-editor-controls">
-          <button type="button" disabled={index===0} onClick={()=>commitItems(moveDraftChoice(items,item.id,-1))} aria-label={`Đưa NV${index+1} lên trên`}>↑</button>
-          <button type="button" disabled={index===items.length-1} onClick={()=>commitItems(moveDraftChoice(items,item.id,1))} aria-label={`Đưa NV${index+1} xuống dưới`}>↓</button>
+          <button type="button" disabled={index===0 || storageStatus==='loading' || storageStatus==='signed-out'} onClick={()=>commitItems(moveDraftChoice(items,item.id,-1))} aria-label={`Đưa NV${index+1} lên trên`}>↑</button>
+          <button type="button" disabled={index===items.length-1 || storageStatus==='loading' || storageStatus==='signed-out'} onClick={()=>commitItems(moveDraftChoice(items,item.id,1))} aria-label={`Đưa NV${index+1} xuống dưới`}>↓</button>
           <button type="button" onClick={()=>{
             const uid = auth.currentUser?.uid;
             if (!uid || !stageAdmissionGoal(uid, item)) { setNotice('Chưa thể chuyển mục tiêu. Hãy đăng nhập lại.'); return; }
@@ -192,7 +193,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
             navigateTo('/pronoia/inputs');
             if (window.location.pathname !== '/pronoia/inputs') clearAdmissionGoal();
           }}>Lập chiến lược cho NV này</button>
-          <button type="button" onClick={()=>commitItems(removeDraftChoice(items,item.id))} aria-label={`Xóa NV${index+1}`}>Xóa</button>
+          <button type="button" disabled={storageStatus==='loading'||storageStatus==='signed-out'} onClick={()=>commitItems(removeDraftChoice(items,item.id))} aria-label={`Xóa NV${index+1}`}>Xóa</button>
         </div>
       </li>)}
     </ol> : <p className="atlas-aspiration-editor-empty">Chưa có nguyện vọng nào. Danh sách sẽ giữ đúng thứ tự bạn thêm hoặc chủ động điều chỉnh.</p>}
@@ -203,7 +204,7 @@ export default function AtlasAspirationDraftEditor({entries,sourceRevision}:{ent
     </div>
     <div className="atlas-aspiration-editor-actions"><button type="button" disabled={!items.length} onClick={exportJson}>Xuất bản nháp JSON (không có điểm)</button>
       <label className="atlas-aspiration-editor-import">Nhập lại bản nháp đã xuất <input type="file" accept=".json,application/json" aria-label="Nhập bản nháp nguyện vọng JSON" onChange={e=>{void importJson(e.target.files?.[0]);e.target.value='';}} /></label>
-      <button type="button" disabled={!items.length} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên trang?')){commitItems([]);setNotice('Đã xóa danh sách nháp; trạng thái đồng bộ hiển thị phía trên.');}}}>Xóa bản nháp</button></div>
+      <button type="button" disabled={!items.length||storageStatus==='loading'||storageStatus==='signed-out'} onClick={()=>{if(window.confirm('Xóa toàn bộ danh sách nguyện vọng nháp trên tài khoản này?')){if(commitItems([]) && storageStatus!=='error')setNotice('Đã yêu cầu xóa; đang đồng bộ với tài khoản.');}}}>Xóa bản nháp</button></div>
     <p className="atlas-aspiration-editor-foot">Bản nháp 2026 chỉ là tài liệu tham khảo lịch sử, không thay thế đề án tuyển sinh của kỳ tiếp theo và không phải hồ sơ đăng ký chính thức. Khi Firestore đồng bộ thành công, bản nháp được lưu theo UID, có kiểm soát phiên bản và không chia sẻ giữa các tài khoản. Nếu mất kết nối hoặc xảy ra xung đột đồng bộ, hãy xuất JSON để giữ lại thay đổi. Luôn xác minh đề án, cơ sở, năm, phương thức và điều kiện của từng trường trước khi đăng ký trên hệ thống chính thức.</p>
   </section>;
 }
