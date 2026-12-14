@@ -320,3 +320,23 @@ test("CP140-R18: participant identity map rejects malformed identifiers", () => 
     consentEvents: [], governanceApproval: APPROVAL, createdAt: NOW
   }), /PSEUDONYM_INVALID|IDENTITY_REQUIRES_ACTIVE_CONSENT/);
 });
+
+
+test("CP140-R19: participant creation requires verified age category, not a client-supplied age", () => {
+  assert.throws(() => buildResearchParticipantRecord({
+    participantPseudonym: PSEUDONYM,
+    consentEvents: [makeEvent(), makeGuardianEvent()],
+    governanceApproval: APPROVAL, createdAt: NOW, updatedAt: NOW
+  }), /ELIGIBILITY_ATTESTATION_INVALID/);
+  assert.throws(() => buildResearchParticipantRecord({
+    participantPseudonym: PSEUDONYM,
+    eligibilityAttestation: {
+      participantPseudonym: PSEUDONYM, participantCategory: "MINOR",
+      policyVersion: APPROVAL.participantEligibilityPolicyVersion,
+      verificationRef: "eligibility-check-001", verifiedAt: NOW,
+      verifiedByRole: "student"
+    },
+    consentEvents: [makeEvent(), makeGuardianEvent()], governanceApproval: APPROVAL,
+    createdAt: NOW, updatedAt: NOW
+  }), /ELIGIBILITY_ATTESTATION_INVALID/);
+});
