@@ -1,0 +1,168 @@
+/* CP144 — layered flowing blue/lavender ribbons and the approved friendly message.
+   Decorative only: no auth, routing, or student-data behavior is changed. */
+
+.cla-login-reference .cla-login-color-ribbons {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: clamp(155px, 25vh, 265px);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .96;
+}
+.cla-login-reference .cla-login-hero-panel,
+.cla-login-reference .cla-login-right-column {
+  position: relative;
+  z-index: 1;
+}
+
+/* Several translucent layers create a silk-like ribbon instead of hard stripes. */
+.cla-login-reference .cla-ribbon-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+.cla-login-reference .cla-ribbon-ice {
+  opacity: .8;
+  animation: claRibbonDriftIce 18s ease-in-out infinite alternate;
+}
+.cla-login-reference .cla-ribbon-blue {
+  opacity: .82;
+  animation: claRibbonDriftBlue 15s ease-in-out infinite alternate;
+}
+.cla-login-reference .cla-ribbon-lavender {
+  opacity: .88;
+  animation: claRibbonDriftLavender 20s ease-in-out infinite alternate;
+}
+.cla-login-reference .cla-ribbon-violet {
+  opacity: .9;
+  animation: claRibbonDriftViolet 17s ease-in-out infinite alternate;
+}
+.cla-login-reference .cla-ribbon-edge {
+  opacity: .78;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.72));
+  stroke-dasharray: 150 1290;
+  stroke-dashoffset: 0;
+  animation: claRibbonLightTravel 12s ease-in-out infinite;
+}
+.cla-login-reference .cla-ribbon-glint {
+  opacity: .5;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.85));
+  stroke-dasharray: 95 1345;
+  animation: claRibbonLightTravel 16s 2s ease-in-out infinite;
+}
+.cla-login-reference .cla-ribbon-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: claRibbonGlowPulse 9s ease-in-out infinite;
+}
+
+/* Restore the approved short, encouraging message and its blue-violet accent bar. */
+.cla-login-reference .cla-login-message-slot {
+  display: flex !important;
+  width: min(100%, 560px);
+  min-height: 94px;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: clamp(28px, 3.7vh, 44px);
+}
+.cla-login-reference .cla-login-message-accent {
+  display: block;
+  width: 5px;
+  min-width: 5px;
+  min-height: 94px;
+  flex: 0 0 5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #23b5f1 0%, #3978f0 48%, #a34de9 100%);
+  box-shadow: 0 3px 14px rgba(98, 105, 225, .2);
+}
+.cla-login-reference .cla-login-message-copy {
+  align-self: center;
+  margin: 0;
+  color: #334b75;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 560;
+  line-height: 1.58;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+  animation: claLoginMessageFadeIn .85s .4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes claRibbonDriftIce {
+  from { transform: translate3d(0, 3px, 0) scaleX(1); }
+  to { transform: translate3d(-5px, -5px, 0) scaleX(1.012); }
+}
+@keyframes claRibbonDriftBlue {
+  from { transform: translate3d(0, 4px, 0) scaleX(1.008); }
+  to { transform: translate3d(7px, -3px, 0) scaleX(1); }
+}
+@keyframes claRibbonDriftLavender {
+  from { transform: translate3d(0, 2px, 0); }
+  to { transform: translate3d(-8px, -5px, 0); }
+}
+@keyframes claRibbonDriftViolet {
+  from { transform: translate3d(0, 3px, 0) scaleX(1); }
+  to { transform: translate3d(5px, -4px, 0) scaleX(1.014); }
+}
+@keyframes claRibbonLightTravel {
+  0% { stroke-dashoffset: 1450; opacity: .12; }
+  18% { opacity: .82; }
+  72% { opacity: .62; }
+  100% { stroke-dashoffset: 0; opacity: .12; }
+}
+@keyframes claRibbonGlowPulse {
+  0%, 100% { opacity: .55; transform: scale(.94); }
+  50% { opacity: .95; transform: scale(1.08); }
+}
+@keyframes claLoginMessageFadeIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-color-ribbons {
+    height: clamp(125px, 19vh, 185px);
+    opacity: .82;
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 76px;
+    gap: 13px;
+    margin-top: 24px;
+  }
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 76px;
+  }
+  .cla-login-reference .cla-login-message-copy {
+    font-size: clamp(12px, 3.2vw, 14px);
+    line-height: 1.5;
+  }
+}
+@media (max-width: 520px) {
+  .cla-login-reference .cla-login-color-ribbons {
+    height: 120px;
+    opacity: .7;
+  }
+  .cla-login-reference .cla-login-message-slot {
+    min-height: 70px;
+    gap: 11px;
+    margin-top: 20px;
+  }
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 70px;
+  }
+  .cla-login-reference .cla-login-message-copy {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference .cla-login-color-ribbons *,
+  .cla-login-reference .cla-login-message-copy {
+    animation: none !important;
+    transition: none !important;
+  }
+}

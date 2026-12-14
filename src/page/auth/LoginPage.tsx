@@ -278,6 +278,48 @@ export default function LoginPage() {
 
   return (
     <main className="login-page cla-login-shell cla-login-minimal cla-login-reference">
+      <svg className="cla-login-color-ribbons" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="claRibbonIce" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#d9efff" stopOpacity=".88" />
+            <stop offset="48%" stopColor="#eaf3ff" stopOpacity=".72" />
+            <stop offset="100%" stopColor="#e5ddff" stopOpacity=".84" />
+          </linearGradient>
+          <linearGradient id="claRibbonBlue" x1="0" y1="0" x2="1" y2=".2">
+            <stop offset="0%" stopColor="#73bafa" stopOpacity=".48" />
+            <stop offset="52%" stopColor="#a8d8ff" stopOpacity=".36" />
+            <stop offset="100%" stopColor="#b9a7fa" stopOpacity=".44" />
+          </linearGradient>
+          <linearGradient id="claRibbonLavender" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#b7d9ff" stopOpacity=".42" />
+            <stop offset="48%" stopColor="#d9e7ff" stopOpacity=".56" />
+            <stop offset="100%" stopColor="#cbb5ff" stopOpacity=".64" />
+          </linearGradient>
+          <linearGradient id="claRibbonViolet" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#4c9ef0" stopOpacity=".22" />
+            <stop offset="48%" stopColor="#a7b9fa" stopOpacity=".34" />
+            <stop offset="78%" stopColor="#b98af0" stopOpacity=".48" />
+            <stop offset="100%" stopColor="#8b65df" stopOpacity=".3" />
+          </linearGradient>
+          <linearGradient id="claRibbonHighlight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+            <stop offset="32%" stopColor="#fff" stopOpacity=".84" />
+            <stop offset="70%" stopColor="#fff" stopOpacity=".92" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="claRibbonGlow">
+            <stop offset="0%" stopColor="#a78bfa" stopOpacity=".22" />
+            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse className="cla-ribbon-glow" cx="1190" cy="210" rx="300" ry="115" fill="url(#claRibbonGlow)" />
+        <path className="cla-ribbon-layer cla-ribbon-ice" d="M0 104 C170 56 300 82 470 132 C640 183 790 176 970 119 C1150 62 1300 74 1440 112 L1440 280 H0Z" fill="url(#claRibbonIce)" />
+        <path className="cla-ribbon-layer cla-ribbon-blue" d="M0 148 C170 103 310 124 480 169 C650 215 810 208 990 158 C1160 111 1300 126 1440 160 L1440 280 H0Z" fill="url(#claRibbonBlue)" />
+        <path className="cla-ribbon-layer cla-ribbon-lavender" d="M0 190 C175 151 315 161 488 204 C655 247 820 239 995 194 C1165 151 1305 165 1440 198 L1440 280 H0Z" fill="url(#claRibbonLavender)" />
+        <path className="cla-ribbon-layer cla-ribbon-violet" d="M0 226 C180 192 325 199 500 236 C675 273 830 267 1005 229 C1175 192 1310 207 1440 235 L1440 280 H0Z" fill="url(#claRibbonViolet)" />
+        <path className="cla-ribbon-edge" d="M0 190 C175 151 315 161 488 204 C655 247 820 239 995 194 C1165 151 1305 165 1440 198" fill="none" stroke="url(#claRibbonHighlight)" strokeWidth="2.2" />
+        <path className="cla-ribbon-glint" d="M0 229 C180 195 325 202 500 239 C675 276 830 270 1005 232 C1175 195 1310 210 1440 238" fill="none" stroke="url(#claRibbonHighlight)" strokeWidth="1.2" />
+      </svg>
       <section className="cla-login-hero-minimal cla-login-hero-panel" aria-labelledby="cla-login-journey-title">
         <header className="cla-login-topbar">
           <a className="cla-login-brand" href="/" aria-label="Cognitive Learn AI">
@@ -296,9 +338,13 @@ export default function LoginPage() {
           </h1>
 
                   
-          <div className="cla-login-message-slot" aria-hidden="true">
-            <span className="cla-login-message-accent" />
-            <span className="cla-login-message-space" />
+          <div className="cla-login-message-slot">
+            <span className="cla-login-message-accent" aria-hidden="true" />
+            <p className="cla-login-message-copy">
+              Bạn có thể chưa biết mình sẽ đi đâu,<br />
+              nhưng bạn luôn có thể bắt đầu từ việc<br />
+              tin vào chính mình.
+            </p>
           </div>
 </div>
 
