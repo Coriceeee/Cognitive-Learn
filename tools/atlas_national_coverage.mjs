@@ -3,7 +3,7 @@ import {auditNationalCoverage} from '../src/lib/nationalCoverageAudit.ts';
 import {institutionDiscovery,institutionDiscoverySummary} from '../src/lib/institutionDiscovery.ts';
 import {institutionDiscoverySource} from '../src/data/institutionDiscovery2026.ts';
 const local=auditNationalCoverage();
-const discovery={...institutionDiscoverySummary(),source:institutionDiscoverySource,queue:institutionDiscovery.filter(r=>r.status==='DISCOVERY_ONLY').flatMap(r=>[2026,2025,2024].map(year=>({directoryId:r.id,name:r.name,year,status:'FIND_AND_VERIFY_ADMISSION_SOURCE',admissionCode:null})))};
+const discovery={...institutionDiscoverySummary(),source:institutionDiscoverySource,queue:institutionDiscovery.filter(r=>r.status==='DISCOVERY_ONLY').flatMap(r=>[2027,2026,2025,2024].map(year=>({directoryId:r.id,name:r.name,year,status:'FIND_AND_VERIFY_ADMISSION_SOURCE',admissionCode:null})))};
 // An operator-provided, reviewed Ministry directory export; never infer a code from an acronym.
 // This only computes matches/gaps; it never writes programme, cutoff or production records.
 const arg=process.argv.indexOf('--inventory');
