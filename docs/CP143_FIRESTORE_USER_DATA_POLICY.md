@@ -75,6 +75,7 @@ This keeps Firestore as the canonical index and ownership ledger for all user da
 - No localStorage or IndexedDB fallback may be reported as a saved user record.
 - Existing local browser records may be read only by an explicit, owner-verified migration. Delete the old local copy only after a server-confirmed Firestore read verifies the migrated payload.
 - sessionStorage may be used only for transient UI state such as a one-tab toast dedupe key; it is not a user-data database.
+- Web Push device ownership is derived from the current browser subscription and verified against an owner-scoped Firestore record; never persist a UID/device binding in browser storage.
 - Derived values that can be deterministically recomputed from already persisted source records need not be duplicated. If a generated answer, analysis, decision, or user-facing result is part of the user's history, persist its snapshot and provenance.
 - A failed Firestore write must show an unsaved/error state and preserve the user's current editing buffer. Never silently downgrade to local-only storage.
 
