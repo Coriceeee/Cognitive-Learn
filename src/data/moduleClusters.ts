@@ -303,7 +303,7 @@ export const moduleClusters: ModuleCluster[] = [
     visibleFor: ["admin"],
     actions: [
       {
-        label: "Mở công cụ Haven cũ",
+        label: "Mở HAVEN",
         description:
           "Kiểm thử học bổng, hỗ trợ tài chính và kế hoạch giảm áp lực cho học sinh.",
         path: "/haven",
@@ -317,7 +317,7 @@ export const moduleClusters: ModuleCluster[] = [
       {
         label: "Tài chính & khả năng chi trả",
         description:
-          "Ngân sách học tập, học phí và hỗ trợ tài chính thuộc Haven.",
+          "Ngân sách học tập, học phí, học bổng và hỗ trợ tài chính thuộc HAVEN.",
         path: "/haven#haven-financial",
       },
     ],
