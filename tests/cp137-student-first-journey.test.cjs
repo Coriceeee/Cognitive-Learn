@@ -8,6 +8,8 @@ const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const page = read('src/page/seed/StudentPage.tsx');
 const intent = read('src/page/seed/components/StudentIntentGuide.tsx');
+const circuit = read('src/page/seed/components/LearningCircuit.tsx');
+const journeyCss = read('src/styles/62-cla-guided-student-experience.css');
 const tour = read('src/components/common/StudentGuidedTour.tsx');
 const nav = read('src/components/common/ModuleSectionNav.tsx');
 const guide = read('src/page/seed/StudentGuidePage.tsx');
@@ -75,4 +77,16 @@ test('CP137 intent cards preserve focus, mobile stacking, dark theme and reduced
   assert.match(css, /@media\(max-width:900px\)/);
   assert.match(css, /data-theme="dark"/);
   assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+
+test('student dashboard keeps intent copy full-width and all four journey explanations visible', () => {
+  const cardRule = css.match(/\\.cla-student-intent-card\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? '';
+  assert.match(cardRule, /display:\\s*flex/);
+  assert.match(cardRule, /flex-direction:\\s*column/);
+  assert.doesNotMatch(cardRule, /display:\\s*grid/);
+  assert.match(css, /\\.cla-student-intent-card h3,[\\s\\S]*?width:\\s*100%/);
+  assert.match(circuit, /className="cla-student-journey-card__details-heading"/);
+  assert.doesNotMatch(circuit, /<details className="cla-student-journey-card__details"/);
+  assert.match(journeyCss, /\\.cla-student-journey-card__details-heading/);
 });
