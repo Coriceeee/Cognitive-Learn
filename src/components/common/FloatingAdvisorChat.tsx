@@ -85,7 +85,7 @@ export default function FloatingAdvisorChat() {
     // Dữ liệu học tập cá nhân, chỉ số nhận thức và tín hiệu thời gian được xử lý cục bộ, không gửi sang Gemini.
     if(isPersonalLearningAdviceQuestion(message)){
       try{
-        const local=answerPersonalLearningAdvice(studentContext,uid,{
+        const local=answerPersonalLearningAdvice(studentContext, uid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
@@ -99,7 +99,7 @@ export default function FloatingAdvisorChat() {
     const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\b/i.test(message.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
     if (previousPrivate === "learning" && privateFollowup) {
       try{
-        const local=answerPersonalLearningAdvice(studentContext,uid,{
+        const local=answerPersonalLearningAdvice(studentContext, uid,{
           focusLowestSubject:isFocusLearningAdviceRequest(message),
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
