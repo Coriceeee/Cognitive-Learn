@@ -1,5 +1,6 @@
 import { institutionDiscoveryCrosswalk, institutionDiscoveryNames, institutionDiscoverySource } from '../data/institutionDiscovery2026.ts';
 import { officialUniversities, type OfficialUniversity } from '../data/officialAdmissionSources.ts';
+export { institutionDiscoverySource };
 /** Ministry admissions portal snapshot metadata. The count is the portal's
  * displayed unit total, not a verified unique-school denominator imported into CLA. */
 export const officialMoetDirectorySource = {
