@@ -67,11 +67,18 @@ export default function FloatingAdvisorChat() {
     if(historyStatus!=="ready"){setNotice("Lịch sử chưa được xác nhận trên Firestore. Chưa gửi câu hỏi.");return;}
 
     async function storeLocal(answer:string,options:{privateIntent?:string;source?:string;destination?:string;linkLabel?:string}={}){
-      const turnId=await createAdvisorTurn(uid,message,pageContext,{remote:false,privateIntent:options.privateIntent??null});
-      await completeAdvisorTurn(uid,turnId,{
-        answer,source:options.source??null,destination:options.destination??null,linkLabel:options.linkLabel??null,
-      });
-      if(auth.currentUser?.uid===uid){setQuestion("");setNotice("");}
+      setLoading(true);
+      let turnId="";
+      try{
+        turnId=await createAdvisorTurn(uid,message,pageContext,{remote:false,privateIntent:options.privateIntent??null});
+        await completeAdvisorTurn(uid,turnId,{
+          answer,source:options.source??null,destination:options.destination??null,linkLabel:options.linkLabel??null,
+        });
+        if(auth.currentUser?.uid===uid){setQuestion("");setNotice("");}
+      }catch(error){
+        if(turnId&&auth.currentUser?.uid===uid){try{await failAdvisorTurn(uid,turnId);}catch{/* preserve pending server record if Firestore is unavailable */}}
+        throw error;
+      }finally{setLoading(false);}
     }
 
     // Personal learning guidance uses this account's server-confirmed transcript and observed profile.
