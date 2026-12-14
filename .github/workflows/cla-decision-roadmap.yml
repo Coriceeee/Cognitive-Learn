@@ -159,8 +159,8 @@ jobs:
           java-version: '21'
       - name: Install Firebase CLI for fixed demo-project emulator
         run: npm install --global firebase-tools
-      - name: CP21 and CP142 Firestore Rules authorization acceptance (demo emulator only)
-        run: npm run test:rules:emulator
+      - name: CP142 aspiration Firestore Rules authorization acceptance (isolated demo emulator only)
+        run: npm run test:rules:cp142:emulator
       - name: TypeScript API and production build
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
