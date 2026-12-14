@@ -100,6 +100,8 @@ test('CP143 uses the canonical HAVEN product name in the module directory',()=>{
   assert.match(modules,/name: "HAVEN"/);
   assert.match(submodules,/title: "HAVEN · Hỗ trợ tài chính"/);
   assert.doesNotMatch(modules,/name: "Haven Support"/);
+  assert.doesNotMatch(modules,/Mở công cụ Haven cũ/);
+  assert.doesNotMatch(modules,/thuộc Haven\./);
   assert.doesNotMatch(submodules,/Haven · Công cụ tài chính cũ/);
 });
 
