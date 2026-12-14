@@ -48,7 +48,10 @@ Implemented in:
 - `src/lib/atlasAspirationDraftRepository.ts`
 - `src/page/atlas/components/AtlasAspirationDraftEditor.tsx`
 - `firestore.rules.CANDIDATE_CP142` (isolated aspiration candidate; frozen CP21 and CP31 baselines remain unchanged)
-- `tests/firestore.rules.cp21.test.mjs`
+- `firebase.emulator.cp142.json`
+- `tools/firestoreSecurityGateCP142.cjs`
+- `tests/firestore.rules.cp142.test.mjs`
+- `tests/cp142.rules.contract.test.cjs`
 
 The 2026 worksheet is now explicitly historical/reference-only. Drafts are stored under the authenticated UID in `atlas_aspiration_drafts/{uid}`, with:
 - server-backed load;
