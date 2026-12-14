@@ -4,7 +4,7 @@ import {
   type AdmissionMethodTag, type AdmissionYear,
 } from "../../../data/officialAdmissionSources";
 import {
-  institutionDiscovery, institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
+  institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
   officialMoetDirectorySource, vocationalProgrammeCatalogSource,
 } from "../../../lib/institutionDiscovery";
 
