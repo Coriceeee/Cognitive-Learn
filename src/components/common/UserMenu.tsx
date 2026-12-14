@@ -13,6 +13,7 @@ import { auth, db } from "../../lib/firebase";
 import "../../styles.css";
 import { NotificationBell } from "./AppNotificationCenter";
 import { clearAppNotices } from "../../lib/appNotices";
+import { disableCompanionWebPush } from "../../lib/companionWebPush";
 import { canNavigate } from "../../lib/draftNavigationGuard";
 
 export default function UserMenu({ compact = false }: { compact?: boolean }) {
@@ -88,6 +89,9 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
     // An explicit sign-out must not bypass the unsaved-draft guard.
     const from = window.location.pathname + window.location.search + window.location.hash;
     if (!canNavigate(from, "/")) return;
+    // Stop this browser's reminder endpoint before changing the authenticated owner.
+    try { await disableCompanionWebPush(auth.currentUser?.uid); }
+    catch { /* Local unsubscribe is attempted even if the owner record cannot be deleted. */ }
     await signOut(auth);
     clearAppNotices();
     window.location.href = "/";
