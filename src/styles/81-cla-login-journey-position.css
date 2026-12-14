@@ -1,46 +1,62 @@
-/* CP149 — move the four-step learning journey into the marked space below the welcome message.
-   Keep the existing SVG path, labels, compass and motion; presentation only. */
+/* CP150 — move the four-step learning journey into the open space directly
+   below the welcome copy. Preserve the SVG path, icons, compass and motion. */
 .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
   position: relative;
 }
+
 .cla-login-reference .cla-login-journey {
-  position: absolute;
-  top: 365px;
+  position: absolute !important;
+  top: 350px;
   left: 0;
   right: auto;
   width: min(100%, 650px);
   height: 175px;
-  margin: 0;
-  padding: 0;
-  transform: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
   flex: 0 0 auto;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-/* Keep the journey in normal document flow on narrow screens to avoid collisions. */
+/* Keep the track and all four steps visually clear in the new compact position. */
+.cla-login-reference .cla-login-journey-track {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
 @media (max-width: 1180px) {
   .cla-login-reference .cla-login-journey {
-    top: 350px;
+    top: 340px;
     width: min(100%, 620px);
     height: 165px;
   }
 }
+
+/* Tablet/mobile: return to normal flow so the journey never overlaps the form. */
 @media (max-width: 760px) {
   .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
     min-height: 0;
   }
   .cla-login-reference .cla-login-journey {
-    position: relative;
+    position: relative !important;
     top: auto;
     left: auto;
     width: 100%;
     height: 190px;
-    margin-top: 26px;
-    transform: none;
+    margin: 24px 0 0 !important;
+    transform: none !important;
   }
 }
+
 @media (max-width: 520px) {
   .cla-login-reference .cla-login-journey {
     height: 170px;
-    margin-top: 22px;
+    margin-top: 20px !important;
   }
 }
