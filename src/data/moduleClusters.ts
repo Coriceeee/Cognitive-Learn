@@ -289,7 +289,7 @@ export const moduleClusters: ModuleCluster[] = [
   {
     key: "haven",
     id: "haven-support",
-    name: "Haven Support",
+    name: "HAVEN",
     code: "HAVEN",
     subtitle: "Hỗ trợ và đồng hành",
     tagline: "Học bổng / hỗ trợ tài chính",

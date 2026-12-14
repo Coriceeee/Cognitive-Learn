@@ -98,8 +98,8 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
     ],
   },
   haven: {
-    title: "Haven · Công cụ tài chính cũ",
-    description: "Các công cụ tài chính kế thừa; thư viện học bổng đã chuyển sang ATLAS.",
+    title: "HAVEN · Hỗ trợ tài chính",
+    description: "Quản lý giả định chi phí, khả năng chi trả và nhu cầu hỗ trợ cá nhân; học bổng được tra cứu theo nguồn trong ATLAS.",
     submodules: [
       { id: "finance", title: "Ngân sách & chi phí", description: "Tính khả năng chi trả theo các khoản học phí, sinh hoạt và ngân sách nhập vào.", group: "Tài chính", href: "/haven#haven-financial", status: "partial" },
       { id: "family", title: "Kế hoạch hỗ trợ cá nhân", description: "Gợi ý học bổng, tài chính và hành động cho học sinh.", group: "Đồng hành", href: "/haven#haven-support-roles", status: "partial" },

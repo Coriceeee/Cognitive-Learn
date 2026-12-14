@@ -92,3 +92,4 @@ test('CP143 Firestore candidate defines all new user-data paths and isolated aut
     assert.ok(tests.includes(id),id);
   assert.match(rules,/allow list: if selfAcademicOwner\(uid\) && request\.query\.limit != null && request\.query\.limit <= 50/);
 });
+\n\ntest('CP143 uses the canonical HAVEN product name in the module directory',()=>{\n  const modules=read('src/data/moduleClusters.ts');\n  const submodules=read('src/data/moduleSubmodules.ts');\n  assert.match(modules,/name: "HAVEN"/);\n  assert.match(submodules,/title: "HAVEN · Hỗ trợ tài chính"/);\n  assert.doesNotMatch(modules,/name: "Haven Support"/);\n  assert.doesNotMatch(submodules,/Haven · Công cụ tài chính cũ/);\n});\n
