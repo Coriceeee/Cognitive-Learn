@@ -218,8 +218,8 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   }, [active]);
 
   if (!uid) return null;
-  if (storageStatus==="loading" || loadedUid!==uid) return null;
   if (storageStatus==="error") return <p role="alert" className="cla-guided-tour-storage-error">{storageError}</p>;
+  if (storageStatus==="loading" || loadedUid!==uid) return null;
   if (!active) return null;
 
   const defer = () => {
