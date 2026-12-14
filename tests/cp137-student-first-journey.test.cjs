@@ -7,7 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const page = read('src/page/seed/StudentPage.tsx');
-const intent = read('src/page/seed/components/StudentIntentStart.tsx');
+const intent = read('src/page/seed/components/StudentIntentGuide.tsx');
 const tour = read('src/components/common/StudentGuidedTour.tsx');
 const nav = read('src/components/common/ModuleSectionNav.tsx');
 const guide = read('src/page/seed/StudentGuidePage.tsx');
@@ -16,28 +16,26 @@ const styleEntry = read('src/styles.css');
 const registry = read('src/page/atlas/components/AtlasOfficialSourceRegistry.tsx');
 
 test('CP137 gives first-time students three need-led entry paths without module jargon', () => {
-  assert.match(page, /<StudentIntentStart/);
-  assert.ok(page.includes("analysisHref={nextActionHref}"));
-  assert.ok(page.includes("analysisAction={analysisIntentAction}"));
-  assert.ok(page.includes("analysisDescription={analysisIntentDescription}"));
-  assert.match(intent, /Bạn muốn bắt đầu từ đâu\?/);
+  assert.match(page, /<StudentIntentGuide\s*\/>/);
+  assert.ok(page.includes('href="#cla-student-intents"'));
+  assert.match(intent, /Bạn đang cần CLA giúp điều gì\?/);
   assert.ok(intent.includes('href="/atlas/recommendations"'));
   assert.ok(intent.includes('href="/atlas/vietnam"'));
-  assert.ok(intent.includes('href="/atlas/study-abroad"'));
-  assert.ok(intent.includes('href={analysisHref}'));
+  assert.ok(intent.includes('href="/pronoia"'));
+  assert.ok(intent.includes('href={intent.href}'));
   assert.doesNotMatch(intent, /\b(ORIGO|NOESIS|PRONOIA|EVIDENTIA|PRAXIS|HAVEN)\b/);
 });
 
 test('CP137 keeps the existing GPA verification gate for the learning-analysis shortcut', () => {
   assert.ok(page.includes('const nextActionHref = !hasProfile ? profilePath : shouldHoldAnalysis ? reviewHref : "/noesis";'));
-  assert.match(page, /const analysisIntentAction/);
-  assert.match(page, /const analysisIntentDescription/);
-  assert.ok(intent.includes('href={analysisHref}'));
+  assert.ok(page.includes('href={nextActionHref}'));
+  assert.ok(page.includes('shouldHoldAnalysis'));
+  assert.ok(page.includes('const nextActionLabel ='));
 });
 
 test('CP137 exposes domestic admissions and global study routes from the student journey', () => {
-  assert.match(intent, /Tuyển sinh Việt Nam/);
-  assert.match(intent, /Du học quốc tế/);
+  assert.match(intent, /Tra cứu tuyển sinh/);
+  assert.match(guide, /Du học quốc tế/);
   assert.ok(guide.includes('secondaryHref: "/atlas/study-abroad"'));
   assert.ok(guide.includes('secondaryLabel: "Khám phá du học quốc tế"'));
   assert.match(tour, /Tìm hiểu du học quốc tế/);
