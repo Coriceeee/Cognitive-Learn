@@ -15,7 +15,7 @@ test("Orion user drafts are Firestore-only; no IndexedDB fallback can report a s
 });
 
 test("Firestore permission or connectivity errors remain visible and never downgrade to local storage",()=>{
-  assert.match(hook,/Firestore từ chối ghi/);
+  assert.match(hook,/Firestore Rules đang từ chối ghi/);
   assert.match(hook,/Không thể tải dữ liệu đã lưu/);
   assert.doesNotMatch(hook,/writeLocalOrionDraft|readLocalOrionDraft|canUseLocalOrionDraftFallback/);
 });
