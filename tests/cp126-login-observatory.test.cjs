@@ -19,6 +19,8 @@ test("CP126: journey rail and compass are fully code-drawn",()=>{
  assert.doesNotMatch(css,/background(?:-image)?\s*:[^;]*url\(/i);
  assert.doesNotMatch(css,/login-background\.webp/);
  assert.match(css,/linear-gradient/);
+ assert.match(css,/font-family:\s*"Times New Roman", Georgia, serif/);
+ assert.match(css,/letter-spacing:\s*-\.025em/);
 });
 
 test("CP126: login card retains email, password, recovery, Google and registration",()=>{
@@ -35,7 +37,7 @@ test("CP126: native login layout remains daylight, responsive and image-independ
  for(const selector of ["cla-login-minimal","cla-login-hero-panel","cla-login-journey","cla-login-right-column","cla-login-message-accent","max-width: 1180px","max-width: 760px","max-width: 520px"])assert.ok(css.includes(selector),selector);
  assert.match(css,/radial-gradient/);
  assert.match(css,/linear-gradient/);
- assert.doesNotMatch(css,/url\(/i);
+ assert.doesNotMatch(css,/url\(\s*(?!#)/i); // Internal SVG fragment references are allowed; external image URLs are not.
 });
 
 test("CP126: Firebase authentication and Firestore role checks remain unchanged",()=>{
