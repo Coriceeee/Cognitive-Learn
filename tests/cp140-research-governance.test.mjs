@@ -9,7 +9,7 @@ const schema = JSON.parse(read("research/08_evidence/evidence_record.schema.json
 test("CP140-01: schema carries the Master Protocol and Final Supplement lineage fields", () => {
   const required = new Set(schema.required);
   for (const field of [
-    "resultId", "resultType", "participantPseudonym", "inputSnapshotId",
+    "resultId", "canonicalizationVersion", "resultType", "participantPseudonym", "inputSnapshotId",
     "engine", "datasetVersion", "featureVersion", "modelVersion",
     "formulaOrModel", "output", "uncertainty", "factors", "evidenceRefs",
     "limitations", "sourceVersions", "codeCommitHash", "createdAt", "humanOverride",
