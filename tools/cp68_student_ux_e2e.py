@@ -27,7 +27,7 @@ CORE_WORKSPACES = (
     ('ORIGO', '/origo', 'seed'),
     ('NOESIS', '/noesis', 'lumen'),
     ('ATLAS', '/atlas/recommendations', 'atlas'),
-    ('PRONOIA', '/pronoia', 'orion'),
+    ('PRONOIA', '/pronoia/inputs', 'orion'),
     ('PRAXIS', '/praxis', 'pulse'),
     ('HAVEN', '/haven', 'haven'),
 )
