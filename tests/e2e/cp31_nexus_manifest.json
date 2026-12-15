@@ -109,7 +109,7 @@
       "tasks": [
         {
           "id": "orion-audit",
-          "title": "Kiểm tra dữ liệu Orion",
+          "title": "Kiểm tra dữ liệu PRONOIA",
           "diagnostic": "/admin/diagnostics?view=orion",
           "status": "limited"
         },
@@ -157,7 +157,7 @@
       "tasks": [
         {
           "id": "haven-audit",
-          "title": "Kiểm tra dữ liệu Haven",
+          "title": "Kiểm tra dữ liệu HAVEN",
           "diagnostic": "/admin/diagnostics?view=haven",
           "status": "limited"
         },
