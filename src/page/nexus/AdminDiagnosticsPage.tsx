@@ -29,7 +29,7 @@ const views: Record<View, { title: string; subtitle: string }> = {
   health: { title: "Tổng quan hệ thống", subtitle: "Kiểm tra kết nối thật; không tạo KPI hoặc trạng thái giả." },
   roles: { title: "Kiểm tra quyền vai trò", subtitle: "Kiểm tra đúng tài khoản Admin; quyền các vai trò khác cần Firebase Emulator." },
   accounts: { title: "Quản trị tài khoản đặc quyền", subtitle: "Mặc định tắt; cần backend độc lập, operator, MFA và audit." },
-  "atlas-fresh": { title: "Độ phủ nguồn Atlas 2024–2026", subtitle: "Kiểm tra registry đóng gói, không xác minh URL live, ngành/điểm chuẩn hoặc hiện lực mùa tuyển sinh." },
+  "atlas-fresh": { title: "Độ phủ nguồn ATLAS 2024–2026", subtitle: "Kiểm tra registry đóng gói, không xác minh URL live, ngành/điểm chuẩn hoặc hiện lực mùa tuyển sinh." },
   "haven-sources": { title: "Kiểm toán nguồn học bổng", subtitle: "Kiểm tra metadata nguồn; không xác nhận kỳ nộp, điều kiện hoặc deadline đang còn hiệu lực." },
   "atlas-approve": { title: "Đối chiếu quyết định duyệt Atlas", subtitle: "Kiểm tra JSON nguồn, version và tách người duyệt; không cấp quyền xuất bản hoặc xác minh trang trường." },
   "orion-policy": { title: "Kiểm định chính sách thích ứng", subtitle: "Kiểm tra giới hạn policy shadow, trigger/dose/stop rule và giám sát; không bật can thiệp." },
@@ -290,7 +290,7 @@ export default function AdminDiagnosticsPage() {
             </article>)}
           </div>
         </section>}
-        <p style={{ marginTop:24 }}><a href="/admin">Trở về Nexus Console</a></p>
+        <p style={{ marginTop:24 }}><a href="/admin">Trở về NEXUS Console</a></p>
       </section>
     </main>
   );
