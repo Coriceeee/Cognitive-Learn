@@ -1570,3 +1570,28 @@
 /* CP42: chart-first, national sources, no institution-specific picker. */
 .atlas-national-count{font-weight:800;color:rgb(var(--tc-tx-066c77))!important}.atlas-national-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:12px 0;color:#d4e7f6}.atlas-national-dot{display:inline-block;width:10px;height:10px;background:#43627e;border-radius:2px;margin-right:4px}.atlas-national-dot.is-match{background:rgb(var(--tc-bg-54d4c5))}.atlas-national-bars{display:grid;gap:7px;margin:12px 0}.atlas-national-bar-row{appearance:none;border:0;background:none;color:inherit;display:grid;grid-template-columns:minmax(120px,1.4fr) minmax(65px,1fr) 58px;gap:10px;text-align:left;align-items:center;font-size:12px;cursor:pointer;padding:4px 0}.atlas-national-bar-row:focus-visible{outline:2px solid rgb(var(--tc-bd-a7e8ff))}.atlas-national-track{height:14px;background:#43627e;border-radius:3px;overflow:hidden}.atlas-national-track i{display:block;height:100%;background:rgb(var(--tc-bg-54d4c5))}.atlas-national-bar-row strong{text-align:right;white-space:nowrap}.atlas-national-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.atlas-national-filters label{display:grid;gap:6px;font-size:12px}.atlas-national-filters select,.atlas-national-filters input:not([type=checkbox]){width:100%;min-width:0;border:1px solid #6987a0;border-radius:7px;padding:9px;background:rgb(var(--tc-bg-f9fcff));color:rgb(var(--tc-tx-12304e))}.atlas-national-filters .atlas-national-check{display:flex;align-items:center;grid-column:1/-1}.atlas-national-results{display:grid;gap:0}.atlas-national-result{border-top:1px solid #496a83;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:13px 0;font-size:12px;overflow-wrap:anywhere}.atlas-national-result div{display:grid;gap:5px;min-width:0}.atlas-national-result strong{font-size:16px}.atlas-national-result small,.atlas-national-result p{color:#c4d5e6;margin:0;line-height:1.55}.atlas-national-result ul{padding-left:18px;margin:2px 0;display:grid;gap:4px}.atlas-national-result a,.atlas-official-pathways a{color:#a7e8ff;text-decoration:underline}.atlas-national-more{border:1px solid #7196af;background:#214d6d;color:white;padding:9px 14px;border-radius:8px;margin-top:10px;cursor:pointer}@media(max-width:620px){.atlas-national-result,.atlas-national-filters{grid-template-columns:1fr}.atlas-national-bar-row{grid-template-columns:minmax(100px,1fr) minmax(50px,1fr) 50px;font-size:11px}}
 .atlas-history-years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0}.atlas-history-years section{border-top:2px solid #64a5d2;padding:10px 0;min-width:0}.atlas-history-line{display:grid;gap:6px;margin:8px 0 18px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.atlas-history-track{height:10px;background:rgb(var(--tc-bg-d9e7f2));border-radius:4px;overflow:hidden}.atlas-history-track i{display:block;height:100%;background:rgb(var(--tc-bg-4aa6bf))}.atlas-history-line small{opacity:.8}@media(max-width:760px){.atlas-history-years{grid-template-columns:1fr}}
+
+/* Gemini admission output is a candidate draft, never a verified confidence score. */
+.atlas-draft-completeness {
+  margin: 0;
+  color: rgb(var(--tc-tx-334155));
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.5;
+  text-align: right;
+}
+.atlas-draft-completeness strong { color: rgb(var(--tc-tx-0f172a)); font-size: 18px; }
+.atlas-draft-completeness span { display: block; max-width: 230px; color: rgb(var(--tc-tx-64748b)); font-size: 11px; font-weight: 650; }
+.atlas-draft-review-notice {
+  margin: 16px 0;
+  padding: 15px 18px;
+  border: 1px solid rgb(var(--tc-bd-fcd34d) / 0.85);
+  border-left: 4px solid #d97706;
+  border-radius: 16px;
+  background: rgb(var(--tc-bg-fffbeb) / 0.88);
+}
+.atlas-draft-review-notice strong { display: block; color: #92400e; font-size: 14px; font-weight: 950; }
+.atlas-draft-review-notice p { margin: 6px 0 0; color: rgb(var(--tc-tx-78350f)); font-size: 13px; line-height: 1.6; }
+@media(max-width: 640px) {
+  .atlas-draft-completeness { text-align: left; }
+}
