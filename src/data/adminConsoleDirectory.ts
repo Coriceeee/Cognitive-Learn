@@ -63,7 +63,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     title: "PRONOIA · Kiểm toán chiến lược",
     description: "Kiểm tra phiên bản chính sách và việc ghi nhận can thiệp, không lập kế hoạch học thay học sinh.",
     tasks: [
-      { id: "orion-audit", title: "Kiểm tra dữ liệu Orion", description: "Đọc trạng thái bản nháp của UID Admin và các giới hạn đánh giá.", group: "Kiểm thử", href: "/admin/diagnostics?view=orion", status: "limited" },
+      { id: "orion-audit", title: "Kiểm tra dữ liệu PRONOIA", description: "Đọc trạng thái bản nháp của UID Admin và các giới hạn đánh giá.", group: "Kiểm thử", href: "/admin/diagnostics?view=orion", status: "limited" },
       { id: "orion-policy", title: "Kiểm định adaptation policy", description: "Kiểm tra policy shadow: trigger, dose, stop rule, human review và phiên bản; không bật can thiệp.", group: "Nghiên cứu", href: "/admin/diagnostics?view=orion-policy", status: "limited" },
       { id: "orion-scenarios", title: "Kiểm thử kịch bản", description: "Kiểm toán replay mô phỏng có version, baseline, horizon và điều kiện so sánh; không tạo kết luận nhân quả.", group: "Nghiên cứu", href: "/admin/diagnostics?view=orion-scenarios", status: "limited" },
     ],
@@ -77,7 +77,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     title: "PRAXIS · Kiểm toán kết quả",
     description: "Giám sát dữ liệu theo thời gian, bằng chứng outcome và báo cáo theo quyền.",
     tasks: [
-      { id: "pulse-audit", title: "Kiểm tra dữ liệu Pulse", description: "Đọc trạng thái bản nháp demo và cảnh báo khi chưa có lần đo lặp.", group: "Kiểm thử", href: "/admin/diagnostics?view=pulse", status: "limited" },
+      { id: "pulse-audit", title: "Kiểm tra dữ liệu PRAXIS", description: "Đọc trạng thái bản nháp demo và cảnh báo khi chưa có lần đo lặp.", group: "Kiểm thử", href: "/admin/diagnostics?view=pulse", status: "limited" },
       { id: "pulse-evidence", title: "Đối chiếu Evidence Record", description: "Đối chiếu JSON Evidence Record: snapshot, engine/model version, nguồn và giới hạn; chưa chứng minh bất biến.", group: "Nghiên cứu", href: "/admin/diagnostics?view=pulse-evidence", status: "limited" },
       { id: "pulse-trends", title: "Kiểm tra sai số và xu hướng", description: "Kiểm tra T0/T1/T2 cùng thang đo và mốc thời gian; không khẳng định tiến bộ nhân quả.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=pulse-trends", status: "limited" },
     ],
@@ -86,7 +86,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     title: "HAVEN · Quản trị nguồn học bổng",
     description: "Quản lý chất lượng thông tin học bổng, chi phí và cảnh báo hết hạn; du học nằm ở Atlas.",
     tasks: [
-      { id: "haven-audit", title: "Kiểm tra dữ liệu Haven", description: "Đọc trạng thái dữ liệu demo, phân biệt ngân sách thiếu và số 0.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=haven", status: "limited" },
+      { id: "haven-audit", title: "Kiểm tra dữ liệu HAVEN", description: "Đọc trạng thái dữ liệu demo, phân biệt ngân sách thiếu và số 0.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=haven", status: "limited" },
       { id: "haven-sources", title: "Duyệt nguồn học bổng", description: "Kiểm tra metadata nguồn, điều kiện và ngày review học bổng; chưa xác minh deadline hoặc phê duyệt nguồn live.", group: "Biên tập dữ liệu", href: "/admin/diagnostics?view=haven-sources", status: "limited" },
       { id: "haven-finance", title: "Kiểm toán giả định tài chính", description: "Kiểm tra nguồn học phí, tỷ giá, đơn vị tiền và giả định chi phí; không xác minh giá hiện hành.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=haven-finance", status: "limited" },
     ],
