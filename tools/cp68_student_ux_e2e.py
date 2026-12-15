@@ -58,6 +58,13 @@ EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WO
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
+def safe_error_detail(error: Exception) -> str:
+    detail = str(error).strip() or 'No detail available'
+    detail = re.sub(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}', '[redacted-email]', detail, flags=re.IGNORECASE)
+    detail = re.sub(r'\\b[A-Za-z0-9_-]{20,128}\\b', '[redacted-id]', detail)
+    return detail[:240]
+
+
 def report_template() -> dict:
     return {
         'schema': SCHEMA,
@@ -341,14 +348,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"CP68 STUDENT UX QA {evidence['status']}: {len(evidence['checks'])}/{EXPECTED_CASES} executed")
         return 0 if evidence['status'] == 'PASS' else 1
     except Exception as exc:
+        detail = safe_error_detail(exc)
         evidence['reasonType'] = type(exc).__name__
-        if type(exc).__module__.startswith("playwright"):
-            print(f"CP68 browser detail: {str(exc)[:240]}", file=sys.stderr)
+        evidence['reason'] = detail
         if evidence['checks']:
             evidence['status'] = 'FAIL'
-            print(f'CP68 STUDENT UX QA FAIL: {type(exc).__name__} (no student data logged)', file=sys.stderr)
+            print(f'CP68 STUDENT UX QA FAIL: {type(exc).__name__}: {detail}', file=sys.stderr)
             return 1
-        print(f'CP68 STUDENT UX QA BLOCKED: {type(exc).__name__} (no student data logged)', file=sys.stderr)
+        print(f'CP68 STUDENT UX QA BLOCKED: {type(exc).__name__}: {detail}', file=sys.stderr)
         return 2
     finally:
         write_report(args.report, evidence)
