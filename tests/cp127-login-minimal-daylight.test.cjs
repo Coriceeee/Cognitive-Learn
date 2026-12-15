@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,"..");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const login=read("src/page/auth/LoginPage.tsx");
 const css=read("src/styles/74-cla-login-reference-background.css");
-const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
+const eyeCss=read("src/styles/95-cla-login-copy-cleanup.css");
 const ribbonCss=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP127: approved login composition has one hero, one sign-in card and the reserved message space",()=>{
@@ -14,7 +14,7 @@ test("CP127: approved login composition has one hero, one sign-in card and the r
  assert.equal((login.match(/<h2\b/g)||[]).length,2);
  assert.equal((login.match(/className="login-card"/g)||[]).length,1);
  assert.match(login,/className="cla-login-purpose-title"/);
- for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-message-slot","Hiểu rõ hôm nay,","kiến tạo","ngày mai.","Đăng nhập","ĐĂNG NHẬP HỆ THỐNG","Tiếp tục hành trình của bạn."])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-message-slot","Hiểu rõ hôm nay,","kiến tạo","ngày mai.","Đăng nhập","Tiếp tục hành trình của bạn."])assert.ok(login.includes(phrase),phrase);
 });
 
 test("CP127: journey and decorative elements are native SVG, not a baked-in image",()=>{
@@ -54,10 +54,11 @@ test("CP127: responsive layout preserves hierarchy on tablet and mobile",()=>{
  assert.match(css,/overflow-x: clip/);
 });
 
-test("CP127: two-eye password control remains accessible",()=>{
+test("CP127: single side-glancing password eye remains accessible",()=>{
+ assert.match(login,/viewBox="0 0 24 24"/);
  assert.match(login,/cla-password-eyes is-visible/);
- assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
- assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
+ assert.match(login,/aria-label=\\{passwordVisible \\? "Ẩn mật khẩu" : "Hiện mật khẩu"\\}/);
+ assert.match(eyeCss,/cla-password-eyes__slash/);
 });
 
 test("CP152: product purpose sits above the login card and the four-step journey moves into the lower-left area",()=>{
