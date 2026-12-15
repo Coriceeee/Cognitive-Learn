@@ -27,7 +27,8 @@ test("CP126: journey rail and compass are fully code-drawn",()=>{
 });
 
 test("CP126: login card retains email, password, recovery, Google and registration",()=>{
- for(const phrase of ["ĐĂNG NHẬP HỆ THỐNG","Đăng nhập","Tiếp tục hành trình của bạn.","Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.","Tài khoản học sinh được tạo tự động. Admin sử dụng tài khoản đã được cấp quyền.","Email","Mật khẩu","Quên mật khẩu?","Đăng nhập bằng Google","Đăng ký ngay"])assert.ok(login.includes(phrase),phrase);
+ for(const phrase of ["ĐĂNG NHẬP HỆ THỐNG","Đăng nhập","Tiếp tục hành trình của bạn.","Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.","Email","Mật khẩu","Quên mật khẩu?","Đăng nhập bằng Google","Đăng ký ngay"])assert.ok(login.includes(phrase),phrase);
+  assert.doesNotMatch(login,/Tài khoản học sinh được tạo tự động|cla-login-account-note/);
  assert.match(login,/cla-password-eyes is-visible/);
  assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
  assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
