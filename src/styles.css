@@ -210,3 +210,5 @@
 @import "./styles/92-cla-login-100-percent-viewport-balance.css";
 /* CP163: match the supplied login reference proportions at 100% zoom. */
 @import "./styles/93-cla-login-reference-layout.css";
+/* CP164: compact layout for short CSS viewport height at 100% browser zoom. */
+@import "./styles/94-cla-login-short-desktop-fit.css";
