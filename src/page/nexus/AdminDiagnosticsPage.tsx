@@ -140,6 +140,8 @@ async function runChecks(user: User, view: View, importedEvidence: unknown): Pro
     }
     checks.push({ name: "Gemini và chất lượng mô hình", status: "NOT TESTED",
       detail: "Endpoint health không thực hiện lời gọi Gemini; cần bộ API/LLM benchmark có xác thực." });
+    checks.push({ name: "Quota Gemini dùng chung giữa các instance", status: "NOT TESTED",
+      detail: "Rate limit hiện là Map theo từng Vercel instance; chưa có bộ đếm dùng chung nên không được coi là quota toàn hệ thống." });
     checks.push({ name: "Tình trạng tất cả tài khoản", status: "NOT TESTED",
       detail: "Không được đọc toàn bộ users từ client; cần backend Admin đã xác thực và ghi audit." });
     return checks;
