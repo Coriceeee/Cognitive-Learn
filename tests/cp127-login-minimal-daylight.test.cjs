@@ -57,3 +57,15 @@ test("CP127: two-eye password control remains accessible",()=>{
  assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
  assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
 });
+
+test("CP152: product purpose sits above the login card and the four-step journey moves into the lower-left area",()=>{
+ const rightColumn=login.indexOf('<div className="cla-login-right-column">');
+ const purpose=login.indexOf('className="cla-login-purpose"');
+ const authCard=login.indexOf('<section className="auth-side cla-login-auth"');
+ const hero=login.indexOf('<div className="cla-login-hero-content">');
+ assert.ok(rightColumn>=0 && purpose>rightColumn && authCard>purpose);
+ assert.ok(hero>=0 && purpose>hero);
+ assert.match(read("src/styles/82-cla-login-purpose-and-card-scale.css"),/\.cla-login-right-column\s*\{[\s\S]*?flex-direction:\s*column/);
+ assert.match(read("src/styles/82-cla-login-purpose-and-card-scale.css"),/\.cla-login-journey\s*\{\s*top:\s*450px/);
+ assert.match(read("src/styles/82-cla-login-purpose-and-card-scale.css"),/@media \(max-width: 760px\)/);
+});
