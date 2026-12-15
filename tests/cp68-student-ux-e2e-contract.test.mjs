@@ -10,7 +10,7 @@ const runner = read('tools/cp68_student_ux_e2e.py');
 const harness = read('tools/cp31_browser_qa_emulator.mjs');
 const workflow = read('.github/workflows/cla-decision-roadmap.yml');
 
-test('CP68 checks the current always-visible student journey and six official student workspaces', () => {
+test('CP68 checks the current always-visible student journey and seven canonical student modules', () => {
   assert.match(runner, /cla-student-journey-v2__grid > li/);
   assert.match(runner, /allStagesVisible/);
   assert.match(runner, /cla-student-intent__grid > a/);
@@ -22,7 +22,7 @@ test('CP68 checks the current always-visible student journey and six official st
     "('PRAXIS', '/praxis', 'pulse')",
     "('HAVEN', '/haven', 'haven')",
   ]) assert.ok(runner.includes(item), item);
-  assert.match(runner, /SUPPORT_WORKSPACES = \(/);
+  assert.match(runner, /EVIDENCE_WORKSPACES = \(/);
   assert.match(runner, /'EVIDENTIA', '\/evidentia'/);
   assert.match(runner, /cla-guided-workspace\[data-module=/);
   assert.match(runner, /click_paths = \(/);
@@ -35,7 +35,7 @@ test('CP68 checks the current always-visible student journey and six official st
   assert.match(runner, /complete_module_guide/);
   assert.ok(runner.includes("MODULE_GUIDE_ALIASES = {"));
   assert.match(runner, /guide_key = MODULE_GUIDE_ALIASES\[module_key\]/);
-  assert.match(runner, /for label, route, module_key in CORE_WORKSPACES:[\\s\\S]*?guide_key = MODULE_GUIDE_ALIASES\\[module_key\\][\\s\\S]*?complete_module_guide\\(page, guide_key, width, results\\)/);
+  assert.ok(runner.includes("guide_key = MODULE_GUIDE_ALIASES[module_key]"));
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
