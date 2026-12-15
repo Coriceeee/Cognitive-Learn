@@ -92,19 +92,27 @@ async function seedOwnAccountDocument(uid, user) {
 }
 
 async function waitForApp(server) {
+  let stableResponses = 0;
   for (let attempt = 0; attempt < 60; attempt += 1) {
     if (server.httpServer?.listening) {
       try {
-        const response = await fetch(APP_ORIGIN, { headers: { Accept: "text/html" } });
-        if (response.ok) {
+        const response = await fetch(APP_ORIGIN, { headers: { Accept: "text/html", "Cache-Control": "no-cache" } });
+        if (response.ok && (response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
           const html = await response.text();
-          if (html.includes('name="cla-firebase-project-id"') && html.includes(PROJECT_ID)) return;
+          if (html.includes('name="cla-firebase-project-id"') && html.includes(PROJECT_ID)) {
+            stableResponses += 1;
+            if (stableResponses >= 3) return;
+          } else {
+            stableResponses = 0;
+          }
+        } else {
+          stableResponses = 0;
         }
-      } catch { /* Vite is still starting. */ }
+      } catch { stableResponses = 0; /* Vite is still starting. */ }
     }
     await new Promise(resolve => setTimeout(resolve, 500));
   }
-  throw new Error("QA Vite server did not expose the expected demo Firebase project marker.");
+  throw new Error("QA Vite server did not expose three stable HTML responses for the expected demo Firebase project.");
 }
 
 function runPython(args, env) {
