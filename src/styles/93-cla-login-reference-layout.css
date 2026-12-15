@@ -1,8 +1,8 @@
-/* CP163 — approved reference layout, refined to fit the complete login page
-   at 100% zoom on common desktop viewports. Keep this as the canonical desktop
-   override rather than stacking another round of one-off patches. */
+/* CP163 — approved login reference, corrected against the supplied second image.
+   Desktop geometry is explicit: at 1830px viewport width the right column is
+   ~504px wide and starts ~1194px from the left, with no compensating translate. */
 
-@media (min-width: 1181px) and (min-height: 760px) and (max-height: 1050px) {
+@media (min-width: 1181px) and (min-height: 760px) {
   html:has(.cla-login-reference),
   body:has(.cla-login-reference),
   #root:has(.cla-login-reference),
@@ -28,22 +28,21 @@
 
   .cla-login-shell.cla-login-minimal.cla-login-reference {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(440px, 510px) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(460px, min(560px, 27.55vw)) !important;
     grid-template-rows: minmax(0, 1fr) !important;
     align-items: center !important;
-    gap: clamp(24px, 3vw, 58px) !important;
+    gap: clamp(32px, 2.4vw, 44px) !important;
     width: 100% !important;
     height: 100dvh !important;
     min-height: 100dvh !important;
     max-height: 100dvh !important;
     margin: 0 !important;
-    padding: 16px clamp(40px, 3.6vw, 70px) !important;
+    padding: 16px 7.2vw 16px 3.6vw !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
-  /* LEFT: preserve the large editorial statement, but lift it into the
-     composition and leave clear space between the copy and the journey. */
+  /* LEFT — preserve the approved brand, large manifesto and four-step path. */
   .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
     position: relative !important;
     width: 100% !important;
@@ -54,21 +53,13 @@
   }
 
   .cla-login-reference .cla-login-topbar {
-    min-height: 58px !important;
-    margin: 0 0 clamp(18px, 2.5vh, 24px) !important;
-  }
-
-  .cla-login-reference .cla-login-brand {
-    gap: 10px !important;
+    min-height: 64px !important;
+    margin: 0 0 clamp(52px, 6.4vh, 60px) !important;
   }
 
   .cla-login-reference .cla-login-brand__mark {
     width: 60px !important;
     height: 60px !important;
-  }
-
-  .cla-login-reference .cla-login-brand__wordmark span {
-    font-size: 25px !important;
   }
 
   .cla-login-reference .cla-login-hero-content {
@@ -92,7 +83,7 @@
   .cla-login-reference .cla-login-message-slot {
     width: min(100%, 500px) !important;
     min-height: 84px !important;
-    margin-top: clamp(18px, 2.4vh, 22px) !important;
+    margin-top: clamp(18px, 2.4vh, 24px) !important;
     gap: 15px !important;
   }
 
@@ -108,10 +99,9 @@
     line-height: 1.52 !important;
   }
 
-  /* The four-step path is slightly smaller and lifted to match reference 2. */
   .cla-login-reference .cla-login-journey {
     position: absolute !important;
-    top: 360px !important;
+    top: 450px !important;
     right: auto !important;
     bottom: auto !important;
     left: 0 !important;
@@ -146,26 +136,10 @@
     height: 30px !important;
   }
 
-  .cla-login-reference .step-profile {
-    left: 5.5% !important;
-    top: 112px !important;
-  }
-
-  .cla-login-reference .step-analysis {
-    left: 27% !important;
-    top: 70px !important;
-  }
-
-  .cla-login-reference .step-forecast {
-    left: 66% !important;
-    top: 48px !important;
-  }
-
-  .cla-login-reference .step-direction {
-    left: 87.5% !important;
-    right: auto !important;
-    top: 0 !important;
-  }
+  .cla-login-reference .step-profile { left: 5.5% !important; top: 112px !important; }
+  .cla-login-reference .step-analysis { left: 27% !important; top: 70px !important; }
+  .cla-login-reference .step-forecast { left: 66% !important; top: 48px !important; }
+  .cla-login-reference .step-direction { left: 87.5% !important; right: auto !important; top: 0 !important; }
 
   .cla-login-reference .cla-login-journey-compass {
     top: 58px !important;
@@ -179,43 +153,42 @@
     height: 82px !important;
   }
 
-  /* RIGHT: narrower column, centered in the right half rather than pushed
-     against the edge. The same x-axis is shared by purpose title and card. */
+  /* RIGHT — match image 2: a 504px-class column, aligned to its own left edge.
+     Do not translate the column; the grid and asymmetric page padding set its
+     position deterministically. */
   .cla-login-reference .cla-login-right-column {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: center !important;
     width: 100% !important;
-    max-width: 510px !important;
+    max-width: 560px !important;
     min-width: 0 !important;
     justify-self: end !important;
     align-self: center !important;
-    transform: translate(
-      calc(-1 * clamp(60px, 7.5vw, 144px)),
-      -20px
-    ) !important;
+    transform: none !important;
   }
 
   .cla-login-reference .cla-login-purpose-block {
     display: block !important;
     width: 100% !important;
-    max-width: 510px !important;
-    margin: 0 0 24px !important;
+    max-width: 560px !important;
+    margin: 0 0 clamp(18px, 2.5vh, 24px) !important;
     text-align: left !important;
   }
 
-  /* Fix the overly tight, heavy-looking glyphs in the purpose heading.
-     Keep the blue gradient, but restore comfortable tracking and clean wrapping. */
+  /* Be Vietnam Pro is already loaded by index.html and has clearer Vietnamese
+     diacritics than the overly condensed Inter treatment in the prior override. */
   .cla-login-reference .cla-login-purpose-title {
+    display: block !important;
     width: 100% !important;
-    max-width: 510px !important;
-    margin: 0 0 7px !important;
-    font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
-    font-size: clamp(30px, 1.78vw, 34px) !important;
-    font-weight: 850 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -.018em !important;
+    max-width: 560px !important;
+    margin: 0 0 8px !important;
+    font-family: "Be Vietnam Pro", sans-serif !important;
+    font-size: clamp(31px, 1.86vw, 35px) !important;
+    font-weight: 800 !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.025em !important;
     text-wrap: balance !important;
     word-break: normal !important;
     overflow-wrap: normal !important;
@@ -228,20 +201,21 @@
   .cla-login-reference .cla-login-purpose-block .cla-login-purpose {
     display: block !important;
     width: 100% !important;
-    max-width: 510px !important;
+    max-width: 560px !important;
     margin: 0 !important;
+    font-family: "Be Vietnam Pro", sans-serif !important;
     font-size: 15px !important;
     font-weight: 600 !important;
-    line-height: 1.48 !important;
+    line-height: 1.5 !important;
     letter-spacing: -.006em !important;
+    text-align: left !important;
   }
 
   .cla-login-reference .cla-login-auth {
     width: 100% !important;
-    max-width: 510px !important;
+    max-width: 560px !important;
   }
 
-  /* Compact the form rhythm enough to show the complete card without scrolling. */
   .cla-login-reference .cla-login-auth .login-card {
     width: 100% !important;
     padding: 32px 34px !important;
@@ -297,19 +271,6 @@
     font-size: 14px !important;
   }
 
-  /* Preserve the paired animated eye control from the supplied video. */
-  .cla-login-reference .cla-login-password-field .peek-toggle {
-    width: 56px !important;
-    min-width: 56px !important;
-    height: 36px !important;
-    flex-basis: 56px !important;
-  }
-
-  .cla-login-reference .cla-login-password-field .peek-toggle svg {
-    width: 40px !important;
-    height: 21px !important;
-  }
-
   .cla-login-reference .cla-login-form-options {
     margin-top: -2px !important;
   }
@@ -344,18 +305,19 @@
   }
 }
 
-/* Slightly tighter variant for 760–820 CSS px tall desktop windows. */
+/* Short desktop window: preserve the same right-column alignment while using
+   the existing compact form dimensions from CP164. */
 @media (min-width: 1181px) and (min-height: 760px) and (max-height: 820px) {
   .cla-login-reference .cla-login-hero-content h1 {
     font-size: clamp(58px, 3.8vw, 70px) !important;
   }
 
   .cla-login-reference .cla-login-topbar {
-    margin-bottom: 16px !important;
+    margin-bottom: 44px !important;
   }
 
   .cla-login-reference .cla-login-journey {
-    top: 330px !important;
+    top: 420px !important;
     height: 205px !important;
   }
 
@@ -363,16 +325,8 @@
     padding-top: 26px !important;
     padding-bottom: 26px !important;
   }
-
-  .cla-login-reference .cla-login-right-column {
-    transform: translate(
-      calc(-1 * clamp(52px, 7vw, 126px)),
-      -12px
-    ) !important;
-  }
 }
 
-/* Smaller screens keep their existing stacked responsive design. */
 @media (max-width: 1180px), (min-width: 1181px) and (max-height: 759px) {
   .cla-login-reference .cla-login-right-column {
     transform: none !important;
