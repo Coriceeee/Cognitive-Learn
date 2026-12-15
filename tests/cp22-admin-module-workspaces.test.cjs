@@ -73,6 +73,10 @@ test("CP22-P2-02 every Admin and Student module directory link resolves to a rea
       const source = sourceForPath(resolved.pathname);
       const id = targetHash.slice(1);
       assert.ok(source.includes(`id="${id}"`) || source.includes(`id={${id}}`), `${href} has no target anchor #${id}`);
+      const anchorIndex = source.indexOf(`id="${id}"`);
+      const detailsOpen = source.lastIndexOf("<details", anchorIndex);
+      const detailsClose = source.lastIndexOf("</details>", anchorIndex);
+      assert.ok(detailsOpen < 0 || detailsClose > detailsOpen, `${href} targets an anchor hidden in a collapsed disclosure`);
     }
   }
 });
