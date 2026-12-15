@@ -179,3 +179,11 @@ test('CP164 floating assistant reserves desktop workspace width when open',()=>{
   assert.ok(css.includes('.app-root:has(.cla-chat-panel) .app-content'));
   assert.ok(css.includes('width: calc(100% - 430px)'));
 });
+
+
+test('CP143 Rules release config is isolated from the Hosting-only Firebase config',()=>{
+  const release=JSON.parse(read('firebase.rules.cp143.json'));
+  const hosting=JSON.parse(read('firebase.json'));
+  assert.equal(release.firestore.rules,'firestore.rules.CANDIDATE_CP143');
+  assert.equal(hosting.firestore,undefined);
+});
