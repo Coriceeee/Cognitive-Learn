@@ -226,7 +226,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         metrics['hasApp'],
                         metrics['skip'],
                     ))
-                    results.append({'case': f'{width}:student-home-four-stage-journey', 'result': 'PASS' if ok else 'FAIL'})
+                    results.append({'case': f'{width}:student-home-four-stage-journey', 'result': 'PASS' if ok else 'FAIL', 'metrics': metrics})
                     if screenshots is not None and ok:
                         screenshots.mkdir(parents=True, exist_ok=True)
                         page.screenshot(path=str(screenshots / f'cp68-qa-{width}-student-home.png'), full_page=True)
@@ -256,7 +256,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             metrics['hasApp'],
                             metrics['skip'],
                         ))
-                        results.append({'case': f'{width}:{case_name}', 'result': 'PASS' if ok else 'FAIL'})
+                        results.append({'case': f'{width}:{case_name}', 'result': 'PASS' if ok else 'FAIL', 'metrics': metrics})
                         if screenshots is not None and ok:
                             page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{case_name}.png'), full_page=True)
                         if not ok:
