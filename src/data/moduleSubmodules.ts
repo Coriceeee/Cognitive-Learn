@@ -25,7 +25,7 @@ export type ModuleSubmoduleDirectory = {
 /** Admin/Research directory, never the student navigation source. */
 export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirectory> = {
   nexus: {
-    title: "Nexus · Điều phối & quản trị",
+    title: "NEXUS · Điều phối & quản trị",
     description: "Các khu vực điều hành và kiểm tra độc lập; quyền dữ liệu vẫn do backend/Firestore Rules quyết định.",
     submodules: [
       { id: "console", title: "Bảng điều khiển", description: "Điều hướng và tình trạng các module hệ thống.", group: "Vận hành", href: "/admin", status: "partial" },
