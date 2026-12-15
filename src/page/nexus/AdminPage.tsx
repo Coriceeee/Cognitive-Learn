@@ -160,7 +160,7 @@ export default function TrangQuanTri() {
           <p><a className="nexus-audit-link" href="/admin/audit">Kiểm toán toàn bộ 22 tác vụ · Có trang chẩn đoán ≠ PASS</a></p>
           <div className="nexus-action-grid">{activeDirectory.tasks.map(renderTask)}</div>
           {activeDirectory.tasks.length === 0 && <p className="nexus-submodule-pending" role="note">Chưa có công cụ kiểm toán Admin riêng cho EVIDENTIA. Hộ chiếu quyết định là không gian truy xuất của học sinh; bản ghi không được coi là chữ ký số hoặc bằng chứng khoa học độc lập.</p>}
-          {activeCluster.key === "atlas" && <p><a href="/atlas/library">Mở kho nhập nguồn Atlas →</a></p>}
+          {activeCluster.key === "atlas" && <p><a href="/atlas/library">Mở kho nhập nguồn ATLAS →</a></p>}
           {activeCluster.key === "pulse" && <p><a href="/praxis/audit">Mở kiểm tra liên thông PRAXIS →</a></p>}
         </section>
 
