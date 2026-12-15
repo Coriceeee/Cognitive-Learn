@@ -14,12 +14,12 @@ const navBrandNames = {
 };
 const mapBrandNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
-  evidentia:'EVIDENTIA',pulse:'PRAXIS'
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'
 };
 const aboutBrandNames = {
   seed:'Hồ sơ học tập',lumen:'Phân tích năng lực',atlas:'Đại học và cơ hội',
   orion:'Phòng thí nghiệm quyết định',evidentia:'Hộ chiếu quyết định',
-  pulse:'Hành động và thích ứng'
+  pulse:'Hành động và thích ứng',haven:'Học bổng và tài chính'
 };
 const shortNames = ['Hồ sơ','Phân tích','Định hướng','Quyết định','Bằng chứng','Hành động','Hỗ trợ'];
 const homeNames = ['Tổng quan hồ sơ','Tổng quan năng lực','Khám phá','Tổng quan quyết định','Hộ chiếu quyết định','Tổng quan hành động','Tổng quan hỗ trợ'];
@@ -51,7 +51,7 @@ test('CP108: the dashboard and student guide do not require students to learn mo
   assert.match(guide,/Đi theo thứ tự này khi mới sử dụng/);
 });
 
-test('CP76: the About page and module map can still explain the canonical branded workspaces',()=>{
+test('CP76: the About page and module map explain all seven canonical student workspaces',()=>{
   const map=read('src/components/common/ModuleClusterGrid.tsx');
   const about=read('src/page/main/AboutPage.tsx');
   for(const name of Object.values(mapBrandNames)) assert.ok(map.includes(name),`module map missing ${name}`);
