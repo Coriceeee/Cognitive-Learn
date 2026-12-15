@@ -500,6 +500,17 @@ export default function LoginPage() {
                     type="button"
                     className={passwordVisible ? "peek-toggle is-peeking" : "peek-toggle"}
                     onClick={() => setPasswordVisible((current) => !current)}
+                    onPointerMove={(event) => {
+                      const bounds = event.currentTarget.getBoundingClientRect();
+                      const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+                      const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+                      event.currentTarget.style.setProperty("--cla-eye-look-x", `${(horizontal * 1.15).toFixed(2)}px`);
+                      event.currentTarget.style.setProperty("--cla-eye-look-y", `${(vertical * 0.7).toFixed(2)}px`);
+                    }}
+                    onPointerLeave={(event) => {
+                      event.currentTarget.style.setProperty("--cla-eye-look-x", "0px");
+                      event.currentTarget.style.setProperty("--cla-eye-look-y", "0px");
+                    }}
                     aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                     aria-pressed={passwordVisible}
                   >
