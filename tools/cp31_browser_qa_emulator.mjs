@@ -40,10 +40,14 @@ function assertSafeRuntime() {
   if (process.env.CLA_CP31_ALLOW_LOCAL_EMULATOR_QA !== "I_ACCEPT_LOCAL_EMULATOR_ONLY" && process.env.CI !== "true") {
     throw new Error("Set CLA_CP31_ALLOW_LOCAL_EMULATOR_QA only when intentionally running isolated local emulator QA.");
   }
-  for (const name of ["FIREBASE_AUTH_EMULATOR_HOST", "FIRESTORE_EMULATOR_HOST"]) {
+  const expectedHosts = {
+    FIREBASE_AUTH_EMULATOR_HOST: "127.0.0.1:9099",
+    FIRESTORE_EMULATOR_HOST: "127.0.0.1:8080",
+  };
+  for (const [name, expected] of Object.entries(expectedHosts)) {
     const value = process.env[name];
-    if (value && !["127.0.0.1:9099", "127.0.0.1:8080"].includes(value)) {
-      throw new Error("Refusing non-loopback emulator host configuration.");
+    if (value && value !== expected) {
+      throw new Error("Refusing non-loopback or mismatched emulator host configuration.");
     }
   }
 }
