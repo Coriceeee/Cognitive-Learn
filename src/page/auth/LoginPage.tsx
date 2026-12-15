@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import claLogo from "../../assets/logo cla.png";
-import { ArrowRight, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowRight, LockKeyhole, Mail, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -445,10 +445,6 @@ export default function LoginPage() {
             {mode === "login" && (
               <>
                 <p className="cla-login-intro">Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.</p>
-                <div className="cla-login-account-note">
-                  <ShieldCheck aria-hidden="true" />
-                  <span>Tài khoản học sinh được tạo tự động. Admin sử dụng tài khoản đã được cấp quyền.</span>
-                </div>
               </>
             )}
 
