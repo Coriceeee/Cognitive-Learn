@@ -74,6 +74,7 @@ test("CP22-P2-11 upstream timeout is converted to a stage-only transport error",
 test("CP22-P2-12 Lumen and admissions Gemini APIs keep authentication, bounded payloads and interpretation-only limits", () => {
   const lumen = read("api/gemini-lumen.ts");
   const admission = read("api/gemini-admission-reader.ts");
+  const diagnostics = read("src/page/nexus/AdminDiagnosticsPage.tsx");
   for (const phrase of ["MAX_REQUEST_BYTES", "MAX_GEMINI_REPLY_BYTES", "normalizeInput", "verifyFirebaseUser", "checkActiveAccount", "enforceInstanceLimit", "guardedJson"]) {
     assert.ok(lumen.includes(phrase), "missing Lumen guard: " + phrase);
   }
@@ -90,4 +91,8 @@ test("CP22-P2-12 Lumen and admissions Gemini APIs keep authentication, bounded p
   assert.match(admission, /shouldRetryWithoutSearch/);
   assert.match(admission, /ADMISSION_MAX_CALLS_PER_HOUR/);
   assert.match(admission, /guardedJson/);
+  assert.match(lumen, /Best-effort per-instance throttle only/);
+  assert.match(admission, /Best-effort per-instance throttle only/);
+  assert.match(diagnostics, /Quota Gemini dùng chung giữa các instance/);
+  assert.match(diagnostics, /Map theo từng Vercel instance/);
 });
