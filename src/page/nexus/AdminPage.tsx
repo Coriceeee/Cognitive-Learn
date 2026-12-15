@@ -112,7 +112,7 @@ export default function TrangQuanTri() {
           <div className="nexus-role-grid">
             <a className="nexus-role-card" href="/student?from=admin">
               <span className="nexus-role-avatar">HS</span>
-              <span className="nexus-role-card-copy"><strong>Học sinh</strong><small>Kiểm tra dashboard, hồ sơ và 7 module học sinh</small></span>
+              <span className="nexus-role-card-copy"><strong>Học sinh</strong><small>Kiểm tra dashboard, hồ sơ và 6 module học sinh</small></span>
               <span className="nexus-role-card-action">Xem giao diện ↗</span>
             </a>
             <a className="nexus-role-card is-current" href="/admin?cluster=nexus-core" aria-current="page">
