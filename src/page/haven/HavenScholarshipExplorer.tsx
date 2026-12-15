@@ -91,7 +91,7 @@ export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checke
         })}
         {matches.length === 0 && <div className="cla-scholarship-empty" role="status">Chưa có học bổng nào trong danh mục thí điểm khớp bộ lọc. Điều này không có nghĩa quốc gia đó không có học bổng.</div>}
       </div>
-      <p className="cla-scholarship-hint">Danh sách tự đánh dấu được lưu trong bản nháp Firestore HAVEN khi bạn nhấn lưu dữ liệu. Đây không phải xác nhận đủ điều kiện. CLA chưa thu thập/chấm điểm khả năng trúng học bổng; điều kiện ngoại ngữ và deadline luôn cần kiểm tra tại nguồn của từng chương trình và kỳ tuyển.</p>
+      <p className="cla-scholarship-hint">Danh sách tự đánh dấu được lưu trong bản nháp hỗ trợ trên Firestore khi bạn nhấn lưu dữ liệu. Đây không phải xác nhận đủ điều kiện. CLA chưa thu thập/chấm điểm khả năng trúng học bổng; điều kiện ngoại ngữ và deadline luôn cần kiểm tra tại nguồn của từng chương trình và kỳ tuyển.</p>
     </section>
   );
 }
