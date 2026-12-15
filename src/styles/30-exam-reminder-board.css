@@ -48,3 +48,32 @@
 .cla-exam-editor-actions button.cancel{background:rgb(var(--tc-bg-ecf2f5));color:rgb(var(--tc-tx-345567));}
 
 .cla-exam-reset{padding:8px 11px;border:1px solid #c58578;border-radius:10px;background:rgb(var(--tc-bg-fff2ee));color:rgb(var(--tc-tx-8e4438));cursor:pointer;font:inherit;font-size:13px;font-weight:700;margin-top:8px;}
+
+
+.cla-exam-error-state {
+  display: grid;
+  gap: 9px;
+  margin: 14px 0;
+  padding: 15px 17px;
+  border: 1px solid #e6c3a1;
+  border-radius: 12px;
+  background: #fff8ef;
+  color: #70451f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cla-exam-error-state strong { color: #70451f; font-size: 14px; }
+.cla-exam-error-state p { margin: 0; }
+.cla-exam-error-state button {
+  justify-self: start;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #9b672e;
+  border-radius: 9px;
+  background: #8b5b27;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.cla-exam-error-state button:hover { background: #71471f; }
