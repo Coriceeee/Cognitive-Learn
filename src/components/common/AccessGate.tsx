@@ -252,7 +252,7 @@ export default function AccessGate({ path, children }: AccessGateProps) {
     inactive: ["Tài khoản đang bị khóa", "Liên hệ quản trị viên để xác minh trạng thái tài khoản."],
     denied: ["Không có quyền truy cập trang này", "Bạn chỉ có thể truy cập các chức năng thuộc vai trò đã được cấp."],
     error: ["Chưa xác minh được quyền truy cập", "Không thể kiểm tra vai trò hoặc quyết định dữ liệu từ Firestore. Kiểm tra kết nối và thử lại."],
-    "consent-required": ["Cần xác nhận quyền dữ liệu", "Trước khi sử dụng Seed, Atlas và các công cụ học sinh, hãy đọc thông báo và lựa chọn việc dùng dữ liệu sản phẩm. Đồng ý này không đồng nghĩa tham gia nghiên cứu."],
+    "consent-required": ["Cần xác nhận quyền dữ liệu", "Trước khi sử dụng các phân hệ học sinh, hãy đọc thông báo và lựa chọn việc dùng dữ liệu sản phẩm. Đồng ý này không đồng nghĩa tham gia nghiên cứu."],
   };
   const [title, description] = messages[displayStatus];
 
