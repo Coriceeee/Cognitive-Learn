@@ -273,9 +273,10 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             state='visible', timeout=30000)
                         nav = page.locator(f'.cla-guided-workspace[data-module="{module_key}"]')
                         nav.wait_for(state='visible', timeout=30000)
-                        if module_key not in completed_guides:
-                            complete_module_guide(page, module_key, width, results)
-                            completed_guides.add(module_key)
+                        guide_key = MODULE_GUIDE_ALIASES[module_key]
+                        if guide_key not in completed_guides:
+                            complete_module_guide(page, guide_key, width, results)
+                            completed_guides.add(guide_key)
                         metrics = page_metrics(page)
                         ok = all((
                             metrics['route'] == route,
