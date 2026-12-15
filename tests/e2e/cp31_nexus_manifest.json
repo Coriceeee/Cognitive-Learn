@@ -133,7 +133,7 @@
       "tasks": [
         {
           "id": "pulse-audit",
-          "title": "Kiểm tra dữ liệu Pulse",
+          "title": "Kiểm tra dữ liệu PRAXIS",
           "diagnostic": "/admin/diagnostics?view=pulse",
           "status": "limited"
         },
