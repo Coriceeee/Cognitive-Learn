@@ -427,7 +427,10 @@ export default function LoginPage() {
 
       <div className="cla-login-right-column">
         <div className="cla-login-purpose-block">
-          <h2 className="cla-login-purpose-title">Khám phá năng lực, chọn đúng tương lai</h2>
+          <h2 className="cla-login-purpose-title">
+            <span>Khám phá năng lực,</span>
+            <span>chọn đúng tương lai</span>
+          </h2>
           <p className="cla-login-purpose">
             Hệ thống trí tuệ nhân tạo hỗ trợ phân tích năng lực, định hướng nghề nghiệp và tư vấn tuyển sinh cho học sinh THPT
           </p>
@@ -435,18 +438,11 @@ export default function LoginPage() {
         <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
           <section className="login-card" aria-labelledby="cla-login-card-title">
             <div className="login-card-head">
-              <p>{mode === "login" ? "ĐĂNG NHẬP HỆ THỐNG" : "TẠO TÀI KHOẢN"}</p>
-              <h2 id="cla-login-card-title">{mode === "login" ? "Đăng nhập" : "Bắt đầu hành trình"}</h2>
+              <h2 id="cla-login-card-title">{mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}</h2>
               <span className="cla-login-card-subtitle">
                 {mode === "login" ? "Tiếp tục hành trình của bạn." : "Tạo tài khoản để bắt đầu."}
               </span>
             </div>
-
-            {mode === "login" && (
-              <>
-                <p className="cla-login-intro">Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.</p>
-              </>
-            )}
 
             <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
               {mode === "register" && (
@@ -502,12 +498,12 @@ export default function LoginPage() {
                     aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                     aria-pressed={passwordVisible}
                   >
-                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 56 32" aria-hidden="true">
-                      <path className="cla-password-eyes__closed" d="M7 17 C16 7 40 7 49 17" />
-                      <path className="cla-password-eyes__open" d="M5 16 C12 6 20 3 28 3 C36 3 44 6 51 16 C44 26 36 29 28 29 C20 29 12 26 5 16Z" />
-                      <circle className="cla-password-eyes__iris" cx="35" cy="16" r="6.2" />
-                      <circle className="cla-password-eyes__pupil" cx="36.2" cy="16" r="3.1" />
-                      <circle className="cla-password-eyes__glint" cx="33.6" cy="13.7" r="1.15" />
+                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 24 24" aria-hidden="true">
+                      <path className="cla-password-eyes__open" d="M2.5 12C4.7 8.5 8 6.6 12 6.6s7.3 1.9 9.5 5.4c-2.2 3.5-5.5 5.4-9.5 5.4S4.7 15.5 2.5 12Z" />
+                      <circle className="cla-password-eyes__iris" cx="14.1" cy="12" r="2.7" />
+                      <circle className="cla-password-eyes__pupil" cx="14.7" cy="12" r="1.35" />
+                      <circle className="cla-password-eyes__glint" cx="13.4" cy="11.1" r=".6" />
+                      <path className="cla-password-eyes__slash" d="M4 4 20 20" />
                     </svg>
                   </button>
                 </div>
