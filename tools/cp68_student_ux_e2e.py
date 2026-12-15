@@ -31,7 +31,7 @@ CORE_WORKSPACES = (
     ('PRAXIS', '/praxis', 'pulse'),
     ('HAVEN', '/haven', 'haven'),
 )
-SUPPORT_WORKSPACES = (
+EVIDENCE_WORKSPACES = (
     ('EVIDENTIA', '/evidentia', '.cla-evidentia-page'),
 )
 ALL_MODULE_GUIDES = ('origo', 'noesis', 'atlas', 'pronoia', 'evidentia', 'praxis', 'haven')
@@ -54,7 +54,7 @@ MODULE_GUIDE_ALIASES = {
 }
 VIEWPORTS = ((1280, 800), (390, 844))
 SCHEMA = 'cla-cp68-student-ux-e2e-v3'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -292,7 +292,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         if not ok:
                             raise AssertionError(f'{label} workspace route/navigation/responsive gate failed')
 
-                    for label, route, selector in SUPPORT_WORKSPACES:
+                    for label, route, selector in EVIDENCE_WORKSPACES:
                         page.goto(origin + route, wait_until='domcontentloaded', timeout=20000)
                         page.locator(f'#cla-page-content[data-cla-route="{route}"]').wait_for(
                             state='visible', timeout=30000)
