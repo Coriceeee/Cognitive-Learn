@@ -514,16 +514,12 @@ export default function LoginPage() {
                     aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                     aria-pressed={passwordVisible}
                   >
-                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 48 22" aria-hidden="true">
-                      <path className="cla-password-eyes__closed" d="M3 13c3.2-4.6 8.8-4.6 12 0M25 13c3.2-4.6 8.8-4.6 12 0" />
-                      <circle className="cla-password-eyes__open" cx="9" cy="10.5" r="6.1" />
-                      <circle className="cla-password-eyes__open" cx="31" cy="10.5" r="6.1" />
-                      <circle className="cla-password-eyes__iris" cx="9" cy="10.5" r="3.45" />
-                      <circle className="cla-password-eyes__iris" cx="31" cy="10.5" r="3.45" />
-                      <circle className="cla-password-eyes__pupil" cx="9" cy="10.5" r="1.65" />
-                      <circle className="cla-password-eyes__pupil" cx="31" cy="10.5" r="1.65" />
-                      <circle className="cla-password-eyes__glint" cx="8" cy="9.4" r=".9" />
-                      <circle className="cla-password-eyes__glint" cx="30" cy="9.4" r=".9" />
+                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 48 28" aria-hidden="true">
+                      <path className="cla-password-eyes__closed" d="M5.5 16 C14.5 6.8 33.5 6.8 42.5 16" />
+                      <path className="cla-password-eyes__open" d="M4.5 14 C9.3 6.7 16.2 3.3 24 3.3 C31.8 3.3 38.7 6.7 43.5 14 C38.7 21.3 31.8 24.7 24 24.7 C16.2 24.7 9.3 21.3 4.5 14 Z" />
+                      <circle className="cla-password-eyes__iris" cx="28.5" cy="14" r="7.1" />
+                      <circle className="cla-password-eyes__pupil" cx="29.5" cy="14" r="3.7" />
+                      <circle className="cla-password-eyes__glint" cx="27.1" cy="11.3" r="1.25" />
                     </svg>
                   </button>
                 </div>
