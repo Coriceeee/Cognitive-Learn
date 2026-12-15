@@ -29,7 +29,7 @@ test('CP36: Student Cognitive Path is task-first, no duplicate six-module select
 test('CP36: Haven separates sourced opportunities from heuristic score', () => {
   const haven = read('src/page/haven/HavenPage.tsx');
   const explorer = read('src/page/haven/HavenScholarshipExplorer.tsx');
-  assert.match(haven, /<HavenScholarshipExplorer[\\s\\S]*checked=\{scholarshipChecklist\}/);
+  assert.match(haven, /<HavenScholarshipExplorer[\s\S]*?checked=\{scholarshipChecklist\}/);
   assert.match(haven, /onCheckedChange=\{update =>/);
   assert.match(explorer, /searchScholarships/);
   assert.match(explorer, /không phải kết quả xét đủ điều kiện hoặc xác suất/);
