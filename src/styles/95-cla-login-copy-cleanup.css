@@ -1,0 +1,205 @@
+/* CP166 — refine the single side-glancing password eye and simplify login copy.
+   Loaded after the legacy login polish layers so these values are authoritative. */
+
+.cla-login-reference .cla-login-purpose-title {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 8px !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: clamp(27px, 2.05vw, 32px) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.024em !important;
+  text-wrap: initial !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+.cla-login-reference .cla-login-purpose-title > span {
+  display: block !important;
+  white-space: nowrap !important;
+  font: inherit !important;
+}
+
+.cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+  max-width: 100% !important;
+  margin: 0 !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -.006em !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.cla-login-reference .login-card-head {
+  margin: 0 0 16px !important;
+}
+
+.cla-login-reference .login-card-head > p,
+.cla-login-reference .cla-login-intro {
+  display: none !important;
+}
+
+.cla-login-reference .login-card-head h2 {
+  margin: 0 0 6px !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 31px !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
+  color: #173f78 !important;
+}
+
+.cla-login-reference .cla-login-card-subtitle {
+  display: block !important;
+  margin: 0 !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  color: #70839a !important;
+}
+
+/* Minimal eye: fine outline, pupil intentionally looking to the right, no chunky pill. */
+.cla-login-reference .cla-login-password-field .peek-toggle {
+  display: grid !important;
+  place-items: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 34px !important;
+  flex: 0 0 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #2878b9 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .18s ease, color .18s ease !important;
+}
+
+.cla-login-reference .cla-login-password-field .peek-toggle:hover {
+  background: rgba(45, 132, 207, .09) !important;
+  color: #155d9d !important;
+}
+
+.cla-login-reference .cla-login-password-field .peek-toggle.is-peeking {
+  background: rgba(45, 132, 207, .07) !important;
+  color: #155d9d !important;
+}
+
+.cla-login-reference .cla-login-password-field .peek-toggle svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  overflow: visible !important;
+}
+
+.cla-login-reference .cla-password-eyes {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.65 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  overflow: visible !important;
+}
+
+.cla-login-reference .cla-password-eyes__open {
+  fill: #fff !important;
+  stroke: currentColor !important;
+  stroke-width: 1.65 !important;
+  opacity: 1 !important;
+}
+
+.cla-login-reference .cla-password-eyes__iris {
+  fill: #b9e7ff !important;
+  stroke: currentColor !important;
+  stroke-width: .8 !important;
+  opacity: 1 !important;
+}
+
+.cla-login-reference .cla-password-eyes__pupil {
+  fill: #1768a9 !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+
+.cla-login-reference .cla-password-eyes__glint {
+  fill: #fff !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+
+.cla-login-reference .cla-password-eyes__slash {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  opacity: 0 !important;
+  transition: opacity .16s ease !important;
+}
+
+.cla-login-reference .cla-password-eyes.is-visible .cla-password-eyes__slash {
+  opacity: .9 !important;
+}
+
+.cla-login-reference .cla-login-password-field .peek-toggle:focus-visible {
+  outline: 2px solid rgba(56, 139, 225, .42) !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-purpose-title {
+    font-size: clamp(25px, 4.2vw, 28px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.022em !important;
+  }
+
+  .cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
+
+  .cla-login-reference .login-card-head {
+    margin-bottom: 14px !important;
+  }
+
+  .cla-login-reference .login-card-head h2 {
+    font-size: 29px !important;
+  }
+
+  .cla-login-reference .cla-login-password-field .peek-toggle {
+    width: 34px !important;
+    min-width: 34px !important;
+    flex-basis: 34px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .cla-login-reference .cla-login-purpose-title {
+    font-size: 25px !important;
+  }
+
+  .cla-login-reference .cla-login-purpose-title > span {
+    white-space: normal !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference .cla-login-password-field .peek-toggle,
+  .cla-login-reference .cla-password-eyes__slash {
+    transition: none !important;
+  }
+}
