@@ -5,6 +5,7 @@ import atlasIcon from "../../assets/modules/atlas-admission.webp";
 import orionIcon from "../../assets/modules/orion-strategy.webp";
 import pulseIcon from "../../assets/modules/pulse-monitor.webp";
 import evidentiaIcon from "../../assets/modules/nexus-core.webp";
+import havenIcon from "../../assets/modules/haven-support.webp";
 import UserMenu from "../../components/common/UserMenu";
 import "../../styles.css";
 
@@ -15,6 +16,7 @@ const modules = [
   { name: "PRONOIA", title: "Phòng thí nghiệm quyết định", icon: orionIcon, description: "Đặt giả định, so sánh phương án học tập và kịch bản ngân sách trước khi quyết định.", path: "/pronoia" },
   { name: "EVIDENTIA", title: "Hộ chiếu quyết định", icon: evidentiaIcon, description: "Truy xuất đầu vào, phương án, check-in, đo lại, phiên bản và giới hạn bằng chứng.", path: "/evidentia" },
   { name: "PRAXIS", title: "Hành động và thích ứng", icon: pulseIcon, description: "Thực hiện kế hoạch, ghi check-in, đo lại và điều chỉnh chu kỳ tiếp theo.", path: "/praxis" },
+  { name: "HAVEN", title: "Học bổng và tài chính", icon: havenIcon, description: "Đối chiếu học phí, chi phí sinh hoạt và khả năng chi trả; lập kế hoạch hỗ trợ theo dữ liệu và điều kiện có nguồn.", path: "/haven" },
 ];
 
 const principles = [
@@ -43,7 +45,7 @@ export default function GioiThieuPage() {
             <p>Cognitive Learn AI hỗ trợ học sinh phân tích học lực, khám phá ngành nghề, đối chiếu trường đại học và phương thức xét tuyển, mô phỏng các kịch bản học tập rồi xây dựng kế hoạch hướng tới nguyện vọng. Mỗi gợi ý cần đi kèm dữ liệu, nguồn tham chiếu và giới hạn rõ ràng.</p>
             <div className="cla-public-hero-actions">
               <a className="cla-action-button cla-action-button--primary" href="/student">Vào không gian học tập <span aria-hidden="true">↗</span></a>
-              <a className="cla-action-button cla-action-button--outline" href="#cla-about-modules">Khám phá sáu phân hệ</a>
+              <a className="cla-action-button cla-action-button--outline" href="#cla-about-modules">Khám phá bảy phân hệ</a>
             </div>
           </div>
           <aside className="cla-public-journey" aria-label="Vòng lặp trải nghiệm học sinh">
@@ -52,7 +54,7 @@ export default function GioiThieuPage() {
               <li><span>01</span><div><strong>Phân tích học lực và mục tiêu</strong><small>ORIGO · NOESIS</small></div></li>
               <li><span>02</span><div><strong>Khám phá ngành và nghề nghiệp</strong><small>ATLAS</small></div></li>
               <li><span>03</span><div><strong>Đối chiếu trường và phương thức xét tuyển</strong><small>ATLAS · PRONOIA</small></div></li>
-              <li><span>04</span><div><strong>Mô phỏng và lập kế hoạch đạt nguyện vọng</strong><small>PRONOIA · EVIDENTIA · PRAXIS</small></div></li>
+              <li><span>04</span><div><strong>Mô phỏng và lập kế hoạch đạt nguyện vọng</strong><small>PRONOIA · EVIDENTIA · PRAXIS · HAVEN</small></div></li>
             </ol>
             <p>Kết quả phụ thuộc học bạ, thông tin người học cung cấp và dữ liệu tuyển sinh đã được đối chiếu. CLA không cam kết kết quả trúng tuyển.</p>
           </aside>
@@ -60,7 +62,7 @@ export default function GioiThieuPage() {
 
         <section className="cla-public-section" id="cla-about-modules" aria-labelledby="cla-modules-title">
           <div className="cla-public-section-heading">
-            <div><span className="cla-public-eyebrow">SÁU PHÂN HỆ, MỘT TRẢI NGHIỆM</span><h2 id="cla-modules-title">Bạn muốn bắt đầu từ đâu?</h2></div>
+            <div><span className="cla-public-eyebrow">BẢY PHÂN HỆ, MỘT TRẢI NGHIỆM</span><h2 id="cla-modules-title">Bạn muốn bắt đầu từ đâu?</h2></div>
             <p>Mỗi phân hệ giải quyết một nhiệm vụ riêng. Bạn có thể đi từng bước hoặc mở trực tiếp phần đang cần.</p>
           </div>
           <div className="cla-public-module-grid">
