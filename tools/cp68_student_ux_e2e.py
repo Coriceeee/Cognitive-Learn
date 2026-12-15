@@ -46,7 +46,7 @@ MODULE_GUIDE_TITLES = {
 }
 VIEWPORTS = ((1280, 800), (390, 844))
 SCHEMA = 'cla-cp68-student-ux-e2e-v3'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 1 + len(ALL_MODULE_GUIDES)
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
