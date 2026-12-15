@@ -1,4 +1,4 @@
-import { cognitiveResearchReadiness } from "./cognitiveResearchReadiness";
+import { cognitiveResearchReadiness } from "./cognitiveResearchReadiness.ts";
 
 export type CognitiveAuditCheck = {
   name: string;
