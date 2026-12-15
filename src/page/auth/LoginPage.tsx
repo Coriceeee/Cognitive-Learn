@@ -329,6 +329,9 @@ export default function LoginPage() {
         </header>
 
         <div className="cla-login-hero-content">
+          <p className="cla-login-purpose">
+            Hệ thống trí tuệ nhân tạo hỗ trợ phân tích năng lực, định hướng nghề nghiệp và tư vấn tuyển sinh cho học sinh THPT
+          </p>
           <h1 id="cla-login-journey-title">
             Hiểu rõ hôm nay,<br />
             kiến tạo <em>ngày mai.</em>
