@@ -96,6 +96,14 @@ Before calling this requirement complete:
 
 This document and candidate Rules do not deploy anything. Production Firestore Rules, Firebase Storage Rules, Storage bucket configuration, indexes, and any migration must be reviewed and explicitly released. No Firebase or Vercel deployment is part of CP143 implementation work unless separately authorized.
 
+For a separate, reviewable Rules release, `firebase.rules.cp143.json` points only to `firestore.rules.CANDIDATE_CP143`; it is intentionally not referenced by the Hosting-only `firebase.json` deployment. After the isolated CP143 Emulator gate passes and the project owner explicitly authorizes release, use:
+
+```powershell
+firebase deploy --only firestore:rules --config firebase.rules.cp143.json --project cognitive-learn-ai
+```
+
+Do not run this command before that authorization. It deploys Firestore Rules only; it does not deploy Hosting, Functions, Auth, Storage or indexes.
+
 
 ## 7. Export and account erasure
 
