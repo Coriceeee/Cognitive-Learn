@@ -1,0 +1,162 @@
+/* CP151 — clarify the platform purpose and tighten the login composition.
+   Presentation-only: authentication, validation and Firebase behavior are unchanged. */
+
+/* Exact product purpose sits above the existing emotional headline. */
+.cla-login-reference .cla-login-purpose {
+  max-width: 760px;
+  margin: 0 0 15px;
+  color: #426b98;
+  font-size: clamp(13px, 1.05vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .005em;
+  text-wrap: pretty;
+}
+
+/* Reduce the sign-in panel slightly without making the controls difficult to use. */
+.cla-login-reference .cla-login-auth {
+  width: min(100%, 520px);
+}
+
+.cla-login-reference .cla-login-auth .login-card {
+  padding: clamp(24px, 2vw, 30px);
+  border-radius: 26px;
+}
+
+.cla-login-reference .login-card-head {
+  margin-bottom: 14px;
+}
+
+.cla-login-reference .login-card-head h2 {
+  font-size: clamp(34px, 2.4vw, 40px);
+}
+
+.cla-login-reference .cla-login-card-subtitle {
+  margin-top: 7px;
+  font-size: 15px;
+}
+
+.cla-login-reference .cla-login-intro {
+  margin-bottom: 11px;
+  font-size: 12.5px;
+}
+
+.cla-login-reference .cla-login-account-note {
+  min-height: 40px;
+  margin-bottom: 15px;
+  padding: 9px 11px;
+}
+
+.cla-login-reference .cla-login-form {
+  gap: 14px;
+}
+
+.cla-login-reference .cla-login-field {
+  gap: 7px;
+  font-size: 13px;
+}
+
+.cla-login-reference .cla-login-input-shell {
+  min-height: 52px;
+  padding-right: 13px;
+  padding-left: 13px;
+}
+
+.cla-login-reference .cla-login-input-shell input {
+  height: 48px;
+  font-size: 14px;
+}
+
+.cla-login-reference .cla-login-submit {
+  min-height: 52px;
+  font-size: 15px;
+}
+
+.cla-login-reference .google-button {
+  min-height: 50px;
+  font-size: 13px;
+}
+
+.cla-login-reference .cla-login-auth-switch {
+  font-size: 12px;
+}
+
+/* Move the journey down slightly after introducing the purpose line. */
+.cla-login-reference .cla-login-journey {
+  top: 370px;
+}
+
+@media (max-width: 1180px) {
+  .cla-login-reference .cla-login-purpose {
+    max-width: 720px;
+    font-size: clamp(13px, 1.35vw, 15px);
+  }
+
+  .cla-login-reference .cla-login-auth {
+    width: min(100%, 520px);
+  }
+
+  .cla-login-reference .cla-login-journey {
+    top: 360px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-purpose {
+    max-width: 100%;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .cla-login-reference .cla-login-auth {
+    width: 100%;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 24px 20px;
+    border-radius: 23px;
+  }
+
+  .cla-login-reference .login-card-head h2 {
+    font-size: 34px;
+  }
+
+  .cla-login-reference .cla-login-input-shell {
+    min-height: 50px;
+  }
+
+  .cla-login-reference .cla-login-input-shell input {
+    height: 46px;
+  }
+
+  .cla-login-reference .cla-login-submit {
+    min-height: 50px;
+  }
+
+  .cla-login-reference .google-button {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cla-login-reference .cla-login-purpose {
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 22px 17px;
+    border-radius: 21px;
+  }
+
+  .cla-login-reference .login-card-head h2 {
+    font-size: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference .cla-login-purpose {
+    scroll-behavior: auto;
+  }
+}
