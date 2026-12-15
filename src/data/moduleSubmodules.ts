@@ -30,7 +30,7 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
     submodules: [
       { id: "console", title: "Bảng điều khiển", description: "Điều hướng và tình trạng các module hệ thống.", group: "Vận hành", href: "/admin", status: "partial" },
       { id: "diagnostics", title: "Chẩn đoán hệ thống", description: "Kiểm tra dữ liệu, nguồn và trạng thái kỹ thuật theo quyền.", group: "Kiểm thử", href: "/admin/diagnostics", status: "partial" },
-      { id: "role-preview", title: "Kiểm thử vai trò", description: "Mở các góc nhìn trong chế độ kiểm thử, không cấp quyền đọc hồ sơ người khác.", group: "Kiểm thử", href: "/admin#nexus-role-preview", status: "partial" },
+      { id: "role-preview", title: "Kiểm thử vai trò", description: "Mở các góc nhìn trong chế độ kiểm thử, không cấp quyền đọc hồ sơ người khác.", group: "Kiểm thử", href: "/admin#nexus-role-switcher", status: "partial" },
       { id: "user-audit", title: "Quản lý tài khoản", description: "Chỉ triển khai qua backend đặc quyền có nhật ký kiểm toán.", group: "Quản trị", status: "planned" },
     ],
   },
