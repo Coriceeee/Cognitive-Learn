@@ -33,6 +33,8 @@ test('CP68 checks the current always-visible student journey and six official st
   assert.ok(runner.includes("ALL_MODULE_GUIDES = ('origo', 'noesis', 'atlas', 'pronoia', 'evidentia', 'praxis', 'haven')"));
   assert.match(runner, /complete_first_use_guides/);
   assert.match(runner, /complete_module_guide/);
+  assert.ok(runner.includes("MODULE_GUIDE_ALIASES = {"));
+  assert.match(runner, /guide_key = MODULE_GUIDE_ALIASES\[module_key\]/);
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
