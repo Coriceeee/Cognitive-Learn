@@ -98,6 +98,7 @@
     "test:cp22:module-workspaces": "node --experimental-strip-types --test tests/cp22-admin-module-workspaces.test.cjs",
     "test:cp22:noesis-trace": "node --experimental-strip-types --test tests/cp22-noesis-cognitive-trace.test.mjs",
     "test:cp22:gemini-safety": "node --experimental-strip-types --test tests/cp22-gemini-transport-safety.test.mjs",
+    "test:cp22:atlas-draft-safety": "node --experimental-strip-types --test tests/cp22-atlas-gemini-draft-safety.test.mjs",
     "verify:cp31:batch1": "npm run test:cp31:nexus && npm run test:cp29:routes && npm run check:layout",
     "test:cp31:batch2:contract": "node --test tests/cp31-batch2-e2e-contract.test.cjs && python -m unittest discover -s tests_cp31 -v",
     "verify:cp31:batch2": "npm run test:cp31:batch2:contract && npm run verify:cp31:batch1 && npm run verify:cp30:batch4",
