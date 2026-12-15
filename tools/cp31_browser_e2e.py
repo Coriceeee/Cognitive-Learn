@@ -319,6 +319,28 @@ def run_browser(origin: str, groups: list[dict], accounts: dict, report_path: Pa
                 expect(page.locator('[data-nexus-audit-id="health"]')).to_be_visible(timeout=20000)
                 assert page.locator("[data-nexus-audit-id]").count() == 22
                 overflow = page.evaluate("() => document.documentElement.scrollWidth - innerWidth")
+                if overflow > 5:
+                    offenders = page.evaluate("""() => [...document.querySelectorAll('body *')]
+                      .map(el => {
+                        const r = el.getBoundingClientRect();
+                        const s = getComputedStyle(el);
+                        return {
+                          tag: el.tagName.toLowerCase(),
+                          id: el.id || "",
+                          className: typeof el.className === "string" ? el.className.slice(0, 120) : "",
+                          left: Math.round(r.left),
+                          right: Math.round(r.right),
+                          width: Math.round(r.width),
+                          scrollWidth: el.scrollWidth,
+                          clientWidth: el.clientWidth,
+                          minWidth: s.minWidth,
+                          overflowX: s.overflowX
+                        };
+                      })
+                      .filter(el => el.right > innerWidth + 1 || el.left < -1)
+                      .sort((a, b) => b.right - a.right)
+                      .slice(0, 8)""")
+                    print("CP31 mobile overflow diagnostics: " + json.dumps({"overflowPx": overflow, "offenders": offenders}), flush=True)
                 assert overflow <= 5, f"mobile horizontal overflow: {overflow}px"
                 page.set_viewport_size({"width": 1366, "height": 900})
             record("CP31-E2E-06 mobile audit and no horizontal overflow", mobile)
