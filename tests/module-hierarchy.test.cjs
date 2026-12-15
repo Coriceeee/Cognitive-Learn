@@ -1,4 +1,4 @@
-/** CP118/CP128 contract: six student workspaces, admin-only NEXUS, legacy Haven kept out of student navigation. */
+/** CP118/CP128 contract: six student workspaces, admin-only NEXUS, separate Admin/Research links, legacy Haven kept out of student navigation. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,7 +28,9 @@ assert.ok(grid.includes('Sáu phân hệ dành cho học sinh'));
 assert.ok(grid.includes('evidentia-passport'));
 assert.ok(grid.includes('studentSubmoduleDirectory'));
 assert.ok(admin.includes('adminConsoleDirectory'));
-assert.ok(!admin.includes('moduleSubmoduleDirectory'));
+assert.ok(admin.includes('moduleSubmoduleDirectory'));
+assert.ok(admin.includes('activeWorkspace.submodules.map'));
+assert.ok(!admin.includes('studentSubmoduleDirectory'));
 assert.ok(admin.includes('CHỨC NĂNG QUẢN TRỊ'));
 assert.ok(nav.includes('cla-module-subnav-links'));
 assert.ok(nav.includes('item.status === "partial"'));
