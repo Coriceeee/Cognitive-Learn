@@ -104,7 +104,7 @@ test('CP141-05 mismatched legacy diagnostic is rejected', () => {
   assert.equal(summarizeNexusAudit(valid).accepted,0);
 });
 
-test('CP31-10 all seven canonical modules are available in the student navigation',()=>{
+test('CP31-10 seven product modules retain six student workspaces and admin-only HAVEN',()=>{
   const modules = read('src/data/moduleClusters.ts');
   const grid = read('src/components/common/ModuleClusterGrid.tsx');
   const admin = read('src/page/nexus/AdminPage.tsx');
@@ -114,11 +114,10 @@ test('CP31-10 all seven canonical modules are available in the student navigatio
   const havenStart = modules.indexOf('key: "haven"');
   const havenEnd = modules.indexOf('key: "nexus"', havenStart);
   const haven = modules.slice(havenStart, havenEnd);
-  assert.ok(haven.includes('visibleFor: ["student", "admin"]'));
-  assert.ok(grid.includes('"haven-support"'));
-  assert.ok(grid.includes('Bảy phân hệ dành cho học sinh.'));
+  assert.ok(haven.includes('visibleFor: ["admin"]'));
+  assert.ok(grid.includes('Sáu phân hệ dành cho học sinh.'));
   assert.ok(grid.includes('name: "HAVEN", tagline: "Học bổng và hỗ trợ tài chính"'));
-  assert.ok(admin.includes('7 module học sinh'));
+  assert.ok(admin.includes('6 module học sinh'));
   assert.ok(access.includes('"/haven"'));
   assert.ok(submodules.includes('title: "HAVEN · Hỗ trợ tài chính"'));
   for (const label of ['ORIGO ·', 'NOESIS ·', 'ATLAS ·', 'PRONOIA ·', 'EVIDENTIA ·', 'PRAXIS ·', 'HAVEN ·']) assert.ok(directory.includes(label), label);
