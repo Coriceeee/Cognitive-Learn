@@ -100,7 +100,7 @@
     "test:cp22:gemini-safety": "node --experimental-strip-types --test tests/cp22-gemini-transport-safety.test.mjs",
     "test:cp22:atlas-draft-safety": "node --experimental-strip-types --test tests/cp22-atlas-gemini-draft-safety.test.mjs",
     "verify:cp31:batch1": "npm run test:cp31:nexus && npm run test:cp29:routes && npm run check:layout",
-    "test:cp31:batch2:contract": "node --test tests/cp31-batch2-e2e-contract.test.cjs && python -m unittest discover -s tests_cp31 -v",
+    "test:cp31:batch2:contract": "node --test tests/cp31-batch2-e2e-contract.test.cjs tests/cp31-qa-emulator-runner.test.mjs && python -m unittest discover -s tests_cp31 -v",
     "verify:cp31:batch2": "npm run test:cp31:batch2:contract && npm run verify:cp31:batch1 && npm run verify:cp30:batch4",
     "test:cp31:browser": "python tools/cp31_browser_e2e.py",
     "qa:cp31:emulator": "firebase emulators:exec --project demo-cla-mvp --config firebase.emulator.cp31.json --only auth,firestore \"node tools/cp31_browser_qa_emulator.mjs\"",
