@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { officialScholarships, searchScholarships } from "../../data/officialScholarships";
 
 /** Sourced opportunities only; does not imply eligibility, admission or award probabilities. */
-type HavenScholarshipExplorerProps = { moduleLabel?: "HAVEN" | "ATLAS"; checked: Record<string, string[]>; onCheckedChange: (value: Record<string, string[]>) => void };
+type HavenScholarshipExplorerProps = { moduleLabel?: "HAVEN" | "ATLAS"; checked: Record<string, string[]>; onCheckedChange: (update: (current: Record<string, string[]>) => Record<string, string[]>) => void };
 
 export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checked, onCheckedChange }: HavenScholarshipExplorerProps) {
   const [query, setQuery] = useState("");
@@ -70,11 +70,14 @@ export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checke
               <ul className="cla-scholarship-checks">{item.documentChecks.map(condition => <li key={condition}>
                 <label><input type="checkbox" checked={checklist.includes(condition)} onChange={event => {
                   const active = checked[item.id] || [];
-                  onCheckedChange({
-                    ...checked,
-                    [item.id]: event.target.checked
-                      ? [...active, condition]
-                      : active.filter(value => value !== condition),
+                  onCheckedChange(current => {
+                    const active = current[item.id] || [];
+                    return {
+                      ...current,
+                      [item.id]: event.target.checked
+                        ? [...active, condition]
+                        : active.filter(value => value !== condition),
+                    };
                   });
                 }} /><span>{condition}</span></label>
               </li>)}</ul>
