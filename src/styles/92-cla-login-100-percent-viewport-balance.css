@@ -1,0 +1,295 @@
+/* CP162 — fit the approved login composition at 100% browser zoom on
+   common laptop/desktop viewports (760–1050 CSS px tall).
+   Preserve the full-screen design, message hierarchy, four-step journey,
+   password-eye animation and all authentication behavior. */
+
+@media (min-width: 1181px) and (min-height: 760px) and (max-height: 1050px) {
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference),
+  #root:has(.cla-login-reference),
+  .app-root:has(.cla-login-reference),
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference) {
+    overflow: hidden !important;
+  }
+
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 500px) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: clamp(24px, 2.8vw, 48px) !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    padding: 16px clamp(28px, 3.4vw, 64px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Left: keep the approved logo and editorial headline, but restore proportion. */
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    min-height: 0 !important;
+    height: 100% !important;
+    align-self: stretch !important;
+  }
+
+  .cla-login-reference .cla-login-topbar {
+    min-height: 56px !important;
+    margin-bottom: clamp(18px, 2.2vh, 24px) !important;
+  }
+
+  .cla-login-reference .cla-login-brand {
+    gap: 10px !important;
+  }
+
+  .cla-login-reference .cla-login-brand__mark {
+    width: 54px !important;
+    height: 54px !important;
+  }
+
+  .cla-login-reference .cla-login-brand__wordmark span {
+    font-size: 25px !important;
+  }
+
+  .cla-login-reference .cla-login-hero-content {
+    max-width: 760px !important;
+  }
+
+  .cla-login-reference .cla-login-hero-content h1 {
+    max-width: 760px !important;
+    font-size: clamp(56px, 3.5vw, 68px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  /* Keep the italic emphasis on “ngày mai.” while reducing the overall scale. */
+  .cla-login-reference .cla-login-hero-content h1 em {
+    font-style: italic !important;
+  }
+
+  .cla-login-reference .cla-login-message-slot {
+    width: min(100%, 500px) !important;
+    min-height: 78px !important;
+    margin-top: clamp(18px, 2.3vh, 22px) !important;
+    gap: 16px !important;
+  }
+
+  .cla-login-reference .cla-login-message-accent {
+    min-height: 78px !important;
+    width: 5px !important;
+    flex-basis: 5px !important;
+  }
+
+  .cla-login-reference .cla-login-message-copy {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Keep the roadmap fully visible in the lower-left without dominating it. */
+  .cla-login-reference .cla-login-journey {
+    top: clamp(365px, 44vh, 400px) !important;
+    width: min(100%, 850px) !important;
+    height: 215px !important;
+  }
+
+  .cla-login-reference .cla-login-journey-step {
+    width: 100px !important;
+    min-width: 100px !important;
+    gap: 8px !important;
+    font-size: 15px !important;
+  }
+
+  .cla-login-reference .cla-login-journey-icon {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 16px !important;
+  }
+
+  .cla-login-reference .cla-login-journey-icon svg {
+    width: 29px !important;
+    height: 29px !important;
+  }
+
+  .cla-login-reference .step-profile { top: 122px !important; }
+  .cla-login-reference .step-analysis { top: 82px !important; }
+  .cla-login-reference .step-forecast { top: 58px !important; }
+  .cla-login-reference .step-direction { top: 7px !important; }
+
+  .cla-login-reference .cla-login-journey-compass {
+    top: 62px !important;
+    left: calc(50% - 48px) !important;
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  .cla-login-reference .cla-login-journey-compass svg {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  /* Right: keep purpose title and form as one compact, aligned group. */
+  .cla-login-reference .cla-login-right-column {
+    width: 100% !important;
+    max-width: 500px !important;
+    min-width: 0 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    transform: translateX(calc(-1 * clamp(12px, 2vw, 36px))) !important;
+  }
+
+  .cla-login-reference .cla-login-purpose-block {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto 10px !important;
+  }
+
+  .cla-login-reference .cla-login-purpose-title {
+    max-width: 500px !important;
+    margin-bottom: 7px !important;
+    font-size: clamp(27px, 1.7vw, 32px) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+    width: 100% !important;
+    max-width: 500px !important;
+    font-size: 14.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .cla-login-reference .cla-login-auth {
+    width: 100% !important;
+    max-width: 500px !important;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    width: 100% !important;
+    padding: 24px 26px !important;
+    border-radius: 24px !important;
+  }
+
+  .cla-login-reference .login-card-head {
+    margin-bottom: 11px !important;
+  }
+
+  .cla-login-reference .login-card-head p {
+    margin-bottom: 8px !important;
+    font-size: 10px !important;
+  }
+
+  .cla-login-reference .login-card-head h2 {
+    font-size: 35px !important;
+    line-height: 1.06 !important;
+  }
+
+  .cla-login-reference .cla-login-card-subtitle {
+    margin-top: 6px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .cla-login-reference .cla-login-intro {
+    margin-bottom: 9px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  .cla-login-reference .cla-login-form {
+    gap: 10px !important;
+  }
+
+  .cla-login-reference .cla-login-field {
+    gap: 5px !important;
+    font-size: 13px !important;
+  }
+
+  .cla-login-reference .cla-login-input-shell {
+    min-height: 48px !important;
+    padding-right: 11px !important;
+    padding-left: 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .cla-login-reference .cla-login-input-shell input {
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  .cla-login-reference .cla-login-password-field .peek-toggle {
+    width: 54px !important;
+    min-width: 54px !important;
+    height: 36px !important;
+    flex-basis: 54px !important;
+  }
+
+  .cla-login-reference .cla-login-password-field .peek-toggle svg {
+    width: 40px !important;
+    height: 21px !important;
+  }
+
+  .cla-login-reference .cla-login-form-options {
+    margin-top: -2px !important;
+  }
+
+  .cla-login-reference .auth-reset-button {
+    font-size: 12px !important;
+  }
+
+  .cla-login-reference .cla-login-submit {
+    min-height: 50px !important;
+    font-size: 14px !important;
+  }
+
+  .cla-login-reference .google-button {
+    min-height: 46px !important;
+    font-size: 12.5px !important;
+  }
+
+  .cla-login-reference .cla-login-auth-switch {
+    margin-top: 0 !important;
+    font-size: 11.5px !important;
+  }
+
+  .cla-login-reference .cla-login-color-ribbons,
+  .cla-login-reference .cla-login-wave-art {
+    height: clamp(100px, 14vh, 145px) !important;
+  }
+}
+
+@media (min-width: 1181px) and (min-height: 760px) and (max-height: 820px) {
+  .cla-login-reference .cla-login-journey {
+    top: 350px !important;
+    height: 195px !important;
+  }
+
+  .cla-login-reference .cla-login-message-slot {
+    margin-top: 16px !important;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+}
+
+@media (max-width: 1180px), (min-width: 1181px) and (max-height: 759px) {
+  .cla-login-reference .cla-login-right-column {
+    transform: none !important;
+  }
+}
