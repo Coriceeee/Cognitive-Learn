@@ -62,7 +62,8 @@ test("CP117-05: HAVEN and PRONOIA drafts use owner-scoped Firestore documents", 
   const rules = read("firestore.rules.CANDIDATE_CP143");
 
   assert.match(hook, /doc\(db, collections\[moduleName\], user\.uid\)/);
-  assert.match(hook, /setDoc\(/);
+  assert.match(hook, /runTransaction\(db, async transaction/);
+  assert.match(hook, /transaction\.set\(ref,/);
   assert.match(rules, /match \/orion_drafts\/\{uid\}/);
   assert.match(rules, /match \/haven_drafts\/\{uid\}/);
 });
