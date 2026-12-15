@@ -55,6 +55,7 @@ describe('CP68: production honesty and student SPA UX', () => {
     assert.match(python, /cla-student-intent__grid > a/);
     assert.match(python, /cla-guided-workspace\[data-module=/);
     assert.match(python, /click_paths = \(/);
+    assert.match(python, /li:nth-child\(1\) a\[href="\/origo\/profile"\]/);
     assert.match(python, /data-intent="explore"/);
     assert.match(python, /data-intent="plan"/);
     assert.match(python, /page\.wait_for_url\(origin \+ route/);
