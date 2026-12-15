@@ -31,7 +31,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -199,6 +199,25 @@ jobs:
         run: npm run build
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
         run: npm run test:cp98:spark-vercel
+      - name: Set up Python for CP31 Chromium browser QA
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Playwright Chromium for CP31 QA
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: CP31 — 72-case Nexus browser acceptance (isolated Auth/Firestore emulators)
+        run: npm run qa:cp31:emulator
+      - name: Upload CP31 browser QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cp31-browser-qa-${{ github.sha }}
+          path: reports/e2e/cp31_browser_gate.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Package complete tracked repository source
         run: git archive --format=zip --output=Cognitive-Learn-FULL.zip HEAD
       - name: Upload full source ZIP
