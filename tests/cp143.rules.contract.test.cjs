@@ -66,6 +66,6 @@ test('CP143 user preferences and guided-tour state use the current seven product
   }
   for(const brand of ['ORIGO','NOESIS','ATLAS','PRONOIA','EVIDENTIA','PRAXIS'])
     assert.ok(nav.includes(`brandName: "${brand}"`),brand);
-  assert.ok(nav.includes('brandName: "Hành trang thế giới"'));
+  assert.ok(nav.includes('brandName: "HAVEN"'));
   assert.doesNotMatch(tour,/brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
 });
