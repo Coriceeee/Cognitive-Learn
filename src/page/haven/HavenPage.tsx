@@ -282,10 +282,10 @@ export default function HavenPage() {
           <a href="/atlas/study-abroad">Mở Atlas để tra quốc gia, trường và điều kiện du học ↗</a>
           <HavenScholarshipExplorer
             checked={scholarshipChecklist}
-            onCheckedChange={next => {
+            onCheckedChange={update => {
               markLocalEdit();
               localInputEdited.current = true;
-              setScholarshipChecklist(normalizeHavenScholarshipChecklistDraft(next));
+              setScholarshipChecklist(current => normalizeHavenScholarshipChecklistDraft(update(current)));
             }}
           />
           {renderDraftSavePanel()}
