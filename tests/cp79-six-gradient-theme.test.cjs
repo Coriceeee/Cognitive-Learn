@@ -28,7 +28,7 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
     assert.ok(css.includes(`--${name}-gradient: linear-gradient(135deg, var(--${name}-500), var(--${name}-300));`));
   }
 });
-test('CP79.02 seven canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
+test('CP79.02 six canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   const catalog=read('src/data/moduleClusters.ts');
@@ -44,8 +44,7 @@ test('CP79.02 seven canonical student workspace brands, plain-language labels an
   for(const url of ['/noesis','/atlas','/pronoia','/praxis/checkin','/atlas/scholarships','/evidentia']) assert.ok(map.includes(url),url);
   const havenStart = catalog.indexOf('key: "haven"');
   const havenEnd = catalog.indexOf('key: "nexus"', havenStart);
-  assert.ok(catalog.slice(havenStart, havenEnd).includes('visibleFor: ["student", "admin"]'));
-  assert.ok(read('src/components/common/ModuleClusterGrid.tsx').includes('"haven-support"'));
+  assert.ok(catalog.slice(havenStart, havenEnd).includes('visibleFor: ["admin"]'));
   assert.ok(read('src/styles.css').includes('@import \"./styles/49-cla-product-polish.css\"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
