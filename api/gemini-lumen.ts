@@ -30,6 +30,7 @@ const MIN_INTERVAL_MS = 30_000;
 
 const MAX_CALLS_PER_HOUR = 15;
 
+// Best-effort per-instance throttle only; Vercel instances do not share this Map.
 const limiter = new Map<string, { lastCall: number; windowStart: number; count: number }>();
 
 class ApiError extends Error {
