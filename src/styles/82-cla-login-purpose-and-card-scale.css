@@ -1,19 +1,29 @@
-/* CP151 — clarify the platform purpose and tighten the login composition.
-   Presentation-only: authentication, validation and Firebase behavior are unchanged. */
+/* CP152 — place the product purpose above sign-in and reserve the lower-left
+   area for the four-step journey. Presentation only; auth and Firebase are untouched. */
 
-/* Exact product purpose sits above the existing emotional headline. */
+/* The product purpose belongs to the sign-in column, directly above its card. */
+.cla-login-reference .cla-login-right-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .cla-login-reference .cla-login-purpose {
-  max-width: 760px;
-  margin: 0 0 15px;
+  display: block;
+  width: min(100%, 520px);
+  max-width: 520px;
+  margin: 0 auto 13px;
   color: #426b98;
-  font-size: clamp(13px, 1.05vw, 15.5px);
-  font-weight: 700;
-  line-height: 1.55;
+  font-size: clamp(12.5px, .92vw, 14px);
+  font-weight: 750;
+  line-height: 1.5;
   letter-spacing: .005em;
+  text-align: left;
   text-wrap: pretty;
 }
 
-/* Reduce the sign-in panel slightly without making the controls difficult to use. */
+/* Keep the sign-in panel compact, while preserving comfortable input targets. */
 .cla-login-reference .cla-login-auth {
   width: min(100%, 520px);
 }
@@ -81,15 +91,15 @@
   font-size: 12px;
 }
 
-/* Move the journey down slightly after introducing the purpose line. */
+/* Move the complete four-stage journey into the clear lower-left area. */
 .cla-login-reference .cla-login-journey {
-  top: 370px;
+  top: 450px;
 }
 
 @media (max-width: 1180px) {
   .cla-login-reference .cla-login-purpose {
-    max-width: 720px;
-    font-size: clamp(13px, 1.35vw, 15px);
+    width: min(100%, 520px);
+    font-size: clamp(13px, 1.2vw, 14px);
   }
 
   .cla-login-reference .cla-login-auth {
@@ -97,20 +107,24 @@
   }
 
   .cla-login-reference .cla-login-journey {
-    top: 360px;
+    top: 440px;
   }
 }
 
 @media (max-width: 760px) {
-  .cla-login-reference .cla-login-journey {
-    top: auto;
+  .cla-login-reference .cla-login-right-column {
+    width: 100%;
   }
 
   .cla-login-reference .cla-login-purpose {
-    max-width: 100%;
-    margin-bottom: 12px;
+    width: min(100%, 520px);
+    margin-bottom: 11px;
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  .cla-login-reference .cla-login-journey {
+    top: auto;
   }
 
   .cla-login-reference .cla-login-auth {
@@ -156,11 +170,5 @@
 
   .cla-login-reference .login-card-head h2 {
     font-size: 31px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cla-login-reference .cla-login-purpose {
-    scroll-behavior: auto;
   }
 }
