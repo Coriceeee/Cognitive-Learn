@@ -123,4 +123,13 @@ test('CP31-10 all seven canonical modules are available in the student navigatio
   assert.ok(submodules.includes('title: "HAVEN · Hỗ trợ tài chính"'));
   for (const label of ['ORIGO ·', 'NOESIS ·', 'ATLAS ·', 'PRONOIA ·', 'EVIDENTIA ·', 'PRAXIS ·', 'HAVEN ·']) assert.ok(directory.includes(label), label);
   for (const legacy of ['Seed ·', 'Lumen ·', 'Atlas ·', 'Orion ·', 'Pulse ·', 'Haven ·']) assert.ok(!directory.includes(legacy), legacy);
+  const accessCopy = read('src/components/common/AccessGate.tsx');
+  const diagnostics = read('src/page/nexus/AdminDiagnosticsPage.tsx');
+  const moduleDirectory = read('src/data/moduleSubmodules.ts');
+  assert.ok(accessCopy.includes('các phân hệ học sinh'));
+  assert.ok(!accessCopy.includes('Seed, Atlas'));
+  assert.ok(diagnostics.includes('ATLAS 2024–2026'));
+  assert.ok(diagnostics.includes('NEXUS Console'));
+  assert.ok(moduleDirectory.includes('NEXUS · Điều phối & quản trị'));
+
 });
