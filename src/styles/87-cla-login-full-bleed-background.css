@@ -1,0 +1,139 @@
+/* CP157 — make the complete login canvas truly edge-to-edge.
+   The viewport backdrop belongs to the login route, not to a centered app card.
+   Mobile and short screens remain scrollable; tall desktop screens fit one viewport. */
+
+html:has(.cla-login-reference),
+body:has(.cla-login-reference) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #f4f8ff !important;
+}
+
+html:has(.cla-login-reference) {
+  min-height: 100% !important;
+}
+
+body:has(.cla-login-reference) {
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  background:
+    radial-gradient(ellipse at 2% 5%, rgba(118, 196, 246, .24), transparent 31rem),
+    radial-gradient(ellipse at 91% 9%, rgba(177, 164, 255, .2), transparent 34rem),
+    linear-gradient(118deg, #f4faff 0%, #f8f9ff 53%, #f2f2ff 100%) fixed !important;
+}
+
+#root:has(.cla-login-reference),
+.app-root:has(.cla-login-reference),
+.app-content:has(.cla-login-reference),
+.cla-route-view:has(.cla-login-reference) {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+.app-content:has(.cla-login-reference),
+.cla-route-view:has(.cla-login-reference) {
+  overflow: visible !important;
+}
+
+.cla-login-shell.cla-login-minimal.cla-login-reference {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  background:
+    radial-gradient(ellipse at 2% 5%, rgba(118, 196, 246, .24), transparent 31rem),
+    radial-gradient(ellipse at 91% 9%, rgba(177, 164, 255, .2), transparent 34rem),
+    radial-gradient(ellipse at 48% 58%, rgba(255, 255, 255, .9), transparent 45rem),
+    linear-gradient(118deg, #f4faff 0%, #f8f9ff 53%, #f2f2ff 100%) !important;
+}
+
+/* Large desktop: the entire composition and its background occupy the viewport. */
+@media (min-width: 1181px) and (min-height: 760px) {
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference),
+  #root:has(.cla-login-reference),
+  .app-root:has(.cla-login-reference),
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+  }
+
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference) {
+    overflow: hidden !important;
+  }
+
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    overflow: hidden !important;
+  }
+
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Tablet, mobile and short laptop windows: keep the backdrop full-width and
+   allow vertical scrolling instead of clipping the form or the journey. */
+@media (max-width: 1180px), (max-height: 759px) {
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference),
+  #root:has(.cla-login-reference),
+  .app-root:has(.cla-login-reference),
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    height: auto !important;
+    min-height: 100svh !important;
+  }
+
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference) {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    overflow: visible !important;
+  }
+
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference .cla-login-color-ribbons,
+  .cla-login-reference .cla-ribbon-layer,
+  .cla-login-reference .cla-ribbon-edge,
+  .cla-login-reference .cla-ribbon-glint,
+  .cla-login-reference .cla-ribbon-glow {
+    animation: none !important;
+  }
+}
