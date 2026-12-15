@@ -329,9 +329,6 @@ export default function LoginPage() {
         </header>
 
         <div className="cla-login-hero-content">
-          <p className="cla-login-purpose">
-            Hệ thống trí tuệ nhân tạo hỗ trợ phân tích năng lực, định hướng nghề nghiệp và tư vấn tuyển sinh cho học sinh THPT
-          </p>
           <h1 id="cla-login-journey-title">
             Hiểu rõ hôm nay,<br />
             kiến tạo <em>ngày mai.</em>
@@ -425,6 +422,9 @@ export default function LoginPage() {
               </section>
 
       <div className="cla-login-right-column">
+        <p className="cla-login-purpose">
+          Hệ thống trí tuệ nhân tạo hỗ trợ phân tích năng lực, định hướng nghề nghiệp và tư vấn tuyển sinh cho học sinh THPT
+        </p>
         <section className="auth-side cla-login-auth" aria-label="Đăng nhập Cognitive Learn AI">
           <section className="login-card" aria-labelledby="cla-login-card-title">
             <div className="login-card-head">
