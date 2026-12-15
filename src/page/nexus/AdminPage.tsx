@@ -80,6 +80,7 @@ export default function TrangQuanTri() {
           {adminClusters.map(cluster => (
             <button key={cluster.id} type="button"
               className={`nexus-cluster-button ${activeCluster.id === cluster.id ? "active" : ""} ${clusterCssMap[cluster.id] || "nexus"}`}
+              data-nexus-cluster-button={cluster.id}
               onClick={() => selectCluster(cluster.id)} aria-pressed={activeCluster.id === cluster.id}>
               <div className="nexus-cluster-logo image-logo"><img src={cluster.icon} alt="" /></div>
               <div className="nexus-cluster-copy"><strong>{cluster.name}</strong><p>{cluster.tagline}</p></div>
