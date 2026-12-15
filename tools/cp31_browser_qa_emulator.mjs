@@ -140,6 +140,7 @@ async function main() {
 
     process.env.CLA_FIREBASE_QA = "true";
     vite = await createServer({
+      root: ROOT,
       mode: "development",
       server: { host: "127.0.0.1", port: 3000, strictPort: true, open: false },
     });
