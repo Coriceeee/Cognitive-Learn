@@ -129,7 +129,7 @@ def assert_qa_origin_project(origin: str, expected_id: str) -> None:
     This is not a signed Firebase attestation and cannot establish staging isolation.
     """
     handlers = [_NoRedirect()]
-    if value.hostname in SAFE_LOOPBACK:
+    if urlsplit(origin).hostname in SAFE_LOOPBACK:
         # Local emulator traffic must never be sent through a workstation/runner proxy.
         handlers.append(ProxyHandler({}))
     try:
