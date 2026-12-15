@@ -25,6 +25,11 @@ test('CP68 checks the current always-visible student journey and six official st
   assert.match(runner, /SUPPORT_WORKSPACES = \(/);
   assert.match(runner, /'EVIDENTIA', '\/evidentia'/);
   assert.match(runner, /cla-guided-workspace\[data-module=/);
+  assert.match(runner, /click_paths = \(/);
+  assert.match(runner, /student-to-origo-profile-click/);
+  assert.match(runner, /student-to-atlas-explore-click/);
+  assert.match(runner, /student-to-pronoia-plan-click/);
+  assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
   assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
 });
 
