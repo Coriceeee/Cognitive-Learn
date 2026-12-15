@@ -75,7 +75,7 @@ test('CP78.03 no quick action duplicates the same two Atlas subnav destinations'
 });
 test('CP78.04 Haven uses curated scholarships as primary and web search only on demand',()=>{
   const haven=read('src/page/haven/HavenPage.tsx');
-  assert.equal((haven.match(/<HavenScholarshipExplorer \/>/g)||[]).length,1);
+  assert.match(haven, /<HavenScholarshipExplorer[\s\S]*?checked=\{scholarshipChecklist\}/);
   assert.equal((haven.match(/<PublicSourceSearchPanel topic="scholarship" \/>/g)||[]).length,1);
   assert.match(haven,/<details className="cla-focus-disclosure">[\s\S]*?<summary>Tìm thêm học bổng ngoài thư viện \(nâng cao\)<\/summary>[\s\S]*?<PublicSourceSearchPanel topic="scholarship" \/>/);
 });
