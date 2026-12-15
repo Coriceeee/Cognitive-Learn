@@ -161,3 +161,21 @@ test('CP143 inventories every browser persistence API and limits it to verified 
   assert.deepEqual(indexed,[]);
 });
 
+
+
+test('CP143 does not present an unreadable exam calendar as empty and offers a safe retry',()=>{
+  const board=read('src/components/student/ExamReminderBoard.tsx');
+  const repository=read('src/lib/examCalendarRepository.ts');
+  assert.ok(board.includes('storageStatus === "error"'));
+  assert.ok(board.includes('storageStatus === "ready"'));
+  assert.ok(board.includes('Không thể xác minh lịch thi trên máy chủ'));
+  assert.ok(board.includes('Thử tải lại'));
+  assert.ok(repository.includes('Firestore từ chối đọc lịch thi'));
+  assert.ok(!repository.includes('Firestore chưa cấp quyền lưu lịch thi'));
+});
+test('CP164 floating assistant reserves desktop workspace width when open',()=>{
+  const css=read('src/styles/22-cla-chat-readability.css');
+  assert.ok(css.includes('@media (min-width: 1440px)'));
+  assert.ok(css.includes('.app-root:has(.cla-chat-panel) .app-content'));
+  assert.ok(css.includes('width: calc(100% - 430px)'));
+});
