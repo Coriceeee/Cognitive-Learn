@@ -312,9 +312,9 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <article><b>03</b><strong>Lập chiến lược</strong><span>Mô phỏng, hành động và theo dõi</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
-              <a className="is-primary" href="/origo/profile" onClick={() => void finishWelcome()}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
-              <a href="/atlas/recommendations" onClick={() => finishWelcome()}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
-              <a href="/atlas/study-abroad" onClick={() => finishWelcome()}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
+              <a className="is-primary" href="/origo/profile" onClick={event => { event.preventDefault(); void finishWelcome("/origo/profile"); }}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
+              <a href="/atlas/recommendations" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/recommendations"); }}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
+              <a href="/atlas/study-abroad" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/study-abroad"); }}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
             </div>
           </>
         ) : module ? (
@@ -339,6 +339,8 @@ export default function StudentGuidedTour({ path }: { path: string }) {
             </div>
           </>
         ) : null}
+
+        {storageError && <p className="cla-guided-tour-error" role="alert">{storageError}</p>}
 
         <div className="cla-guided-tour-footer">
           <button type="button" onClick={() => void disableForever()}>Tắt hướng dẫn vĩnh viễn trên thiết bị này</button>
