@@ -6,11 +6,11 @@ import { moduleSubmoduleDirectory, studentSubmoduleDirectory } from '../src/data
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const architectureNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
-  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'Haven'
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'
 };
 const navBrandNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
-  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'Hành trang thế giới'
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'
 };
 const mapBrandNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
@@ -51,7 +51,7 @@ test('CP108: the dashboard and student guide do not require students to learn mo
   assert.match(guide,/Đi theo thứ tự này khi mới sử dụng/);
 });
 
-test('CP76: the About page and module map can still explain the six branded workspaces',()=>{
+test('CP76: the About page and module map can still explain the canonical branded workspaces',()=>{
   const map=read('src/components/common/ModuleClusterGrid.tsx');
   const about=read('src/page/main/AboutPage.tsx');
   for(const name of Object.values(mapBrandNames)) assert.ok(map.includes(name),`module map missing ${name}`);
