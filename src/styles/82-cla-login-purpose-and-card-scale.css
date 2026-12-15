@@ -102,6 +102,10 @@
 }
 
 @media (max-width: 760px) {
+  .cla-login-reference .cla-login-journey {
+    top: auto;
+  }
+
   .cla-login-reference .cla-login-purpose {
     max-width: 100%;
     margin-bottom: 12px;
