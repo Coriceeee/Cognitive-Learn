@@ -190,3 +190,5 @@
 @import "./styles/82-cla-login-purpose-and-card-scale.css";
 /* CP153: enlarge the journey illustration and restore a full-size sign-in card. */
 @import "./styles/83-cla-login-journey-and-card-scale.css";
+/* CP154: pointer-responsive animated eyes on the password visibility toggle. */
+@import "./styles/84-cla-password-eye-gaze.css";
