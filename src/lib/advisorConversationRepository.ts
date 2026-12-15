@@ -49,7 +49,7 @@ export function watchAdvisorConversation(uid:string,onState:(state:AdvisorConver
     }catch(error){onState({status:"error",message:error instanceof Error?error.message:"Không thể xác minh lịch sử trợ lý."});}
   },error=>{
     onState({status:"error",message:error.code==="permission-denied"
-      ?"Firestore chưa cấp quyền đọc lịch sử trợ lý cho tài khoản này."
+      ?"Firestore từ chối đọc lịch sử trợ lý. Kiểm tra trạng thái tài khoản và Rules CP143 cho advisor_conversations; lịch sử chưa được tải."
       :"Không thể tải lịch sử trò chuyện từ Firestore."});
   });
 }
