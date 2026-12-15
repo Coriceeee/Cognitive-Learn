@@ -103,3 +103,24 @@ test('CP141-05 mismatched legacy diagnostic is rejected', () => {
   assert.equal(valid.length,22);
   assert.equal(summarizeNexusAudit(valid).accepted,0);
 });
+
+test('CP31-10 all seven canonical modules are available in the student navigation',()=>{
+  const modules = read('src/data/moduleClusters.ts');
+  const grid = read('src/components/common/ModuleClusterGrid.tsx');
+  const admin = read('src/page/nexus/AdminPage.tsx');
+  const access = read('src/components/common/AccessGate.tsx');
+  const directory = read('src/data/adminConsoleDirectory.ts');
+  const submodules = read('src/data/moduleSubmodules.ts');
+  const havenStart = modules.indexOf('key: "haven"');
+  const havenEnd = modules.indexOf('key: "nexus"', havenStart);
+  const haven = modules.slice(havenStart, havenEnd);
+  assert.ok(haven.includes('visibleFor: ["student", "admin"]'));
+  assert.ok(grid.includes('"haven-support"'));
+  assert.ok(grid.includes('Bảy phân hệ dành cho học sinh.'));
+  assert.ok(grid.includes('name: "HAVEN", tagline: "Học bổng và hỗ trợ tài chính"'));
+  assert.ok(admin.includes('7 module học sinh'));
+  assert.ok(access.includes('"/haven"'));
+  assert.ok(submodules.includes('title: "HAVEN · Hỗ trợ tài chính"'));
+  for (const label of ['ORIGO ·', 'NOESIS ·', 'ATLAS ·', 'PRONOIA ·', 'EVIDENTIA ·', 'PRAXIS ·', 'HAVEN ·']) assert.ok(directory.includes(label), label);
+  for (const legacy of ['Seed ·', 'Lumen ·', 'Atlas ·', 'Orion ·', 'Pulse ·', 'Haven ·']) assert.ok(!directory.includes(legacy), legacy);
+});
