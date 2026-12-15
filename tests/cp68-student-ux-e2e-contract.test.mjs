@@ -39,7 +39,7 @@ test('CP68 checks the current always-visible student journey and seven canonical
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
-  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
+  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
   assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
   assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
 });
