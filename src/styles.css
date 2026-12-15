@@ -188,3 +188,5 @@
 @import "./styles/81-cla-login-journey-position.css";
 /* CP151: platform purpose, balanced login card and slightly lowered journey. */
 @import "./styles/82-cla-login-purpose-and-card-scale.css";
+/* CP153: enlarge the journey illustration and restore a full-size sign-in card. */
+@import "./styles/83-cla-login-journey-and-card-scale.css";
