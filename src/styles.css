@@ -206,3 +206,5 @@
 @import "./styles/90-cla-login-unified-typography.css";
 /* CP161: paired sleepy/open eye pill toggle recreated from the user video. */
 @import "./styles/91-cla-password-video-eye-toggle.css";
+/* CP162: fit the complete login composition at 100% browser zoom on common desktop viewports. */
+@import "./styles/92-cla-login-100-percent-viewport-balance.css";
