@@ -46,7 +46,7 @@ MODULE_GUIDE_TITLES = {
 }
 VIEWPORTS = ((1280, 800), (390, 844))
 SCHEMA = 'cla-cp68-student-ux-e2e-v3'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 1 + 3 + len(ALL_MODULE_GUIDES) + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 1 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -157,6 +157,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        account_guides_completed = False
         try:
             for width, height in VIEWPORTS:
                 context = browser.new_context(viewport={'width': width, 'height': height},
@@ -172,13 +173,20 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         state='visible', timeout=30000)
                     page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
                         state='visible', timeout=30000)
-                    complete_first_use_guides(page, origin, width, results)
-                    page.goto(origin + '/student', wait_until='domcontentloaded', timeout=20000)
-                    page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
-                        state='visible', timeout=30000)
-                    page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
-                        state='visible', timeout=30000)
-                    completed_guides = {'origo'}
+                    if not account_guides_completed:
+                        complete_first_use_guides(page, origin, width, results)
+                        page.goto(origin + '/student', wait_until='domcontentloaded', timeout=20000)
+                        page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
+                            state='visible', timeout=30000)
+                        page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
+                            state='visible', timeout=30000)
+                        completed_guides = {'origo'}
+                    else:
+                        backdrop = page.locator('.cla-guided-tour-backdrop')
+                        if backdrop.count() and backdrop.is_visible():
+                            raise AssertionError('Completed first-use and module guides unexpectedly reopened on the second viewport.')
+                        results.append({'case': f'{width}:guided-tour-state-persists-across-viewport', 'result': 'PASS'})
+                        completed_guides = set(ALL_MODULE_GUIDES)
                     home = page.evaluate('''() => {
                       const stages = [...document.querySelectorAll('.cla-student-journey-v2__grid > li')];
                       const intents = [...document.querySelectorAll('.cla-student-intent__grid > a')];
@@ -293,6 +301,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             raise AssertionError(f'{label} evidence workspace route/responsive gate failed')
                     if set(completed_guides) != set(ALL_MODULE_GUIDES):
                         raise AssertionError('Not every current student module guide was completed in the synthetic QA account.')
+                    account_guides_completed = True
                 finally:
                     context.close()
         finally:
