@@ -57,7 +57,7 @@ test("CP127: responsive layout preserves hierarchy on tablet and mobile",()=>{
 test("CP127: single side-glancing password eye remains accessible",()=>{
  assert.match(login,/viewBox="0 0 24 24"/);
  assert.match(login,/cla-password-eyes is-visible/);
- assert.match(login,/aria-label=\\{passwordVisible \\? "Ẩn mật khẩu" : "Hiện mật khẩu"\\}/);
+ assert.ok(login.includes('aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}'));
  assert.match(eyeCss,/cla-password-eyes__slash/);
 });
 
