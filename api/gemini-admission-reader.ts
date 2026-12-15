@@ -667,6 +667,7 @@ async function verifyActiveAdmin(token: string, projectId: string, uid: string):
 
 const ADMISSION_MIN_INTERVAL_MS = 30_000;
 const ADMISSION_MAX_CALLS_PER_HOUR = 15;
+// Best-effort per-instance throttle only; Vercel instances do not share this Map.
 const admissionLimiter = new Map<string, { lastCall: number; windowStart: number; count: number }>();
 function enforceAdmissionLimit(uid: string): void {
   const now = Date.now();
