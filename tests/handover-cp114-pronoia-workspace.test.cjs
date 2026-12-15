@@ -42,10 +42,12 @@ test("PRONOIA makes assumptions, sensitivity and financial scenarios explicit wi
   const finance = read("src/page/haven/HavenBudgetScenario.tsx");
   assert.match(page, /Điểm khả thi và mức tăng điểm là chỉ số heuristic theo quy tắc/);
   assert.match(page, /Mở công cụ tính ngân sách/);
-  assert.match(page, /HavenBudgetScenario moduleLabel="PRONOIA"/);
+  assert.match(page, /HavenBudgetScenario[\s\S]*moduleLabel="PRONOIA"/);
   assert.match(workbench, /Giờ học tối đa mỗi tuần/);
   assert.match(tradeoff, /không phải xác suất đỗ, dự báo ML đã hiệu chuẩn/);
-  assert.match(finance, /moduleLabel="HAVEN"/);
-  assert.match(finance, /Không lưu hoặc gửi dữ liệu/);
+  assert.match(finance, /moduleLabel = "HAVEN"/);
+  assert.match(finance, /value: HavenBudgetScenarioDraft/);
+  assert.match(finance, /onChange: \(value: HavenBudgetScenarioDraft\) => void/);
+  assert.match(finance, /Các giả định được lưu trong bản nháp Firestore của phân hệ hiện tại/);
   assert.doesNotMatch(finance, /useModuleDraft|setDoc\(|addDoc\(|fetch\(/);
 });
