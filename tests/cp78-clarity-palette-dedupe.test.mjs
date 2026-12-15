@@ -73,12 +73,18 @@ test('CP78.03 no quick action duplicates the same two Atlas subnav destinations'
   assert.match(atlas,/<ModuleSectionNav moduleKey="atlas"/);
   assert.match(atlas,/<AtlasEvidenceJourney \/>/);
 });
-test('CP78.04 Haven uses curated scholarships as primary and web search only on demand',()=>{
-  const haven=read('src/page/haven/HavenPage.tsx');
-  assert.match(haven, /<HavenScholarshipExplorer[\s\S]*?checked=\{scholarshipChecklist\}/);
-  assert.equal((haven.match(/<PublicSourceSearchPanel topic="scholarship" \/>/g)||[]).length,1);
-  assert.match(haven,/<details className="cla-focus-disclosure">[\s\S]*?<summary>Tìm thêm học bổng ngoài thư viện \(nâng cao\)<\/summary>[\s\S]*?<PublicSourceSearchPanel topic="scholarship" \/>/);
+test('CP78.04 canonical Atlas scholarship workspace uses curated sources first and external search only on demand',()=>{
+  const workspace=read('src/page/atlas/components/AtlasScholarshipWorkspace.tsx');
+  const explorer=read('src/page/haven/HavenScholarshipExplorer.tsx');
+  const routes=read('src/lib/focusedModuleRoute.ts');
+  assert.match(routes,/path === "\/haven\/scholarships"\) return "\/atlas\/scholarships"/);
+  assert.match(workspace,/<HavenScholarshipExplorer[\s\S]*moduleLabel="ATLAS"/);
+  assert.match(workspace,/useModuleDraft<ScholarshipDraft>\("haven"\)/);
+  assert.match(workspace,/await save\(\{/);
+  assert.match(workspace,/<details className="cla-focus-disclosure">[\s\S]*?<summary>Tìm thêm học bổng ngoài thư viện \(nâng cao\)<\/summary>[\s\S]*?<PublicSourceSearchPanel topic="scholarship" \/>/);
+  assert.match(explorer,/officialScholarships, searchScholarships/);
 });
+
 test('CP78.05 Lumen error and empty notice do not repeat identical headings',()=>{
   const lumen=read('src/page/lumen/LumenPage.tsx');
   assert.match(lumen,/<h1>Không thể tải dữ liệu<\/h1>[\s\S]*?label="Cần kiểm tra kết nối"/);
