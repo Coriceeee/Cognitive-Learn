@@ -98,3 +98,11 @@ test('CP137 renders the four-stage journey directly without a collapsible dashbo
   assert.doesNotMatch(page, /Muốn hiểu cách CLA hoạt động\?/);
   assert.match(page, /<LearningCircuit[\s\S]*?gpaStatus=\{gpaIntegrity\.status\}/);
 });
+
+test('CP137 addresses students consistently as ban in the need-led entry cards', () => {
+  assert.match(intent, /title: "Bạn chưa biết chọn ngành"/);
+  assert.match(intent, /môn học bạn quan tâm/);
+  assert.match(intent, /title: "Bạn đã có ngành hoặc trường mục tiêu"/);
+  assert.match(intent, /title: "Bạn muốn biến mục tiêu thành kế hoạch"/);
+  assert.doesNotMatch(intent, /\\bEm\\b|\\bem\\b/);
+});
