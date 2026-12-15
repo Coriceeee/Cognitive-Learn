@@ -61,8 +61,8 @@ DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 def safe_error_detail(error: Exception) -> str:
     detail = str(error).strip() or 'No detail available'
-    detail = re.sub(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}', '[redacted-email]', detail, flags=re.IGNORECASE)
-    detail = re.sub(r'\\b[A-Za-z0-9_-]{20,128}\\b', '[redacted-id]', detail)
+    detail = re.sub(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}', '[redacted-email]', detail, flags=re.IGNORECASE)
+    detail = re.sub(r'\b[A-Za-z0-9_-]{20,128}\b', '[redacted-id]', detail)
     return detail[:240]
 
 
