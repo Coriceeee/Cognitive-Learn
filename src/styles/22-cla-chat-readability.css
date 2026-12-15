@@ -256,3 +256,12 @@
   .cla-chat-root .cla-chat-panel *::before,
   .cla-chat-root .cla-chat-panel *::after { transition: none !important; animation: none !important; }
 }
+
+
+/* CP164 — Keep the assistant from covering the active workspace on wide desktop screens. */
+@media (min-width: 1440px) {
+  .app-root:has(.cla-chat-panel) .app-content {
+    width: calc(100% - 430px);
+    max-width: calc(100% - 430px);
+  }
+}
