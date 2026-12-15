@@ -103,6 +103,7 @@
     "test:cp31:batch2:contract": "node --test tests/cp31-batch2-e2e-contract.test.cjs && python -m unittest discover -s tests_cp31 -v",
     "verify:cp31:batch2": "npm run test:cp31:batch2:contract && npm run verify:cp31:batch1 && npm run verify:cp30:batch4",
     "test:cp31:browser": "python tools/cp31_browser_e2e.py",
+    "qa:cp31:emulator": "firebase emulators:exec --project demo-cla-mvp --config firebase.emulator.cp31.json --only auth,firestore \"node tools/cp31_browser_qa_emulator.mjs\"",
     "verify:cp31:batch2:full": "npm run verify:cp31:batch2 && npm run test:cp31:browser && npm run verify:cp37",
     "test:cp31:batch3": "node --experimental-strip-types --test tests/cp31-batch3-operational-audits.test.mjs",
     "verify:cp31:batch3": "npm run test:cp31:batch3 && npm run verify:cp31:batch2 && npm test",
