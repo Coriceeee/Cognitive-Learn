@@ -203,3 +203,50 @@
     transition: none !important;
   }
 }
+
+
+/* CP167 — render the supplied full horizontal logo as one uncropped-proportion lockup.
+   The source PNG includes both the symbol and wordmark with transparent vertical padding;
+   cover trims only that padding instead of squeezing the complete lockup into a square. */
+.cla-login-reference .cla-login-brand {
+  display: inline-flex !important;
+  width: 180px !important;
+  min-width: 180px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+.cla-login-reference .cla-login-brand__mark {
+  display: block !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  flex: 0 0 100% !important;
+  object-fit: cover !important;
+  object-position: center 50% !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply !important;
+  filter: none !important;
+}
+
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-brand {
+    width: 164px !important;
+    min-width: 164px !important;
+    height: 51px !important;
+    min-height: 51px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .cla-login-reference .cla-login-brand {
+    width: 150px !important;
+    min-width: 150px !important;
+    height: 47px !important;
+    min-height: 47px !important;
+  }
+}
