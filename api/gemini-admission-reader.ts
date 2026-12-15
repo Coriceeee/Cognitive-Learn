@@ -375,7 +375,7 @@ function extractFirstGroundingTitle(data: any) {
   return firstWebChunk?.web?.title || "";
 }
 
-function normalizeDraft({
+export function normalizeDraft({
   draft,
   requestedYear,
   resolvedUniversity,
@@ -421,7 +421,7 @@ function normalizeDraft({
 
   if (!sourceUrl) {
     warnings.push(
-      "Gemini chưa trả về link nguồn. Confidence bị giới hạn vì thiếu liên kết kiểm chứng."
+      "Google Search chưa cung cấp liên kết nguồn có thể đối chiếu; bản nháp không đủ căn cứ để duyệt."
     );
   }
 
