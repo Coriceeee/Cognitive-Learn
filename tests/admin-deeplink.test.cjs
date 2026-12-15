@@ -1,4 +1,4 @@
-/** Nexus admin actions must remain in admin-owned routes, never student workflows.
+/** Nexus diagnostics stay admin-owned; workspace links open existing modules without role impersonation.
  * These assertions check source contracts, not Firestore Emulator or E2E. */
 const fs=require('node:fs');
 const path=require('node:path');
@@ -9,7 +9,9 @@ const admin=read('src/page/nexus/AdminPage.tsx');
 const catalog=read('src/data/adminConsoleDirectory.ts');
 const diagnostics=read('src/page/nexus/AdminDiagnosticsPage.tsx');
 assert.match(admin,/adminConsoleDirectory/);
-assert.doesNotMatch(admin,/moduleSubmoduleDirectory|nexus-legacy-tests|getAdminPath/);
+assert.match(admin,/moduleSubmoduleDirectory/);
+assert.match(admin,/activeWorkspace\.submodules\.map/);
+assert.doesNotMatch(admin,/studentSubmoduleDirectory|nexus-legacy-tests|getAdminPath/);
 const rolePreview = admin.split('className="nexus-role-switcher"')[1] || "";
 assert.ok(rolePreview, "explicit admin role-preview section is required");
 assert.match(rolePreview, /href="\/student\?from=admin"/);
@@ -30,4 +32,4 @@ const allLinks=[...catalog.matchAll(/href: "([^"]+)"/g)].map(x=>x[1]);
 assert.ok(allLinks.length>=9,`Expected >=9 admin diagnosis links, got ${allLinks.length}`);
 for(const link of allLinks) assert.ok(link.startsWith('/admin/diagnostics?view='),`Not admin-only: ${link}`);
 assert.match(admin,/nexus-role-preview/);
-console.log(`ADMIN ROUTE CONTRACT: ${allLinks.length} admin-only links across 7 modules; no student business links PASS`);
+console.log(`ADMIN ROUTE CONTRACT: ${allLinks.length} admin diagnostic links across 7 modules; direct module workspace links remain separate and do not impersonate roles PASS`);
