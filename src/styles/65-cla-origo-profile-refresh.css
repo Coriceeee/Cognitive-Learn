@@ -411,3 +411,45 @@
 @media (prefers-reduced-motion: reduce) {
   .cla-origo-profile-page .cla-origo-choice-card .profile-subject-options button { transition: none; }
 }
+
+
+/* CP164 — Keep the ORIGO account header inside narrow mobile viewports. */
+@media (max-width: 430px) {
+  .cla-origo-profile-page { padding: 70px 12px 20px; }
+  .cla-origo-profile-page .profile-floating-header {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cla-origo-profile-page .profile-home-logo img { width: 86px; }
+  .cla-origo-profile-page .profile-floating-header .user-nav {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .cla-origo-profile-page .profile-floating-header .user-nav > a[href^="/about"],
+  .cla-origo-profile-page .profile-floating-header .user-nav > a[href^="/contact"] { display: none; }
+  .cla-origo-profile-page .profile-floating-header .user-nav .user-nav-link {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    justify-content: center;
+    padding: 6px;
+  }
+  .cla-origo-profile-page .profile-floating-header .user-nav .user-nav-link small,
+  .cla-origo-profile-page .profile-floating-header .cla-notification-bell small { display: none; }
+  .cla-origo-profile-page .profile-floating-header .cla-notification-bell {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+  }
+  .cla-origo-profile-page .profile-floating-header .cla-notification-bell > svg {
+    width: 16px;
+    height: 16px;
+    padding: 8px;
+  }
+}
