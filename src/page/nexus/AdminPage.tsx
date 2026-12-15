@@ -45,13 +45,11 @@ export default function TrangQuanTri() {
   const activeCssKey = clusterCssMap[activeCluster.id] || "nexus";
   const activeDirectory = adminConsoleDirectory[activeCluster.key];
   const activeWorkspace = moduleSubmoduleDirectory[activeCluster.key];
-  const primaryTasks = activeDirectory.tasks.slice(0, 3);
-  const secondaryTasks = activeDirectory.tasks.slice(3);
 
   function selectCluster(key: AdminClusterKey) {
     navigateTo(`/admin?cluster=${key}`);
   }
-  function renderTask(task: (typeof primaryTasks)[number]) {
+  function renderTask(task: (typeof activeDirectory.tasks)[number]) {
     return (
       <article key={task.id} data-nexus-task={task.id} className="nexus-action-card">
         <div>
@@ -159,16 +157,10 @@ export default function TrangQuanTri() {
             <p>{activeDirectory.description} Các công cụ hiện có chỉ kiểm tra dữ liệu có quyền; không chứng minh đã nghiệm thu production.</p>
           </header>
           <p><a className="nexus-audit-link" href="/admin/audit">Kiểm toán toàn bộ 22 tác vụ · Có trang chẩn đoán ≠ PASS</a></p>
-          <div className="nexus-action-grid">{primaryTasks.map(renderTask)}</div>
+          <div className="nexus-action-grid">{activeDirectory.tasks.map(renderTask)}</div>
           {activeDirectory.tasks.length === 0 && <p className="nexus-submodule-pending" role="note">Chưa có công cụ kiểm toán Admin riêng cho EVIDENTIA. Hộ chiếu quyết định là không gian truy xuất của học sinh; bản ghi không được coi là chữ ký số hoặc bằng chứng khoa học độc lập.</p>}
           {activeCluster.key === "atlas" && <p><a href="/atlas/library">Mở kho nhập nguồn Atlas →</a></p>}
           {activeCluster.key === "pulse" && <p><a href="/praxis/audit">Mở kiểm tra liên thông PRAXIS →</a></p>}
-          {secondaryTasks.length > 0 && (
-            <details className="nexus-submodule-more">
-              <summary>Xem thêm {secondaryTasks.length} tác vụ quản trị</summary>
-              <div className="nexus-action-grid">{secondaryTasks.map(renderTask)}</div>
-            </details>
-          )}
         </section>
 
         <details className="cla-focus-disclosure"><summary>Sơ đồ tám cụm quản trị</summary><section id="nexus-role-preview" className="nexus-preview-panel">
