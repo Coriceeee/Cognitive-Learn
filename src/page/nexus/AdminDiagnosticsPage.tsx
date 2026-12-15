@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import { doc, getDocFromServer } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
 import { calculateCognitive } from "../../engines/cognitive/cognitiveEngine";
+import { auditCognitiveSnapshot } from "../../lib/nexusCognitiveAudit";
 import { officialUniversities } from "../../data/officialAdmissionSources";
 import { officialScholarships } from "../../data/officialScholarships";
 import { auditAdmissionCoverage, auditScholarshipSources, auditSeedMigration } from "../../lib/nexusOperationalAudits";
@@ -196,14 +197,7 @@ async function runChecks(user: User, view: View, importedEvidence: unknown): Pro
     const identical = JSON.stringify(normalized(a)) === JSON.stringify(normalized(b));
     checks.push(check("Golden case deterministic", identical && Number.isFinite(a.SCI),
       "Cùng một bộ dữ liệu kiểm thử cho cùng đầu ra; không phải chứng cứ psychometric."));
-    const measurement = asRecord(profile.cognitiveMeasurement);
-    checks.push({ name: "Snapshot nhận thức đã lưu",
-      status: Object.keys(measurement).length ? "PASS" : "WARN",
-      detail: Object.keys(measurement).length
-        ? `mappingVersion=${String(measurement.mappingVersion ?? "không ghi")}; scoreAvailable=${String(measurement.scoreAvailable ?? "không ghi")}. Các chỉ số là proxy.`
-        : "Chưa có cognitiveMeasurement; không tự tạo kết quả." });
-    checks.push({ name: "Kiểm định tâm trắc SCI/MAS/CSL", status: "NOT TESTED",
-      detail: "Cần nghiên cứu reliability/validity phù hợp; golden case chỉ kiểm tra mã nguồn." });
+    checks.push(...auditCognitiveSnapshot(profile.cognitiveMeasurement));
     return checks;
   }
   const fields = asRecord(profile.behavior);
