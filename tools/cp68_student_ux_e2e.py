@@ -44,6 +44,14 @@ MODULE_GUIDE_TITLES = {
     'praxis': 'Hành động và tiến bộ',
     'haven': 'Học bổng và hỗ trợ tài chính',
 }
+MODULE_GUIDE_ALIASES = {
+    'seed': 'origo',
+    'lumen': 'noesis',
+    'atlas': 'atlas',
+    'orion': 'pronoia',
+    'pulse': 'praxis',
+    'haven': 'haven',
+}
 VIEWPORTS = ((1280, 800), (390, 844))
 SCHEMA = 'cla-cp68-student-ux-e2e-v3'
 EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
@@ -229,9 +237,10 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             state='visible', timeout=30000)
                         if workspace_selector:
                             page.locator(workspace_selector).wait_for(state='visible', timeout=30000)
-                        if module_key not in completed_guides:
-                            complete_module_guide(page, module_key, width, results)
-                            completed_guides.add(module_key)
+                        guide_key = MODULE_GUIDE_ALIASES[module_key]
+                        if guide_key not in completed_guides:
+                            complete_module_guide(page, guide_key, width, results)
+                            completed_guides.add(guide_key)
                         metrics = page_metrics(page)
                         ok = all((
                             metrics['route'] == route,
