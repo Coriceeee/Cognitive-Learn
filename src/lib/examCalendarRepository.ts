@@ -109,7 +109,7 @@ export function watchExamCalendar(uid:string,onState:(state:ExamCalendarState)=>
     }
   },error=>{
     if(active)onState({status:"error",message:error.code==="permission-denied"
-      ?"Firestore chưa cấp quyền lưu lịch thi cho tài khoản này. Dữ liệu chưa được lưu."
+      ?"Firestore từ chối đọc lịch thi. Kiểm tra trạng thái tài khoản và Rules CP143 cho dữ liệu lịch thi. Không thể xác định lịch đang trống hay đã có dữ liệu."
       :"Không thể kết nối Firestore để tải lịch thi."});
   });
   return ()=>{active=false;stop();};
