@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import claLogo from "../../assets/logo cla.webp";
+import claLogo from "../../assets/logo cla.png";
 import { ArrowRight, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
