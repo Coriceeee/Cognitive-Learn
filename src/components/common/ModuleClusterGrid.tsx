@@ -47,7 +47,6 @@ const moduleOrder = [
   "orion-strategy",
   "evidentia-passport",
   "pulse-monitor",
-  "haven-support",
   "nexus-core",
 ];
 
@@ -63,7 +62,6 @@ const roleDisplayMap: Partial<Record<UserRoleScope | "all", Partial<Record<strin
     "orion-strategy": { name: "PRONOIA", tagline: "Phòng thí nghiệm quyết định" },
     "evidentia-passport": { name: "EVIDENTIA", tagline: "Hộ chiếu quyết định" },
     "pulse-monitor": { name: "PRAXIS", tagline: "Hành động và thích ứng" },
-    "haven-support": { name: "HAVEN", tagline: "Học bổng và hỗ trợ tài chính" },
   },
 };
 
