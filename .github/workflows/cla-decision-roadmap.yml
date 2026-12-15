@@ -208,7 +208,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: CP31 + CP68 — 72 Nexus and 22 Student browser acceptance (isolated emulators)
+      - name: CP31 + CP68 — 72 Nexus and 31 Student browser acceptance (isolated emulators)
         run: npm run qa:cp31:emulator
       - name: Upload CP31 browser QA evidence
         if: always()
