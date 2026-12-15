@@ -1,4 +1,4 @@
-/** CP118/CP128 contract: seven student workspaces, admin-only NEXUS, separate Admin/Research links, student-facing HAVEN. */
+/** CP118/CP128 contract: six student workspaces, admin-only NEXUS and HAVEN, separate Admin/Research links, canonical HAVEN retained outside student navigation. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -23,8 +23,8 @@ function moduleBlock(name) {
   return moduleCatalog.slice(start, next < 0 ? undefined : next);
 }
 assert.ok(moduleBlock('nexus').includes('visibleFor: ["admin"]'));
-assert.ok(moduleBlock('haven').includes('visibleFor: ["student", "admin"]'));
-assert.ok(grid.includes('Bảy phân hệ dành cho học sinh'));
+assert.ok(moduleBlock('haven').includes('visibleFor: ["admin"]'));
+assert.ok(grid.includes('Sáu phân hệ dành cho học sinh'));
 assert.ok(grid.includes('evidentia-passport'));
 assert.ok(grid.includes('studentSubmoduleDirectory'));
 assert.ok(admin.includes('adminConsoleDirectory'));
@@ -73,4 +73,4 @@ assert.ok(!student.includes('ModuleClusterGrid'));
 assert.ok(grid.includes('chức năng'));
 assert.ok(nav.includes('Chức năng'));
 assert.ok(study.includes('ModuleSectionNav moduleKey="atlas"'));
-console.log('STUDENT EXPERIENCE: seven student workspaces and canonical ATLAS routes PASS');
+console.log('STUDENT EXPERIENCE: six student workspaces and canonical ATLAS routes PASS');
