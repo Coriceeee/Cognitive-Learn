@@ -24,12 +24,16 @@ export default function AtlasScholarshipWorkspace() {
   const [notice, setNotice] = useState("");
   const [noticeTone, setNoticeTone] = useState<"success" | "warning" | "error">("success");
   const editVersion = useRef(0);
+  const ownerUid = useRef("");
 
   useEffect(() => {
     setChecked(normalizeHavenScholarshipChecklistDraft(draft?.scholarshipChecklist));
     setDirty(false);
-    setNotice("");
-    editVersion.current += 1;
+    if (ownerUid.current !== uid) {
+      ownerUid.current = uid;
+      editVersion.current += 1;
+      setNotice("");
+    }
   }, [draft, uid]);
 
   function updateChecklist(update: (current: HavenScholarshipChecklistDraft) => HavenScholarshipChecklistDraft) {
