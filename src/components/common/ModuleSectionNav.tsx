@@ -10,7 +10,7 @@ const moduleLabels: Record<StudentModuleKey, { name: string; brandName: string; 
   orion: { name: "Lựa chọn tương lai", brandName: "PRONOIA", home: "/pronoia", short: "Quyết định" },
   evidentia: { name: "Bằng chứng và lịch sử", brandName: "EVIDENTIA", home: "/evidentia", short: "Bằng chứng" },
   pulse: { name: "Hành động và thích ứng", brandName: "PRAXIS", home: "/praxis", short: "Hành động" },
-  haven: { name: "Học bổng và tài chính", brandName: "Hành trang thế giới", home: "/haven", short: "Hỗ trợ" },
+  haven: { name: "Học bổng và tài chính", brandName: "HAVEN", home: "/haven", short: "Hỗ trợ" },
 };
 
 const moduleBrandVariant: Record<StudentModuleKey, "green" | "yellow" | "blue" | "purple" | "pink" | "cyan"> = {
