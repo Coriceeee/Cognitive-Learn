@@ -91,6 +91,26 @@ async function seedOwnAccountDocument(uid, user) {
   }
 }
 
+async function seedStudentProductConsent(uid) {
+  const url = FIRESTORE_ORIGIN + "/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/student_consents/" + encodeURIComponent(uid);
+  const fields = {
+    userId: { stringValue: uid },
+    schemaVersion: { integerValue: "1" },
+    noticeVersion: { stringValue: "cla-student-privacy-v1" },
+    productAccepted: { booleanValue: true },
+    researchConsent: { booleanValue: false },
+    updatedAt: { timestampValue: new Date().toISOString() },
+  };
+  const response = await fetch(url, {
+    method: "PATCH",
+    headers: { Authorization: "Bearer owner", "Content-Type": "application/json" },
+    body: JSON.stringify({ fields }),
+  });
+  if (!response.ok) {
+    throw new Error("Firestore Emulator could not seed product consent for the synthetic Student account (HTTP " + response.status + ").");
+  }
+}
+
 async function waitForApp(server) {
   let stableResponses = 0;
   for (let attempt = 0; attempt < 60; attempt += 1) {
@@ -144,8 +164,10 @@ async function main() {
 
     const password = `QaOnly-${randomBytes(24).toString("base64url")}!`;
     const accountEnv = {};
+    const accountUids = {};
     for (const user of QA_USERS) {
       const uid = await createAuthUser(user, password);
+      accountUids[user.key] = uid;
       await seedOwnAccountDocument(uid, user);
       accountEnv[`CLA_E2E_${user.key}_EMAIL`] = user.email;
       accountEnv[`CLA_E2E_${user.key}_PASSWORD`] = password;
@@ -169,7 +191,9 @@ async function main() {
     };
     await runPython(["tools/cp31_browser_e2e.py", "--base-url", APP_ORIGIN, "--qa-project-id", PROJECT_ID], qaEnv);
     await runPython(["tools/cp31_browser_gate.py"], qaEnv);
-    process.stdout.write("CP31 ISOLATED EMULATOR BROWSER QA PASS: 72/72 Chromium cases; synthetic accounts only; not production attestation.\n");
+    await seedStudentProductConsent(accountUids.STUDENT);
+    await runPython(["tools/cp68_student_ux_e2e.py", "--base-url", APP_ORIGIN, "--project-id", PROJECT_ID], qaEnv);
+    process.stdout.write("CP31 + CP68 ISOLATED EMULATOR BROWSER QA PASS: 72 Nexus + 16 Student UX cases; synthetic accounts only; not production attestation.\n");
   } finally {
     if (vite) await vite.close();
     if (envCreated) await unlink(ENV_PATH).catch(() => {});
