@@ -67,3 +67,15 @@ test("CP117-05: HAVEN and PRONOIA drafts use owner-scoped Firestore documents", 
   assert.match(rules, /match \/orion_drafts\/\{uid\}/);
   assert.match(rules, /match \/haven_drafts\/\{uid\}/);
 });
+
+test("CP117-06: canonical ATLAS scholarship workspace persists checklist to the same owner-scoped HAVEN Firestore draft", () => {
+  const workspace = read("src/page/atlas/components/AtlasScholarshipWorkspace.tsx");
+  const explorer = read("src/page/haven/HavenScholarshipExplorer.tsx");
+  assert.match(workspace, /useModuleDraft<ScholarshipDraft>\("haven"\)/);
+  assert.match(workspace, /checked=\{checked\}/);
+  assert.match(workspace, /onCheckedChange=\{updateChecklist\}/);
+  assert.match(workspace, /await save\(\{/);
+  assert.match(workspace, /scholarshipChecklist: normalizeHavenScholarshipChecklistDraft\(checked\)/);
+  assert.match(workspace, /acceptRemote\(\)/);
+  assert.match(explorer, /bản nháp hỗ trợ trên Firestore/);
+});
