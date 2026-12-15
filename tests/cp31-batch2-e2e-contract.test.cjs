@@ -41,6 +41,12 @@ test('CP31-B2-07 every task card in the active Nexus cluster is visible without 
   assert.doesNotMatch(runner, /details\.nexus-submodule-more summary/);
 });
 
+test('CP31-B2-08 browser QA selects clusters by stable ID, not display position', () => {
+  assert.match(admin, /data-nexus-cluster-button=\{cluster\.id\}/);
+  assert.match(runner, /page\.locator\(f'\[data-nexus-cluster-button="\{cluster\}"\]'\)/);
+  assert.doesNotMatch(runner, /\.nth\(cluster_index\)/);
+});
+
 test('CP31-B2-03 unknown query cannot silently claim to show 22 filtered tasks', () => {
   assert.match(audit, /const invalid = requested !== null && !selected/);
   assert.match(audit, /const visible = invalid \? \[\]/);
