@@ -23,6 +23,10 @@ export type ExamCalendarState =
 function assertOwner(uid: string) {
   if (!uid || auth.currentUser?.uid !== uid) throw new Error("Phiên đăng nhập đã thay đổi; từ chối truy cập lịch thi.");
 }
+function isPermissionDenied(error: unknown): boolean {
+  return Boolean(error && typeof error === "object" && "code" in error
+    && (error as {code?: unknown}).code === "permission-denied");
+}
 function validateStored(raw: Record<string, unknown>, uid: string): StoredExamCalendar {
   if (!isMatchingAccountRecord(raw, uid) || raw.schemaVersion !== 1 ||
       !Number.isSafeInteger(raw.revision) || Number(raw.revision) < 1 ||
@@ -95,7 +99,10 @@ export function watchExamCalendar(uid:string,onState:(state:ExamCalendarState)=>
         const saved=validateStored(verified.data(),uid);
         onState({status:"ready",events:saved.events,revision:saved.revision});
       }).catch(error=>{
-        if(active&&auth.currentUser?.uid===uid)onState({status:"error",message:error instanceof Error?error.message:"Không thể đồng bộ lịch thi lên Firestore."});
+        const message=isPermissionDenied(error)
+          ?"Firestore từ chối ghi lịch thi cũ. Kiểm tra trạng thái tài khoản, quyền sử dụng sản phẩm và Rules CP143; bản lịch cũ vẫn được giữ trên thiết bị."
+          :error instanceof Error?error.message:"Không thể đồng bộ lịch thi lên Firestore.";
+        if(active&&auth.currentUser?.uid===uid)onState({status:"error",message});
       });
       onState({status:"syncing"});
       return;
