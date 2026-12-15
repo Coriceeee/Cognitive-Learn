@@ -101,7 +101,7 @@ export default function TrangQuanTri() {
           <div className="nexus-hero-logo image-logo"><img src={activeCluster.icon} alt="" /></div>
         </header>
 
-        <details className="cla-focus-disclosure"><summary>Chế độ xem thử học sinh</summary><section className="nexus-role-switcher" aria-labelledby="nexus-role-switcher-title">
+        <section id="nexus-role-switcher" className="nexus-role-switcher" aria-labelledby="nexus-role-switcher-title">
           <header className="nexus-role-switcher-head">
             <div>
               <span>ROLE WORKSPACES · ADMIN PREVIEW</span>
@@ -122,7 +122,7 @@ export default function TrangQuanTri() {
               <span className="nexus-role-card-action">Đang sử dụng</span>
             </a>
           </div>
-        </section></details>
+        </section>
 
         <section className="nexus-module-launchpad" aria-labelledby="nexus-module-launchpad-heading">
           <header className="nexus-submodule-heading">
