@@ -35,6 +35,9 @@ test('CP68 checks the current always-visible student journey and seven canonical
   assert.match(runner, /complete_module_guide/);
   assert.ok(runner.includes("MODULE_GUIDE_ALIASES = {"));
   assert.match(runner, /guide_key = MODULE_GUIDE_ALIASES\[module_key\]/);
+  assert.ok(runner.includes("for case_name, selector, route, workspace_selector, module_key in click_paths:\n                        page.locator(selector).click()"));
+  assert.ok(runner.includes("complete_module_guide(page, module_key, width, results)"));
+  assert.ok(runner.includes("for label, route, module_key in CORE_WORKSPACES:\n"));
   assert.ok(runner.includes("guide_key = MODULE_GUIDE_ALIASES[module_key]"));
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
