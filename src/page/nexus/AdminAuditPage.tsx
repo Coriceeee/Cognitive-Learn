@@ -21,7 +21,7 @@ export default function AdminAuditPage() {
     <main className="profile-page cla-transcript-page nexus-audit-page">
       <div className="profile-floating-header">
         <a className="profile-home-logo" href="/admin"><img src={appLogo} alt="Cognitive Learn" /></a>
-        <UserMenu />
+        <UserMenu compact />
       </div>
       <section className="profile-shell">
         <header className="profile-head">
