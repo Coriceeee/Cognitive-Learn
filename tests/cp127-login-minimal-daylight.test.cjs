@@ -26,15 +26,13 @@ test("CP127: journey and decorative elements are native SVG, not a baked-in imag
  assert.match(ribbonCss,/claRibbonLightTravel/);
 });
 
-test("CP127: header uses the official CLA mark and original wordmark",()=>{
+test("CP127: header renders the official horizontal CLA logo as one complete lockup",()=>{
  assert.match(login,/import claLogo from "\.\.\/\.\.\/assets\/logo cla\.png";/);
  assert.match(login,/<img src=\{claLogo\} alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
- assert.match(login,/<span className="cla-login-brand__wordmark" aria-hidden="true">/);
- assert.match(login,/<span>COGNITIVE<\/span>/);
- assert.match(login,/<strong>LEARN<\/strong>/);
- assert.doesNotMatch(login,/appLogo/);
- assert.match(css,/\.cla-login-brand__mark/);
- assert.match(css,/\.cla-login-brand__wordmark strong/);
+ assert.doesNotMatch(login,/cla-login-brand__wordmark|appLogo/);
+ assert.match(eyeCss,/\.cla-login-reference \.cla-login-brand\s*\{[\s\S]*?width: 180px/);
+ assert.match(eyeCss,/\.cla-login-reference \.cla-login-brand__mark\s*\{[\s\S]*?object-fit: cover/);
+ assert.match(eyeCss,/@media \(max-width: 520px\)/);
 });
 
 test("CP127: desktop proportions give the login card sufficient width and keep the hero fluid",()=>{
