@@ -81,7 +81,7 @@ export default function AtlasGeminiReaderPanel({
     setLoading(true);
     try {
       await onAddGeminiDraft(draft);
-      setMessage("Đã lưu dữ liệu tuyển sinh vào kho Atlas.");
+      setMessage("Đã lưu bản nháp vào Atlas; trạng thái chờ xác minh.");
       pushAppNotice({kind:"success", title:"Đã lưu bản nháp tuyển sinh", detail:"Dữ liệu đã được lưu vào kho Atlas ở trạng thái chờ xác minh, không phải quy định đã duyệt."});
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Không thể lưu dữ liệu tuyển sinh vào kho Atlas.");
@@ -134,18 +134,24 @@ export default function AtlasGeminiReaderPanel({
         <article className="atlas-draft-card">
           <div className="atlas-draft-head">
             <div>
-              <span>AI RESULT</span>
+              <span>BẢN NHÁP AI · CHỜ XÁC MINH</span>
               <h3>{getValue(draft.universityName)}</h3>
             </div>
 
-            <strong className="atlas-confidence">
-              {Number(draft.confidence) || 0}% tin cậy
-            </strong>
+            <p className="atlas-draft-completeness">
+              Độ đầy đủ trường dữ liệu: <strong>{Number(draft.completenessScore) || 0}/100</strong>
+              <span>Chỉ phản ánh trường có/thiếu, không xác nhận tính đúng hoặc xác suất.</span>
+            </p>
+          </div>
+
+          <div className="atlas-draft-review-notice" role="note">
+            <strong>Bản nháp chưa được xác minh độc lập</strong>
+            <p>Gemini chỉ đề xuất dữ liệu ứng viên từ kết quả tìm kiếm. Admin phải mở nguồn, đối chiếu năm, mã ngành, tổ hợp, phương thức và học phí trước khi duyệt hoặc dùng để tư vấn.</p>
           </div>
 
           <div className="atlas-draft-grid">
             <div>
-              <span>Năm dữ liệu</span>
+              <span>Năm dữ liệu đề xuất</span>
               <strong>{getValue(draft.sourceYear)}</strong>
             </div>
 
@@ -163,11 +169,11 @@ export default function AtlasGeminiReaderPanel({
           <div className="atlas-draft-source">
             <div>
               <span>Link nguồn tuyển sinh</span>
-              <strong>{draft.sourceTitle || "Nguồn do Gemini đề xuất"}</strong>
+              <strong>{draft.sourceTitle || "Chưa có tiêu đề nguồn"}</strong>
             </div>
 
             {draft.sourceUrl ? (
-              <a href={draft.sourceUrl} target="_blank" rel="noreferrer">
+              <a href={draft.sourceUrl} target="_blank" rel="noopener noreferrer">
                 Mở nguồn tuyển sinh
               </a>
             ) : (
@@ -202,6 +208,9 @@ export default function AtlasGeminiReaderPanel({
                     <p>Phương thức: {getArrayText(program.methods)}</p>
                     <p>Học phí: {getValue(program.tuitionLabel)}</p>
                     <p>Học bổng: <a href="/atlas/scholarships">Tra điều kiện và nguồn tại ATLAS ↗</a></p>
+                    {program.missingFields && program.missingFields.length > 0 && (
+                      <p>Thiếu trường dữ liệu: {program.missingFields.join(", ")}</p>
+                    )}
                     {program.notes && <p>Ghi chú: {program.notes}</p>}
                   </div>
                 ))}
@@ -216,7 +225,7 @@ export default function AtlasGeminiReaderPanel({
 
           <div className="atlas-draft-actions">
             <button type="button" onClick={handleSaveToAtlas}>
-              Lưu vào Atlas Knowledge Base
+              Lưu bản nháp chờ xác minh
             </button>
 
             {rawText && (
