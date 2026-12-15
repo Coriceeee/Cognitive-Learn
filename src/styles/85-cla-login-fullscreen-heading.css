@@ -1,0 +1,148 @@
+/* CP155 — true edge-to-edge desktop login and stronger brand headline.
+   This is a viewport/layout treatment only; Firebase authentication is unchanged. */
+
+@media (min-width: 1181px) and (min-height: 760px) {
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference),
+  #root:has(.cla-login-reference),
+  .app-root:has(.cla-login-reference),
+  .app-content:has(.cla-login-reference),
+  .cla-route-view:has(.cla-login-reference) {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    min-height: 100dvh;
+    height: 100dvh;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  html:has(.cla-login-reference),
+  body:has(.cla-login-reference) {
+    overflow: hidden !important;
+  }
+
+  .cla-login-shell.cla-login-minimal.cla-login-reference {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(440px, 560px);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center !important;
+    gap: clamp(36px, 4.2vw, 76px);
+    width: 100%;
+    min-width: 0;
+    min-height: 100dvh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: clamp(18px, 2.5vh, 28px) clamp(32px, 4.2vw, 78px);
+    overflow: hidden !important;
+    box-sizing: border-box;
+  }
+
+  .cla-login-reference .cla-login-hero-minimal.cla-login-hero-panel {
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .cla-login-reference .cla-login-topbar {
+    min-height: 76px;
+    margin-bottom: clamp(24px, 3.2vh, 38px);
+  }
+
+  .cla-login-reference .cla-login-hero-content {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .cla-login-reference .cla-login-hero-content h1 {
+    max-width: 900px;
+    font-size: clamp(64px, 5vw, 86px);
+    font-weight: 900;
+    line-height: 1.025;
+    letter-spacing: -.035em;
+  }
+
+  .cla-login-reference .cla-login-hero-content h1 em {
+    font-weight: 900;
+  }
+
+  .cla-login-reference .cla-login-message-slot {
+    margin-top: clamp(24px, 3.2vh, 38px);
+  }
+
+  .cla-login-reference .cla-login-journey {
+    top: clamp(420px, 52vh, 490px);
+    width: min(100%, 1040px);
+    height: 250px;
+  }
+
+  .cla-login-reference .cla-login-right-column {
+    align-self: center;
+    width: 100%;
+    max-width: 560px;
+    min-width: 0;
+    justify-self: end;
+  }
+
+  .cla-login-reference .cla-login-purpose {
+    width: 100%;
+    max-width: 560px;
+    font-size: clamp(13px, .95vw, 15px);
+    font-weight: 800;
+  }
+
+  .cla-login-reference .cla-login-auth {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cla-login-reference .cla-login-color-ribbons {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(140px, 22vh, 220px);
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 1181px) and (min-height: 760px) and (max-height: 820px) {
+  .cla-login-reference .cla-login-hero-content h1 {
+    font-size: clamp(60px, 4.6vw, 76px);
+  }
+
+  .cla-login-reference .cla-login-journey {
+    top: 410px;
+    height: 220px;
+  }
+
+  .cla-login-reference .cla-login-topbar {
+    margin-bottom: 22px;
+  }
+
+  .cla-login-reference .cla-login-message-slot {
+    margin-top: 22px;
+  }
+
+  .cla-login-reference .cla-login-auth .login-card {
+    padding: 25px 30px;
+  }
+}
+
+@media (max-width: 1180px), (max-height: 759px) {
+  .cla-login-reference .cla-login-shell {
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
