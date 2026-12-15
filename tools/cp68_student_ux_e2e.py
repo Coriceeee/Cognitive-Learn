@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
         evidence['reasonType'] = type(exc).__name__
         if type(exc).__module__.startswith("playwright"):
             print(f"CP68 browser detail: {str(exc)[:240]}", file=sys.stderr)
-        if evidence['checks'] and any(row['result'] == 'FAIL' for row in evidence['checks']):
+        if evidence['checks']:
             evidence['status'] = 'FAIL'
             print(f'CP68 STUDENT UX QA FAIL: {type(exc).__name__} (no student data logged)', file=sys.stderr)
             return 1
