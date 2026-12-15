@@ -169,7 +169,7 @@ function normalizeText(value: string) {
     .trim();
 }
 
-function resolveUniversityAlias(input: string) {
+export function resolveUniversityAlias(input: string) {
   const normalizedInput = normalizeText(input);
 
   const matched = universityAliases.find((alias) =>
@@ -355,14 +355,6 @@ function normalizeMethodArray(value: unknown) {
   );
 }
 
-function normalizeConfidence(value: unknown) {
-  const numberValue = Number(value);
-
-  if (!Number.isFinite(numberValue)) return 0;
-
-  return Math.min(100, Math.max(0, Math.round(numberValue)));
-}
-
 function extractFirstGroundingUrl(data: any) {
   const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks;
 
@@ -396,16 +388,24 @@ function normalizeDraft({
   groundingUrl: string;
   groundingTitle: string;
 }) {
-  const sourceUrl = getUrl(draft?.sourceUrl) || getUrl(groundingUrl);
-  const sourceTitle =
-    getText(draft?.sourceTitle) ||
-    getText(groundingTitle) ||
-    "Nguồn tuyển sinh do Gemini đề xuất";
-
-  const sourceYear = Number(draft?.sourceYear) || requestedYear;
+  // Only Google Search grounding metadata can supply a source link/title.
+  // A URL or title written by the model is not evidence that the page was found.
+  const sourceUrl = getUrl(groundingUrl);
+  const groundedTitle = getText(groundingTitle);
+  const sourceTitle = groundedTitle || "Chưa có tiêu đề nguồn";
+  const candidateYear = Number(draft?.sourceYear);
+  const sourceYearValid = Number.isInteger(candidateYear) && candidateYear >= 2020 && candidateYear <= requestedYear;
+  const sourceYear = sourceYearValid ? candidateYear : requestedYear;
   const warnings = Array.isArray(draft?.warnings)
     ? draft.warnings.map((item: unknown) => getText(item)).filter(Boolean)
     : [];
+
+  if (!sourceYearValid) {
+    warnings.push("Năm dữ liệu do Gemini đề xuất chưa được xác minh từ nguồn; đang giữ năm yêu cầu để chờ Admin đối chiếu.");
+  }
+  if (!groundedTitle) {
+    warnings.push("Google Search chưa cung cấp tiêu đề nguồn có thể đối chiếu.");
+  }
 
   if (!resolvedUniversity.aliasMatched) {
     warnings.push(
@@ -466,19 +466,18 @@ function normalizeDraft({
     );
   }
 
-  let confidence = normalizeConfidence(draft?.confidence);
-
-  if (!confidence) {
-    confidence = sourceUrl ? 55 : 35;
-  }
-
-  if (!sourceUrl) {
-    confidence = Math.min(confidence, 35);
-  }
-
-  if (programs.length === 0) {
-    confidence = Math.min(confidence, 25);
-  }
+  const sourceFields = [Boolean(sourceUrl), Boolean(groundedTitle), sourceYearValid];
+  const programFieldsTotal = programs.length * 5;
+  const programFieldsFilled = programs.reduce((total: number, program: any) => total
+    + Number(Boolean(program.majorName && program.majorName !== "Chưa có dữ liệu"))
+    + Number(Boolean(program.majorCode && program.majorCode !== "Chưa có dữ liệu"))
+    + Number(Array.isArray(program.combinations) && program.combinations.length > 0)
+    + Number(Array.isArray(program.methods) && program.methods.length > 0)
+    + Number(Boolean(program.tuitionLabel && program.tuitionLabel !== "Chưa có dữ liệu")), 0);
+  const completenessTotal = sourceFields.length + programFieldsTotal;
+  const completenessScore = completenessTotal
+    ? Math.round((sourceFields.filter(Boolean).length + programFieldsFilled) / completenessTotal * 100)
+    : 0;
 
   return {
     universityName:
@@ -489,12 +488,12 @@ function normalizeDraft({
     sourceUrl,
     sourceTitle,
     sourceType: normalizeSourceType(draft?.sourceType),
-    confidence,
+    completenessScore,
     programs,
     warnings: Array.from(new Set(warnings)),
-    requiresHumanReview: false,
-    requiresAiVerification: false,
-    verificationMode: "SOURCE_CONSTRAINED_GEMINI",
+    requiresHumanReview: true,
+    requiresAiVerification: true,
+    verificationMode: "GEMINI_SEARCH_CANDIDATE_REQUIRES_HUMAN_REVIEW",
   };
 }
 
@@ -536,8 +535,7 @@ Nhiệm vụ:
 - Nếu không tìm thấy tổ hợp thì để mảng rỗng, không tự đoán.
 - Nếu không tìm thấy phương thức xét tuyển thì để mảng rỗng, không tự đoán.
 - Cố gắng trả ít nhất 5 ngành nếu nguồn có đủ dữ liệu.
-- Nếu không có sourceUrl, confidence tối đa là 35.
-- Nếu có sourceUrl chính thức và dữ liệu ngành đầy đủ, confidence có thể từ 60 đến 85.
+- Không tự tạo confidence, phần trăm tin cậy hoặc xác suất. Hệ thống tự tính độ đầy đủ trường dữ liệu từ các trường có/thiếu sau khi nhận kết quả.
 - Chỉ trả về JSON hợp lệ, không markdown, không giải thích ngoài JSON.
 
 Schema JSON bắt buộc:
@@ -549,7 +547,6 @@ Schema JSON bắt buộc:
   "sourceUrl": "",
   "sourceTitle": "",
   "sourceType": "official_website",
-  "confidence": 0,
   "programs": [
     {
       "majorName": "",
