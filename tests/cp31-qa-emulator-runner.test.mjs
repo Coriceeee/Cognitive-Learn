@@ -41,6 +41,9 @@ test("CP31 browser QA creates four ephemeral synthetic accounts with random pass
 
 test("CP31 emulator QA runs the real Chromium runner and audits its 72-case report", () => {
   assert.match(runner, /createServer\(/);
+  assert.match(runner, /import \{ spawn \} from "node:child_process"/);
+  assert.doesNotMatch(runner, /spawnSync/);
+  assert.match(runner, /await runPython/);
   assert.match(runner, /CLA_FIREBASE_QA = "true"/);
   assert.match(runner, /tools\/cp31_browser_e2e\.py/);
   assert.match(runner, /tools\/cp31_browser_gate\.py/);
