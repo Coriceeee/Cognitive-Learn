@@ -28,7 +28,7 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
     assert.ok(css.includes(`--${name}-gradient: linear-gradient(135deg, var(--${name}-500), var(--${name}-300));`));
   }
 });
-test('CP79.02 six canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
+test('CP79.02 six student workspace brands and canonical admin-only HAVEN identity stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   const catalog=read('src/data/moduleClusters.ts');
