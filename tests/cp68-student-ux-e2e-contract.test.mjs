@@ -37,6 +37,8 @@ test('CP68 checks the current always-visible student journey and six official st
   assert.match(runner, /guide_key = MODULE_GUIDE_ALIASES\[module_key\]/);
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
+  assert.match(runner, /safe_error_detail/);
+  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
   assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
   assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
 });
@@ -50,5 +52,7 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(harness, /await seedStudentProductConsent\(accountUids\.STUDENT\)/);
   assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
   assert.match(workflow, /CP31 \+ CP68/);
+  assert.match(harness, /31 Student UX cases/);
+  assert.match(workflow, /31 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });
