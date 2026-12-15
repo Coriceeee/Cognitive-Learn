@@ -15,11 +15,18 @@ const catalogFor = (code: ExamCode) => EXAM_CATALOG.find(e => e.code === code);
 const makeId = () => typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
   ? crypto.randomUUID() : `exam_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
 
+function isFirestorePermissionDenied(error: unknown): boolean {
+  if (error instanceof Error && error.message.startsWith("Firestore từ chối")) return true;
+  return Boolean(error && typeof error === "object" && "code" in error
+    && (error as {code?: unknown}).code === "permission-denied");
+}
+
 export default function ExamReminderBoard() {
   const [uid,setUid]=useState("");
   const [ready,setReady]=useState(false);
   const [storageStatus,setStorageStatus]=useState<"loading"|"ready"|"error"|"signed-out">("loading");
   const [storageError,setStorageError]=useState("");
+  const [retryToken,setRetryToken]=useState(0);
   const [saving,setSaving]=useState(false);
   const [events,setEvents]=useState<ExamReminder[]>([]);
   const [notice,setNotice]=useState("");
@@ -50,13 +57,18 @@ export default function ExamReminderBoard() {
       stopCalendar=watchExamCalendar(owner,state=>{
         if(!mounted||epoch!==authEpoch.current||auth.currentUser?.uid!==owner)return;
         if(state.status==="syncing"){setReady(false);setStorageStatus("loading");return;}
-        if(state.status==="error"){setReady(true);setStorageStatus("error");setStorageError(state.message);return;}
+        if(state.status==="error"){
+          // A denied or invalid server read is not an empty calendar. Clear unverified
+          // values and hide editing controls until a fresh server read succeeds.
+          eventsRef.current=[];setEvents([]);revisionRef.current=0;setEditId(null);setDraft(null);
+          setReady(true);setStorageStatus("error");setStorageError(state.message);return;
+        }
         eventsRef.current=state.events;setEvents(state.events);revisionRef.current=state.revision;
         setStorageError("");setStorageStatus("ready");setReady(true);
       });
     });
     return ()=>{mounted=false;authEpoch.current++;stopCalendar?.();stopAuth();};
-  },[]);
+  },[retryToken]);
 
   async function persist(next:ExamReminder[],message="Đã lưu lịch thi vào Firestore."):Promise<boolean>{
     const owner=uid,epoch=authEpoch.current;
@@ -77,8 +89,13 @@ export default function ExamReminderBoard() {
       return true;
     }).catch(error=>{
       if(epoch===authEpoch.current&&auth.currentUser?.uid===owner){
-        if(error instanceof DraftConflictError){setStorageStatus("error");setStorageError("Lịch thi đã được thay đổi trên thiết bị khác. Tải lại trang để lấy phiên bản mới nhất.");}
-        setNotice(error instanceof Error?error.message:"Không lưu được lịch thi vào Firestore.");
+        if(isFirestorePermissionDenied(error)||error instanceof DraftConflictError){
+          const message=error instanceof DraftConflictError
+            ?"Lịch thi đã được thay đổi trên thiết bị khác. Hãy tải lại dữ liệu từ máy chủ trước khi tiếp tục."
+            :error instanceof Error?error.message:"Firestore từ chối đồng bộ lịch thi. Kiểm tra quyền tài khoản và cấu hình Firestore Rules.";
+          eventsRef.current=[];setEvents([]);revisionRef.current=0;setEditId(null);setDraft(null);
+          setStorageStatus("error");setStorageError(message);setNotice("");
+        }else setNotice(error instanceof Error?error.message:"Không lưu được lịch thi vào Firestore.");
       }
       return false;
     }).finally(()=>{if(epoch===authEpoch.current)setSaving(false);});
@@ -121,6 +138,11 @@ export default function ExamReminderBoard() {
     if(await persist(eventsRef.current.filter(x=>x.id!==item.id),`Đã xóa ${item.title} khỏi lịch thi trên Firestore.`)){setEditId(null);setDraft(null);}
   }
 
+  function retryLoad(){
+    setNotice("");setStorageError("");setReady(false);setStorageStatus("loading");
+    setRetryToken(value=>value+1);
+  }
+
   const sorted = useMemo(() => [...events].sort((a,b) => {
     const aDay = [a.registrationDone ? "" : a.registrationDeadline,a.examDate].filter(isValidDay).filter(d => d >= today).sort()[0] ?? "9999-12-31";
     const bDay = [b.registrationDone ? "" : b.registrationDeadline,b.examDate].filter(isValidDay).filter(d => d >= today).sort()[0] ?? "9999-12-31";
@@ -158,7 +180,13 @@ export default function ExamReminderBoard() {
     <a className="cla-exam-back-home" href="/student">← Xem lịch thi trên tổng quan</a>
     {!ready && <p role="status">Đang tải lịch thi theo tài khoản…</p>}
     {ready && !uid && <p role="status">Đăng nhập tài khoản học sinh để chọn và lưu lịch thi.</p>}
-    {ready && uid && <>
+    {ready && uid && storageStatus === "error" && <div className="cla-exam-error-state" role="alert">
+      <strong>Không thể xác minh lịch thi trên máy chủ.</strong>
+      <p>{storageError || "Firestore chưa xác nhận quyền đọc dữ liệu lịch thi."}</p>
+      <p>Để tránh hiểu nhầm lịch trống, CLA tạm ẩn danh sách và các thao tác thêm, sửa, xóa cho đến khi đọc được dữ liệu đã lưu.</p>
+      <button type="button" onClick={retryLoad}>Thử tải lại</button>
+    </div>}
+    {ready && uid && storageStatus === "ready" && <>
       {events.length === 0 && <div className="cla-exam-empty">Chưa theo dõi kỳ thi nào. Bạn có thể chọn HSA, V-ACT, TSA, V-SAT hoặc chứng chỉ bên dưới.</div>}
       {events.length > 0 && <div className="cla-exam-items">
         {sorted.map(item => {
@@ -204,7 +232,6 @@ export default function ExamReminderBoard() {
       </details>
       {saving && <p role="status" className="cla-exam-notice">Đang lưu thay đổi lên Firestore…</p>}
       {notice && <p role="status" className="cla-exam-notice">{notice}</p>}
-      {storageError && <p role="alert" className="cla-exam-notice">{storageError} Tải lại trang để đồng bộ phiên bản máy chủ.</p>}
       <p className="cla-exam-privacy">Lịch cá nhân được lưu và đồng bộ trên Firestore theo tài khoản của bạn. CLA chỉ nhắc khi bạn mở trang; <strong>chưa gửi push nền cho lịch thi</strong>. Ngày thi/hạn đăng ký do bạn nhập, chưa được CLA xác minh — hãy đối chiếu thông báo chính thức trước khi đăng ký.</p>
     </>}
   </section>;
