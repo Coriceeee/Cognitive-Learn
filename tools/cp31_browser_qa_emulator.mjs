@@ -5,7 +5,7 @@
  * Never targets production Firebase or a deployed website.
  */
 import { randomBytes } from "node:crypto";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { access, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,9 +117,14 @@ async function waitForApp(server) {
 
 function runPython(args, env) {
   const executable = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
-  const result = spawnSync(executable, args, { cwd: ROOT, env, stdio: "inherit" });
-  if (result.error) throw new Error(`Could not start ${path.basename(executable)}.`);
-  if (result.status !== 0) throw new Error(`${args.join(" ")} failed with exit code ${result.status ?? "unknown"}.`);
+  return new Promise((resolve, reject) => {
+    const child = spawn(executable, args, { cwd: ROOT, env, stdio: "inherit" });
+    child.once("error", () => reject(new Error(`Could not start ${path.basename(executable)}.`)));
+    child.once("close", (code, signal) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${args.join(" ")} failed with exit code ${code ?? signal ?? "unknown"}.`));
+    });
+  });
 }
 
 async function main() {
@@ -162,8 +167,8 @@ async function main() {
       CLA_E2E_QA_PROJECT_ID: PROJECT_ID,
       CLA_E2E_BASE_URL: APP_ORIGIN,
     };
-    runPython(["tools/cp31_browser_e2e.py", "--base-url", APP_ORIGIN, "--qa-project-id", PROJECT_ID], qaEnv);
-    runPython(["tools/cp31_browser_gate.py"], qaEnv);
+    await runPython(["tools/cp31_browser_e2e.py", "--base-url", APP_ORIGIN, "--qa-project-id", PROJECT_ID], qaEnv);
+    await runPython(["tools/cp31_browser_gate.py"], qaEnv);
     process.stdout.write("CP31 ISOLATED EMULATOR BROWSER QA PASS: 72/72 Chromium cases; synthetic accounts only; not production attestation.\n");
   } finally {
     if (vite) await vite.close();
