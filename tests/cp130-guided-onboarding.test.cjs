@@ -70,9 +70,9 @@ test("guide supports mobile, keyboard dismissal and reduced motion", () => {
 test("welcome choices save the guide state before navigating and expose persistence failures", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
   const css = read("src/styles/69-cla-guided-onboarding.css");
-  assert.match(source, /event => \\{ event\\.preventDefault\\(\\); void finishWelcome\\("\\/origo\\/profile"\\); \\}/);
-  assert.match(source, /event => \\{ event\\.preventDefault\\(\\); void finishWelcome\\("\\/atlas\\/recommendations"\\); \\}/);
-  assert.match(source, /event => \\{ event\\.preventDefault\\(\\); void finishWelcome\\("\\/atlas\\/study-abroad"\\); \\}/);
+  assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/origo\/profile"\); \}/);
+  assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/atlas\/recommendations"\); \}/);
+  assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/atlas\/study-abroad"\); \}/);
   assert.match(source, /storageError && <p className="cla-guided-tour-error" role="alert">/);
-  assert.match(css, /\\.cla-guided-tour-error/);
+  assert.match(css, /\.cla-guided-tour-error/);
 });
