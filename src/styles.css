@@ -200,3 +200,5 @@
 @import "./styles/87-cla-login-full-bleed-background.css";
 /* CP158: large product-purpose headline above the login card. */
 @import "./styles/88-cla-login-purpose-headline.css";
+/* CP159: move the complete login group toward the visual center on desktop. */
+@import "./styles/89-cla-login-card-center-balance.css";
