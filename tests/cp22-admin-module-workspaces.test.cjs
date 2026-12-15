@@ -68,9 +68,10 @@ test("CP22-P2-02 every Admin and Student module directory link resolves to a rea
     const resolved = new URL(canonical, "https://cla.test");
     assert.equal(resolved.origin, "https://cla.test", `unsafe route: ${href}`);
     assert.ok(isAppRoute(resolved.pathname), `${href} resolves to unsupported route ${resolved.pathname}`);
-    if (resolved.hash) {
+    const targetHash = resolved.hash || (canonical === url.pathname ? url.hash : "");
+    if (targetHash) {
       const source = sourceForPath(resolved.pathname);
-      const id = resolved.hash.slice(1);
+      const id = targetHash.slice(1);
       assert.ok(source.includes(`id="${id}"`) || source.includes(`id={${id}}`), `${href} has no target anchor #${id}`);
     }
   }
