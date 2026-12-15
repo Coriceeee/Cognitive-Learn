@@ -140,7 +140,7 @@
 }
 
 @media (max-width: 1180px), (max-height: 759px) {
-  .cla-login-reference .cla-login-shell {
+  .cla-login-shell.cla-login-reference {
     height: auto;
     max-height: none;
     overflow-y: auto;
