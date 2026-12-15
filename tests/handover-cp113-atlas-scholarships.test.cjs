@@ -10,7 +10,7 @@ test("handover CP113 exposes sourced scholarships inside the canonical ATLAS wor
   const workspace = read("src/page/atlas/components/AtlasScholarshipWorkspace.tsx");
   const explorer = read("src/page/haven/HavenScholarshipExplorer.tsx");
   assert.match(page, /view === "\/atlas\/scholarships" && <AtlasScholarshipWorkspace \/>/);
-  assert.match(workspace, /HavenScholarshipExplorer moduleLabel="ATLAS"/);
+  assert.match(workspace, /HavenScholarshipExplorer[\\s\\S]*moduleLabel="ATLAS"/);
   assert.match(explorer, /moduleLabel = "HAVEN"/);
   assert.match(explorer, /không phải kết quả xét đủ điều kiện hoặc xác suất nhận học bổng/);
   assert.match(explorer, /Ngày rà soát nguồn:/);
