@@ -95,6 +95,18 @@ class QaProjectPreflight(unittest.TestCase):
         self.assertLess(source.index('qa_preflight(origin, project_id)'), source.index('accounts = require_accounts'))
         self.assertLess(source.index('if args.preflight:'), source.index('accounts = require_accounts'))
 
+    def test_b7_10_loopback_preflight_bypasses_configured_system_proxy(self):
+        with _Server(html('qa-project-001')) as origin:
+            proxy_env = {
+                'HTTP_PROXY': 'http://127.0.0.1:1',
+                'HTTPS_PROXY': 'http://127.0.0.1:1',
+                'ALL_PROXY': 'http://127.0.0.1:1',
+                'NO_PROXY': '',
+                'no_proxy': '',
+            }
+            with patch.dict('os.environ', proxy_env, clear=False):
+                runner.assert_qa_origin_project(origin, 'qa-project-001')
+
     def test_b7_09_missing_chromium_blocks_without_credential_prompt(self):
         import sys
         from types import ModuleType, SimpleNamespace
