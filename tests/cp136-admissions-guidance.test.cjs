@@ -7,21 +7,19 @@ const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 
 test("CP136-01: student dashboard states the admissions and career-guidance purpose", () => {
   const page = read("src/page/seed/StudentPage.tsx");
-  assert.match(page, /Hiểu học lực\.<br\/><span>Chọn ngành, trường có căn cứ\.<\/span>/);
-  assert.match(page, /phương thức xét tuyển/);
+  assert.match(page, /Hiểu năng lực\.<br\/><span>Chọn ngành, trường có căn cứ\.<\/span>/);
+  assert.match(page, /Cognitive Learn AI giúp bạn phân tích học bạ, khám phá ngành và trường, đối chiếu thông tin tuyển sinh và lập kế hoạch học tập/);
+  assert.match(page, /phương thức, năm và nguồn tuyển sinh/);
+  assert.match(page, /bạn luôn là người quyết định/);
   assert.doesNotMatch(page, /Hiểu mình trước\./);
 });
 
-test("CP136-02: login screen states the product purpose and labels its sample as illustrative", () => {
+test("CP136-02: login screen states the product purpose without rendering a fabricated sample result", () => {
   const login = read("src/page/auth/LoginPage.tsx");
-  assert.match(login, /Hiểu học lực\./);
-  assert.match(login, /Khám phá ngành nghề\./);
-  assert.match(login, /Chọn trường có căn cứ\./);
-  assert.match(login, /Trợ lý AI tư vấn tuyển sinh &amp; hướng nghiệp/);
-  assert.match(login, /Hồ sơ minh họa/);
-  assert.match(login, /Dữ liệu mẫu · không phải kết quả thật/);
-  assert.match(login, /Kịch bản điểm/);
-  assert.doesNotMatch(login, /Điểm dự báo/);
+  assert.match(login, /Hiểu rõ hôm nay,/);
+  assert.match(login, /Hệ thống trí tuệ nhân tạo hỗ trợ phân tích năng lực, định hướng nghề nghiệp và tư vấn tuyển sinh cho học sinh THPT/);
+  assert.match(login, /className="cla-login-purpose"/);
+  assert.doesNotMatch(login, /Hồ sơ minh họa|Dữ liệu mẫu|Kịch bản điểm|Điểm dự báo/);
 });
 
 test("CP136-02: public about page explains the concrete student outcome", () => {
