@@ -8,6 +8,7 @@ const login=read("src/page/auth/LoginPage.tsx");
 const entry=read("src/styles.css");
 const css=read("src/styles/74-cla-login-reference-background.css");
 const baseCss=read("src/styles/68-cla-login-minimal-daylight.css");
+const eyeCss=read("src/styles/95-cla-login-copy-cleanup.css");
 const ribbonCss=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP126: first screen uses the approved Cognitive Learn slogan and original identity",()=>{
@@ -27,11 +28,12 @@ test("CP126: journey rail and compass are fully code-drawn",()=>{
 });
 
 test("CP126: login card retains email, password, recovery, Google and registration",()=>{
- for(const phrase of ["ĐĂNG NHẬP HỆ THỐNG","Đăng nhập","Tiếp tục hành trình của bạn.","Đăng nhập bằng tài khoản Cognitive Learn đã được cấp.","Email","Mật khẩu","Quên mật khẩu?","Đăng nhập bằng Google","Đăng ký ngay"])assert.ok(login.includes(phrase),phrase);
-  assert.doesNotMatch(login,/Tài khoản học sinh được tạo tự động|cla-login-account-note/);
+ for(const phrase of ["Đăng nhập","Tiếp tục hành trình của bạn.","Email","Mật khẩu","Quên mật khẩu?","Đăng nhập bằng Google","Đăng ký ngay"])assert.ok(login.includes(phrase),phrase);
+  assert.doesNotMatch(login,/Tài khoản học sinh được tạo tự động|cla-login-account-note|ĐĂNG NHẬP HỆ THỐNG|Đăng nhập bằng tài khoản Cognitive Learn đã được cấp\.|cla-login-intro/);
  assert.match(login,/cla-password-eyes is-visible/);
  assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
- assert.match(baseCss,/\.cla-password-eyes\.is-visible \.cla-password-eyes__pupil/);
+ assert.match(eyeCss,/\.cla-password-eyes__slash/);
+ assert.ok(entry.includes("95-cla-login-copy-cleanup.css"));
  assert.match(css,/focus-visible/);
  assert.match(css,/prefers-reduced-motion/);
 });
