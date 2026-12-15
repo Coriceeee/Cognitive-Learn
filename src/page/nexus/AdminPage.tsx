@@ -2,6 +2,7 @@ import { navigateTo } from "../../lib/clientNavigation";
 import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import { adminConsoleDirectory } from "../../data/adminConsoleDirectory";
+import { moduleSubmoduleDirectory } from "../../data/moduleSubmodules";
 import { moduleClusters, type ModuleCluster } from "../../data/moduleClusters";
 import "../../styles.css";
 
@@ -43,6 +44,7 @@ export default function TrangQuanTri() {
   const activeCluster = adminClusters.find(cluster => cluster.id === activeKey) || adminClusters[0];
   const activeCssKey = clusterCssMap[activeCluster.id] || "nexus";
   const activeDirectory = adminConsoleDirectory[activeCluster.key];
+  const activeWorkspace = moduleSubmoduleDirectory[activeCluster.key];
   const primaryTasks = activeDirectory.tasks.slice(0, 3);
   const secondaryTasks = activeDirectory.tasks.slice(3);
 
@@ -121,6 +123,34 @@ export default function TrangQuanTri() {
             </a>
           </div>
         </section></details>
+
+        <section className="nexus-module-launchpad" aria-labelledby="nexus-module-launchpad-heading">
+          <header className="nexus-submodule-heading">
+            <span>TRUY CẬP PHÂN HỆ · ADMIN WORKSPACE</span>
+            <h2 id="nexus-module-launchpad-heading">Mở khu vực {activeCluster.name}</h2>
+            <p>{activeWorkspace.description} Các liên kết mở đúng khu vực nghiệp vụ; quyền dữ liệu vẫn được kiểm tra ở AccessGate, API và Firestore Rules.</p>
+          </header>
+          {activeCluster.key !== "nexus" && (
+            <p><a className="nexus-audit-link nexus-module-overview-link" href={activeCluster.href}>Mở tổng quan {activeCluster.name} ↗</a></p>
+          )}
+          <div className="nexus-action-grid nexus-module-launchpad-grid">
+            {activeWorkspace.submodules.map(submodule => (
+              <article key={submodule.id} data-nexus-workspace-link={submodule.id} className="nexus-action-card nexus-module-launchpad-card">
+                <div>
+                  <span>{submodule.group} · {submodule.status === "available" ? "Có trang" : submodule.status === "partial" ? "Đang hoàn thiện" : "Chưa triển khai"}</span>
+                  <h2>{submodule.title}</h2>
+                  <p>{submodule.description}</p>
+                </div>
+                {submodule.href ? (
+                  <a className="nexus-audit-link" href={submodule.href}>Mở khu vực ↗</a>
+                ) : (
+                  <span className="nexus-submodule-pending" aria-label="Chức năng chưa triển khai">Chưa có đường dẫn</span>
+                )}
+              </article>
+            ))}
+          </div>
+          <p className="nexus-module-launchpad-note" role="note">“Có trang” và “Đang hoàn thiện” chỉ mô tả trạng thái điều hướng, không phải kết quả kiểm thử hay nghiệm thu chức năng.</p>
+        </section>
 
         <section className="nexus-submodule-workspace" aria-labelledby="nexus-submodule-heading">
           <header className="nexus-submodule-heading">
