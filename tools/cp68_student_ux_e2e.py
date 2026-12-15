@@ -26,7 +26,7 @@ from cp31_browser_e2e import checked_origin, qa_preflight, SAFE_LOOPBACK  # noqa
 CORE_WORKSPACES = (
     ('ORIGO', '/origo', 'seed'),
     ('NOESIS', '/noesis', 'lumen'),
-    ('ATLAS', '/atlas', 'atlas'),
+    ('ATLAS', '/atlas/recommendations', 'atlas'),
     ('PRONOIA', '/pronoia', 'orion'),
     ('PRAXIS', '/praxis', 'pulse'),
     ('HAVEN', '/haven', 'haven'),
