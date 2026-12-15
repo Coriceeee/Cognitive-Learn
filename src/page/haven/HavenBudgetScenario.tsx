@@ -31,9 +31,9 @@ export default function HavenBudgetScenario({
   onChange,
 }: HavenBudgetScenarioProps) {
   const read = (raw: string) => /^\\d+$/.test(raw.trim()) ? Number(raw) : NaN;
-  const update = (key: keyof HavenBudgetScenarioDraft, next: string | number) => {
+  function update<K extends keyof HavenBudgetScenarioDraft>(key: K, next: HavenBudgetScenarioDraft[K]) {
     onChange({ ...value, [key]: next });
-  };
+  }
   const report = compareAnnualBudget({
     budget: read(value.budget),
     tuition: read(value.tuition),
