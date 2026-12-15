@@ -453,3 +453,21 @@
     padding: 8px;
   }
 }
+
+
+/* CP164 — Let the transcript table scroll inside its wrapper instead of widening the whole form grid. */
+.cla-origo-profile-page .cla-origo-profile-shell,
+.cla-origo-profile-page .profile-form,
+.cla-origo-profile-page .profile-form-section,
+.cla-origo-profile-page .profile-transcript-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+.cla-origo-profile-page .profile-form {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cla-origo-profile-page .profile-transcript-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
