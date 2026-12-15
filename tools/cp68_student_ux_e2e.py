@@ -156,7 +156,7 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         raise AssertionError('Student home four-stage journey or responsive layout gate failed')
 
                     click_paths = (
-                        ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li a[href="/origo/profile"]', "/origo/profile", None),
+                        ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li:nth-child(1) a[href="/origo/profile"]', "/origo/profile", None),
                         ("student-to-atlas-explore-click", '.cla-student-intent__grid a[data-intent="explore"]', "/atlas/recommendations", '.cla-guided-workspace[data-module="atlas"]'),
                         ("student-to-pronoia-plan-click", '.cla-student-intent__grid a[data-intent="plan"]', "/pronoia", ".cla-pronoia-start"),
                     )
@@ -258,6 +258,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if evidence['status'] == 'PASS' else 1
     except Exception as exc:
         evidence['reasonType'] = type(exc).__name__
+        if type(exc).__module__.startswith("playwright"):
+            print(f"CP68 browser detail: {str(exc)[:240]}", file=sys.stderr)
         if evidence['checks'] and any(row['result'] == 'FAIL' for row in evidence['checks']):
             evidence['status'] = 'FAIL'
             print(f'CP68 STUDENT UX QA FAIL: {type(exc).__name__} (no student data logged)', file=sys.stderr)
