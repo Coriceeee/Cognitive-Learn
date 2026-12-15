@@ -92,7 +92,8 @@ export default function ExamReminderBoard() {
         if(isFirestorePermissionDenied(error)||error instanceof DraftConflictError){
           const message=error instanceof DraftConflictError
             ?"Lịch thi đã được thay đổi trên thiết bị khác. Hãy tải lại dữ liệu từ máy chủ trước khi tiếp tục."
-            :error instanceof Error?error.message:"Firestore từ chối đồng bộ lịch thi. Kiểm tra quyền tài khoản và cấu hình Firestore Rules.";
+            :isFirestorePermissionDenied(error)?"Firestore từ chối lưu lịch thi. Kiểm tra trạng thái tài khoản, quyền sử dụng sản phẩm và Rules CP143 của exam_calendars."
+            :error instanceof Error?error.message:"Không lưu được lịch thi vào Firestore.";
           eventsRef.current=[];setEvents([]);revisionRef.current=0;setEditId(null);setDraft(null);
           setStorageStatus("error");setStorageError(message);setNotice("");
         }else setNotice(error instanceof Error?error.message:"Không lưu được lịch thi vào Firestore.");
