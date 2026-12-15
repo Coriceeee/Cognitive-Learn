@@ -49,7 +49,7 @@ describe('CP68: production honesty and student SPA UX', () => {
       "('PRAXIS', '/praxis', 'pulse')",
       "('HAVEN', '/haven', 'haven')",
     ]) assert.ok(python.includes(item), item);
-    assert.match(python, /SUPPORT_WORKSPACES = \(/);
+    assert.match(python, /EVIDENCE_WORKSPACES = \(/);
     assert.match(python, /'EVIDENTIA', '\/evidentia'/);
     assert.match(python, /cla-student-journey-v2__grid > li/);
     assert.match(python, /cla-student-intent__grid > a/);
