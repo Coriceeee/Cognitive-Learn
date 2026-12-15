@@ -1,0 +1,41 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const runner = read('tools/cp68_student_ux_e2e.py');
+const harness = read('tools/cp31_browser_qa_emulator.mjs');
+const workflow = read('.github/workflows/cla-decision-roadmap.yml');
+
+test('CP68 checks the current always-visible student journey and six official student workspaces', () => {
+  assert.match(runner, /cla-student-journey-v2__grid > li/);
+  assert.match(runner, /allStagesVisible/);
+  assert.match(runner, /cla-student-intent__grid > a/);
+  for (const item of [
+    "('ORIGO', '/origo', 'seed')",
+    "('NOESIS', '/noesis', 'lumen')",
+    "('ATLAS', '/atlas/recommendations', 'atlas')",
+    "('PRONOIA', '/pronoia/inputs', 'orion')",
+    "('PRAXIS', '/praxis', 'pulse')",
+    "('HAVEN', '/haven', 'haven')",
+  ]) assert.ok(runner.includes(item), item);
+  assert.match(runner, /SUPPORT_WORKSPACES = \(/);
+  assert.match(runner, /'EVIDENTIA', '\/evidentia'/);
+  assert.match(runner, /cla-guided-workspace\[data-module=/);
+  assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
+});
+
+test('CP68 runs only after a synthetic Student product-consent record is seeded in the local emulator', () => {
+  assert.match(harness, /async function seedStudentProductConsent\(uid\)/);
+  assert.match(harness, /student_consents/);
+  assert.match(harness, /noticeVersion: \{ stringValue: "cla-student-privacy-v1" \}/);
+  assert.match(harness, /productAccepted: \{ booleanValue: true \}/);
+  assert.match(harness, /researchConsent: \{ booleanValue: false \}/);
+  assert.match(harness, /await seedStudentProductConsent\(accountUids\.STUDENT\)/);
+  assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
+  assert.match(workflow, /CP31 \+ CP68/);
+  assert.match(workflow, /Upload CP68 student UX evidence/);
+});
