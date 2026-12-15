@@ -204,3 +204,5 @@
 @import "./styles/89-cla-login-card-center-balance.css";
 /* CP160: unify login typography, enlarge cyan-marked text and remove account notice markup. */
 @import "./styles/90-cla-login-unified-typography.css";
+/* CP161: paired sleepy/open eye pill toggle recreated from the user video. */
+@import "./styles/91-cla-password-video-eye-toggle.css";
