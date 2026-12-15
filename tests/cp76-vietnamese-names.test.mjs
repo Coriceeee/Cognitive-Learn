@@ -6,7 +6,7 @@ import { moduleSubmoduleDirectory, studentSubmoduleDirectory } from '../src/data
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const architectureNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
-  evidentia:'EVIDENTIA',pulse:'PRAXIS'
+  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'
 };
 const navBrandNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
@@ -14,7 +14,7 @@ const navBrandNames = {
 };
 const mapBrandNames = {
   seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',
-  evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'
+  evidentia:'EVIDENTIA',pulse:'PRAXIS'
 };
 const aboutBrandNames = {
   seed:'Hồ sơ học tập',lumen:'Phân tích năng lực',atlas:'Đại học và cơ hội',
