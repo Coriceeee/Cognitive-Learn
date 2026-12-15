@@ -208,7 +208,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: CP31 — 72-case Nexus browser acceptance (isolated Auth/Firestore emulators)
+      - name: CP31 + CP68 — 72 Nexus and 16 Student browser acceptance (isolated emulators)
         run: npm run qa:cp31:emulator
       - name: Upload CP31 browser QA evidence
         if: always()
@@ -216,6 +216,14 @@ jobs:
         with:
           name: cp31-browser-qa-${{ github.sha }}
           path: reports/e2e/cp31_browser_gate.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload CP68 student UX evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cp68-student-ux-${{ github.sha }}
+          path: reports/e2e/cp68_student_ux.json
           if-no-files-found: warn
           retention-days: 7
       - name: Package complete tracked repository source
