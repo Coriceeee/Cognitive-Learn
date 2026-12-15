@@ -47,6 +47,7 @@ const moduleOrder = [
   "orion-strategy",
   "evidentia-passport",
   "pulse-monitor",
+  "haven-support",
   "nexus-core",
 ];
 
@@ -62,6 +63,7 @@ const roleDisplayMap: Partial<Record<UserRoleScope | "all", Partial<Record<strin
     "orion-strategy": { name: "PRONOIA", tagline: "Phòng thí nghiệm quyết định" },
     "evidentia-passport": { name: "EVIDENTIA", tagline: "Hộ chiếu quyết định" },
     "pulse-monitor": { name: "PRAXIS", tagline: "Hành động và thích ứng" },
+    "haven-support": { name: "HAVEN", tagline: "Học bổng và hỗ trợ tài chính" },
   },
 };
 
@@ -110,7 +112,7 @@ function getModuleDetail(module: ModuleCluster, role: UserRoleScope | "all"): Mo
 
 function getDefaultSubtitle(role: UserRoleScope | "all") {
   if (role === "admin" || role === "all") return "Các cụm module quản trị để kiểm thử hệ thống, dữ liệu, vai trò và engine.";
-  return "Sáu phân hệ dành cho học sinh. Chọn một phân hệ để xem các chức năng nhỏ và mở đúng tác vụ cần dùng.";
+  return "Bảy phân hệ dành cho học sinh. Chọn một phân hệ để xem các chức năng nhỏ và mở đúng tác vụ cần dùng.";
 }
 
 function statusLabel(status?: SubmoduleStatus) {
