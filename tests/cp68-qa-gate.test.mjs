@@ -37,14 +37,25 @@ describe('CP68: production honesty and student SPA UX', () => {
     assert.match(python, /checked_origin\(origin\)/);
     assert.match(python, /SAFE_LOOPBACK/);
     assert.match(python, /qa_preflight\(origin, project_id/);
-    assert.match(python, /local Firebase QA project/i);
+    assert.match(python, /local Firebase QA\s+project/i);
   });
-  it('QA checks all six modules and two viewports using real DOM and SPA links', () => {
-    assert.match(python, /MODULES = \('student', 'lumen', 'atlas', 'orion', 'pulse', 'haven'\)/);
+  it('QA checks six core workspaces and the linked evidence workspace at desktop and mobile sizes', () => {
+    assert.match(python, /CORE_WORKSPACES = \(/);
+    for (const item of [
+      "('ORIGO', '/origo', 'seed')",
+      "('NOESIS', '/noesis', 'lumen')",
+      "('ATLAS', '/atlas/recommendations', 'atlas')",
+      "('PRONOIA', '/pronoia/inputs', 'orion')",
+      "('PRAXIS', '/praxis', 'pulse')",
+      "('HAVEN', '/haven', 'haven')",
+    ]) assert.ok(python.includes(item), item);
+    assert.match(python, /SUPPORT_WORKSPACES = \(/);
+    assert.match(python, /'EVIDENTIA', '\/evidentia'/);
+    assert.match(python, /cla-student-journey-v2__grid > li/);
+    assert.match(python, /cla-student-intent__grid > a/);
+    assert.match(python, /cla-guided-workspace\[data-module=/);
     assert.match(python, /VIEWPORTS = \(\(1280, 800\), \(390, 844\)\)/);
-    assert.match(python, /\.cla-circuit a\[href=/);
-    assert.match(python, /window\.__cp68DocumentProof/);
-    assert.match(python, /document\.activeElement/);
+    assert.doesNotMatch(python, /cla-circuit|window\.__cp68DocumentProof/);
   });
   it('rejects unapproved public origins before touching any QA credentials', () => {
     const process = spawnSync('python', ['tools/cp68_student_ux_e2e.py', '--base-url', 'https://example.com', '--project-id', 'cla-qa-synthetic', '--preflight',
