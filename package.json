@@ -223,7 +223,7 @@
     "test:cp65:atlas-lumen-ux": "node --experimental-strip-types --test tests/cp65-atlas-lumen-ux.test.mjs",
     "test:cp66:unified-states": "node --experimental-strip-types --test tests/cp66-unified-states.test.mjs",
     "test:cp67:route-experience": "node --experimental-strip-types --test tests/cp67-route-experience.test.mjs",
-    "test:cp68:qa-gate": "node --experimental-strip-types --test tests/cp68-qa-gate.test.mjs",
+    "test:cp68:qa-gate": "node --experimental-strip-types --test tests/cp68-qa-gate.test.mjs tests/cp68-student-ux-e2e-contract.test.mjs",
     "test:cp69:firebase-integration": "node --test tests/cp69-atlas-verified-cas.test.cjs && node --experimental-strip-types --test tests/cp69-companion-verified-consent.test.mjs",
     "test:cp70:journey": "node --experimental-strip-types --test tests/cp70-student-journey-integration.test.mjs",
     "test:cp71:unified-nav": "node --experimental-strip-types --test tests/cp71-unified-navigation.test.mjs",
