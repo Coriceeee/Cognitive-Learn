@@ -32,6 +32,12 @@ import { evaluateScenarioChoices } from "../../lib/scenarioDecision";
 import OrionDecisionWorkbench from "./OrionDecisionWorkbench";
 import ClosedLoopPanel from "../../components/journey/ClosedLoopPanel";
 import HavenBudgetScenario from "../haven/HavenBudgetScenario";
+import {
+  DEFAULT_HAVEN_BUDGET_SCENARIO,
+  isValidHavenBudgetScenarioDraft,
+  normalizeHavenBudgetScenarioDraft,
+  type HavenBudgetScenarioDraft,
+} from "../../lib/havenDraftSchema";
 
 type ScoreKey = string;
 function getOrionSubjectImportance(label: string): number {
@@ -89,8 +95,9 @@ export default function OrionPage() {
   const [scores, setScores] = useState<Record<ScoreKey, string>>(defaultScores);
   const [targets, setTargets] =
     useState<Record<ScoreKey, string>>(defaultTargets);
+  const [budgetScenario, setBudgetScenario] = useState<HavenBudgetScenarioDraft>(() => ({ ...DEFAULT_HAVEN_BUDGET_SCENARIO }));
 
-  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>;seedSyncVersion?:number;seedSubjectsSnapshot?:string[]}>("orion");
+  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>;seedSyncVersion?:number;seedSubjectsSnapshot?:string[];budgetScenario?:HavenBudgetScenarioDraft}>("orion");
   const verifiedProfile = useVerifiedStudentProfile();
   const transcript = verifiedProfile.transcript;
   const seedSubjectGrades = useMemo(() => transcript.data ? getLatestSubjectGrades(transcript.data) : [], [transcript.data]);
@@ -192,6 +199,7 @@ export default function OrionPage() {
     setTargets(defaultTargets);
     setSeedSyncVersion(0);
     setSeedSubjectsSnapshot([]);
+    setBudgetScenario({ ...DEFAULT_HAVEN_BUDGET_SCENARIO });
     seededFromTranscript.current = null;
     manuallyEditedSubjects.current.clear();
     dirtyRevision.current = false;
@@ -201,7 +209,7 @@ export default function OrionPage() {
     setSaveNotice("");
   }, [draftOwnerUid]);
 
-  const currentDraft = { targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot };
+  const currentDraft = { targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario };
   const currentDraftRef = useRef(currentDraft);
   currentDraftRef.current = currentDraft;
 
@@ -214,6 +222,7 @@ export default function OrionPage() {
     setTargets(normalizeSubjectValues(savedDraft.targets));
     setSeedSyncVersion(savedDraft.seedSyncVersion === 1 ? 1 : 0);
     setSeedSubjectsSnapshot(Array.isArray(savedDraft.seedSubjectsSnapshot) ? savedDraft.seedSubjectsSnapshot.filter((item): item is string => typeof item === "string") : []);
+    setBudgetScenario(normalizeHavenBudgetScenarioDraft(savedDraft.budgetScenario));
   }, [savedDraft]);
 
   // Debounced Firestore draft persistence protects work when students move between modules.
@@ -228,8 +237,9 @@ export default function OrionPage() {
       try {
         if ((!isBlankOrValid(payload.weeksLeft, 1, 104, true) &&
              !canSaveSeedSnapshotWithoutWeeks(payload.weeksLeft, payload.seedSyncVersion ?? 0, payload.seedSubjectsSnapshot ?? [])) ||
-            ![...Object.values(payload.scores), ...Object.values(payload.targets)].every(v => isBlankOrValid(v, 0, 10))) {
-          throw new Error("Invalid Orion draft: scores or weeks outside supported range");
+            ![...Object.values(payload.scores), ...Object.values(payload.targets)].every(v => isBlankOrValid(v, 0, 10)) ||
+            !isValidHavenBudgetScenarioDraft(payload.budgetScenario)) {
+          throw new Error("Invalid PRONOIA draft: scores, weeks or annual budget assumptions outside supported range");
         }
         await saveDraft(payload);
         if (editRevision.current === revision) {
@@ -249,7 +259,7 @@ export default function OrionPage() {
       if (autosaveTimer.current !== null) window.clearTimeout(autosaveTimer.current);
       autosaveTimer.current = null;
     };
-  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot]);
+  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario]);
 
   function markLocalEdit() {
     markEditing();
@@ -269,10 +279,11 @@ export default function OrionPage() {
     try {
       if ((!isBlankOrValid(weeksLeft, 1, 104, true) &&
            !canSaveSeedSnapshotWithoutWeeks(weeksLeft, seedSyncVersion, seedSubjectsSnapshot)) ||
-          ![...Object.values(scores), ...Object.values(targets)].every(v => isBlankOrValid(v, 0, 10))) {
-        throw new Error("Điểm phải từ 0–10; số tuần phải là số nguyên từ 1–104.");
+          ![...Object.values(scores), ...Object.values(targets)].every(v => isBlankOrValid(v, 0, 10)) ||
+          !isValidHavenBudgetScenarioDraft(budgetScenario)) {
+        throw new Error("Điểm phải từ 0–10; số tuần từ 1–104; khoản ngân sách phải là số nguyên VND hợp lệ.");
       }
-      await saveDraft({targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot});
+      await saveDraft({targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario});
       if (editRevision.current === revision) {
         dirtyRevision.current = false;
         setHasLocalEdits(false);
@@ -550,8 +561,15 @@ export default function OrionPage() {
 
         {view === "/orion/finance" && <section className="cla-focus-notice" aria-label="Giới hạn kịch bản tài chính">
           <strong>Kịch bản tài chính — chỉ dùng số liệu bạn nhập</strong>
-          <p>Công cụ tính toán tại phiên hiện tại, không lưu hồ sơ, không xác minh mức học phí và không dự báo bạn có nhận được học bổng hay không. Hồ sơ tài chính đã lưu trước đây vẫn được giữ ở đường dẫn Haven cũ.</p>
-          <HavenBudgetScenario moduleLabel="PRONOIA" />
+          <p>Các giả định tài chính được tự lưu vào bản nháp PRONOIA trên Firestore sau khi bạn chỉnh sửa. Công cụ không xác minh mức học phí và không dự báo bạn có nhận được học bổng hay không.</p>
+          <HavenBudgetScenario
+            moduleLabel="PRONOIA"
+            value={budgetScenario}
+            onChange={next => {
+              markLocalEdit();
+              setBudgetScenario(normalizeHavenBudgetScenarioDraft(next));
+            }}
+          />
         </section>}
         {view === "/orion/inputs" && <>{inputPanel}<p className="cla-focus-notice">Lưu dữ liệu trước khi chuyển trang. <a href={routePath("/orion/scenarios")}>Mở phòng so sánh →</a></p></>}
         {view === "/orion/scenarios" && <div className="cla-workflow-tabs" aria-label="Các bước ra quyết định">
