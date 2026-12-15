@@ -36,7 +36,7 @@ SUPPORT_WORKSPACES = (
 )
 VIEWPORTS = ((1280, 800), (390, 844))
 SCHEMA = 'cla-cp68-student-ux-e2e-v2'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -154,6 +154,37 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         page.screenshot(path=str(screenshots / f'cp68-qa-{width}-student-home.png'), full_page=True)
                     if not ok:
                         raise AssertionError('Student home four-stage journey or responsive layout gate failed')
+
+                    click_paths = (
+                        ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li a[href="/origo/profile"]', "/origo/profile", None),
+                        ("student-to-atlas-explore-click", '.cla-student-intent__grid a[data-intent="explore"]', "/atlas/recommendations", '.cla-guided-workspace[data-module="atlas"]'),
+                        ("student-to-pronoia-plan-click", '.cla-student-intent__grid a[data-intent="plan"]', "/pronoia", ".cla-pronoia-start"),
+                    )
+                    for case_name, selector, route, workspace_selector in click_paths:
+                        page.locator(selector).click()
+                        page.wait_for_url(origin + route, timeout=30000)
+                        page.locator(f'#cla-page-content[data-cla-route="{route}"]').wait_for(
+                            state='visible', timeout=30000)
+                        if workspace_selector:
+                            page.locator(workspace_selector).wait_for(state='visible', timeout=30000)
+                        metrics = page_metrics(page)
+                        ok = all((
+                            metrics['route'] == route,
+                            not metrics['overflow'],
+                            metrics['title'],
+                            metrics['hasApp'],
+                            metrics['skip'],
+                        ))
+                        results.append({'case': f'{width}:{case_name}', 'result': 'PASS' if ok else 'FAIL'})
+                        if screenshots is not None and ok:
+                            page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{case_name}.png'), full_page=True)
+                        if not ok:
+                            raise AssertionError(f'{case_name} visible click/navigation gate failed')
+                        page.goto(origin + "/student", wait_until='domcontentloaded', timeout=20000)
+                        page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
+                            state='visible', timeout=30000)
+                        page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
+                            state='visible', timeout=30000)
 
                     for label, route, module_key in CORE_WORKSPACES:
                         page.goto(origin + route, wait_until='domcontentloaded', timeout=20000)
