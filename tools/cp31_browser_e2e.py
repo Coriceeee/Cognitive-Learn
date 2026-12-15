@@ -14,7 +14,7 @@ import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import URLError, HTTPError
 from html.parser import HTMLParser
 import re
@@ -128,18 +128,26 @@ def assert_qa_origin_project(origin: str, expected_id: str) -> None:
     a missing/unexpanded marker, HTML errors, and mismatched Firebase projects.
     This is not a signed Firebase attestation and cannot establish staging isolation.
     """
+    handlers = [_NoRedirect()]
+    if value.hostname in SAFE_LOOPBACK:
+        # Local emulator traffic must never be sent through a workstation/runner proxy.
+        handlers.append(ProxyHandler({}))
     try:
         request = Request(origin + "/", headers={"Accept": "text/html", "Cache-Control": "no-cache"})
-        with build_opener(_NoRedirect).open(request, timeout=8) as response:
+        with build_opener(*handlers).open(request, timeout=8) as response:
             ctype = response.headers.get("Content-Type", "").lower()
             if response.status != 200 or "text/html" not in ctype:
                 raise ValueError("QA server must serve HTML 200 at the approved origin")
             payload = response.read(131073)
             if len(payload) > 131072:
                 raise ValueError("QA index.html exceeds the 128 KiB safety limit")
-    except (HTTPError, URLError, OSError) as exc:
-        # Do not expose remote page content, query strings, credentials, or URL body.
-        raise ValueError("Approved QA server is unavailable or redirects to another URL") from exc
+    except HTTPError as exc:
+        # Expose only the HTTP status, never response content or a URL.
+        raise ValueError(f"Approved QA server returned HTTP {exc.code}; expected HTML 200 without redirects") from None
+    except URLError as exc:
+        raise ValueError(f"Approved QA server connection failed ({type(exc.reason).__name__})") from None
+    except OSError as exc:
+        raise ValueError(f"Approved QA server I/O failed ({type(exc).__name__})") from None
     parser = _ProjectMarkerParser()
     parser.feed(payload.decode("utf-8", errors="replace"))
     if len(parser.values) != 1:
