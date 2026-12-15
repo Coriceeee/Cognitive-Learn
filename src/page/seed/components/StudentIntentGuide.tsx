@@ -8,9 +8,9 @@ type Intent = {
 };
 
 const intents: Intent[] = [
-  { number: "01", id: "explore", title: "Em chưa biết chọn ngành", description: "Bắt đầu từ sở thích, nhóm hoạt động và môn học em quan tâm để tìm các ngành cần tìm hiểu.", action: "Khám phá ngành", href: "/atlas/recommendations" },
-  { number: "02", id: "admissions", title: "Em đã có ngành hoặc trường mục tiêu", description: "Kiểm tra ngành, tổ hợp, phương thức và thông tin tuyển sinh theo năm, kèm nguồn đối chiếu.", action: "Tra cứu tuyển sinh", href: "/atlas/vietnam" },
-  { number: "03", id: "plan", title: "Em muốn biến mục tiêu thành kế hoạch", description: "So sánh các kịch bản học tập, thời gian và mục tiêu trước khi chọn cách thực hiện.", action: "Lập kế hoạch", href: "/pronoia" },
+  { number: "01", id: "explore", title: "Bạn chưa biết chọn ngành", description: "Bắt đầu từ sở thích, nhóm hoạt động và môn học bạn quan tâm để tìm các ngành cần tìm hiểu.", action: "Khám phá ngành", href: "/atlas/recommendations" },
+  { number: "02", id: "admissions", title: "Bạn đã có ngành hoặc trường mục tiêu", description: "Kiểm tra ngành, tổ hợp, phương thức và thông tin tuyển sinh theo năm, kèm nguồn đối chiếu.", action: "Tra cứu tuyển sinh", href: "/atlas/vietnam" },
+  { number: "03", id: "plan", title: "Bạn muốn biến mục tiêu thành kế hoạch", description: "So sánh các kịch bản học tập, thời gian và mục tiêu trước khi chọn cách thực hiện.", action: "Lập kế hoạch", href: "/pronoia" },
 ];
 
 export default function StudentIntentGuide() {
