@@ -97,7 +97,7 @@ export default function OrionPage() {
     useState<Record<ScoreKey, string>>(defaultTargets);
   const [budgetScenario, setBudgetScenario] = useState<HavenBudgetScenarioDraft>(() => ({ ...DEFAULT_HAVEN_BUDGET_SCENARIO }));
 
-  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>;seedSyncVersion?:number;seedSubjectsSnapshot?:string[];budgetScenario?:HavenBudgetScenarioDraft}>("orion");
+  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{targetMajor:string;weeksLeft:string;scores:Record<ScoreKey,string>;targets:Record<ScoreKey,string>;seedSyncVersion?:number;seedSubjectsSnapshot?:string[];budgetScenario?:HavenBudgetScenarioDraft;decisionHours?:string;decisionRisk?:OrionRiskLevel|"";gapSubjects?:ScoreKey[];gapTotal?:string}>("orion");
   const verifiedProfile = useVerifiedStudentProfile();
   const transcript = verifiedProfile.transcript;
   const seedSubjectGrades = useMemo(() => transcript.data ? getLatestSubjectGrades(transcript.data) : [], [transcript.data]);
@@ -193,6 +193,8 @@ export default function OrionPage() {
     if (lastDraftOwner.current === draftOwnerUid) return;
     lastDraftOwner.current = draftOwnerUid;
     setTargetMajor("");
+    setDecisionHours("");
+    setDecisionRisk("");
     setGapSubjects([]); setGapTotal("");
     setWeeksLeft("");
     setScores(defaultScores);
@@ -209,7 +211,7 @@ export default function OrionPage() {
     setSaveNotice("");
   }, [draftOwnerUid]);
 
-  const currentDraft = { targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario };
+  const currentDraft = { targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario, decisionHours, decisionRisk, gapSubjects, gapTotal };
   const currentDraftRef = useRef(currentDraft);
   currentDraftRef.current = currentDraft;
 
@@ -223,6 +225,12 @@ export default function OrionPage() {
     setSeedSyncVersion(savedDraft.seedSyncVersion === 1 ? 1 : 0);
     setSeedSubjectsSnapshot(Array.isArray(savedDraft.seedSubjectsSnapshot) ? savedDraft.seedSubjectsSnapshot.filter((item): item is string => typeof item === "string") : []);
     setBudgetScenario(normalizeHavenBudgetScenarioDraft(savedDraft.budgetScenario));
+    setDecisionHours(typeof savedDraft.decisionHours === "string" ? savedDraft.decisionHours : "");
+    setDecisionRisk(["LOW", "MEDIUM", "HIGH"].includes(savedDraft.decisionRisk ?? "") ? savedDraft.decisionRisk as OrionRiskLevel : "");
+    setGapSubjects(Array.isArray(savedDraft.gapSubjects)
+      ? [...new Set(savedDraft.gapSubjects.filter((item): item is ScoreKey => typeof item === "string"))].slice(0, 3)
+      : []);
+    setGapTotal(typeof savedDraft.gapTotal === "string" ? savedDraft.gapTotal : "");
   }, [savedDraft]);
 
   // Debounced Firestore draft persistence protects work when students move between modules.
@@ -238,7 +246,11 @@ export default function OrionPage() {
         if ((!isBlankOrValid(payload.weeksLeft, 1, 104, true) &&
              !canSaveSeedSnapshotWithoutWeeks(payload.weeksLeft, payload.seedSyncVersion ?? 0, payload.seedSubjectsSnapshot ?? [])) ||
             ![...Object.values(payload.scores), ...Object.values(payload.targets)].every(v => isBlankOrValid(v, 0, 10)) ||
-            !isValidHavenBudgetScenarioDraft(payload.budgetScenario)) {
+            !isValidHavenBudgetScenarioDraft(payload.budgetScenario) ||
+            !isBlankOrValid(payload.decisionHours, 0, 168) ||
+            !isBlankOrValid(payload.gapTotal, 0, 30) ||
+            payload.gapSubjects.length > 3 ||
+            !["", "LOW", "MEDIUM", "HIGH"].includes(payload.decisionRisk)) {
           throw new Error("Invalid PRONOIA draft: scores, weeks or annual budget assumptions outside supported range");
         }
         await saveDraft(payload);
@@ -259,7 +271,7 @@ export default function OrionPage() {
       if (autosaveTimer.current !== null) window.clearTimeout(autosaveTimer.current);
       autosaveTimer.current = null;
     };
-  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario]);
+  }, [hasLocalEdits, saveStatus, targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario, decisionHours, decisionRisk, gapSubjects, gapTotal]);
 
   function markLocalEdit() {
     markEditing();
@@ -280,10 +292,14 @@ export default function OrionPage() {
       if ((!isBlankOrValid(weeksLeft, 1, 104, true) &&
            !canSaveSeedSnapshotWithoutWeeks(weeksLeft, seedSyncVersion, seedSubjectsSnapshot)) ||
           ![...Object.values(scores), ...Object.values(targets)].every(v => isBlankOrValid(v, 0, 10)) ||
-          !isValidHavenBudgetScenarioDraft(budgetScenario)) {
+          !isValidHavenBudgetScenarioDraft(budgetScenario) ||
+          !isBlankOrValid(decisionHours, 0, 168) ||
+          !isBlankOrValid(gapTotal, 0, 30) ||
+          gapSubjects.length > 3 ||
+          !["", "LOW", "MEDIUM", "HIGH"].includes(decisionRisk)) {
         throw new Error("Điểm phải từ 0–10; số tuần từ 1–104; khoản ngân sách phải là số nguyên VND hợp lệ.");
       }
-      await saveDraft({targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario});
+      await saveDraft({targetMajor, weeksLeft, scores, targets, seedSyncVersion, seedSubjectsSnapshot, budgetScenario, decisionHours, decisionRisk, gapSubjects, gapTotal});
       if (editRevision.current === revision) {
         dirtyRevision.current = false;
         setHasLocalEdits(false);
@@ -440,8 +456,8 @@ export default function OrionPage() {
           <details className="cla-focus-disclosure">
             <summary>Phân bổ điểm mục tiêu theo tổ hợp 3 môn</summary>
             <p>Chọn đúng 3 môn đã nhập điểm hiện tại và nhập tổng điểm mục tiêu tự đặt (0–30, không cộng ưu tiên). Phân bổ đều phần điểm còn thiếu, tối đa 10/môn; không phải dự báo hay điểm chuẩn.</p>
-            <div role="group" aria-label="Ba môn mục tiêu">{activeSubjectKeys.map(key=><label key={key}><input type="checkbox" checked={gapSubjects.includes(key)} disabled={!gapSubjects.includes(key)&&gapSubjects.length>=3} onChange={e=>setGapSubjects(old=>e.target.checked?[...old,key]:old.filter(k=>k!==key))}/>{activeSubjectLabels[key]} </label>)}</div>
-            <label>Tổng mục tiêu /30 <input inputMode="decimal" value={gapTotal} onChange={e=>setGapTotal(e.target.value)} placeholder="VD: 24"/></label>
+            <div role="group" aria-label="Ba môn mục tiêu">{activeSubjectKeys.map(key=><label key={key}><input type="checkbox" checked={gapSubjects.includes(key)} disabled={!gapSubjects.includes(key)&&gapSubjects.length>=3} onChange={e=>{markLocalEdit();setGapSubjects(old=>e.target.checked?[...old,key]:old.filter(k=>k!==key));}}/>{activeSubjectLabels[key]} </label>)}</div>
+            <label>Tổng mục tiêu /30 <input inputMode="decimal" value={gapTotal} onChange={e=>{markLocalEdit();setGapTotal(e.target.value);}} placeholder="VD: 24"/></label>
             {gapResult && (gapResult.status==="READY" || gapResult.status==="ALREADY_MET") ? <div role="status"><p>Tổng hiện tại: {gapResult.currentTotal} · Khoảng cách: {gapResult.gap} điểm</p><p>{gapSubjects.map(k=>`${activeSubjectLabels[k]}: ${gapResult.targets[k]}`).join(" · ")}</p><button type="button" disabled={saving||draftConflict||(saveStatus!=="ready"&&saveStatus!=="empty")||!draftOwnerUid||auth.currentUser?.uid!==draftOwnerUid} onClick={()=>{
               if(!window.confirm("Dùng phân bổ này và xóa mục tiêu điểm cũ ngoài tổ hợp?"))return;
               if(advisorReady&&draftOwnerUid) setAdvisorGap(captureAdvisorDecision(draftOwnerUid,{kind:"gap",subjects:gapSubjects.map(subject=>({subject,score:readNumber(scores[subject],0,10)!})),target:readNumber(gapTotal,0,30)!}));
@@ -570,6 +586,9 @@ export default function OrionPage() {
               setBudgetScenario(normalizeHavenBudgetScenarioDraft(next));
             }}
           />
+          <ModuleDraftFeedback status={saveStatus} error={draftError} conflict={draftConflict}
+            saving={saving || autosaveState === "saving"} notice={saveNotice} noticeTone={saveNoticeTone}
+            dirty={hasLocalEdits} autosave={autosaveState} />
         </section>}
         {view === "/orion/inputs" && <>{inputPanel}<p className="cla-focus-notice">Lưu dữ liệu trước khi chuyển trang. <a href={routePath("/orion/scenarios")}>Mở phòng so sánh →</a></p></>}
         {view === "/orion/scenarios" && <div className="cla-workflow-tabs" aria-label="Các bước ra quyết định">
@@ -651,7 +670,9 @@ export default function OrionPage() {
           <OrionScenarioTradeoff scenarios={strategy.scenarios} maxHours={decisionHours.trim()===''?null:Number(decisionHours)} maxRisk={decisionRisk||null} />
           <p className="cla-focus-notice"><button className="cla-focus-text-button" type="button" onClick={() => changeScenarioStep("optimize")}>Tiếp: giới hạn thời gian và tối ưu đa mục tiêu →</button></p>
         </section></>}
-        {view === "/orion/scenarios" && scenarioStep === "optimize" && <div id="orion-optimize"><OrionDecisionWorkbench scenarios={strategy.scenarios} subjects={subjects} hours={decisionHours} risk={decisionRisk} setHours={setDecisionHours} setRisk={setDecisionRisk} /><p className="cla-focus-notice"><button className="cla-focus-text-button" type="button" onClick={() => changeScenarioStep("commit")}>Tiếp: chốt chu kỳ →</button></p></div>}
+        {view === "/orion/scenarios" && scenarioStep === "optimize" && <div id="orion-optimize"><OrionDecisionWorkbench scenarios={strategy.scenarios} subjects={subjects} hours={decisionHours} risk={decisionRisk}
+            setHours={value=>{markLocalEdit();setDecisionHours(value);}}
+            setRisk={value=>{markLocalEdit();setDecisionRisk(value);}} /><p className="cla-focus-notice"><button className="cla-focus-text-button" type="button" onClick={() => changeScenarioStep("commit")}>Tiếp: chốt chu kỳ →</button></p></div>}
 
         {view === "/orion/roadmap" && <>
           <section id="orion-roadmap" className="orion-section">
