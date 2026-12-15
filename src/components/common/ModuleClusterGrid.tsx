@@ -112,7 +112,7 @@ function getModuleDetail(module: ModuleCluster, role: UserRoleScope | "all"): Mo
 
 function getDefaultSubtitle(role: UserRoleScope | "all") {
   if (role === "admin" || role === "all") return "Các cụm module quản trị để kiểm thử hệ thống, dữ liệu, vai trò và engine.";
-  return "Bảy phân hệ dành cho học sinh. Chọn một phân hệ để xem các chức năng nhỏ và mở đúng tác vụ cần dùng.";
+  return "Sáu phân hệ dành cho học sinh. Chọn một phân hệ để xem các chức năng nhỏ và mở đúng tác vụ cần dùng.";
 }
 
 function statusLabel(status?: SubmoduleStatus) {
