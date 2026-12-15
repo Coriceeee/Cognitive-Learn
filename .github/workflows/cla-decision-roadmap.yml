@@ -188,7 +188,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install Firebase CLI for fixed demo-project emulator
-        run: npm install --global firebase-tools
+        run: npm install --global firebase-tools@15.39.0
       - name: CP142 aspiration Firestore Rules authorization acceptance (isolated demo emulator only)
         run: npm run test:rules:cp142:emulator
       - name: CP143 all-user-data Firestore Rules authorization acceptance (isolated demo emulator only)
