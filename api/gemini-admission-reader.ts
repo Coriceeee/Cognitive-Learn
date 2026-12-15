@@ -559,7 +559,7 @@ Schema JSON bắt buộc:
     }
   ],
   "warnings": [],
-  "requiresHumanReview": false
+  "requiresHumanReview": true
 }
 
 Giá trị methods hợp lệ:
