@@ -28,11 +28,11 @@ test('CP79.01 authoritative palette matches all 6 user-approved original colors'
     assert.ok(css.includes(`--${name}-gradient: linear-gradient(135deg, var(--${name}-500), var(--${name}-300));`));
   }
 });
-test('CP79.02 six canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
+test('CP79.02 seven canonical student workspace brands, plain-language labels and menu topology stay aligned',()=>{
   const nav=read('src/components/common/ModuleSectionNav.tsx');
   const map=read('src/page/seed/components/LearningCircuit.tsx');
   const catalog=read('src/data/moduleClusters.ts');
-  for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',evidentia:'EVIDENTIA',pulse:'PRAXIS'})){
+  for(const [key,name] of Object.entries({seed:'ORIGO',lumen:'NOESIS',atlas:'ATLAS',orion:'PRONOIA',evidentia:'EVIDENTIA',pulse:'PRAXIS',haven:'HAVEN'})){
     assert.ok(nav.includes(`brandName: \"${name}\"`),key);
     assert.ok(nav.includes('data-module={moduleKey}'));
     assert.ok(catalog.includes(`code: \"${name}\"`),key);
@@ -42,7 +42,10 @@ test('CP79.02 six canonical student workspace brands, plain-language labels and 
   assert.ok(map.includes('href=\"/atlas/scholarships\">Học bổng có nguồn'));
   assert.ok(map.includes('href:!hasProfile?profilePath:shouldHoldAnalysis?reviewPath:\"/noesis\"'),'NOESIS route is gated by profile and GPA integrity');
   for(const url of ['/noesis','/atlas','/pronoia','/praxis/checkin','/atlas/scholarships','/evidentia']) assert.ok(map.includes(url),url);
-  assert.match(catalog,/key: \"haven\",[\s\S]*?visibleFor: \[\"admin\"\]/);
+  const havenStart = catalog.indexOf('key: "haven"');
+  const havenEnd = catalog.indexOf('key: "nexus"', havenStart);
+  assert.ok(catalog.slice(havenStart, havenEnd).includes('visibleFor: ["student", "admin"]'));
+  assert.ok(read('src/components/common/ModuleClusterGrid.tsx').includes('"haven-support"'));
   assert.ok(read('src/styles.css').includes('@import \"./styles/49-cla-product-polish.css\"'));
   assert.ok(!read('src/styles.css').includes('cp79'));
 });
