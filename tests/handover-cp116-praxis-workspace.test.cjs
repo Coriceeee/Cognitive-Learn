@@ -31,7 +31,7 @@ test("the student-facing architecture contains six named workspaces and keeps Ha
   }
   assert.match(clusters, /key: "haven"[\s\S]*?visibleFor: \["admin"\]/);
   assert.match(grid, /"evidentia-passport"/);
-  assert.doesNotMatch(grid.match(/const moduleOrder[\s\S]*?\];/)?.[0] ?? "", /haven-support/);
+  assert.match(grid, /getModulesByRole\(role\)/);
   assert.match(nav, /brandName: "PRAXIS", home: "\/praxis"/);
   assert.match(nav, /brandName: "EVIDENTIA", home: "\/evidentia"/);
 });
