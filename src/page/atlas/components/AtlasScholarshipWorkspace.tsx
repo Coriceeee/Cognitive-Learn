@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import HavenScholarshipExplorer from "../../haven/HavenScholarshipExplorer";
+import PublicSourceSearchPanel from "../../../components/common/PublicSourceSearchPanel";
 import ModuleDraftFeedback from "../../../components/common/ModuleDraftFeedback";
 import { useModuleDraft } from "../../../lib/useModuleDraft";
 import {
@@ -106,6 +107,10 @@ export default function AtlasScholarshipWorkspace() {
           </button>}
         </div>
       </section>
+      <details className="cla-focus-disclosure">
+        <summary>Tìm thêm học bổng ngoài thư viện (nâng cao)</summary>
+        <PublicSourceSearchPanel topic="scholarship" />
+      </details>
     </section>
   );
 }
