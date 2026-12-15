@@ -64,7 +64,7 @@ assert.ok(read('src/page/praxis/PraxisPage.tsx').includes('../pulse/PulsePage'))
 assert.ok(read('src/lib/routeModules.ts').includes("evidentia: () => import('../page/evidentia/EvidentiaPage')"));
 assert.ok(read('src/lib/routeModules.ts').includes("pronoia: () => import('../page/pronoia/PronoiaPage')"));
 assert.ok(read('src/lib/routeModules.ts').includes("praxis: () => import('../page/praxis/PraxisPage')"));
-console.log('MODULE HIERARCHY CONTRACT: seven student workspaces, admin-only NEXUS and student-facing HAVEN PASS');
+console.log('MODULE HIERARCHY CONTRACT: six student workspaces, admin-only NEXUS and HAVEN PASS');
 
 const student = read('src/page/seed/StudentModulesPage.tsx');
 const study = read('src/page/study-abroad/StudyAbroadPage.tsx');
