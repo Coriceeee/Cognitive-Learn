@@ -241,8 +241,7 @@ def run_browser(origin: str, groups: list[dict], accounts: dict, report_path: Pa
                     page.locator(".nexus-cluster-button").nth(cluster_index).click()
                     page.wait_for_url(origin + f"/admin?cluster={cluster}", timeout=20000)
                     expect(page.locator(f'[data-nexus-cluster="{group["key"]}"]')).to_be_visible(timeout=20000)
-                    if page.locator("details.nexus-submodule-more").count():
-                        page.locator("details.nexus-submodule-more summary").click()
+                    assert page.locator("details.nexus-submodule-more").count() == 0
                     assert page.locator("[data-nexus-task]").count() == len(group["tasks"])
                     for task in group["tasks"]:
                         card = page.locator(f'[data-nexus-task="{task["id"]}"]')
@@ -259,8 +258,6 @@ def run_browser(origin: str, groups: list[dict], accounts: dict, report_path: Pa
                         # Exercise the actual card and link, not merely HTTP deep linking.
                         page.goto(origin + f"/admin?cluster={group['cluster']}", wait_until="domcontentloaded")
                         card = page.locator(f'[data-nexus-task="{task_id}"]')
-                        if not card.is_visible():
-                            page.locator("details.nexus-submodule-more summary").click()
                         expect(card).to_be_visible(timeout=20000)
                         card.locator('a[href^="/admin/audit?task="]').click()
                         page.wait_for_url(origin + f"/admin/audit?task={task_id}", timeout=20000)
