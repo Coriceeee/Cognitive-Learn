@@ -34,6 +34,13 @@ test('CP31-B2-02 source exposes stable task IDs and pressed-state cluster select
   assert.match(admin, /aria-pressed=\{activeCluster.id === cluster.id\}/);
   assert.match(audit, /data-nexus-audit-id=\{item.id\}/);
 });
+test('CP31-B2-07 every task card in the active Nexus cluster is visible without expansion', () => {
+  assert.match(admin, /activeDirectory\.tasks\.map\(renderTask\)/);
+  assert.doesNotMatch(admin, /primaryTasks|secondaryTasks|nexus-submodule-more/);
+  assert.match(runner, /assert page\.locator\("details\.nexus-submodule-more"\)\.count\(\) == 0/);
+  assert.doesNotMatch(runner, /details\.nexus-submodule-more summary/);
+});
+
 test('CP31-B2-03 unknown query cannot silently claim to show 22 filtered tasks', () => {
   assert.match(audit, /const invalid = requested !== null && !selected/);
   assert.match(audit, /const visible = invalid \? \[\]/);
