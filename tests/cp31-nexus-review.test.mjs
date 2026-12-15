@@ -116,7 +116,7 @@ test('CP31-10 seven product modules retain six student workspaces and admin-only
   const haven = modules.slice(havenStart, havenEnd);
   assert.ok(haven.includes('visibleFor: ["admin"]'));
   assert.ok(grid.includes('Sáu phân hệ dành cho học sinh.'));
-  assert.ok(grid.includes('name: "HAVEN", tagline: "Học bổng và hỗ trợ tài chính"'));
+  assert.ok(!grid.includes('haven-support'));
   assert.ok(admin.includes('6 module học sinh'));
   assert.ok(access.includes('"/haven"'));
   assert.ok(submodules.includes('title: "HAVEN · Hỗ trợ tài chính"'));
