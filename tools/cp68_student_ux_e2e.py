@@ -2,10 +2,11 @@
 """CP68: real React + Firebase QA browser gate for the student-first journey.
 
 No mocks, no production origin, no real pupil data. Results are BLOCKED unless
-an actual browser completes the visible four-stage journey and all seven
-canonical student modules on an explicitly approved, synthetic, local Firebase QA
-project. EVIDENTIA is one of the seven modules and is verified through its evidence
-workspace route. Screenshots are opt-in only; reports contain no student data.
+an actual browser completes the visible four-stage journey, all six primary
+student workspaces, and the separately routed HAVEN workspace on an explicitly approved,
+synthetic, local Firebase QA project. All seven product-module guides are exercised;
+EVIDENTIA is verified through its evidence workspace route. Screenshots are opt-in only;
+reports contain no student data.
 """
 from __future__ import annotations
 
