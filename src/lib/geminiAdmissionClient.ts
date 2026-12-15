@@ -20,7 +20,7 @@ export type GeminiAdmissionDraft = {
   sourceUrl?: string;
   sourceTitle?: string;
   sourceType?: string;
-  confidence?: number;
+  completenessScore?: number;
   programs?: GeminiAdmissionProgramDraft[];
   warnings?: string[];
   requiresHumanReview?: boolean;
