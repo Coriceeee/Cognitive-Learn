@@ -202,3 +202,5 @@
 @import "./styles/88-cla-login-purpose-headline.css";
 /* CP159: move the complete login group toward the visual center on desktop. */
 @import "./styles/89-cla-login-card-center-balance.css";
+/* CP160: unify login typography, enlarge cyan-marked text and remove account notice markup. */
+@import "./styles/90-cla-login-unified-typography.css";
