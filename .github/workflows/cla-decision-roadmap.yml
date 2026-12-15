@@ -107,9 +107,10 @@ jobs:
       - name: CP111 — ORIGO profile, transcript and verified-data workspace
         run: npm run test:cp111:origo-workspace
 
-      - name: Phase 2 — Nexus module workspaces and 22-action route contracts
+      - name: Phase 2 — Nexus module workspaces, NOESIS trace and 22-action route contracts
         run: |
           npm run test:cp22:module-workspaces
+          npm run test:cp22:noesis-trace
           npm run test:cp31:nexus
           npm run test:cp31:batch2:contract
       - name: CP94 repaired regressions across profile, handoff, navigation, UX and admissions
