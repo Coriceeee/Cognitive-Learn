@@ -76,3 +76,11 @@ test('CP31-B2-06 CP31 scripts distinguish static check and real browser gate', (
   assert.doesNotMatch(pkg.scripts['verify:cp31:batch2'], /test:cp31:browser/);
   assert.match(pkg.scripts['verify:cp31:batch2:full'], /test:cp31:browser/);
 });
+
+test('CP31-B2-09 mobile Nexus audit uses compact account controls and a bounded header', () => {
+  assert.match(audit, /<UserMenu compact \/>/);
+  const css = read('src/styles/32-nexus-audit.css');
+  assert.match(css, /@media \(max-width: 560px\)/);
+  assert.match(css, /\.nexus-audit-page \.profile-floating-header \{[\s\S]*left: 16px;[\s\S]*right: 16px;/);
+  assert.match(css, /\.nexus-audit-page \.profile-home-logo img \{[\s\S]*width: 96px;/);
+});
