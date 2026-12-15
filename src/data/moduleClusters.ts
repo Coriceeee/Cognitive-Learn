@@ -300,7 +300,7 @@ export const moduleClusters: ModuleCluster[] = [
     icon: havenIcon,
     href: "/haven",
     status: "ready",
-    visibleFor: ["admin"],
+    visibleFor: ["student", "admin"],
     actions: [
       {
         label: "Mở công cụ Haven cũ",
