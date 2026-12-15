@@ -502,16 +502,12 @@ export default function LoginPage() {
                     aria-label={passwordVisible ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                     aria-pressed={passwordVisible}
                   >
-                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 56 28" aria-hidden="true">
-                      <path className="cla-password-eyes__closed" d="M7 14.5 Q14 23 21 14.5 M35 14.5 Q42 23 49 14.5" />
-                      <circle className="cla-password-eyes__open" cx="14" cy="14" r="6.2" />
-                      <circle className="cla-password-eyes__open" cx="42" cy="14" r="6.2" />
-                      <circle className="cla-password-eyes__iris" cx="14" cy="14" r="3.9" />
-                      <circle className="cla-password-eyes__iris" cx="42" cy="14" r="3.9" />
-                      <circle className="cla-password-eyes__pupil" cx="14" cy="14" r="2.1" />
-                      <circle className="cla-password-eyes__pupil" cx="42" cy="14" r="2.1" />
-                      <circle className="cla-password-eyes__glint" cx="12.7" cy="12.5" r="1.05" />
-                      <circle className="cla-password-eyes__glint" cx="40.7" cy="12.5" r="1.05" />
+                    <svg className={passwordVisible ? "cla-password-eyes is-visible" : "cla-password-eyes"} viewBox="0 0 56 32" aria-hidden="true">
+                      <path className="cla-password-eyes__closed" d="M7 17 C16 7 40 7 49 17" />
+                      <path className="cla-password-eyes__open" d="M5 16 C12 6 20 3 28 3 C36 3 44 6 51 16 C44 26 36 29 28 29 C20 29 12 26 5 16Z" />
+                      <circle className="cla-password-eyes__iris" cx="35" cy="16" r="6.2" />
+                      <circle className="cla-password-eyes__pupil" cx="36.2" cy="16" r="3.1" />
+                      <circle className="cla-password-eyes__glint" cx="33.6" cy="13.7" r="1.15" />
                     </svg>
                   </button>
                 </div>
