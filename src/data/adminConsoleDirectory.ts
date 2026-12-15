@@ -23,7 +23,7 @@ export type AdminTaskGroup = {
 
 export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
   nexus: {
-    title: "Nexus · Quản trị hệ thống",
+    title: "NEXUS · Quản trị hệ thống",
     description: "Giám sát, phân quyền và kiểm tra hạ tầng. Không hiển thị chức năng học sinh tại đây.",
     tasks: [
       { id: "health", title: "Tình trạng API & Firestore", description: "Chạy kiểm tra kết nối trực tiếp; dịch vụ chưa kiểm tra vẫn hiện NOT TESTED.", group: "Vận hành", href: "/admin/diagnostics?view=health", status: "limited" },
@@ -33,7 +33,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   seed: {
-    title: "Seed · Kiểm toán dữ liệu nền",
+    title: "ORIGO · Kiểm toán dữ liệu nền",
     description: "Quản trị cấu trúc hồ sơ, dữ liệu demo, tính hợp lệ và quyền sở hữu; không chỉnh hồ sơ học sinh từ Console.",
     tasks: [
       { id: "seed-audit", title: "Kiểm toán hồ sơ Admin Demo", description: "Kiểm tra dữ liệu của UID Admin, schema, 9 môn, khóa 4 môn và dữ liệu thiếu.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=seed", status: "limited" },
@@ -42,7 +42,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   lumen: {
-    title: "Lumen · Kiểm thử các engine",
+    title: "NOESIS · Kiểm thử các engine",
     description: "Kiểm tra kỹ thuật công thức và độ sẵn sàng của pipeline; SCI/MAS/CSL hiện là chỉ số thử nghiệm.",
     tasks: [
       { id: "cognitive", title: "Kiểm tra Cognitive Engine", description: "Golden case và snapshot của hồ sơ demo; không phải kiểm định tâm trắc.", group: "Động cơ", href: "/admin/diagnostics?view=cognitive", status: "limited" },
@@ -51,7 +51,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   atlas: {
-    title: "Atlas · Quản trị dữ liệu tuyển sinh",
+    title: "ATLAS · Quản trị dữ liệu tuyển sinh",
     description: "Kiểm toán nguồn, năm áp dụng, hiệu lực và độ phủ của dữ liệu Việt Nam/du học.",
     tasks: [
       { id: "atlas-data", title: "Kiểm tra kho dữ liệu Atlas", description: "Đọc tình trạng workspace của UID Admin và cảnh báo chưa xác minh nguồn.", group: "Nguồn dữ liệu", href: "/admin/diagnostics?view=atlas", status: "limited" },
@@ -60,7 +60,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   orion: {
-    title: "Orion · Kiểm toán chiến lược",
+    title: "PRONOIA · Kiểm toán chiến lược",
     description: "Kiểm tra phiên bản chính sách và việc ghi nhận can thiệp, không lập kế hoạch học thay học sinh.",
     tasks: [
       { id: "orion-audit", title: "Kiểm tra dữ liệu Orion", description: "Đọc trạng thái bản nháp của UID Admin và các giới hạn đánh giá.", group: "Kiểm thử", href: "/admin/diagnostics?view=orion", status: "limited" },
@@ -69,12 +69,12 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   evidentia: {
-    title: "Evidentia · Hộ chiếu quyết định",
+    title: "EVIDENTIA · Hộ chiếu quyết định",
     description: "Không gian EVIDENTIA dành cho học sinh truy xuất chu kỳ và giới hạn bằng chứng. Hiện chưa có công cụ kiểm toán Admin riêng; không suy ra PASS từ bản ghi tự báo cáo.",
     tasks: [],
   },
   pulse: {
-    title: "Pulse · Kiểm toán kết quả",
+    title: "PRAXIS · Kiểm toán kết quả",
     description: "Giám sát dữ liệu theo thời gian, bằng chứng outcome và báo cáo theo quyền.",
     tasks: [
       { id: "pulse-audit", title: "Kiểm tra dữ liệu Pulse", description: "Đọc trạng thái bản nháp demo và cảnh báo khi chưa có lần đo lặp.", group: "Kiểm thử", href: "/admin/diagnostics?view=pulse", status: "limited" },
@@ -83,7 +83,7 @@ export const adminConsoleDirectory: Record<ModuleKey, AdminTaskGroup> = {
     ],
   },
   haven: {
-    title: "Haven · Quản trị nguồn học bổng",
+    title: "HAVEN · Quản trị nguồn học bổng",
     description: "Quản lý chất lượng thông tin học bổng, chi phí và cảnh báo hết hạn; du học nằm ở Atlas.",
     tasks: [
       { id: "haven-audit", title: "Kiểm tra dữ liệu Haven", description: "Đọc trạng thái dữ liệu demo, phân biệt ngân sách thiếu và số 0.", group: "Chất lượng dữ liệu", href: "/admin/diagnostics?view=haven", status: "limited" },
