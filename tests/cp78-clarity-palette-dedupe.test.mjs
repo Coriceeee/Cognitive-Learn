@@ -77,7 +77,7 @@ test('CP78.04 canonical Atlas scholarship workspace uses curated sources first a
   const workspace=read('src/page/atlas/components/AtlasScholarshipWorkspace.tsx');
   const explorer=read('src/page/haven/HavenScholarshipExplorer.tsx');
   const routes=read('src/lib/focusedModuleRoute.ts');
-  assert.match(routes,/path === "\/haven\/scholarships"\) return "\/atlas\/scholarships"/);
+  assert.match(routes,/if \(path === '\/haven\/scholarships'\) return '\/atlas\/scholarships'/);
   assert.match(workspace,/<HavenScholarshipExplorer[\s\S]*moduleLabel="ATLAS"/);
   assert.match(workspace,/useModuleDraft<ScholarshipDraft>\("haven"\)/);
   assert.match(workspace,/await save\(\{/);
