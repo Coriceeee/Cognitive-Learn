@@ -148,6 +148,7 @@ export default function HavenPage() {
       setFinancialNeed(remote?.financialNeed ?? "");
       setBudgetScenario(normalizeHavenBudgetScenarioDraft(remote?.budgetScenario));
       setScholarshipChecklist(normalizeHavenScholarshipChecklistDraft(remote?.scholarshipChecklist));
+      localInputEdited.current = false;
       editVersion.current += 1;
       setHasLocalEdits(false);
       setSaveNoticeTone("success");
