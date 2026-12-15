@@ -30,7 +30,7 @@ test('CP68 checks the current always-visible student journey and six official st
   assert.match(runner, /li:nth-child\(1\) a\[href="\/origo\/profile"\]/);
   assert.match(runner, /student-to-atlas-explore-click/);
   assert.match(runner, /student-to-pronoia-plan-click/);
-  assert.match(runner, /ALL_MODULE_GUIDES = \\('origo', 'noesis', 'atlas', 'pronoia', 'evidentia', 'praxis', 'haven'\\)/);
+  assert.ok(runner.includes("ALL_MODULE_GUIDES = ('origo', 'noesis', 'atlas', 'pronoia', 'evidentia', 'praxis', 'haven')"));
   assert.match(runner, /complete_first_use_guides/);
   assert.match(runner, /complete_module_guide/);
   assert.match(runner, /student-welcome-guide-save-and-start/);
