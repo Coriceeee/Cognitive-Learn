@@ -194,3 +194,5 @@
 @import "./styles/84-cla-password-eye-gaze.css";
 /* CP155: edge-to-edge desktop login, viewport fit and stronger hero headline. */
 @import "./styles/85-cla-login-fullscreen-heading.css";
+/* CP156: single side-glancing password eye and compact icon control. */
+@import "./styles/86-cla-password-single-side-eye.css";
