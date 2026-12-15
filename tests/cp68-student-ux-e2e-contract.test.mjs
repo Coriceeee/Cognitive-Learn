@@ -10,7 +10,7 @@ const runner = read('tools/cp68_student_ux_e2e.py');
 const harness = read('tools/cp31_browser_qa_emulator.mjs');
 const workflow = read('.github/workflows/cla-decision-roadmap.yml');
 
-test('CP68 checks the current always-visible student journey and seven canonical student modules', () => {
+test('CP68 checks the current always-visible student journey and seven canonical product-module guides', () => {
   assert.match(runner, /cla-student-journey-v2__grid > li/);
   assert.match(runner, /allStagesVisible/);
   assert.match(runner, /cla-student-intent__grid > a/);
