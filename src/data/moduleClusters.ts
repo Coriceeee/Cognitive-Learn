@@ -51,7 +51,7 @@ export const moduleClusters: ModuleCluster[] = [
   {
     key: "nexus",
     id: "nexus-core",
-    name: "Nexus Core",
+    name: "NEXUS Core",
     code: "NEXUS",
     subtitle: "Trung tâm điều phối",
     tagline: "Trung tâm điều phối",
@@ -303,7 +303,7 @@ export const moduleClusters: ModuleCluster[] = [
     visibleFor: ["student", "admin"],
     actions: [
       {
-        label: "Mở công cụ Haven cũ",
+        label: "Mở không gian HAVEN",
         description:
           "Kiểm thử học bổng, hỗ trợ tài chính và kế hoạch giảm áp lực cho học sinh.",
         path: "/haven",
