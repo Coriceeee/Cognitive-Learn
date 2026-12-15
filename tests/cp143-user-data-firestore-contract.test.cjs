@@ -172,6 +172,8 @@ test('CP143 does not present an unreadable exam calendar as empty and offers a s
   assert.ok(board.includes('Thử tải lại'));
   assert.ok(repository.includes('Firestore từ chối đọc lịch thi'));
   assert.ok(!repository.includes('Firestore chưa cấp quyền lưu lịch thi'));
+  assert.ok(repository.includes('Firestore từ chối ghi lịch thi cũ'));
+  assert.ok(board.includes('Firestore từ chối lưu lịch thi.'));
 });
 test('CP164 floating assistant reserves desktop workspace width when open',()=>{
   const css=read('src/styles/22-cla-chat-readability.css');
