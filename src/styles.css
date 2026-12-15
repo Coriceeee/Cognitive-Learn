@@ -196,3 +196,5 @@
 @import "./styles/85-cla-login-fullscreen-heading.css";
 /* CP156: single side-glancing password eye and compact icon control. */
 @import "./styles/86-cla-password-single-side-eye.css";
+/* CP157: edge-to-edge login background and full viewport wrappers. */
+@import "./styles/87-cla-login-full-bleed-background.css";
