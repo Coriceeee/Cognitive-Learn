@@ -87,7 +87,14 @@ export default function AtlasScholarshipWorkspace() {
         checked={checked}
         onCheckedChange={updateChecklist}
       />
-      <section className="cla-module-draft-panel" aria-label="Lưu danh sách học bổng">
+      <section className="cla-firestore-save cla-module-save-panel" aria-label="Lưu danh sách học bổng">
+        <button type="button" onClick={() => void saveChecklist()}
+          disabled={!uid || saving || (status !== "ready" && status !== "empty")}>
+          {saving ? "Đang lưu…" : "Lưu danh sách tự kiểm tra"}
+        </button>
+        {conflict && <button type="button" onClick={() => void loadLatestChecklist()}>
+          Tải bản mới nhất (bỏ thay đổi trên máy này)
+        </button>}
         <ModuleDraftFeedback
           status={status}
           error={error}
@@ -97,15 +104,6 @@ export default function AtlasScholarshipWorkspace() {
           noticeTone={noticeTone}
           dirty={dirty}
         />
-        <div className="cla-module-draft-actions">
-          <button type="button" onClick={() => void saveChecklist()}
-            disabled={!uid || saving || (status !== "ready" && status !== "empty")}>
-            {saving ? "Đang lưu…" : "Lưu danh sách tự kiểm tra"}
-          </button>
-          {conflict && <button type="button" onClick={() => void loadLatestChecklist()}>
-            Tải bản mới nhất
-          </button>}
-        </div>
       </section>
       <details className="cla-focus-disclosure">
         <summary>Tìm thêm học bổng ngoài thư viện (nâng cao)</summary>
