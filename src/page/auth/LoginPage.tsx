@@ -325,6 +325,10 @@ export default function LoginPage() {
         <header className="cla-login-topbar">
           <div className="cla-login-brand" role="img" aria-label="COGNITIVE LEARN AI">
             <img src={claLogo} alt="" aria-hidden="true" className="cla-login-brand__mark" />
+            <span className="cla-login-brand__wordmark" aria-hidden="true">
+              <span>COGNITIVE</span>
+              <strong>LEARN</strong>
+            </span>
           </div>
         </header>
 
