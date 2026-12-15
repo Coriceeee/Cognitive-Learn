@@ -60,6 +60,7 @@ describe('CP68: production honesty and student SPA UX', () => {
     assert.match(python, /data-intent="plan"/);
     assert.match(python, /page\.wait_for_url\(origin \+ route/);
     assert.match(python, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
+    assert.match(python, /safe_error_detail/);
     assert.match(python, /VIEWPORTS = \(\(1280, 800\), \(390, 844\)\)/);
     assert.doesNotMatch(python, /cla-circuit|window\.__cp68DocumentProof/);
   });
