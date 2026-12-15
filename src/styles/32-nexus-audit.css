@@ -14,3 +14,20 @@
 @media(max-width:760px) {.nexus-audit-summary {grid-template-columns:repeat(2,minmax(0,1fr));}.nexus-audit-items {grid-template-columns:1fr;}}
 @media(max-width:390px) {.nexus-audit-summary {grid-template-columns:1fr 1fr; gap:8px;}.nexus-audit-summary > div {padding:12px;}}
 @media(prefers-reduced-motion:reduce) {.nexus-audit-page * {scroll-behavior:auto;}}
+
+/* CP22 / Phase 2: direct, always-visible module entry points in Nexus. */
+.nexus-module-launchpad { margin: 28px 0 34px; }
+.nexus-module-launchpad > header { margin-bottom: 12px; }
+.nexus-module-launchpad > header > span { color: rgb(var(--tc-tx-2563eb)); font-size: 12px; font-weight: 900; letter-spacing: .08em; }
+.nexus-module-launchpad > header h2 { margin: 8px 0; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.15; }
+.nexus-module-launchpad > header p { max-width: 900px; line-height: 1.6; }
+.nexus-module-launchpad-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.nexus-module-launchpad-card { min-height: 178px; padding: 20px; border-radius: 20px; }
+.nexus-module-launchpad-card h2 { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.2; letter-spacing: -.3px; overflow-wrap: anywhere; }
+.nexus-module-launchpad-card .nexus-audit-link { margin: 4px 0 0; }
+.nexus-module-overview-link { display: inline-flex; margin: 4px 0 0; padding: 10px 14px; border: 1px solid var(--cla-border, rgb(var(--tc-bd-ccd5df))); border-radius: 12px; font-weight: 800; }
+.nexus-module-launchpad-note { margin: 14px 0 0; color: var(--cla-muted, rgb(var(--tc-tx-64748b))); font-size: 13px; line-height: 1.55; }
+@media(max-width: 760px) {
+  .nexus-module-launchpad-grid { grid-template-columns: 1fr; }
+  .nexus-module-launchpad-card { min-height: 0; }
+}
