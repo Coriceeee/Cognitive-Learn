@@ -22,6 +22,14 @@ import "../../styles.css";
 import HavenPressureTopology from "./HavenPressureTopology";
 import HavenBudgetScenario from "./HavenBudgetScenario";
 import HavenScholarshipExplorer from "./HavenScholarshipExplorer";
+import {
+  DEFAULT_HAVEN_BUDGET_SCENARIO,
+  isValidHavenBudgetScenarioDraft,
+  normalizeHavenBudgetScenarioDraft,
+  normalizeHavenScholarshipChecklistDraft,
+  type HavenBudgetScenarioDraft,
+  type HavenScholarshipChecklistDraft,
+} from "../../lib/havenDraftSchema";
 
 function toNumber(value: string) {
   const parsed = Number(value.replace(",", "."));
@@ -37,6 +45,17 @@ function getRiskClass(riskLevel: HavenRiskLevel) {
   return "high";
 }
 
+type HavenModuleDraft = {
+  gpa: string;
+  englishScore: string;
+  tuitionPressure: string;
+  studyPressure: string;
+  admissionRisk: string;
+  financialNeed: string;
+  budgetScenario?: HavenBudgetScenarioDraft;
+  scholarshipChecklist?: HavenScholarshipChecklistDraft;
+};
+
 export default function HavenPage() {
   const view = currentFocusedPath();
   const [gpa, setGpa] = useState("");
@@ -45,8 +64,10 @@ export default function HavenPage() {
   const [studyPressure, setStudyPressure] = useState("");
   const [admissionRisk, setAdmissionRisk] = useState("");
   const [financialNeed, setFinancialNeed] = useState("");
+  const [budgetScenario, setBudgetScenario] = useState<HavenBudgetScenarioDraft>(() => ({ ...DEFAULT_HAVEN_BUDGET_SCENARIO }));
+  const [scholarshipChecklist, setScholarshipChecklist] = useState<HavenScholarshipChecklistDraft>({});
 
-  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<{gpa:string;englishScore:string;tuitionPressure:string;studyPressure:string;admissionRisk:string;financialNeed:string}>("haven");
+  const { draft: savedDraft, status: saveStatus, error: draftError, uid: draftOwnerUid, conflict: draftConflict, save: saveDraft, markEditing, acceptRemote } = useModuleDraft<HavenModuleDraft>("haven");
   const transcript = useStudentTranscript();
   const seededFromTranscript = useRef<string | null>(null);
   const localInputEdited = useRef(false);
@@ -97,6 +118,8 @@ export default function HavenPage() {
     setStudyPressure("");
     setAdmissionRisk("");
     setFinancialNeed("");
+    setBudgetScenario({ ...DEFAULT_HAVEN_BUDGET_SCENARIO });
+    setScholarshipChecklist({});
     setSaveNotice("");
     setHasLocalEdits(false);
     editVersion.current += 1;
@@ -110,6 +133,8 @@ export default function HavenPage() {
     setStudyPressure(savedDraft.studyPressure);
     setAdmissionRisk(savedDraft.admissionRisk);
     setFinancialNeed(savedDraft.financialNeed);
+    setBudgetScenario(normalizeHavenBudgetScenarioDraft(savedDraft.budgetScenario));
+    setScholarshipChecklist(normalizeHavenScholarshipChecklistDraft(savedDraft.scholarshipChecklist));
   }, [savedDraft]);
   async function loadLatestDraft() {
     setSaveNotice("");
@@ -121,6 +146,8 @@ export default function HavenPage() {
       setStudyPressure(remote?.studyPressure ?? "");
       setAdmissionRisk(remote?.admissionRisk ?? "");
       setFinancialNeed(remote?.financialNeed ?? "");
+      setBudgetScenario(normalizeHavenBudgetScenarioDraft(remote?.budgetScenario));
+      setScholarshipChecklist(normalizeHavenScholarshipChecklistDraft(remote?.scholarshipChecklist));
       editVersion.current += 1;
       setHasLocalEdits(false);
       setSaveNoticeTone("success");
@@ -137,10 +164,15 @@ export default function HavenPage() {
     const revision = editVersion.current;
     try {
       if (![gpa, englishScore].every(v => isBlankOrValid(v, 0, 10)) ||
-          ![tuitionPressure, studyPressure, admissionRisk, financialNeed].every(v => isBlankOrValid(v, 0, 100))) {
-        throw new Error("GPA/tiếng Anh phải từ 0–10; chỉ số hỗ trợ phải từ 0–100.");
+          ![tuitionPressure, studyPressure, admissionRisk, financialNeed].every(v => isBlankOrValid(v, 0, 100)) ||
+          !isValidHavenBudgetScenarioDraft(budgetScenario)) {
+        throw new Error("GPA/tiếng Anh phải từ 0–10; chỉ số hỗ trợ từ 0–100; khoản ngân sách phải là số nguyên VND hợp lệ.");
       }
-      await saveDraft({gpa, englishScore, tuitionPressure, studyPressure, admissionRisk, financialNeed});
+      await saveDraft({
+        gpa, englishScore, tuitionPressure, studyPressure, admissionRisk, financialNeed,
+        budgetScenario,
+        scholarshipChecklist,
+      });
       if (editVersion.current === revision) {
         setHasLocalEdits(false);
         setSaveNoticeTone("success");
@@ -178,6 +210,18 @@ export default function HavenPage() {
     [tuitionPressure, 0, 100], [studyPressure, 0, 100],
     [admissionRisk, 0, 100], [financialNeed, 0, 100],
   ]);
+
+  const renderDraftSavePanel = () => (
+    <div className="cla-firestore-save cla-module-save-panel" aria-label="Lưu bản nháp HAVEN">
+      <button type="button" disabled={saving || (saveStatus !== "ready" && saveStatus !== "empty")} onClick={() => void saveCurrentDraft()}>
+        {saving ? "Đang lưu…" : "Lưu dữ liệu HAVEN"}
+      </button>
+      {draftConflict && <button type="button" onClick={() => void loadLatestDraft()}>Tải bản mới nhất (bỏ thay đổi trên máy này)</button>}
+      <ModuleDraftFeedback status={saveStatus} error={draftError} conflict={draftConflict}
+        saving={saving} notice={saveNotice} noticeTone={saveNoticeTone}
+        dirty={hasLocalEdits} />
+    </div>
+  );
 
   return (
     <main className="haven-page">
@@ -236,14 +280,32 @@ export default function HavenPage() {
           <strong>Học bổng và điều kiện</strong>
           <p>Haven đánh giá điều kiện học bổng và nhu cầu hỗ trợ tài chính. Mỗi học bổng cụ thể phải có nguồn cấp, thời hạn, yêu cầu chứng chỉ và năm; không tự coi chỉ số phù hợp là xác suất nhận học bổng.</p>
           <a href="/atlas/study-abroad">Mở Atlas để tra quốc gia, trường và điều kiện du học ↗</a>
-          <HavenScholarshipExplorer />
+          <HavenScholarshipExplorer
+            checked={scholarshipChecklist}
+            onCheckedChange={next => {
+              markLocalEdit();
+              localInputEdited.current = true;
+              setScholarshipChecklist(normalizeHavenScholarshipChecklistDraft(next));
+            }}
+          />
+          {renderDraftSavePanel()}
           <details className="cla-focus-disclosure">
             <summary>Tìm thêm học bổng ngoài thư viện (nâng cao)</summary>
             <PublicSourceSearchPanel topic="scholarship" />
           </details>
         </section></>}
 
-        {view === "/haven/finance" && <HavenBudgetScenario />}
+        {view === "/haven/finance" && <>
+          <HavenBudgetScenario
+            value={budgetScenario}
+            onChange={next => {
+              markLocalEdit();
+              localInputEdited.current = true;
+              setBudgetScenario(normalizeHavenBudgetScenarioDraft(next));
+            }}
+          />
+          {renderDraftSavePanel()}
+        </>}
 {view === "/haven/finance" && <details className="cla-focus-disclosure" open={window.location.hash === "#haven-financial" ? true : undefined}><summary>Nhập và lưu chỉ số hỗ trợ cá nhân</summary>        <section id="haven-financial" className="haven-control-panel">
           <div className="haven-control-head">
             <div>
@@ -255,15 +317,6 @@ export default function HavenPage() {
             </div>
           </div>
 
-          <div className="cla-firestore-save cla-module-save-panel">
-            <button type="button" disabled={saving || (saveStatus !== "ready" && saveStatus !== "empty")} onClick={() => void saveCurrentDraft()}>
-              {saving ? "Đang lưu…" : "Lưu dữ liệu"}
-            </button>
-            {draftConflict && <button type="button" onClick={() => void loadLatestDraft()}>Tải bản mới nhất (bỏ thay đổi trên máy này)</button>}
-            <ModuleDraftFeedback status={saveStatus} error={draftError} conflict={draftConflict}
-              saving={saving} notice={saveNotice} noticeTone={saveNoticeTone}
-              dirty={hasLocalEdits} />
-          </div>
           <div className="haven-form-grid">
             <label>
               <span>GPA</span>
