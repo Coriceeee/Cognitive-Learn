@@ -11,7 +11,9 @@ const ribbonCss=read("src/styles/78-cla-login-color-ribbons.css");
 
 test("CP127: approved login composition has one hero, one sign-in card and the reserved message space",()=>{
  assert.equal((login.match(/<h1\b/g)||[]).length,1);
- assert.equal((login.match(/<h2\b/g)||[]).length,1);
+ assert.equal((login.match(/<h2\b/g)||[]).length,2);
+ assert.equal((login.match(/className="login-card"/g)||[]).length,1);
+ assert.match(login,/className="cla-login-purpose-title"/);
  for(const phrase of ["cla-login-hero-panel","cla-login-right-column","cla-login-message-slot","Hiểu rõ hôm nay,","kiến tạo","ngày mai.","Đăng nhập","ĐĂNG NHẬP HỆ THỐNG","Tiếp tục hành trình của bạn."])assert.ok(login.includes(phrase),phrase);
 });
 
