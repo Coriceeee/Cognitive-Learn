@@ -186,3 +186,5 @@
 @import "./styles/80-cla-login-header-eyes-polish.css";
 /* CP149: reposition the four-step journey into the marked hero area. */
 @import "./styles/81-cla-login-journey-position.css";
+/* CP151: platform purpose, balanced login card and slightly lowered journey. */
+@import "./styles/82-cla-login-purpose-and-card-scale.css";
