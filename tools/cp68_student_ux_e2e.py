@@ -34,9 +34,19 @@ CORE_WORKSPACES = (
 SUPPORT_WORKSPACES = (
     ('EVIDENTIA', '/evidentia', '.cla-evidentia-page'),
 )
+ALL_MODULE_GUIDES = ('origo', 'noesis', 'atlas', 'pronoia', 'evidentia', 'praxis', 'haven')
+MODULE_GUIDE_TITLES = {
+    'origo': 'Hồ sơ học tập',
+    'noesis': 'Phân tích năng lực',
+    'atlas': 'Khám phá ngành và trường',
+    'pronoia': 'Mô phỏng và lựa chọn',
+    'evidentia': 'Bằng chứng và quyết định',
+    'praxis': 'Hành động và tiến bộ',
+    'haven': 'Học bổng và hỗ trợ tài chính',
+}
 VIEWPORTS = ((1280, 800), (390, 844))
-SCHEMA = 'cla-cp68-student-ux-e2e-v2'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
+SCHEMA = 'cla-cp68-student-ux-e2e-v3'
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 1 + 3 + len(ALL_MODULE_GUIDES) + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -106,6 +116,43 @@ def page_metrics(page) -> dict:
     })''')
 
 
+def complete_module_guide(page, module_key: str, width: int, results: list[dict]) -> None:
+    if module_key not in MODULE_GUIDE_TITLES:
+        raise ValueError(f'Unknown guided module: {module_key}')
+    backdrop = page.locator('.cla-guided-tour-backdrop')
+    backdrop.wait_for(state='visible', timeout=30000)
+    dialog = page.get_by_role('dialog')
+    heading = dialog.locator('h2')
+    heading.wait_for(state='visible', timeout=10000)
+    actual_title = heading.inner_text().strip()
+    expected_title = MODULE_GUIDE_TITLES[module_key]
+    if actual_title != expected_title:
+        raise AssertionError(f'{module_key} guide title mismatch: {actual_title!r}')
+    for _ in range(2):
+        dialog.get_by_role('button', name='Tiếp theo').click()
+    dialog.get_by_role('button', name='Đã hiểu, tiếp tục').click()
+    backdrop.wait_for(state='hidden', timeout=30000)
+    results.append({'case': f'{width}:{module_key}-guide-completion', 'result': 'PASS'})
+
+
+def complete_first_use_guides(page, origin: str, width: int, results: list[dict]) -> None:
+    backdrop = page.locator('.cla-guided-tour-backdrop')
+    backdrop.wait_for(state='visible', timeout=30000)
+    dialog = page.get_by_role('dialog')
+    heading = dialog.locator('h2')
+    heading.wait_for(state='visible', timeout=10000)
+    if heading.inner_text().strip() != 'Tìm ngành phù hợp, chọn trường có căn cứ.':
+        raise AssertionError('First-use welcome guide did not appear for a new synthetic student.')
+    start = dialog.locator('.cla-guided-tour-actions--welcome a.is-primary')
+    start.wait_for(state='visible', timeout=10000)
+    start.click()
+    page.wait_for_url(origin + '/origo/profile', timeout=30000)
+    page.locator('#cla-page-content[data-cla-route="/origo/profile"]').wait_for(
+        state='visible', timeout=30000)
+    results.append({'case': f'{width}:student-welcome-guide-save-and-start', 'result': 'PASS'})
+    complete_module_guide(page, 'origo', width, results)
+
+
 def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None, results: list[dict]) -> None:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -125,6 +172,13 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         state='visible', timeout=30000)
                     page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
                         state='visible', timeout=30000)
+                    complete_first_use_guides(page, origin, width, results)
+                    page.goto(origin + '/student', wait_until='domcontentloaded', timeout=20000)
+                    page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
+                        state='visible', timeout=30000)
+                    page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
+                        state='visible', timeout=30000)
+                    completed_guides = {'origo'}
                     home = page.evaluate('''() => {
                       const stages = [...document.querySelectorAll('.cla-student-journey-v2__grid > li')];
                       const intents = [...document.querySelectorAll('.cla-student-intent__grid > a')];
@@ -156,17 +210,20 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         raise AssertionError('Student home four-stage journey or responsive layout gate failed')
 
                     click_paths = (
-                        ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li:nth-child(1) a[href="/origo/profile"]', "/origo/profile", None),
-                        ("student-to-atlas-explore-click", '.cla-student-intent__grid a[data-intent="explore"]', "/atlas/recommendations", '.cla-guided-workspace[data-module="atlas"]'),
-                        ("student-to-pronoia-plan-click", '.cla-student-intent__grid a[data-intent="plan"]', "/pronoia", ".cla-pronoia-start"),
+                        ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li:nth-child(1) a[href="/origo/profile"]', "/origo/profile", None, "origo"),
+                        ("student-to-atlas-explore-click", '.cla-student-intent__grid a[data-intent="explore"]', "/atlas/recommendations", '.cla-guided-workspace[data-module="atlas"]', "atlas"),
+                        ("student-to-pronoia-plan-click", '.cla-student-intent__grid a[data-intent="plan"]', "/pronoia", ".cla-pronoia-start", "pronoia"),
                     )
-                    for case_name, selector, route, workspace_selector in click_paths:
+                    for case_name, selector, route, workspace_selector, module_key in click_paths:
                         page.locator(selector).click()
                         page.wait_for_url(origin + route, timeout=30000)
                         page.locator(f'#cla-page-content[data-cla-route="{route}"]').wait_for(
                             state='visible', timeout=30000)
                         if workspace_selector:
                             page.locator(workspace_selector).wait_for(state='visible', timeout=30000)
+                        if module_key not in completed_guides:
+                            complete_module_guide(page, module_key, width, results)
+                            completed_guides.add(module_key)
                         metrics = page_metrics(page)
                         ok = all((
                             metrics['route'] == route,
@@ -192,6 +249,9 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             state='visible', timeout=30000)
                         nav = page.locator(f'.cla-guided-workspace[data-module="{module_key}"]')
                         nav.wait_for(state='visible', timeout=30000)
+                        if module_key not in completed_guides:
+                            complete_module_guide(page, module_key, width, results)
+                            completed_guides.add(module_key)
                         metrics = page_metrics(page)
                         ok = all((
                             metrics['route'] == route,
@@ -214,6 +274,10 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         page.locator(selector).wait_for(state='visible', timeout=30000)
                         page.get_by_role('heading', name='Mỗi lựa chọn có thể truy xuất lại căn cứ.').wait_for(
                             state='visible', timeout=30000)
+                        module_key = label.lower()
+                        if module_key not in completed_guides:
+                            complete_module_guide(page, module_key, width, results)
+                            completed_guides.add(module_key)
                         metrics = page_metrics(page)
                         ok = all((
                             metrics['route'] == route,
@@ -227,6 +291,8 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{label.lower()}.png'), full_page=True)
                         if not ok:
                             raise AssertionError(f'{label} evidence workspace route/responsive gate failed')
+                    if set(completed_guides) != set(ALL_MODULE_GUIDES):
+                        raise AssertionError('Not every current student module guide was completed in the synthetic QA account.')
                 finally:
                     context.close()
         finally:
