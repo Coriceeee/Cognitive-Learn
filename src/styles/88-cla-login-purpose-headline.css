@@ -1,0 +1,77 @@
+/* CP158 — prominent product headline above the sign-in card. */
+
+.cla-login-reference .cla-login-purpose-block {
+  display: block;
+  width: min(100%, 560px);
+  max-width: 560px;
+  margin: 0 auto 18px;
+  text-align: left;
+}
+
+.cla-login-reference .cla-login-purpose-title {
+  max-width: 560px;
+  margin: 0 0 10px;
+  color: #173f88;
+  background: linear-gradient(105deg, #153b83 0%, #216fc5 58%, #4775e8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(30px, 2.45vw, 38px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  color: #496b91;
+  font-size: clamp(12.5px, .9vw, 14px);
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+@media (max-width: 1180px) {
+  .cla-login-reference .cla-login-purpose-block {
+    width: min(100%, 560px);
+    margin-bottom: 15px;
+  }
+
+  .cla-login-reference .cla-login-purpose-title {
+    font-size: clamp(29px, 3vw, 36px);
+  }
+
+  .cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cla-login-reference .cla-login-purpose-block {
+    width: 100%;
+    margin-bottom: 13px;
+  }
+
+  .cla-login-reference .cla-login-purpose-title {
+    margin-bottom: 8px;
+    font-size: clamp(27px, 7vw, 32px);
+    line-height: 1.1;
+  }
+
+  .cla-login-reference .cla-login-purpose-block .cla-login-purpose {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cla-login-reference .cla-login-purpose-title {
+    transition: none !important;
+  }
+}
