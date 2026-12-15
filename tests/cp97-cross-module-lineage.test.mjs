@@ -97,12 +97,16 @@ test("CP97.06: Lumen uses verified Seed profile and blocks GPA scenarios without
   assert.match(gpa, /isServerConfirmedSnapshot\(snapshot\.metadata\)/);
 });
 
-test("CP97.07: Orion accepts a verified empty curriculum while score prefill stays ready-only", () => {
+test("CP97.07: Orion accepts a verified empty curriculum while one-time score prefill stays ready-only", () => {
   const page = read("src/page/orion/OrionPage.tsx");
   const helper = read("src/lib/orionSeedSubjectCatalog.ts");
+  const prefill = read("src/lib/transcriptPrefillEligibility.ts");
   assert.match(page, /buildOrionSubjectCatalog\(\{/);
-  assert.match(page, /canPrefillFromVerifiedTranscript\(\{/);
+  assert.match(page, /canImportSeedSnapshotOnce\(\{/);
   assert.match(helper, /\["ready", "empty"\]\.includes\(input\.transcriptStatus\)/);
+  assert.match(prefill, /state\.transcriptStatus === 'ready'/);
+  assert.match(prefill, /state\.transcriptOwnerUid === state\.draftOwnerUid/);
+  assert.match(prefill, /state\.hasSnapshotMarker/);
   assert.match(page, /getLatestSubjectGrades\(transcript\.data\)/);
 });
 
