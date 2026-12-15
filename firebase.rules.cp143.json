@@ -1,0 +1,5 @@
+{
+  "firestore": {
+    "rules": "firestore.rules.CANDIDATE_CP143"
+  }
+}
