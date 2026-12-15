@@ -12,7 +12,9 @@ test("CP128: the student home explains the product in plain language", () => {
   assert.match(page, /Cognitive Learn AI giúp bạn phân tích học bạ, khám phá ngành và trường/);
   assert.match(page, /<StudentIntentGuide \/>/);
   assert.match(guide, /Bạn đang cần CLA giúp điều gì\?/);
-  for (const label of ["Em chưa biết chọn ngành", "Em đã có ngành hoặc trường mục tiêu", "Em muốn biến mục tiêu thành kế hoạch"]) assert.ok(guide.includes(label), label);
+  for (const label of ["Bạn chưa biết chọn ngành", "Bạn đã có ngành hoặc trường mục tiêu", "Bạn muốn biến mục tiêu thành kế hoạch"]) assert.ok(guide.includes(label), label);
+  assert.match(guide, /môn học bạn quan tâm/);
+  assert.doesNotMatch(guide, /\\bEm\\b|\\bem\\b/);
   for (const route of ['href: "/atlas/recommendations"', 'href: "/atlas/vietnam"', 'href: "/pronoia"']) assert.ok(guide.includes(route), route);
   assert.doesNotMatch(guide, /\b(?:SEED|LUMEN|ATLAS|ORION|PULSE|HAVEN)\b/);
 });
