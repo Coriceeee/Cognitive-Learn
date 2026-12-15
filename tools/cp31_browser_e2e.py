@@ -233,12 +233,14 @@ def run_browser(origin: str, groups: list[dict], accounts: dict, report_path: Pa
                 assert page.locator("[data-nexus-audit-id]").count() == 0
             record("CP31-E2E-04 invalid task filter fails closed", bad_query)
 
-            for cluster_index, group in enumerate(groups):
+            for group in groups:
                 cluster = group["cluster"]
-                def visit_cluster(group=group, cluster=cluster, cluster_index=cluster_index):
+                def visit_cluster(group=group, cluster=cluster):
                     page.goto(origin + "/admin", wait_until="domcontentloaded")
-                    expect(page.locator(".nexus-cluster-button").first).to_be_visible(timeout=20000)
-                    page.locator(".nexus-cluster-button").nth(cluster_index).click()
+                    button = page.locator(f'[data-nexus-cluster-button="{cluster}"]')
+                    expect(button).to_be_visible(timeout=20000)
+                    assert button.count() == 1
+                    button.click()
                     page.wait_for_url(origin + f"/admin?cluster={cluster}", timeout=20000)
                     expect(page.locator(f'[data-nexus-cluster="{group["key"]}"]')).to_be_visible(timeout=20000)
                     assert page.locator("details.nexus-submodule-more").count() == 0
