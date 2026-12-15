@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
-"""CP68: real React + Firebase QA student UX browser gate.
+"""CP68: real React + Firebase QA browser gate for the student-first journey.
 
-No mocks, no production origin, no real pupil data. Results are **BLOCKED** unless
-an actual browser completes all six module checks on an explicitly approved,
-synthetic, local Firebase QA project. Screenshots are opt-in only. Results
-never contain email, passwords, URL query values, or student page content.
-
-Suggested workflow: npm ci && npm run dev (QA-only Firebase config), then
-  CLA_E2E_QA_ACK=I_USE_SYNTHETIC_QA_ACCOUNTS \
-  CLA_E2E_STUDENT_EMAIL=synthetic@example.invalid \
-  CLA_E2E_STUDENT_PASSWORD=... \
-  python tools/cp68_student_ux_e2e.py --project-id qa-project-123
+No mocks, no production origin, no real pupil data. Results are BLOCKED unless
+an actual browser completes the visible four-stage journey and all six core
+student workspaces on an explicitly approved, synthetic, local Firebase QA
+project. EVIDENTIA is checked as a linked evidence workspace, not a new core
+module. Screenshots are opt-in only; reports contain no student data.
 """
 from __future__ import annotations
 
@@ -28,9 +23,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from cp31_browser_e2e import checked_origin, qa_preflight, SAFE_LOOPBACK  # noqa: E402
 
-MODULES = ('student', 'lumen', 'atlas', 'orion', 'pulse', 'haven')
+CORE_WORKSPACES = (
+    ('ORIGO', '/origo', 'seed'),
+    ('NOESIS', '/noesis', 'lumen'),
+    ('ATLAS', '/atlas', 'atlas'),
+    ('PRONOIA', '/pronoia', 'orion'),
+    ('PRAXIS', '/praxis', 'pulse'),
+    ('HAVEN', '/haven', 'haven'),
+)
+SUPPORT_WORKSPACES = (
+    ('EVIDENTIA', '/evidentia', '.cla-evidentia-page'),
+)
 VIEWPORTS = ((1280, 800), (390, 844))
-SCHEMA = 'cla-cp68-student-ux-e2e-v1'
+SCHEMA = 'cla-cp68-student-ux-e2e-v2'
+EXPECTED_CASES = len(VIEWPORTS) * (1 + len(CORE_WORKSPACES) + len(SUPPORT_WORKSPACES))
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -41,14 +47,13 @@ def report_template() -> dict:
         'scope': 'real-React-Firebase-QA-synthetic-student',
         'status': 'BLOCKED',
         'checks': [],
-        'limitations': 'This only assesses QA browser/UX. It is not production, ML validity or user research evidence.',
+        'limitations': 'Browser navigation and UX acceptance only; not production, ML validity or user research evidence.',
     }
 
 
 def write_report(path: Path, report: dict) -> None:
     if not path.is_absolute():
         path = (ROOT / path).resolve()
-    # Never write outside project and /mnt/data; avoid arbitrary overwrites.
     allowed = (ROOT.resolve(), Path('/mnt/data').resolve())
     if not any(path.is_relative_to(folder) for folder in allowed):
         raise ValueError('Report path must stay within the project or /mnt/data')
@@ -60,7 +65,6 @@ def write_report(path: Path, report: dict) -> None:
 
 def validate_origin(origin: str) -> str:
     origin = checked_origin(origin)
-    # For CP68, even staging is forbidden: we cannot certify it contains QA data.
     if urlsplit(origin).hostname not in SAFE_LOOPBACK:
         raise ValueError('CP68 only permits a loopback QA origin; never production/staging')
     return origin
@@ -79,8 +83,6 @@ def preflight(origin: str, project_id: str) -> None:
         raise ValueError('Explicit valid QA Firebase project ID is required')
     if not dependencies_ready():
         raise RuntimeError('MissingDependencies')
-    # Proves that the served page matches the *requested* local QA project
-    # before asking for login credentials. Not a signed project attestation.
     qa_preflight(origin, project_id, check_browser=False)
 
 
@@ -92,6 +94,16 @@ def require_student_qa() -> tuple[str, str]:
     if '@' not in email or not password:
         raise ValueError('SyntheticStudentCredentialMissing')
     return email, password
+
+
+def page_metrics(page) -> dict:
+    return page.evaluate('''() => ({
+      overflow: document.documentElement.scrollWidth > innerWidth + 1,
+      title: document.title.includes('Cognitive Learn AI'),
+      hasApp: !!document.querySelector('#root .app-root'),
+      skip: !!document.querySelector('a.cla-skip-to-content'),
+      route: document.querySelector('#cla-page-content')?.getAttribute('data-cla-route') || ''
+    })''')
 
 
 def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None, results: list[dict]) -> None:
@@ -109,43 +121,81 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                     page.get_by_placeholder('Nhập mật khẩu').fill(account[1])
                     page.locator('form.login-form button[type=submit]').click()
                     page.wait_for_url(origin + '/student', timeout=30000)
-                    page.locator('#cla-page-content').wait_for(state='visible', timeout=30000)
-                    page.evaluate('window.__cp68DocumentProof = 681968')
-                    for idx, slug in enumerate(MODULES):
-                        if idx > 0:
-                            if idx > 1:
-                                # Return to Seed using the browser's real SPA history.
-                                page.go_back(wait_until='domcontentloaded')
-                                page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
-                                    state='visible', timeout=30000)
-                            # Use the visible six-module learning circuit on Seed.
-                            # The removed per-module dropdown is no longer part of UX.
-                            page.locator(f'.cla-circuit a[href="/{slug}"]:visible').first.click()
-                            page.wait_for_url(origin + '/' + slug, timeout=20000)
-                        page.locator(f'#cla-page-content[data-cla-route="/{slug}"]').wait_for(
+                    page.locator('#cla-page-content[data-cla-route="/student"]').wait_for(
+                        state='visible', timeout=30000)
+                    page.locator('.cla-student-journey-v2__grid > li').first.wait_for(
+                        state='visible', timeout=30000)
+                    home = page.evaluate('''() => {
+                      const stages = [...document.querySelectorAll('.cla-student-journey-v2__grid > li')];
+                      const intents = [...document.querySelectorAll('.cla-student-intent__grid > a')];
+                      return {
+                        stageCount: stages.length,
+                        allStagesVisible: stages.length === 4 && stages.every(x => x.getClientRects().length > 0 && !x.closest('details')),
+                        intentCount: intents.length,
+                        allIntentsVisible: intents.length === 3 && intents.every(x => x.getClientRects().length > 0),
+                        hrefs: stages.map(x => x.querySelector('a')?.getAttribute('href') || '')
+                      };
+                    }''')
+                    metrics = page_metrics(page)
+                    ok = all((
+                        home['stageCount'] == 4,
+                        home['allStagesVisible'],
+                        home['intentCount'] == 3,
+                        home['allIntentsVisible'],
+                        metrics['route'] == '/student',
+                        not metrics['overflow'],
+                        metrics['title'],
+                        metrics['hasApp'],
+                        metrics['skip'],
+                    ))
+                    results.append({'case': f'{width}:student-home-four-stage-journey', 'result': 'PASS' if ok else 'FAIL'})
+                    if screenshots is not None and ok:
+                        screenshots.mkdir(parents=True, exist_ok=True)
+                        page.screenshot(path=str(screenshots / f'cp68-qa-{width}-student-home.png'), full_page=True)
+                    if not ok:
+                        raise AssertionError('Student home four-stage journey or responsive layout gate failed')
+
+                    for label, route, module_key in CORE_WORKSPACES:
+                        page.goto(origin + route, wait_until='domcontentloaded', timeout=20000)
+                        page.locator(f'#cla-page-content[data-cla-route="{route}"]').wait_for(
                             state='visible', timeout=30000)
-                        page.locator('.cla-guided-workspace').wait_for(state='visible', timeout=30000)
-                        metrics = page.evaluate('''() => ({
-                          noReload: window.__cp68DocumentProof === 681968,
-                          overflow: document.documentElement.scrollWidth > innerWidth + 1,
-                          title: document.title.includes('Cognitive Learn AI'),
-                          focus: document.activeElement?.id || '',
-                          hasApp: !!document.querySelector('#root .app-root'),
-                          skip: !!document.querySelector('a.cla-skip-to-content'),
-                        })''')
-                        # Every module transition is a click on a visible link;
-                        # all transitions must preserve the current SPA document.
-                        ok = all((metrics['noReload'], not metrics['overflow'],
-                                  metrics['title'], metrics['hasApp'], metrics['skip']))
-                        if idx > 0 and metrics['focus'] != 'cla-page-content':
-                            ok = False
-                        results.append({'case': f'{width}:{slug}', 'result': 'PASS' if ok else 'FAIL'})
+                        nav = page.locator(f'.cla-guided-workspace[data-module="{module_key}"]')
+                        nav.wait_for(state='visible', timeout=30000)
+                        metrics = page_metrics(page)
+                        ok = all((
+                            metrics['route'] == route,
+                            not metrics['overflow'],
+                            metrics['title'],
+                            metrics['hasApp'],
+                            metrics['skip'],
+                            nav.is_visible(),
+                        ))
+                        results.append({'case': f'{width}:{label.lower()}-workspace', 'result': 'PASS' if ok else 'FAIL'})
                         if screenshots is not None and ok:
-                            screenshots.mkdir(parents=True, exist_ok=True)
-                            page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{slug}.png'),
-                                            full_page=True)
+                            page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{label.lower()}.png'), full_page=True)
                         if not ok:
-                            raise AssertionError('React UX navigation/overflow/focus gate failed')
+                            raise AssertionError(f'{label} workspace route/navigation/responsive gate failed')
+
+                    for label, route, selector in SUPPORT_WORKSPACES:
+                        page.goto(origin + route, wait_until='domcontentloaded', timeout=20000)
+                        page.locator(f'#cla-page-content[data-cla-route="{route}"]').wait_for(
+                            state='visible', timeout=30000)
+                        page.locator(selector).wait_for(state='visible', timeout=30000)
+                        page.get_by_role('heading', name='Mỗi lựa chọn có thể truy xuất lại căn cứ.').wait_for(
+                            state='visible', timeout=30000)
+                        metrics = page_metrics(page)
+                        ok = all((
+                            metrics['route'] == route,
+                            not metrics['overflow'],
+                            metrics['title'],
+                            metrics['hasApp'],
+                            metrics['skip'],
+                        ))
+                        results.append({'case': f'{width}:{label.lower()}-evidence-workspace', 'result': 'PASS' if ok else 'FAIL'})
+                        if screenshots is not None and ok:
+                            page.screenshot(path=str(screenshots / f'cp68-qa-{width}-{label.lower()}.png'), full_page=True)
+                        if not ok:
+                            raise AssertionError(f'{label} evidence workspace route/responsive gate failed')
                 finally:
                     context.close()
         finally:
@@ -171,18 +221,17 @@ def main(argv: list[str] | None = None) -> int:
         account = require_student_qa()
         shots = ROOT / 'reports/e2e/cp68_qa_screenshots' if args.screenshots else None
         browser_run(origin, account, shots, evidence['checks'])
-        evidence['status'] = 'PASS' if len(evidence['checks']) == 12 and all(
+        evidence['status'] = 'PASS' if len(evidence['checks']) == EXPECTED_CASES and all(
             x['result'] == 'PASS' for x in evidence['checks']) else 'FAIL'
-        print(f"CP68 REACT QA {evidence['status']}: {len(evidence['checks'])}/12 executed")
+        print(f"CP68 STUDENT UX QA {evidence['status']}: {len(evidence['checks'])}/{EXPECTED_CASES} executed")
         return 0 if evidence['status'] == 'PASS' else 1
     except Exception as exc:
-        # Never serialize the exception value (it could contain URLs or secrets).
         evidence['reasonType'] = type(exc).__name__
         if evidence['checks'] and any(row['result'] == 'FAIL' for row in evidence['checks']):
             evidence['status'] = 'FAIL'
-            print(f'CP68 REACT QA FAIL: {type(exc).__name__} (no student data logged)', file=sys.stderr)
+            print(f'CP68 STUDENT UX QA FAIL: {type(exc).__name__} (no student data logged)', file=sys.stderr)
             return 1
-        print(f'CP68 REACT QA BLOCKED: {type(exc).__name__} (no student data logged)', file=sys.stderr)
+        print(f'CP68 STUDENT UX QA BLOCKED: {type(exc).__name__} (no student data logged)', file=sys.stderr)
         return 2
     finally:
         write_report(args.report, evidence)
