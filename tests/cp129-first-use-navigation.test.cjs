@@ -5,12 +5,16 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
-test("CP129: the student dashboard keeps one clear first-use choice and defers the long explanation", () => {
+test("CP129: the student dashboard shows its first-use choices and four-stage explanation directly", () => {
   const page = read("src/page/seed/StudentPage.tsx");
   const intents = read("src/page/seed/components/StudentIntentGuide.tsx");
-  assert.match(page, /<StudentIntentGuide \/>/);
-  assert.match(page, /<details className="cla-student-home-method">[\s\S]*?<LearningCircuit/);
-  assert.match(page, /Muốn hiểu cách CLA hoạt động/);
+  const circuit = read("src/page/seed/components/LearningCircuit.tsx");
+  assert.match(page, /<StudentIntentGuide \/>[\s\S]*?<LearningCircuit/);
+  assert.doesNotMatch(page, /<details className="cla-student-home-method">/);
+  assert.doesNotMatch(page, /Muốn hiểu cách CLA hoạt động/);
+  assert.match(circuit, /Cách CLA đưa bạn từ dữ liệu đến quyết định/);
+  assert.match(circuit, /<ol className="cla-student-journey-v2__grid" aria-label="Bốn bước sử dụng Cognitive Learn AI">/);
+  for (const label of ["Tạo hồ sơ học tập", "Hiểu năng lực của bạn", "Khám phá ngành và trường", "Biến mục tiêu thành kế hoạch"]) assert.ok(circuit.includes(label), label);
   assert.match(intents, /Bạn đang cần CLA giúp điều gì\?/);
   for (const route of ['href: "/atlas/recommendations"', 'href: "/atlas/vietnam"', 'href: "/pronoia"']) {
     assert.ok(intents.includes(route), route);
@@ -52,7 +56,7 @@ test("CP129: the new workflow layer is responsive, dark-theme aware and reduced-
   const entry = read("src/styles.css");
   const css = read("src/styles/70-cla-first-use-workflows.css");
   assert.match(entry, /70-cla-first-use-workflows\.css/);
-  for (const token of ["cla-pronoia-start__steps", "cla-atlas-secondary-tools", "cla-student-home-method", "@media (max-width: 860px)", "@media (max-width: 640px)", 'data-theme="dark"', "prefers-reduced-motion"]) {
+  for (const token of ["cla-pronoia-start__steps", "cla-atlas-secondary-tools", "cla-pronoia-data-preview", "@media (max-width: 860px)", "@media (max-width: 640px)", 'data-theme="dark"', "prefers-reduced-motion"]) {
     assert.ok(css.includes(token), token);
   }
 });
