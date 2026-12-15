@@ -123,13 +123,34 @@ def require_student_qa() -> tuple[str, str]:
 
 
 def page_metrics(page) -> dict:
-    return page.evaluate('''() => ({
-      overflow: document.documentElement.scrollWidth > innerWidth + 1,
-      title: document.title.includes('Cognitive Learn AI'),
-      hasApp: !!document.querySelector('#root .app-root'),
-      skip: !!document.querySelector('a.cla-skip-to-content'),
-      route: document.querySelector('#cla-page-content')?.getAttribute('data-cla-route') || ''
-    })''')
+    return page.evaluate('''() => {
+      const root = document.documentElement;
+      const viewportWidth = innerWidth;
+      const overflowNodes = Array.from(document.querySelectorAll('body *')).map((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          className: typeof element.className === 'string' ? element.className.slice(0, 120) : '',
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          width: Math.round(rect.width),
+          position: style.position,
+          overflowX: style.overflowX,
+        };
+      }).filter(item => item.width > 0 && (item.right > viewportWidth + 2 || item.left < -2))
+        .sort((a, b) => b.right - a.right).slice(0, 12);
+      return {
+        overflow: root.scrollWidth > viewportWidth + 1,
+        scrollWidth: root.scrollWidth,
+        viewportWidth,
+        overflowNodes,
+        title: document.title.includes('Cognitive Learn AI'),
+        hasApp: !!document.querySelector('#root .app-root'),
+        skip: !!document.querySelector('a.cla-skip-to-content'),
+        route: document.querySelector('#cla-page-content')?.getAttribute('data-cla-route') || ''
+      };
+    }''')
 
 
 def complete_module_guide(page, module_key: str, width: int, results: list[dict]) -> None:
