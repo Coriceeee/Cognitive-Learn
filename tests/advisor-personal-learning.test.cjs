@@ -297,7 +297,7 @@ test('career advice cites this student profile, same-term transcript evidence an
   const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
   assert.match(answer,/Mục tiêu đang lưu trong ORIGO: ngành Khoa học dữ liệu \/ Trí tuệ nhân tạo · trường UIT/);
   assert.match(answer,/Lớp 10 8\.10\/10 · Lớp 11 8\.30\/10/);
-  assert.match(answer,/Toán 8\.5\/10 · Tin học 9\.2\/10/);
+  assert.match(answer,/Tin học 9\.2\/10 · Toán 8\.5\/10/);
   assert.match(answer,/Lập trình, dữ liệu và công nghệ số/);
   assert.match(answer,/Khoa học dữ liệu/);
   assert.match(answer,/SCI 72\/100 · MAS 65\/100 · CSL 58\/100/);
