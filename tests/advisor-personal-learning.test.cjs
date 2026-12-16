@@ -354,7 +354,7 @@ test('career advice incorporates structured self-reported activities, skills, va
   assert.match(answer,/Có sản phẩm demo và phản hồi của giáo viên/);
   assert.match(answer,/dữ liệu tự khai/);
   assert.match(answer,/không kết luận nghề phù hợp duy nhất hay xác suất thành công/);
-  assert.doesNotMatch(answer,/xác suất thành công\\s*(?:là|:|=)\\s*\\d/i);
+  assert.doesNotMatch(answer,/xác suất thành công\s*(?:là|:|=)\s*\d/i);
 });
 
 test('career advice never treats demo, admin-preview or another account transcript as this learner evidence',()=>{
