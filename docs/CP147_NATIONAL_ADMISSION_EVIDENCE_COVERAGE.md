@@ -63,13 +63,13 @@ The vocational provider register must remain separate from the university and Mi
 - Circular 76/2026/TT-BGDĐT governs vocational admission: https://vanban.chinhphu.vn/?docid=219555&orggroupid=4&pageid=27160
 - Circular 77/2026/TT-BGDĐT defines the vocational occupation catalogue: https://vanban.chinhphu.vn/?classid=1&docid=219658&pageid=27160&typegroupid=6
 
-The Ministry's specialized vocational database is a candidate authoritative source, but a public, complete, downloadable provider export has not yet been verified. The current public evidence is insufficient to create a complete vocational-provider census.
+The Ministry's specialized vocational database is a candidate authoritative source at https://gdnn.moet.gov.vn (the endpoint is referenced by a vocational college's official data-update plan); the current public access path and a complete downloadable provider export have not yet been verified. Obtain an authorized export or a public Ministry dataset before creating the provider register.
 
-The public-policy update on system restructuring reported 234 public vocational education institutions as of 2026-10-27 and stated that restructuring was continuing. That figure is a dated count of public institutions only; it is not a complete count of public and private vocational providers.
+The public-policy update on system restructuring reported 234 public vocational education institutions as of 2026-10-27 and stated that restructuring was continuing: https://xaydungchinhsach.chinhphu.vn/tap-trung-trien-khai-thuc-hien-quyet-liet-viec-sap-xep-co-so-giao-duc-dai-hoc-giao-duc-nghe-nghiep-119261102110104149.htm. That figure is a dated count of public institutions only; it is not a complete count of public and private vocational providers.
 
 ### 2027 admission monitoring
 
-The Ministry has begun the 2027 admissions planning and consultation cycle. CLA should monitor official Ministry guidance and each institution's own admission portal. A 2027 record must not be copied from 2026 or inferred from a draft announcement.
+The Ministry has begun the 2027 admissions planning and consultation cycle: https://dangcongsan.org.vn/tin-tuc-hoat-dong/hoi-nghi-trien-khai-cong-tac-tuyen-sinh-trinh-do-dai-hoc-cao-dang-nganh-giao-duc-mam-non-nam-2027.html. CLA should monitor official Ministry guidance and each institution's own admission portal. A 2027 record must not be copied from 2026 or inferred from a draft announcement.
 
 ## Evidence model requirements for the next tranche
 
