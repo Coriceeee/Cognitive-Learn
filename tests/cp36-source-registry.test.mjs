@@ -31,7 +31,7 @@ test('P1 scholarship search filters by country and label without claiming eligib
 test('P1 Atlas provenance distinguishes historical records from the 2027 tracking slot', () => {
   assert.equal(officialUniversities.length, 36);
   const yearRecords = officialUniversities.flatMap(item => item.years);
-  assert.equal(yearRecords.length, 57);
+  assert.equal(yearRecords.length, 61);
   assert.equal(officialUniversities.filter(item => item.years.length === 3).length, 12);
   assert.equal(admissionYears.length, 3);
   assert.deepEqual(admissionYearOptions, [2027, 2026, 2025, 2024]);
