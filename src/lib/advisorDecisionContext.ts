@@ -236,6 +236,7 @@ export function answerPersonalCareerAdvice(
       .slice(0,3)
     : [];
 
+  const askedForPersonalFit = /phu hop|nen chon|chon nganh/.test(norm(question));
   const lines: string[] = ['MÌNH ĐÃ ĐỐI CHIẾU HỒ SƠ ĐÃ XÁC MINH CỦA BẠN'];
   if (goalMajor || goalUniversity) {
     lines.push('- Mục tiêu đang lưu trong ORIGO: ' + [goalMajor ? 'ngành ' + goalMajor : '', goalUniversity ? 'trường ' + goalUniversity : ''].filter(Boolean).join(' · ') + '. Đây là nguyện vọng bạn đã khai báo, không phải kết luận hệ thống rằng ngành đó chắc chắn phù hợp.');
@@ -288,7 +289,9 @@ export function answerPersonalCareerAdvice(
 
   lines.push('GIỚI HẠN CỦA HỒ SƠ: ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; chưa có dữ liệu đã xác minh về sở thích nghề nghiệp, hoạt động bạn thích, giá trị công việc hoặc môi trường làm việc mong muốn. Vì vậy CLA chưa thể kết luận một ngành duy nhất chỉ từ điểm số.');
   lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
-  lines.push('Để mình thu hẹp hướng đi thay vì đoán sở thích: bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
+  lines.push(askedForPersonalFit
+    ? 'Để xác định hướng phù hợp hơn, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?'
+    : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
 
   return {
     answer: lines.join('\\n\\n'),
