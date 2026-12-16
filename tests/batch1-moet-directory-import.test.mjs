@@ -28,6 +28,14 @@ test("CP141 accepts semicolon exports and quoted delimiters without splitting in
   assert.equal(result.countMatchesReported,true);
 });
 
+test("CP145 requires an official STT value for every row before a source-complete declaration",()=>{
+  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\\n,ABC,Trường A\\n2,DEF,Trường B\\n',2);
+  assert.equal(result.sourceRowSource,"OFFICIAL_STT");
+  assert.equal(result.sourceRowsContiguous,true);
+  assert.equal(result.entries[0].sourceRowProvided,false);
+  assert.ok(result.entries[0].rowIssues.includes("SOURCE_ROW_FALLBACK_TO_CSV_ORDER"));
+});
+
 test("CP141 reports count mismatch and never treats a partial export as complete",()=>{
   const result=parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nAIS,HỌC VIỆN QUỐC TẾ\n',405);
   assert.equal(result.reportedUnits,405);

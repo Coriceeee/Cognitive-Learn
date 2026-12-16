@@ -18,13 +18,15 @@ if(arg>=0){
   if(typeof row.code!=='string'||!/^[A-Z0-9]{2,12}$/.test(row.code)||typeof row.name!=='string'||!row.name.trim()||row.name.length>300) throw Error('Invalid directory row');
   codeCounts.set(row.code,(codeCounts.get(row.code)??0)+1);
  }
+ const codeNames=new Map();
+ for(const row of doc.entries){if(!codeNames.has(row.code))codeNames.set(row.code,new Set());codeNames.get(row.code).add(row.name);}
  const duplicateCodes=[...codeCounts.entries()].filter(([,count])=>count>1).map(([code])=>code).sort();
  const duplicateCodeRows=doc.entries.filter(row=>codeCounts.get(row.code)>1).length;
  let duplicateSourceRows=[],sourceRowsContiguous=null;
  if(isV2){
   if(!Array.isArray(doc.duplicateCodes)||JSON.stringify(doc.duplicateCodes)!==JSON.stringify(duplicateCodes)||doc.duplicateCodeRows!==duplicateCodeRows) throw Error('Duplicate-code metadata does not match the source rows.');
   const sourceRows=doc.entries.map(row=>row.sourceRow);
-  if(sourceRows.some(row=>!Number.isSafeInteger(row)||row<1)||doc.entries.some(row=>typeof row.duplicateCode!=='boolean'||typeof row.duplicateNameConflict!=='boolean'||!Array.isArray(row.rowIssues))) throw Error('Invalid CP145 source-row provenance.');
+  if(sourceRows.some(row=>!Number.isSafeInteger(row)||row<1)||doc.entries.some(row=>typeof row.sourceRowProvided!=='boolean'||typeof row.duplicateCode!=='boolean'||typeof row.duplicateNameConflict!=='boolean'||!Array.isArray(row.rowIssues))) throw Error('Invalid CP145 source-row provenance.');
   const rowCounts=new Map();for(const row of sourceRows)rowCounts.set(row,(rowCounts.get(row)??0)+1);
   duplicateSourceRows=[...rowCounts.entries()].filter(([,count])=>count>1).map(([row])=>row).sort((a,b)=>a-b);
   const uniqueSourceRows=new Set(sourceRows);
@@ -33,13 +35,14 @@ if(arg>=0){
   if(doc.sourceRowSource!=='OFFICIAL_STT'&&doc.sourceRowSource!=='CSV_ROW_ORDER') throw Error('Unknown source-row provenance type.');
   const expectedDuplicateStatus=duplicateCodes.length?'PENDING_DUPLICATE_CODE_REVIEW':'NO_DUPLICATE_CODES';
   if(doc.duplicateReviewStatus!==expectedDuplicateStatus) throw Error('Duplicate review status does not match the source rows.');
-  if(doc.complete&&(doc.sourceRowSource!=='OFFICIAL_STT'||!sourceRowsContiguous||duplicateSourceRows.length)) throw Error('A complete source manifest requires continuous official STT values.');
+  if(doc.complete&&(doc.sourceRowSource!=='OFFICIAL_STT'||!doc.entries.every(row=>row.sourceRowProvided)||!sourceRowsContiguous||duplicateSourceRows.length)) throw Error('A complete source manifest requires continuous official STT values.');
  }else{
   const seen=new Set();for(const row of doc.entries){if(seen.has(row.code))throw Error('Legacy v1 directory manifest contains duplicate codes.');seen.add(row.code);}
  }
  const entries=doc.entries.map(row=>{
   const duplicate=isV2&&codeCounts.get(row.code)>1;
   if(isV2&&row.duplicateCode!==duplicate)throw Error('Row duplicate-code flag does not match source rows.');
+  if(isV2&&row.duplicateNameConflict!==(duplicate&&(codeNames.get(row.code)?.size??0)>1))throw Error('Duplicate-name conflict flag does not match source rows.');
   if(duplicate&&row.localId!==null)throw Error('Duplicate-code rows must remain unmapped until manual resolution.');
   if(!(row.localId===null||typeof row.localId==='string'&&localIds.has(row.localId)&&!mapped.has(row.localId))) throw Error('Invalid or ambiguous local institution crosswalk.');
   if(row.localId)mapped.add(row.localId);

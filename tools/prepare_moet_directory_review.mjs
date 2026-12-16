@@ -8,8 +8,8 @@ const reviewedComplete=process.argv.includes("--reviewed-complete");
 if(process.argv.slice(2).some(arg=>arg.startsWith("--")&&!["--input","--as-of","--output","--reviewed-complete"].includes(arg))) throw new Error("Tham số không được hỗ trợ.");
 if(!input||!asOf||!output||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(asOf)) throw new Error("Cách dùng: node --experimental-strip-types tools/prepare_moet_directory_review.mjs --input <csv> --as-of YYYY-MM-DD --output <json> [--reviewed-complete]");
 const parsed=parseMoetDirectoryCsv(readFileSync(resolve(input),"utf8"),officialMoetDirectorySource.reportedUnits);
-if(reviewedComplete&&(!parsed.countMatchesReported||parsed.sourceRowSource!=="OFFICIAL_STT"||!parsed.sourceRowsContiguous||parsed.duplicateSourceRows.length)) {
-  throw new Error("Không thể đánh dấu hoàn chỉnh: cần đủ số dòng theo nguồn, STT chính thức liên tục và không trùng; mã đơn vị trùng vẫn được giữ để rà soát riêng.");
+if(reviewedComplete&&(!parsed.countMatchesReported||parsed.sourceRowSource!=="OFFICIAL_STT"||!parsed.entries.every(entry=>entry.sourceRowProvided)||!parsed.sourceRowsContiguous||parsed.duplicateSourceRows.length)) {
+  throw new Error("Không thể đánh dấu hoàn chỉnh: cần đủ số dòng theo nguồn, mọi dòng có STT chính thức liên tục và không trùng; mã đơn vị trùng vẫn được giữ để rà soát riêng.");
 }
 const manifest={
   schema:"cla-moet-directory-review-v2",source:officialMoetDirectorySource.url,
