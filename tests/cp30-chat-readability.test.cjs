@@ -74,3 +74,11 @@ test('CP30 preserves mascot, assistant routing and accessible keyboard treatment
   assert.match(css, /@media \(max-width: 480px\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
+
+test('CLA chat composer stays editable when Firestore history is unavailable', () => {
+  assert.match(chat, /disabled=\{loading \|\| !authenticated\}/);
+  assert.match(chat, /historyStatus === "error" \? "Nhập câu hỏi/);
+  assert.match(chat, /historyStatus === "loading"/);
+  assert.match(chat, /Firestore đang từ chối quyền lưu lịch sử CLA/);
+  assert.doesNotMatch(chat, /disabled=\{loading \|\| !authenticated \|\| historyStatus!==["']ready["']\}/);
+});
