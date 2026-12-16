@@ -1257,6 +1257,54 @@ test('P143-08 assistant conversations are consent-gated for new writes but remai
   await assertSucceeds(deleteDoc(target));
 });
 
+// CP144 — owner-scoped career exploration profile. Inputs are self-reported, not a diagnosis.
+const careerExplorationRecord = (uid = UID.student, extra = {}) => ({
+  userId: uid, schemaVersion: 1, revision: 1,
+  ratings: { technology: 4, engineering: 2 },
+  conditionAnswers: { technology: { first: 'YES', second: 'UNSURE' } },
+  combineWithAcademic: true, interestWeight: 60, updatedAt: serverTimestamp(), ...extra,
+});
+const careerExplorationRef = (db, uid = UID.student) => doc(db, 'career_exploration_profiles', uid);
+test('P144-01 student can create and read only their own career exploration profile', async () => {
+  const db = dbAs(UID.student);
+  await assertSucceeds(setDoc(careerExplorationRef(db), careerExplorationRecord()));
+  const saved = await assertSucceeds(getDoc(careerExplorationRef(db)));
+  assert.equal(saved.data().ratings.technology, 4);
+  assert.equal(saved.data().conditionAnswers.technology.second, 'UNSURE');
+  assert.equal(saved.data().interestWeight, 60);
+});
+test('P144-02 career profile rejects invalid ratings, answers, weights and unknown fields', async () => {
+  const db = dbAs(UID.student);
+  for (const forged of [
+    { ratings: { technology: 5 } }, { ratings: { technology: 2.5 } }, { ratings: { unknownDomain: 4 } },
+    { conditionAnswers: { technology: { first: 'MAYBE' } } }, { conditionAnswers: { technology: { third: 'YES' } } },
+    { interestWeight: 101 }, { combineWithAcademic: 'true' }, { extraPrivateField: 'not-allowed' }, { userId: UID.other },
+  ]) await assertFails(setDoc(careerExplorationRef(db), careerExplorationRecord(UID.student, forged)));
+});
+test('P144-03 career profile updates require a monotonic revision and reject stale writers', async () => {
+  const db = dbAs(UID.student), target = careerExplorationRef(db);
+  await assertSucceeds(setDoc(target, careerExplorationRecord()));
+  await assertSucceeds(updateDoc(target, { ratings: { technology: 3 }, revision: 2, updatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(target, { ratings: { technology: 1 }, revision: 2, updatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(target, { ratings: { technology: 1 }, revision: 4, updatedAt: serverTimestamp() }));
+});
+test('P144-04 career profile denies other students, teachers, parents, admins, anonymous users and list reads', async () => {
+  const owner = dbAs(UID.student);
+  await assertSucceeds(setDoc(careerExplorationRef(owner), careerExplorationRecord()));
+  for (const uid of [UID.other, UID.teacher, UID.parent, UID.admin]) await assertFails(getDoc(careerExplorationRef(dbAs(uid))));
+  await assertFails(getDoc(careerExplorationRef(anonymous())));
+  await assertFails(getDocs(collection(owner, 'career_exploration_profiles')));
+  await assertFails(setDoc(careerExplorationRef(dbAs(UID.admin)), careerExplorationRecord(UID.admin)));
+});
+test('P144-05 consent withdrawal blocks new career writes but owner may read and delete their record', async () => {
+  const db = dbAs(UID.student), target = careerExplorationRef(db);
+  await assertSucceeds(setDoc(target, careerExplorationRecord()));
+  await assertSucceeds(setDoc(ref(db, 'student_consents', UID.student), studentConsent(UID.student, false)));
+  await assertSucceeds(getDoc(target));
+  await assertFails(updateDoc(target, { ratings: { technology: 2 }, revision: 2, updatedAt: serverTimestamp() }));
+  await assertSucceeds(deleteDoc(target));
+});
+
 test('P143-09 account preference and calendar records cannot be read by teacher, parent or other student',async()=>{
   await assertSucceeds(setDoc(ref(dbAs(UID.student),'student_preferences',UID.student),preferences(UID.student)));
   await assertSucceeds(setDoc(ref(dbAs(UID.student),'exam_calendars',UID.student),examCalendar(UID.student)));

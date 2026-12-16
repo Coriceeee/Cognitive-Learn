@@ -430,6 +430,60 @@ service cloud.firestore {
       allow delete: if selfAcademicOwner(uid);
     }
 
+    // CP144 — owner-scoped self-reported career exploration, never a psychometric result.
+    function validCareerAnswer(value) { return value in ['YES', 'NO', 'UNSURE']; }
+    function validCareerConditionPair(value) {
+      return value is map && value.keys().hasOnly(['first', 'second'])
+        && (!('first' in value) || validCareerAnswer(value.first))
+        && (!('second' in value) || validCareerAnswer(value.second));
+    }
+    function validCareerRatings(value) {
+      return value is map
+        && value.keys().hasOnly(['technology','engineering','health','business','humanities','education','science','law','creative'])
+        && (!('technology' in value) || value.technology is int && value.technology >= 0 && value.technology <= 4)
+        && (!('engineering' in value) || value.engineering is int && value.engineering >= 0 && value.engineering <= 4)
+        && (!('health' in value) || value.health is int && value.health >= 0 && value.health <= 4)
+        && (!('business' in value) || value.business is int && value.business >= 0 && value.business <= 4)
+        && (!('humanities' in value) || value.humanities is int && value.humanities >= 0 && value.humanities <= 4)
+        && (!('education' in value) || value.education is int && value.education >= 0 && value.education <= 4)
+        && (!('science' in value) || value.science is int && value.science >= 0 && value.science <= 4)
+        && (!('law' in value) || value.law is int && value.law >= 0 && value.law <= 4)
+        && (!('creative' in value) || value.creative is int && value.creative >= 0 && value.creative <= 4);
+    }
+    function validCareerConditionAnswers(value) {
+      return value is map
+        && value.keys().hasOnly(['technology','engineering','health','business','humanities','education','science','law','creative'])
+        && (!('technology' in value) || validCareerConditionPair(value.technology))
+        && (!('engineering' in value) || validCareerConditionPair(value.engineering))
+        && (!('health' in value) || validCareerConditionPair(value.health))
+        && (!('business' in value) || validCareerConditionPair(value.business))
+        && (!('humanities' in value) || validCareerConditionPair(value.humanities))
+        && (!('education' in value) || validCareerConditionPair(value.education))
+        && (!('science' in value) || validCareerConditionPair(value.science))
+        && (!('law' in value) || validCareerConditionPair(value.law))
+        && (!('creative' in value) || validCareerConditionPair(value.creative));
+    }
+    function validCareerExplorationProfile(uid) {
+      let data = request.resource.data;
+      return studentMayPersist(uid)
+        && data.keys().hasOnly(['userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight','updatedAt'])
+        && data.keys().hasAll(['userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight','updatedAt'])
+        && data.userId == uid && data.schemaVersion == 1
+        && data.revision is int && data.revision >= 1
+        && validCareerRatings(data.ratings) && validCareerConditionAnswers(data.conditionAnswers)
+        && data.combineWithAcademic is bool
+        && data.interestWeight is int && data.interestWeight >= 0 && data.interestWeight <= 100
+        && data.updatedAt == request.time;
+    }
+    match /career_exploration_profiles/{uid} {
+      allow get: if studentOwns(uid);
+      allow list: if false;
+      allow create: if validCareerExplorationProfile(uid) && request.resource.data.revision == 1;
+      allow update: if validCareerExplorationProfile(uid)
+        && request.resource.data.revision == resource.data.get('revision', 0) + 1;
+      allow delete: if studentOwns(uid);
+    }
+
     function validAdvisorTurn(uid) {
       let data = request.resource.data;
       return ownerRecord(uid)

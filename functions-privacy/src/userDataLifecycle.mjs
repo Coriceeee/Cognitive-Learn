@@ -14,6 +14,7 @@ export const USER_DATA_ROOT_COLLECTIONS = Object.freeze([
   "learning_profiles",
   "student_transcripts",
   "atlas_workspaces",
+  "career_exploration_profiles",
   "atlas_aspiration_drafts",
   "orion_drafts",
   "pulse_drafts",
