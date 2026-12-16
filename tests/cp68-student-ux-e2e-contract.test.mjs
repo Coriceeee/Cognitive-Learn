@@ -68,6 +68,6 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
   assert.match(workflow, /CP31 \+ CP68/);
   assert.match(harness, /35 Student UX cases/);
-  assert.match(workflow, /31 Student browser acceptance/);
+  assert.match(workflow, /35 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });
