@@ -1,0 +1,86 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  admissionCoverageYears,
+  officialUniversities,
+} from "../src/data/officialAdmissionSources.ts";
+import { buildAdmissionEvidenceCoverage } from "../src/lib/admissionEvidenceCoverage.ts";
+
+const coverage = buildAdmissionEvidenceCoverage();
+
+test("CP147 coverage matrix is bounded to the curated registry, not a national denominator", () => {
+  assert.equal(coverage.scope, "CURATED_REGISTRY_ONLY");
+  assert.equal(coverage.nationalDenominator, null);
+  assert.equal(coverage.rows.length, officialUniversities.length * admissionCoverageYears.length);
+  assert.equal(coverage.rows.length, 144);
+  assert.equal(coverage.summary.find((row) => row.year === 2026)?.registryInstitutions, 36);
+});
+
+test("CP147 2026 source, method, cutoff and programme coverage matches the existing audited baseline", () => {
+  const row = coverage.summary.find((item) => item.year === 2026);
+  assert.equal(row?.institutionsWithSources, 36);
+  assert.equal(row?.methodsReviewed, 20);
+  assert.equal(row?.institutionsWithCutoffs, 17);
+  assert.equal(row?.institutionsWithProgrammes, 19);
+  assert.equal(row?.institutionsWithMappedCombinations, 9);
+  assert.ok((row?.institutionsWithPublishedQuotas ?? 0) > 0);
+});
+
+test("CP147 2025 and 2024 history remains separate and is not filled from 2026", () => {
+  const y2025 = coverage.summary.find((row) => row.year === 2025);
+  const y2024 = coverage.summary.find((row) => row.year === 2024);
+  assert.equal(y2025?.institutionsWithSources, 13);
+  assert.equal(y2025?.methodsReviewed, 7);
+  assert.equal(y2025?.institutionsWithCutoffs, 3);
+  assert.equal(y2024?.institutionsWithSources, 12);
+  assert.equal(y2024?.methodsReviewed, 8);
+  assert.equal(y2024?.institutionsWithCutoffs, 3);
+  const ftu = coverage.rows.find((row) => row.institutionId === "ftu" && row.year === 2025);
+  assert.equal(ftu?.methodsStatus, "SOURCE_AVAILABLE_NEEDS_METHOD_REVIEW");
+  assert.equal(ftu?.counts.cutoffRecords, 0);
+});
+
+test("CP147 2027 missing records are monitoring tasks, never a claim that a school has not published", () => {
+  const row = coverage.rows.find((item) => item.institutionId === "hust" && item.year === 2027);
+  assert.equal(row?.sourceStatus, "NOT_IN_LOCAL_REGISTRY");
+  assert.equal(row?.methodsStatus, "NO_YEAR_SOURCE_IN_LOCAL_REGISTRY");
+  assert.equal(row?.priority, "P1_2027_MONITOR");
+  assert.match(row?.note ?? "", /không phải bằng chứng trường chưa công bố/);
+  assert.ok(coverage.tasks.some((task) =>
+    task.institutionId === "hust" &&
+    task.year === 2027 &&
+    task.action === "CHECK_2027_OFFICIAL_SOURCE",
+  ));
+  assert.equal(row?.missingFacets.includes("cutoffs"), false);
+});
+
+test("CP147 quota and cutoff gaps are described as missing local evidence, not zero school policy", () => {
+  const row = coverage.rows.find((item) => item.institutionId === "hust" && item.year === 2026);
+  assert.ok(row);
+  assert.equal(row.cutoffStatus, "CUTOFF_RECORDS_PRESENT");
+  const withoutCutoff = coverage.rows.find((item) => item.institutionId === "tdtu" && item.year === 2025);
+  assert.equal(withoutCutoff?.cutoffStatus, "NO_LOCAL_CUTOFF_RECORDS");
+  assert.match(withoutCutoff?.note ?? "", /không phải độ phủ toàn quốc/);
+});
+
+test("CP147 exposes tuition, scholarship and structured eligibility as schema blockers", () => {
+  assert.deepEqual(
+    coverage.schemaGaps.map((item) => item.facet),
+    ["tuition", "scholarships", "eligibility"],
+  );
+  assert.ok(coverage.schemaGaps.every((item) => item.status === "NOT_STRUCTURED"));
+  assert.equal(coverage.taskCountsByFacet.official_source, 36);
+  assert.ok(coverage.tasks.every((task) => task.sourceUrl.startsWith("https://")));
+});
+
+test("CP147 injected source fixtures preserve exact school and year matching", () => {
+  const school = officialUniversities.find((item) => item.id === "ftu");
+  assert.ok(school);
+  const one = buildAdmissionEvidenceCoverage([school], [], []);
+  assert.equal(one.rows.length, admissionCoverageYears.length);
+  const y2026 = one.rows.find((item) => item.year === 2026);
+  assert.equal(y2026?.sourceStatus, "SOURCE_AVAILABLE");
+  assert.equal(y2026?.methodsStatus, "METHODS_REVIEWED");
+  assert.equal(y2026?.counts.cutoffRecords, 0);
+  assert.equal(y2026?.counts.programmeRecords, 0);
+});
