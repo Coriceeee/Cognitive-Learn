@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import {
   officialUniversities,
   officialAdmissionRegistryMeta,
@@ -208,4 +209,21 @@ test("import preserves duplicate codes and requires full row count before comple
   assert.equal(snapshot.completeForSource, true);
   assert.deepEqual(snapshot.duplicateCodes, ["ABC"]);
   assert.equal(snapshot.entries.length, 2);
+});
+
+test("CP146 Ministry admission units are searchable in the student discovery directory without upgrading evidence status", () => {
+  const ui = readFileSync("src/components/common/InstitutionDiscoveryDirectory.tsx", "utf8");
+  const summary = summarizeNationalAdmissionUnits();
+  assert.equal(summary.snapshotEntries, 20);
+  assert.equal(summary.sourceReportedUnits, 405);
+  assert.equal(summary.nationalDenominator, null);
+  assert.equal(summary.sourceComplete, false);
+  assert.equal(searchNationalAdmissionUnits("C05")[0].code, "C05");
+  assert.equal(nationalAdmissionUnits[0].evidenceStatus, "SOURCE_LISTED");
+  assert.match(ui, /searchNationalAdmissionUnits\(officialQuery\)/);
+  assert.match(ui, /officialSummary\.snapshotEntries/);
+  assert.match(ui, /officialSummary\.sourceReportedUnits/);
+  assert.match(ui, /Được liệt kê trên cổng Bộ · chưa xác minh ngành, phương thức hoặc chỉ tiêu tuyển sinh/);
+  assert.match(ui, /onChoose\(row\.name\)/);
+  assert.doesNotMatch(ui, /fetch\(|setDoc\(|localStorage|sessionStorage|dangerouslySetInnerHTML/);
 });
