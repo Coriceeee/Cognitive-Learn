@@ -7,6 +7,9 @@ import {
   institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
   officialMoetDirectorySource, vocationalProgrammeCatalogSource,
 } from "../../../lib/institutionDiscovery";
+import {
+  searchNationalAdmissionUnits, summarizeNationalAdmissionUnits,
+} from "../../../lib/nationalInstitutionCatalog";
 
 const methodOptions = Object.entries(methodLabels) as [AdmissionMethodTag, string][];
 
@@ -18,10 +21,13 @@ export default function OfficialAdmissionsExplorer() {
   const [directoryQuery, setDirectoryQuery] = useState("");
   const [directoryScope, setDirectoryScope] = useState<"ALL" | "REGISTRY_SOURCE" | "DISCOVERY_ONLY">("ALL");
   const [showAllDirectory, setShowAllDirectory] = useState(false);
+  const [ministryQuery, setMinistryQuery] = useState("");
   const results = useMemo(() => findOfficialUniversities(field, year, method), [field, year, method]);
   const yearStatus = getAdmissionYearStatus(year);
   const directoryRows = useMemo(() => searchInstitutions(directoryQuery, directoryScope), [directoryQuery, directoryScope]);
   const directorySummary = useMemo(() => institutionDiscoverySummary(), []);
+  const ministryRows = useMemo(() => searchNationalAdmissionUnits(ministryQuery), [ministryQuery]);
+  const ministrySummary = useMemo(() => summarizeNationalAdmissionUnits(), []);
   return (
     <section className="cla-source-explorer" id="atlas-official-admissions" aria-labelledby="atlas-source-title">
       <div className="cla-explorer-heading">
@@ -69,6 +75,25 @@ export default function OfficialAdmissionsExplorer() {
         })}
       </div>
       {results.length === 0 && <p className="cla-source-empty">Chưa có trường được xác minh cho bộ lọc này. Thử tìm lĩnh vực rộng hơn; không có kết quả không có nghĩa ngành/trường không tuyển.</p>}
+      <section className="cla-source-coverage" id="atlas-ministry-unit-directory" aria-labelledby="atlas-ministry-unit-directory-title">
+        <h2 id="atlas-ministry-unit-directory-title">Danh mục đơn vị tuyển sinh của Bộ GD&amp;ĐT</h2>
+        <p>Snapshot từ cổng tuyển sinh Bộ GD&amp;ĐT ngày {officialMoetDirectorySource.asOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
+        <p className="cla-source-caution" role="note">Danh mục trong CLA hiện chỉ là snapshot một phần, chưa phải danh sách đủ 405 đơn vị. Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
+        <label>Tìm theo mã đơn vị hoặc tên cơ sở
+          <input type="search" maxLength={120} value={ministryQuery} onChange={event => setMinistryQuery(event.target.value)} placeholder="Ví dụ: BKA, C05, dbdhss, Bách khoa…" />
+        </label>
+        <p className="cla-source-count" role="status">{ministryRows.length}/{ministrySummary.snapshotEntries} dòng trong snapshot khớp tìm kiếm.</p>
+        <ul className="cla-institution-directory">
+          {ministryRows.map(row => <li key={row.id}>
+            <strong>{row.name}</strong>
+            <small>Mã đơn vị Bộ: {row.code} · STT nguồn: {row.sourceRow}</small>
+            <small>{row.educationLevel === "HIGHER_EDUCATION" ? "Đại học / học viện" : row.educationLevel === "COLLEGE" ? "Cao đẳng" : "Chưa phân loại trình độ"} · {row.unitKind === "INSTITUTION" ? "Cơ sở đào tạo" : row.unitKind === "CAMPUS" ? "Cơ sở / phân hiệu" : "Chưa xác định loại đơn vị"}</small>
+            {row.parentCode && <small>Mã đơn vị mẹ được ghi nhận trong snapshot: {row.parentCode}</small>}
+            <small>Chỉ xác nhận có tên trong nguồn Bộ · chưa xác minh ngành tuyển sinh theo năm.</small>
+          </li>)}
+        </ul>
+        {ministryRows.length === 0 && <p className="cla-source-empty">Không tìm thấy mã hoặc tên trong 20 dòng snapshot hiện có. Điều này không có nghĩa đơn vị không nằm trong danh mục đầy đủ của Bộ.</p>}
+      </section>
       <section className="cla-source-coverage" id="atlas-institution-directory" aria-labelledby="atlas-institution-directory-title">
         <h2 id="atlas-institution-directory-title">Danh mục cơ sở đại học đang đối chiếu</h2>
         <p>Danh mục này có {directorySummary.surveyEntries} tên cơ sở từ khảo sát Bộ GD&amp;ĐT tại thời điểm {institutionDiscoverySource.asOf}; {directorySummary.explicitlyLinked} tên đã được liên kết tường minh với registry nguồn của CLA, {directorySummary.discoveryOnly} tên mới ở mức phát hiện. Đây là danh sách khảo sát một phần, không phải mẫu số toàn quốc và không bao gồm đầy đủ các trường cao đẳng.</p>

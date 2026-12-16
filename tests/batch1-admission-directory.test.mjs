@@ -30,6 +30,16 @@ test("Batch 1 CP141 preserves existing 2026 sources and explicitly reports parti
   assert.equal(officialAdmissionRegistryMeta.lastReviewedAt,"2026-11-11");
 });
 
+test("Batch 1 CP141 exposes the official Ministry snapshot separately from the partial discovery survey",()=>{
+  const ui=readFileSync("src/page/atlas/components/OfficialAdmissionsExplorer.tsx","utf8");
+  assert.match(ui,/Danh mục đơn vị tuyển sinh của Bộ/);
+  assert.match(ui,/searchNationalAdmissionUnits/);
+  assert.match(ui,/summarizeNationalAdmissionUnits/);
+  assert.match(ui,/snapshotEntries/);
+  assert.match(ui,/Chỉ xác nhận có tên trong nguồn Bộ/);
+  assert.match(ui,/chưa phải danh sách đủ 405 đơn vị/);
+});
+
 test("Batch 1 CP141 institution discovery remains a partial survey index, not a national denominator",()=>{
   const summary=institutionDiscoverySummary();
   assert.equal(summary.scope,"PARTIAL_DISCOVERY_INDEX");
