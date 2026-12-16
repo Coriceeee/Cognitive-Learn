@@ -43,7 +43,7 @@ test('CP68 checks the current always-visible student journey, seven module guide
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
   assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v6'/);
-  assert.match(runner, /VIEWPORTS = \\(\\(1280, 800\\), \\(768, 1024\\), \\(390, 844\\)\\)/);
+  assert.ok(runner.includes("VIEWPORTS = ((1280, 800), (768, 1024), (390, 844))"));
   assert.match(runner, /def exercise_assistant_chat\(page, width: int, height: int, results: list\[dict\]\)/);
   assert.match(runner, /get_by_role\('button', name='Mở trợ lý CLA'\)/);
   assert.match(runner, /get_by_label\('Câu hỏi cho trợ lý'\)/);
