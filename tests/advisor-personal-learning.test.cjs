@@ -15,7 +15,7 @@ function load(file){
   return mod.exports;
 }
 const root=path.resolve(__dirname,'..');
-const {answerPersonalLearningAdvice,isPersonalLearningAdviceQuestion,isFocusLearningAdviceRequest,additionalDailyStudyHours}=load(path.join(root,'src/lib/advisorDecisionContext.ts'));
+const {answerPersonalLearningAdvice,answerPersonalCareerAdvice,isPersonalCareerAdviceQuestion,isPersonalLearningAdviceQuestion,isFocusLearningAdviceRequest,additionalDailyStudyHours}=load(path.join(root,'src/lib/advisorDecisionContext.ts'));
 const makeState=(subjects,overrides={})=>({
   data:{terms:[{grade:'grade12',semester:'semester2',subjects}],subjects:[],currentSubjects:[],yearly:{grade10:null,grade11:null,grade12:null},updatedAt:null},
   status:'ready',source:'student_transcripts',userId:'student-A',...overrides
@@ -267,4 +267,82 @@ test('focused-subject scenario never invents a timetable when weekly hours are m
   assert.match(focused,/môn có điểm thấp nhất/);
   assert.match(focused,/chưa có số giờ học\/tuần đã xác minh/);
   assert.doesNotMatch(focused,/khoảng \d+\.\d giờ mỗi tuần/);
+});
+
+test('career questions are handled as personal guidance, while specific admissions facts stay source-gated',()=>{
+  for(const q of ['Tôi nên chọn ngành học như thế nào?','Em nên chọn ngành nào?','Ngành nào phù hợp với tôi?','Tư vấn hướng nghiệp cho em']) {
+    assert.equal(isPersonalCareerAdviceQuestion(q),true,q);
+    assert.equal(isPersonalLearningAdviceQuestion(q),false,q);
+  }
+  for(const q of ['Điểm chuẩn ngành CNTT năm 2026?','Học phí ngành Y khoa?','Mã ngành Khoa học dữ liệu là gì?']) {
+    assert.equal(isPersonalCareerAdviceQuestion(q),false,q);
+  }
+});
+
+test('career advice cites this student profile, same-term transcript evidence and explains limits',()=>{
+  const context=makeContext(makeState([
+    row('Toán',8.5),row('Tin học',9.2),row('Vật lý',7.8),row('Hóa học',7.4),
+    row('Sinh học',8.0),row('Ngữ văn',7.6),row('Tiếng Anh',8.1),
+    row('Lịch sử',7.2),row('Địa lý',7.5)
+  ]),{
+    hasProfile:true,loading:false,syncing:false,isAdminPreview:false,
+    profile:{targetMajor:'Khoa học dữ liệu / Trí tuệ nhân tạo',targetUniversity:'UIT'},
+    dynamicState:{
+      scope:'student',
+      academic:{gpa10:8.1,gpa11:8.3,gpa12:null,overall:8.2},
+      behavior:{hours:8,practice:2,completion:75,motivation:70},
+      cognitive:{SCI:72,MAS:65,CSL:58}
+    }
+  });
+  const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
+  assert.match(answer,/Mục tiêu đang lưu trong ORIGO: ngành Khoa học dữ liệu \/ Trí tuệ nhân tạo · trường UIT/);
+  assert.match(answer,/Lớp 10 8\.10\/10 · Lớp 11 8\.30\/10/);
+  assert.match(answer,/Toán 8\.5\/10 · Tin học 9\.2\/10/);
+  assert.match(answer,/Lập trình, dữ liệu và công nghệ số/);
+  assert.match(answer,/Khoa học dữ liệu/);
+  assert.match(answer,/SCI 72\/100 · MAS 65\/100 · CSL 58\/100/);
+  assert.match(answer,/proxy thử nghiệm/);
+  assert.match(answer,/chưa có dữ liệu đã xác minh về sở thích nghề nghiệp/);
+  assert.match(answer,/bạn thích hoạt động nào nhất/);
+  assert.doesNotMatch(answer,/điểm phù hợp nghề nghiệp|xác suất phù hợp|xác suất đỗ/);
+  assert.doesNotMatch(answer,/student-A|UIT.*xác suất/);
+});
+
+test('career advice never treats demo, admin-preview or another account transcript as this learner evidence',()=>{
+  const base=makeContext(makeState([row('Toán',9),row('Tin học',10)]),{
+    hasProfile:true,loading:false,syncing:false,
+    profile:{targetMajor:'CNTT'},
+    dynamicState:{scope:'student',academic:{},behavior:{},cognitive:{}}
+  });
+  const demo=answerPersonalCareerAdvice({...base,dynamicState:{scope:'demo'}},'student-A','Chọn ngành nào?').answer;
+  assert.match(demo,/DEMO/);
+  assert.doesNotMatch(demo,/Toán 9/);
+  const admin=answerPersonalCareerAdvice({...base,isAdminPreview:true},'student-A','Chọn ngành nào?').answer;
+  assert.match(admin,/quản trị viên/);
+  assert.doesNotMatch(admin,/Toán 9/);
+  const cross=answerPersonalCareerAdvice(makeContext(makeState([row('Toán',9),row('Tin học',10)],{userId:'student-B'})), 'student-A','Chọn ngành nào?').answer;
+  assert.match(cross,/chưa có hồ sơ ORIGO hoặc học bạ đã xác minh/);
+  assert.doesNotMatch(cross,/Toán 9/);
+});
+
+test('career advice uses latest available term only and does not infer strengths from provisional or stale marks',()=>{
+  const state=makeState([row('Toán',null,'PARTIAL'),row('Tin học',null,'PARTIAL')]);
+  state.data.terms.unshift({grade:'grade11',semester:'semester2',subjects:[row('Toán',9),row('Tin học',9.5)]});
+  const context=makeContext(state,{hasProfile:true,loading:false,syncing:false,profile:{targetMajor:'CNTT'},dynamicState:{scope:'student',academic:{},behavior:{},cognitive:{}}});
+  const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
+  assert.match(answer,/học kỳ gần nhất có dữ liệu là Lớp 12 · Học kỳ II/);
+  assert.match(answer,/chỉ có điểm tạm tính/);
+  assert.doesNotMatch(answer,/Lớp 11|Toán 9\.0|Tin học 9\.5/);
+});
+
+test('floating assistant routes career guidance locally before Gemini and does not transmit student profile data',()=>{
+  const chat=readFileSync(path.join(root,'src/components/common/FloatingAdvisorChat.tsx'),'utf8');
+  assert.match(chat,/isPersonalCareerAdviceQuestion\(message\)/);
+  assert.match(chat,/answerPersonalCareerAdvice\(studentContext, ownerUid, message\)/);
+  const localIndex=chat.indexOf('answerPersonalCareerAdvice(studentContext');
+  const remoteIndex=chat.indexOf('fetch(`${getClaApiBaseUrl()}/api/gemini-chat');
+  assert.ok(localIndex>=0&&remoteIndex>=0&&localIndex<remoteIndex);
+  assert.match(chat,/privateIntent: "career"/);
+  assert.match(chat,/no student profile is sent to Gemini/i);
+  assert.match(chat,/body: JSON\.stringify\(\{ version: 1, message, history: past, pageContext \}\)/);
 });
