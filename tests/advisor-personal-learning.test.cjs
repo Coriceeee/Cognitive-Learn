@@ -40,6 +40,28 @@ test('detects Vietnamese improvement and subject-priority questions with or with
   }
 });
 
+test('routes profile-based school choice by named field to local career advice',()=>{
+  const question='Nếu thích công nghệ thông tin dựa vào điểm của tui thì sẽ chọn dc trường nào?';
+  assert.equal(isPersonalCareerAdviceQuestion(question),true);
+  assert.equal(isPersonalCareerAdviceQuestion('Điểm chuẩn HUST 2026?'),false);
+});
+
+test('school-choice advice uses same-term verified marks and source-backed Atlas programmes',()=>{
+  const context=makeContext(makeState([
+    row('Toán',8.4),row('Vật lý',8.2),row('Tin học',9.1),row('Tiếng Anh',8.5),
+    row('Hóa học',7.7),row('Ngữ văn',7.5)
+  ]));
+  const question='Nếu thích công nghệ thông tin dựa vào điểm của tui thì sẽ chọn dc trường nào?';
+  const result=answerPersonalCareerAdvice(context,'student-A',question);
+  assert.match(result.answer,/MÌNH ĐÃ ĐỐI CHIẾU HỒ SƠ ĐÃ XÁC MINH CỦA BẠN/);
+  assert.match(result.answer,/ĐỐI CHIẾU TRƯỜNG CÓ NGÀNH LIÊN QUAN|CHƯA CÓ TRƯỜNG NÀO ĐỦ BẰNG CHỨNG/);
+  assert.match(result.answer,/dữ liệu tuyển sinh 2026|danh mục 2026/);
+  assert.match(result.answer,/điểm học bạ tham khảo|chưa có tổ hợp công bố khớp/);
+  assert.match(result.answer,/Bạn dự định xét tuyển theo học bạ/);
+  assert.equal(result.destination,'/atlas/vietnam');
+  assert.doesNotMatch(result.answer,/CLA chưa có đủ bằng chứng để kết luận ngành\/trường phù hợp/);
+});
+
 test('routes explicit daily study-time increases into local learning advice and parses hours',()=>{
   for (const q of ['Nếu tui tăng 2 tiếng học mỗi ngày?','Nếu tăng thêm 2 giờ mỗi ngày','Mỗi ngày học thêm 1 tiếng']) {
     assert.equal(isPersonalLearningAdviceQuestion(q),true,q);
