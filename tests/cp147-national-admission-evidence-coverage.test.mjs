@@ -69,7 +69,7 @@ test("CP147 exposes tuition, scholarship and structured eligibility as schema bl
     ["tuition", "scholarships", "eligibility"],
   );
   assert.ok(coverage.schemaGaps.every((item) => item.status === "NOT_STRUCTURED"));
-  assert.equal(coverage.taskCountsByFacet.official_source, 36);
+  assert.equal(coverage.taskCountsByFacet.official_source, 83);
   assert.ok(coverage.tasks.every((task) => task.sourceUrl.startsWith("https://")));
 });
 
