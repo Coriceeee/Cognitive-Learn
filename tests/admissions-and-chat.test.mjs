@@ -5,7 +5,7 @@ import { verifiedPrograms, parseScore30, historicalGap } from "../src/data/verif
 import { internationalRoutes } from "../src/data/internationalPathways.ts";
 import { countryCatalog, findCountry, searchCountries } from "../src/data/globalCountryCatalog.ts";
 import { domesticInternationalPrograms } from "../src/data/domesticInternationalPrograms.ts";
-import { ADVISOR_PAGE_CONTEXTS, advisorPageContextFromPath, advisorSuggestionsFor, normaliseAdvisorHistory, prepareAdvisorMessage, routeAdvisorQuestion, safeAdvisorDestination, safeAdvisorPageContext } from "../src/lib/advisorChatPolicy.ts";
+import { ADVISOR_PAGE_CONTEXTS, advisorPageContextFromPath, advisorSuggestionsFor, normaliseAdvisorHistory, prepareAdvisorMessage, routeAdvisorQuestion, safeAdvisorDestination, safeAdvisorPageContext, shouldAbstainFromGeneratedAdmissionAnswer } from "../src/lib/advisorChatPolicy.ts";
 import { readFileSync } from "node:fs";
 
 test("CP25-01: Curated universities have sourced years without inventing unverified archives", () => {
@@ -399,3 +399,18 @@ test('CP141-03 page context requires an exact workspace boundary', () => {
   assert.equal(advisorPageContextFromPath('/atlas/study-abroad-invalid'),'atlas');
   assert.equal(advisorPageContextFromPath('/admin/audit'),'admin');
 });
+
+test("CAREER-01: open-ended career guidance is not replaced by the admission-source abstention", () => {
+  const question = "Tôi nên chọn ngành học như thế nào?";
+  const generated = "Hãy đối chiếu 4 yếu tố: sở thích, năng lực, môi trường làm việc và điều kiện thực tế. Sau đó trải nghiệm 2–3 nhóm ngành trước khi chốt.";
+  assert.equal(shouldAbstainFromGeneratedAdmissionAnswer(question, [], generated), false);
+});
+
+test("CAREER-02: specific admission facts and their dependent follow-ups still require verified sources", () => {
+  const answer = "Điểm chuẩn của ngành này là 26,5 điểm trong năm 2026.";
+  assert.equal(shouldAbstainFromGeneratedAdmissionAnswer("Điểm chuẩn ngành Công nghệ thông tin năm 2026?", [], answer), true);
+  assert.equal(shouldAbstainFromGeneratedAdmissionAnswer("Cụ thể hơn?", [
+    { role: "user", text: "Điểm chuẩn ngành Công nghệ thông tin năm 2026?" },
+  ], answer), true);
+});
+
