@@ -73,7 +73,7 @@ test("CP136-05: NOESIS separates theoretical basis, current source fields, formu
 test("CP136-06: admission registry exposes source provenance and a stale-data review gate", () => {
   const registry = read("src/page/atlas/components/AtlasOfficialSourceRegistry.tsx");
   const data = read("src/data/officialAdmissionSources.ts");
-  assert.match(data, /lastReviewedAt: "2026-11-11"/);
+  assert.match(data, /lastReviewedAt: "2026-12-16"/);
   assert.match(data, /freshnessWindowDays: 14/);
   assert.match(data, /weekly_source_watch_with_human_review/);
   assert.match(registry, /Nguồn dữ liệu và nguyên tắc lựa chọn/);
