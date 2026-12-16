@@ -360,8 +360,11 @@ test('career advice uses latest available term only and does not infer strengths
 test('floating assistant routes career guidance locally before Gemini and does not transmit student profile data',()=>{
   const chat=readFileSync(path.join(root,'src/components/common/FloatingAdvisorChat.tsx'),'utf8');
   assert.match(chat,/isPersonalCareerAdviceQuestion\(message\)/);
-  assert.match(chat,/answerPersonalCareerAdvice\(studentContext, ownerUid, message\)/);
-  const localIndex=chat.indexOf('answerPersonalCareerAdvice(studentContext');
+  assert.match(chat,/loadCareerExplorationProfile\(ownerUid\)/);
+  assert.match(chat,/answerPersonalCareerAdvice\(\{/);
+  assert.match(chat,/careerExploration:savedCareerProfile\.profile/);
+  assert.match(chat,/careerExplorationStatus:savedCareerProfile\.status/);
+  const localIndex=chat.indexOf('answerPersonalCareerAdvice({');
   const remoteIndex=chat.indexOf('fetch(`${getClaApiBaseUrl()}/api/gemini-chat');
   assert.ok(localIndex>=0&&remoteIndex>=0&&localIndex<remoteIndex);
   assert.match(chat,/privateIntent: "career"/);

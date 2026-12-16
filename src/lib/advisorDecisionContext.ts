@@ -273,7 +273,7 @@ export function answerPersonalCareerAdvice(
   }else if(context?.careerExplorationStatus==='unavailable'){
     lines.push('- Chưa thể xác minh đánh giá sở thích đã lưu trong ATLAS vì quyền đọc Firestore chưa sẵn sàng; CLA không giả định hoặc tự điền sở thích.');
   }else{
-    lines.push('- Chưa có đánh giá sở thích nghề nghiệp được lưu trong ATLAS; CLA không tự suy ra sở thích từ điểm học bạ.');
+    lines.push('- Chưa có dữ liệu đã xác minh về sở thích nghề nghiệp được lưu trong ATLAS; CLA không tự suy ra sở thích từ điểm học bạ.');
   }
   if (goalMajor || goalUniversity) {
     lines.push('- Mục tiêu đang lưu trong ORIGO: ' + [goalMajor ? 'ngành ' + goalMajor : '', goalUniversity ? 'trường ' + goalUniversity : ''].filter(Boolean).join(' · ') + '. Đây là nguyện vọng bạn đã khai báo, không phải kết luận hệ thống rằng ngành đó chắc chắn phù hợp.');
