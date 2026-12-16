@@ -10,7 +10,7 @@ const runner = read('tools/cp68_student_ux_e2e.py');
 const harness = read('tools/cp31_browser_qa_emulator.mjs');
 const workflow = read('.github/workflows/cla-decision-roadmap.yml');
 
-test('CP68 checks the current always-visible student journey and seven canonical product-module guides', () => {
+test('CP68 checks the current always-visible student journey, seven module guides and CLA Assistant on desktop/mobile', () => {
   assert.match(runner, /cla-student-journey-v2__grid > li/);
   assert.match(runner, /allStagesVisible/);
   assert.match(runner, /cla-student-intent__grid > a/);
@@ -42,7 +42,18 @@ test('CP68 checks the current always-visible student journey and seven canonical
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
-  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
+  assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v4'/);
+  assert.match(runner, /def exercise_assistant_chat\(page, width: int, height: int, results: list\[dict\]\)/);
+  assert.match(runner, /get_by_role\('button', name='Mở trợ lý CLA'\)/);
+  assert.match(runner, /get_by_label\('Câu hỏi cho trợ lý'\)/);
+  assert.match(runner, /composer\.click\(\)/);
+  assert.match(runner, /Em cần cải thiện điều gì\?/);
+  assert.match(runner, /api\/gemini-chat/);
+  assert.match(runner, /personal learning question was sent to Gemini/);
+  assert.match(runner, /assistant-open-composer-profile-aware-local-reply/);
+  assert.match(runner, /assistant-close-restores-launcher/);
+  assert.match(runner, /exercise_assistant_chat\(page, width, height, results\)/);
+  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
   assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
   assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
 });
@@ -56,7 +67,7 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(harness, /await seedStudentProductConsent\(accountUids\.STUDENT\)/);
   assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
   assert.match(workflow, /CP31 \+ CP68/);
-  assert.match(harness, /31 Student UX cases/);
+  assert.match(harness, /35 Student UX cases/);
   assert.match(workflow, /31 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });

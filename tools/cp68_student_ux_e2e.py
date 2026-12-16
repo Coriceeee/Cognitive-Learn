@@ -54,8 +54,8 @@ MODULE_GUIDE_ALIASES = {
     'haven': 'haven',
 }
 VIEWPORTS = ((1280, 800), (390, 844))
-SCHEMA = 'cla-cp68-student-ux-e2e-v3'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
+SCHEMA = 'cla-cp68-student-ux-e2e-v4'
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -73,7 +73,7 @@ def report_template() -> dict:
         'scope': 'real-React-Firebase-QA-synthetic-student',
         'status': 'BLOCKED',
         'checks': [],
-        'limitations': 'Browser navigation and UX acceptance only; not production, ML validity or user research evidence.',
+        'limitations': 'Browser navigation, responsive UX and local profile-aware chat acceptance only; not production Gemini, ML validity or user research evidence.',
     }
 
 
@@ -190,6 +190,78 @@ def complete_first_use_guides(page, origin: str, width: int, results: list[dict]
     complete_module_guide(page, 'origo', width, results)
 
 
+
+def exercise_assistant_chat(page, width: int, height: int, results: list[dict]) -> None:
+    """Exercise the real launcher, composer and profile-aware local reply without Gemini."""
+    launcher = page.get_by_role('button', name='Mở trợ lý CLA')
+    launcher.wait_for(state='visible', timeout=15000)
+    launcher.click()
+    dialog = page.get_by_role('dialog', name='Trợ lý CLA — trò chuyện trực tiếp')
+    dialog.wait_for(state='visible', timeout=15000)
+
+    bounds = dialog.bounding_box()
+    if not bounds or bounds['x'] < -1 or bounds['y'] < -1 or \
+       bounds['x'] + bounds['width'] > width + 1 or \
+       bounds['y'] + bounds['height'] > height + 1:
+        raise AssertionError('CLA Assistant panel is outside the active viewport.')
+
+    composer = dialog.get_by_label('Câu hỏi cho trợ lý')
+    composer.wait_for(state='visible', timeout=10000)
+    if not composer.is_enabled():
+        raise AssertionError('CLA Assistant composer is not enabled for the authenticated synthetic student.')
+    composer.click()
+    composer.fill('Em cần cải thiện điều gì?')
+    dialog.locator('.cla-chat-form button[type="submit"]:not([disabled])').wait_for(
+        state='visible', timeout=30000)
+
+    previous_answers = dialog.locator('.cla-chat-message.is-model p').count()
+    remote_requests: list[str] = []
+
+    def block_remote(route) -> None:
+        remote_requests.append(route.request.url)
+        route.abort()
+
+    page.route('**/api/gemini-chat*', block_remote)
+    try:
+        dialog.get_by_role('button', name='Gửi', exact=True).click()
+        page.wait_for_function(
+            """(before) => {
+              const count = document.querySelectorAll(
+                '#cla-advisor-dialog .cla-chat-message.is-model p'
+              ).length;
+              const notice = document.querySelector(
+                '#cla-advisor-dialog .cla-chat-notice[role="alert"]'
+              );
+              return count > before || !!notice;
+            }""",
+            previous_answers,
+            timeout=30000,
+        )
+        if remote_requests:
+            raise AssertionError('A personal learning question was sent to Gemini instead of the local verified-profile path.')
+        answers = dialog.locator('.cla-chat-message.is-model p')
+        if answers.count() <= previous_answers:
+            notice = dialog.locator('.cla-chat-notice[role="alert"]')
+            detail = notice.inner_text() if notice.count() else 'No local answer was rendered.'
+            raise AssertionError('CLA Assistant did not render a local profile-aware response: ' + detail)
+        answer = answers.last.inner_text().strip()
+        if not answer or not re.search(r'hồ sơ|bảng điểm|xác minh|điểm|môn học', answer, re.IGNORECASE):
+            raise AssertionError('CLA Assistant response did not explain the learner-profile evidence state.')
+        results.append({
+            'case': f'{width}:assistant-open-composer-profile-aware-local-reply',
+            'result': 'PASS',
+        })
+    finally:
+        page.unroute('**/api/gemini-chat*', block_remote)
+
+    dialog.get_by_role('button', name='Đóng trò chuyện').click()
+    dialog.wait_for(state='hidden', timeout=10000)
+    launcher.wait_for(state='visible', timeout=10000)
+    results.append({
+        'case': f'{width}:assistant-close-restores-launcher',
+        'result': 'PASS',
+    })
+
 def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None, results: list[dict]) -> None:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -253,6 +325,8 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                         page.screenshot(path=str(screenshots / f'cp68-qa-{width}-student-home.png'), full_page=True)
                     if not ok:
                         raise AssertionError('Student home four-stage journey or responsive layout gate failed')
+
+                    exercise_assistant_chat(page, width, height, results)
 
                     click_paths = (
                         ("student-to-origo-profile-click", '.cla-student-journey-v2__grid > li:nth-child(1) a[href="/origo/profile"]', "/origo/profile", None, "origo"),
