@@ -12,8 +12,8 @@ The current curated registry is reviewed as of 2026-12-16. Its scope is 36 insti
 
 | Admission year | Institutions with a source | Method-reviewed institutions | Institutions with cutoff records | Institutions with programme records | Institutions with combination evidence |
 |---|---:|---:|---:|---:|---:|
-| 2026 | 36 | 20 | 17 | 19 | 9 |
-| 2025 | 13 | 7 | 3 | Not tracked in the current pathway catalogue | Not tracked |
+| 2026 | 36 | 21 | 17 | 19 | 9 |
+| 2025 | 13 | 7 | 5 | Not tracked in the current pathway catalogue | Not tracked |
 | 2024 | 12 | 8 | 3 | Not tracked in the current pathway catalogue | Not tracked |
 | 2027 | No year-specific source rows in the local registry | Not assessed | Not assessed | Not tracked | Not tracked |
 
