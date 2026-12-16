@@ -18,6 +18,13 @@ test("CP141 parses official Ministry code/name columns and never guesses local I
   assert.deepEqual(result.duplicateCodes,[]);
 });
 
+test("CP141 preserves the exact case of official unit codes",()=>{
+  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n1,dbdhss,TRƯỜNG DỰ BỊ ĐẠI HỌC DÂN TỘC SẦM SƠN\n2,AIS,HỌC VIỆN QUỐC TẾ\n',2);
+  assert.equal(result.entries[0].code,"dbdhss");
+  assert.equal(result.entries[1].code,"AIS");
+  assert.deepEqual(result.duplicateCodes,[]);
+});
+
 test("CP141 accepts semicolon exports and quoted delimiters without splitting institution names",()=>{
   const csv='Mã đơn vị;Tên đơn vị\nAUV;"TRƯỜNG ĐẠI HỌC MỸ TẠI VIỆT NAM, CƠ SỞ HÀ NỘI"\n';
   const result=parseMoetDirectoryCsv(csv,1);

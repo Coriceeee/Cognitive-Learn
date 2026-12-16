@@ -49,20 +49,43 @@ The existing 32-row admissions-source registry and historical cutoffs must remai
 9. A source listing is not an admission fact. SOURCE_LISTED must never be presented as CURRENTLY_RECRUITING or ADMISSION_VERIFIED.
 10. Never treat a source-reported row count as a national denominator.
 
-## Import the complete Ministry portal snapshot
+## Import the Ministry portal snapshot
 
-Save every page of the official directory as HTML, ensuring the saved pages collectively contain every source row. Then run:
+Primary source: https://tuyensinh.moet.gov.vn/ts/thong-tin
 
-    node tools/import_moet_admission_units.mjs --input ./moet-page-1.html --input ./moet-page-2.html --as-of 2026-11-25 --reported-total 405 --out ./moet-admission-units.json
+The portal reported 405 admission units on 2026-11-25. The checked-in source snapshot currently contains only 20 rows. Do not describe those 20 rows, the 99-name discovery survey, or the 32-row admissions-source registry as a complete national directory.
+
+### Required source capture
+
+1. Open the official Ministry directory and export or save the complete table as CSV. If the portal paginates, capture every page.
+2. Retain the official columns `STT`, `Mã đơn vị`, and `Tên đơn vị`. Keep the source date and the retrieval date.
+3. Do not build the CSV from search-engine snippets, a partial page, or names copied from a third-party list.
+4. Run the review-only importer:
+
+```powershell
+npm run atlas:prepare:moet-directory -- --input .\\data\\admission_sources\\moet-directory.csv --as-of 2026-12-16 --output .\\data\\admission_sources\\moet-directory-review.json
+```
 
 The importer:
-- reads local saved HTML only; it does not call the live site;
-- extracts the published code and name from table rows;
-- preserves repeated codes and flags them for manual review;
-- does not infer education level, parent, or campus relationships;
-- leaves completeness PARTIAL by default.
+- accepts comma, semicolon, or tab-delimited CSV;
+- requires the official code and name columns, and preserves official STT when present;
+- preserves the exact case of published codes (the portal includes mixed-case values such as `dbdhss`);
+- preserves repeated codes as separate rows, flags same-name repeats versus conflicting names, and never silently merges them;
+- leaves every row unmapped (`localId: null`) until a human reviews an exact match;
+- reports count mismatches, missing/repeated STT values, and duplicate-code review status;
+- creates a versioned v2 review manifest with `complete: false` by default.
 
-Only after independently checking that all pages were captured and the parsed row count equals the official total should the operator add --assert-complete. Even then, SOURCE_COMPLETE means complete for that specific portal snapshot only, not complete coverage of every institution in Vietnam.
+### Completeness and coverage review
+
+Only after a human has checked the entire source capture may an operator re-run with `--reviewed-complete`. That declaration requires exactly the source-reported row count, an official STT on every row, continuous STT values, and no duplicate STT. Duplicate unit codes remain a separate pending human review even when the row sequence is complete.
+
+Then run:
+
+```powershell
+node --experimental-strip-types .\\tools\\atlas_national_coverage.mjs --inventory .\\data\\admission_sources\\moet-directory-review.json
+```
+
+The report intentionally retains `nationalCoverage: null`. It reports matched and unmatched rows but does not claim national coverage based only on an operator declaration. A complete portal snapshot is complete only for that particular Ministry portal snapshot; it is not proof that every Vietnamese higher-education or vocational provider is represented.
 
 ## Next implementation gates
 
