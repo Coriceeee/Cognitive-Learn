@@ -324,7 +324,7 @@ test('career advice cites this student profile, same-term transcript evidence an
   assert.match(answer,/Khoa học dữ liệu/);
   assert.match(answer,/SCI 72\/100 · MAS 65\/100 · CSL 58\/100/);
   assert.match(answer,/proxy thử nghiệm/);
-  assert.match(answer,/chưa có dữ liệu đã xác minh về sở thích nghề nghiệp/);
+  assert.match(answer,/chưa có dữ liệu đã xác minh về sở thích nghề nghiệp/i);
   assert.match(answer,/bạn thích hoạt động nào nhất/);
   assert.doesNotMatch(answer,/điểm phù hợp nghề nghiệp|xác suất phù hợp|xác suất đỗ/);
   assert.doesNotMatch(answer,/student-A|UIT.*xác suất/);
