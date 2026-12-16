@@ -10,15 +10,21 @@ test("CP141 parses official Ministry code/name columns and never guesses local I
   assert.equal(result.observedUnits,2);
   assert.equal(result.countMatchesReported,true);
   assert.deepEqual(result.entries,[
-    {code:"AIS",name:"HỌC VIỆN QUỐC TẾ",localId:null},
-    {code:"C05",name:"TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG",localId:null},
+    {sourceRow:1,sourceRowProvided:true,code:"AIS",name:"HỌC VIỆN QUỐC TẾ",localId:null,duplicateCode:false,duplicateNameConflict:false,rowIssues:[]},
+    {sourceRow:2,sourceRowProvided:true,code:"C05",name:"TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG",localId:null,duplicateCode:false,duplicateNameConflict:false,rowIssues:[]},
   ]);
+  assert.equal(result.sourceRowSource,"OFFICIAL_STT");
+  assert.equal(result.sourceRowsContiguous,true);
+  assert.deepEqual(result.duplicateCodes,[]);
 });
 
 test("CP141 accepts semicolon exports and quoted delimiters without splitting institution names",()=>{
   const csv='Mã đơn vị;Tên đơn vị\nAUV;"TRƯỜNG ĐẠI HỌC MỸ TẠI VIỆT NAM, CƠ SỞ HÀ NỘI"\n';
   const result=parseMoetDirectoryCsv(csv,1);
   assert.equal(result.entries[0].name,"TRƯỜNG ĐẠI HỌC MỸ TẠI VIỆT NAM, CƠ SỞ HÀ NỘI");
+  assert.equal(result.entries[0].sourceRow,1);
+  assert.equal(result.entries[0].sourceRowProvided,false);
+  assert.equal(result.sourceRowSource,"CSV_ROW_ORDER");
   assert.equal(result.countMatchesReported,true);
 });
 
@@ -34,7 +40,12 @@ test("CP141 rejects missing columns, malformed codes, blank names and duplicate 
   assert.throws(()=>parseMoetDirectoryCsv('Code,Name\nAIS,Academy\n'),/Không tìm thấy/);
   assert.throws(()=>parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nA!,Trường A\n'),/Mã đơn vị không hợp lệ/);
   assert.throws(()=>parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nAIS,\n'),/Tên đơn vị không hợp lệ/);
-  assert.throws(()=>parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nAIS,Trường A\nAIS,Trường B\n'),/mã đơn vị có nhiều tên/);
+  const duplicate=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n1,AIS,Trường A\n2,AIS,Trường B\n',2);
+  assert.equal(duplicate.entries.length,2);
+  assert.deepEqual(duplicate.duplicateCodes,["AIS"]);
+  assert.equal(duplicate.duplicateCodeRows,2);
+  assert.ok(duplicate.entries.every(row=>row.duplicateCode&&row.duplicateNameConflict&&row.localId===null));
+  assert.ok(duplicate.warnings.some(warning=>warning.includes("không tự gộp")));
 });
 
 test("CP141 import source metadata matches the Ministry admissions portal snapshot",()=>{
@@ -43,9 +54,10 @@ test("CP141 import source metadata matches the Ministry admissions portal snapsh
   assert.equal(officialMoetDirectorySource.asOf,"2026-11-25");
   const cli=readFileSync("tools/prepare_moet_directory_review.mjs","utf8");
   const coverage=readFileSync("tools/atlas_national_coverage.mjs","utf8");
-  assert.match(cli,/complete:reviewedComplete/);
-  assert.match(cli,/PENDING_OPERATOR_REVIEW/);
-  assert.match(cli,/No institution\/programme\/cutoff data was written/);
+  assert.match(cli,/cla-moet-directory-review-v2/);
+  assert.match(cli,/PENDING_DUPLICATE_CODE_REVIEW/);
+  assert.match(cli,/sourceRowsContiguous/);
+  assert.match(coverage,/duplicateCodes/);
+  assert.match(coverage,/DUPLICATE_CODES_PENDING_REVIEW/);
   assert.match(coverage,/nationalCoverage:null/);
-  assert.match(coverage,/OPERATOR_DECLARED_COMPLETE_NOT_INDEPENDENTLY_VERIFIED/);
 });

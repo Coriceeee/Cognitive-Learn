@@ -19,11 +19,11 @@ npm run atlas:prepare:moet-directory -- --input .\data\admission_sources\moet-di
 
 The parser:
 - accepts comma, semicolon, or tab-delimited exports;
-- validates required code/name fields;
-- rejects duplicate codes and malformed rows;
-- never guesses local IDs or admission details;
-- reports whether the observed row count matches the Ministry portal's reported 405 units;
-- creates a manifest with `complete: false` by default.
+- validates required code/name fields and preserves the official `STT` row number when present;
+- preserves duplicate codes as separate source rows, flags same-name repeats versus conflicting names, and never silently merges them;
+- keeps duplicate-code rows unmapped until a human resolves the ambiguity; unique rows also start with `localId: null`;
+- reports count mismatches, missing/repeated source row numbers and duplicate-code review status;
+- creates a versioned v2 manifest with `complete: false` by default. `--reviewed-complete` requires the full reported count and continuous official STT values, but duplicate codes remain a separate pending review state.
 
 ## Review and coverage audit
 
