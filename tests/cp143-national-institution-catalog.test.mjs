@@ -51,7 +51,7 @@ test("CP141 expands the curated admission registry with four source-verified 202
   assert.equal(officialAdmissionRegistryMeta.lastReviewedAt, "2026-12-16");
   const year2026 = getAdmissionYearStatus(2026);
   assert.equal(year2026.institutionsWithSources, 36);
-  assert.equal(year2026.methodVerifiedCount, 20);
+  assert.equal(year2026.methodVerifiedCount, 21);
 });
 
 test("CP141 links only the exact survey identities that now have reviewed admission sources", () => {
