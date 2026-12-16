@@ -54,8 +54,8 @@ MODULE_GUIDE_ALIASES = {
     'haven': 'haven',
 }
 VIEWPORTS = ((1280, 800), (390, 844))
-SCHEMA = 'cla-cp68-student-ux-e2e-v4'
-EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
+SCHEMA = 'cla-cp68-student-ux-e2e-v5'
+EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + 1 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 
 
@@ -272,6 +272,16 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                 context = browser.new_context(viewport={'width': width, 'height': height},
                                               reduced_motion='reduce')
                 page = context.new_page()
+                runtime_errors: list[str] = []
+                failed_module_requests: list[str] = []
+                page.on('pageerror', lambda error: runtime_errors.append(str(error)[:240]))
+
+                def record_failed_request(request) -> None:
+                    url = request.url
+                    if url.startswith(origin) and ('/src/' in url or '/@vite/client' in url):
+                        failed_module_requests.append(url.split('?', 1)[0])
+
+                page.on('requestfailed', record_failed_request)
                 try:
                     page.goto(origin + '/', wait_until='domcontentloaded', timeout=20000)
                     page.get_by_placeholder('Nhập email').fill(account[0])
@@ -413,6 +423,17 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
                             raise AssertionError(f'{label} evidence workspace route/responsive gate failed')
                     if set(completed_guides) != set(ALL_MODULE_GUIDES):
                         raise AssertionError('Not every current student module guide was completed in the synthetic QA account.')
+                    if runtime_errors or failed_module_requests:
+                        details = []
+                        if runtime_errors:
+                            details.append('uncaught page errors: ' + ' | '.join(runtime_errors[:3]))
+                        if failed_module_requests:
+                            details.append('failed Vite modules: ' + ' | '.join(sorted(set(failed_module_requests))[:5]))
+                        raise AssertionError('Browser runtime/module acceptance failed: ' + '; '.join(details))
+                    results.append({
+                        'case': f'{width}:no-uncaught-runtime-or-vite-module-load-errors',
+                        'result': 'PASS',
+                    })
                     account_guides_completed = True
                 finally:
                     context.close()

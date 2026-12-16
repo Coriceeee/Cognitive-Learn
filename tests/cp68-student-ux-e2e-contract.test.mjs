@@ -42,7 +42,7 @@ test('CP68 checks the current always-visible student journey, seven module guide
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
-  assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v4'/);
+  assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v5'/);
   assert.match(runner, /def exercise_assistant_chat\(page, width: int, height: int, results: list\[dict\]\)/);
   assert.match(runner, /get_by_role\('button', name='Mở trợ lý CLA'\)/);
   assert.match(runner, /get_by_label\('Câu hỏi cho trợ lý'\)/);
@@ -52,8 +52,11 @@ test('CP68 checks the current always-visible student journey, seven module guide
   assert.match(runner, /personal learning question was sent to Gemini/);
   assert.match(runner, /assistant-open-composer-profile-aware-local-reply/);
   assert.match(runner, /assistant-close-restores-launcher/);
+  assert.match(runner, /page\.on\('pageerror'/);
+  assert.match(runner, /page\.on\('requestfailed', record_failed_request\)/);
+  assert.match(runner, /no-uncaught-runtime-or-vite-module-load-errors/);
   assert.match(runner, /exercise_assistant_chat\(page, width, height, results\)/);
-  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
+  assert.ok(runner.includes("EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + 1 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)"));
   assert.match(runner, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
   assert.doesNotMatch(runner, /cla-circuit|\/lumen|\/orion|\/pulse/);
 });
@@ -67,7 +70,7 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(harness, /await seedStudentProductConsent\(accountUids\.STUDENT\)/);
   assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
   assert.match(workflow, /CP31 \+ CP68/);
-  assert.match(harness, /35 Student UX cases/);
-  assert.match(workflow, /35 Student browser acceptance/);
+  assert.match(harness, /37 Student UX cases/);
+  assert.match(workflow, /37 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });
