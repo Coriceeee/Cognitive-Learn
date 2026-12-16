@@ -347,7 +347,7 @@ test('career advice incorporates structured self-reported activities, skills, va
   const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
   assert.match(answer,/Phân tích dữ liệu và tìm quy luật/);
   assert.match(answer,/Hỗ trợ, chăm sóc hoặc giải quyết vấn đề cho người khác/);
-  assert.match(answer,/Giải quyết vấn đề 4\\/4/);
+  assert.match(answer,/Giải quyết vấn đề 4\/4/);
   assert.match(answer,/Tạo tác động tích cực cho xã hội/);
   assert.match(answer,/Làm việc cùng đội nhóm/);
   assert.match(answer,/Tham gia câu lạc bộ và làm dự án phân tích dữ liệu/);
