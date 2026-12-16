@@ -144,9 +144,9 @@ const observedCognitive = (result: CognitiveResult | undefined, code: 'SCI'|'CSL
 /** Route open-ended career questions to a profile-aware, on-device answer. */
 export function isPersonalCareerAdviceQuestion(message: string): boolean {
   const q = norm(message);
-  if (/\\b(diem chuan|diem trung tuyen|ma nganh|ma truong|chi tieu|hoc phi|han nop|deadline|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so)\\b/.test(q)) return false;
-  const careerTopic = /\\b(huong nghiep|dinh huong nghe|chon nganh|chon nghe|tu van nganh|nganh hoc|nganh nao|nganh nghe|nghe nghiep)\\b/.test(q);
-  const asksForGuidance = /\\b(nao|the nao|nen|phu hop|voi toi|voi em|cua toi|cua em|ban than|chon|dinh huong|tu van)\\b/.test(q);
+  if (/\b(diem chuan|diem trung tuyen|ma nganh|ma truong|chi tieu|hoc phi|han nop|deadline|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so)\b/.test(q)) return false;
+  const careerTopic = /\b(huong nghiep|dinh huong nghe|chon nganh|chon nghe|tu van nganh|nganh hoc|nganh nao|nganh nghe|nghe nghiep)\b/.test(q);
+  const asksForGuidance = /\b(nao|the nao|nen|phu hop|voi toi|voi em|cua toi|cua em|ban than|chon|dinh huong|tu van)\b/.test(q);
   return careerTopic && asksForGuidance;
 }
 
