@@ -85,7 +85,7 @@ describe('CP128 focused Atlas career and admission journey',()=>{
   it('describes career exploration as transparent self-report, not a validated fit test',()=>{
     const career=source('../src/page/atlas/components/AtlasCareerExploration.tsx');
     assert.match(career,/Khám phá nhóm nghề theo sở thích và môn học/);
-    assert.match(career,/chín nhóm hoạt động/);
+    assert.match(career,/chín nhóm nghề/);
     assert.match(career,/không phải trắc nghiệm tâm lý/);
     assert.doesNotMatch(career,/Career Fit Intelligence/);
   });
