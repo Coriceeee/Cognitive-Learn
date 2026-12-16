@@ -44,6 +44,7 @@ test("CP147 2027 missing records are monitoring tasks, never a claim that a scho
   const row = coverage.rows.find((item) => item.institutionId === "hust" && item.year === 2027);
   assert.equal(row?.sourceStatus, "NOT_IN_LOCAL_REGISTRY");
   assert.equal(row?.methodsStatus, "NO_YEAR_SOURCE_IN_LOCAL_REGISTRY");
+  assert.equal(row?.cutoffStatus, "NOT_ASSESSED_NO_YEAR_SOURCE");
   assert.equal(row?.priority, "P1_2027_MONITOR");
   assert.match(row?.note ?? "", /không phải bằng chứng trường chưa công bố/);
   assert.ok(coverage.tasks.some((task) =>
@@ -51,6 +52,7 @@ test("CP147 2027 missing records are monitoring tasks, never a claim that a scho
     task.year === 2027 &&
     task.action === "CHECK_2027_OFFICIAL_SOURCE",
   ));
+  assert.equal(coverage.tasks.some((task) => task.institutionId === "hust" && task.year === 2027 && task.facet === "methods"), false);
   assert.equal(row?.missingFacets.includes("cutoffs"), false);
 });
 
