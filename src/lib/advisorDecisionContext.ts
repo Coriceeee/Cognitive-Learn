@@ -354,10 +354,14 @@ export function answerPersonalCareerAdvice(
   }
 
   lines.push('GIỚI HẠN CỦA HỒ SƠ: ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; chưa có dữ liệu đã xác minh về sở thích nghề nghiệp, hoạt động bạn thích, giá trị công việc hoặc môi trường làm việc mong muốn. Vì vậy CLA chưa thể kết luận một ngành duy nhất chỉ từ điểm số.');
-  lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
-  lines.push(askedForPersonalFit
-    ? 'Để xác định hướng phù hợp hơn, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?'
-    : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
+  if(schoolChoiceIntent){
+    lines.push('BƯỚC TIẾP THEO ĐỂ XẾP PHƯƠNG ÁN: Bạn dự định xét tuyển theo học bạ, điểm thi tốt nghiệp THPT, HSA, TSA, V-SAT hay chứng chỉ quốc tế? Khi biết phương thức, CLA sẽ đối chiếu đúng thang điểm và điều kiện của từng trường; không lấy điểm học bạ so trực tiếp với điểm chuẩn thi.');
+  } else {
+    lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
+    lines.push(askedForPersonalFit
+      ? 'Để xác định hướng phù hợp hơn, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?'
+      : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
+  }
 
   return {
     answer: lines.join('\n\n'),
