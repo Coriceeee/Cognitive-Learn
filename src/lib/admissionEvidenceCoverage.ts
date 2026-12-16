@@ -62,7 +62,7 @@ export type AdmissionEvidenceCoverageRow = {
     | "PUBLISHED_QUOTA_RECORDS_PRESENT"
     | "NO_LOCAL_QUOTA_RECORDS"
     | "NOT_TRACKED_FOR_YEAR";
-  cutoffStatus: "CUTOFF_RECORDS_PRESENT" | "NO_LOCAL_CUTOFF_RECORDS";
+  cutoffStatus: "CUTOFF_RECORDS_PRESENT" | "NO_LOCAL_CUTOFF_RECORDS" | "NOT_ASSESSED_NO_YEAR_SOURCE";
   counts: {
     methodTags: number;
     programmeRecords: number;
@@ -148,13 +148,15 @@ export function buildAdmissionEvidenceCoverage(
         : quotaProgrammeRecords > 0
           ? "PUBLISHED_QUOTA_RECORDS_PRESENT"
           : "NO_LOCAL_QUOTA_RECORDS";
-      const cutoffStatus = yearCutoffs.length
-        ? "CUTOFF_RECORDS_PRESENT"
-        : "NO_LOCAL_CUTOFF_RECORDS";
+      const cutoffStatus = year === 2027 && !source
+        ? "NOT_ASSESSED_NO_YEAR_SOURCE"
+        : yearCutoffs.length
+          ? "CUTOFF_RECORDS_PRESENT"
+          : "NO_LOCAL_CUTOFF_RECORDS";
 
       const missingFacets: AdmissionEvidenceFacet[] = [];
       if (!source) missingFacets.push("official_source");
-      if (methodsStatus !== "METHODS_REVIEWED") missingFacets.push("methods");
+      if (source && methodsStatus !== "METHODS_REVIEWED") missingFacets.push("methods");
       if (programmeTracked && yearProgrammes.length === 0) missingFacets.push("programmes");
       if (
         programmeTracked &&
