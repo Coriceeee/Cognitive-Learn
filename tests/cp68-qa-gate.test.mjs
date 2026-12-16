@@ -39,7 +39,7 @@ describe('CP68: production honesty and student SPA UX', () => {
     assert.match(python, /qa_preflight\(origin, project_id/);
     assert.match(python, /local Firebase QA\s+project/i);
   });
-  it('QA checks six core workspaces and the linked evidence workspace at desktop and mobile sizes', () => {
+  it('QA checks six core workspaces and the linked evidence workspace at desktop, tablet and mobile sizes', () => {
     assert.match(python, /CORE_WORKSPACES = \(/);
     for (const item of [
       "('ORIGO', '/origo', 'seed')",
@@ -61,7 +61,7 @@ describe('CP68: production honesty and student SPA UX', () => {
     assert.match(python, /page\.wait_for_url\(origin \+ route/);
     assert.match(python, /EXPECTED_CASES = len\(VIEWPORTS\) \* \(1 \+ 3 \+/);
     assert.match(python, /safe_error_detail/);
-    assert.match(python, /VIEWPORTS = \(\(1280, 800\), \(390, 844\)\)/);
+    assert.ok(python.includes("VIEWPORTS = ((1280, 800), (768, 1024), (390, 844))"));
     assert.doesNotMatch(python, /cla-circuit|window\.__cp68DocumentProof/);
   });
   it('rejects unapproved public origins before touching any QA credentials', () => {
