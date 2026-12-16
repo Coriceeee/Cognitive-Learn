@@ -27,7 +27,7 @@ test("Batch 1 CP141 preserves existing 2026 sources and explicitly reports parti
   assert.ok(status.institutionsWithSources>0);
   assert.ok(findOfficialUniversities("",2026).length>0);
   assert.match(officialAdmissionRegistryMeta.coverageStatement,/không phải toàn bộ/);
-  assert.equal(officialAdmissionRegistryMeta.lastReviewedAt,"2026-11-11");
+  assert.equal(officialAdmissionRegistryMeta.lastReviewedAt,"2026-12-16");
 });
 
 test("Batch 1 CP141 exposes the official Ministry snapshot separately from the partial discovery survey",()=>{

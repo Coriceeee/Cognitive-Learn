@@ -2,7 +2,7 @@ import {DTHU_CUTOFF_SOURCE} from './dthuHistoricalCutoffs.ts';
 import {DTHU_SCHEME_2026} from './dthuScheme2026.ts';
 import {HTU_SCHEME,QNU_SCHEME} from "./officialSchemePrograms2026.ts";
 /**
- * Hand-reviewed official entry points; expanded with official sources checked 2026-11-11.
+ * Hand-reviewed official entry points; expanded with official sources checked 2026-12-16.
  * A programme/major tag is for discovery, NOT proof that a specific major
  * was offered in each year, and NO admission cutoff is imputed.
  */
