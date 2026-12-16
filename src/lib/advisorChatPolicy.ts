@@ -46,7 +46,7 @@ export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, hist
   // Open-ended career exploration (e.g. "Tôi nên chọn ngành học như thế nào?")
   // is guidance, not a request for a verified cutoff or admission record.
   const isSpecificAdmissionFactQuestion = (value: string) =>
-    /\\b(diem chuan|diem trung tuyen|chi tieu|hoc phi|le phi|han nop|deadline|ngay nop|ma nganh|ma truong|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so|lich thi|ngay thi)\\b/.test(normalisedForRouting(value));
+    /\b(diem chuan|diem trung tuyen|chi tieu|hoc phi|le phi|han nop|deadline|ngay nop|ma nganh|ma truong|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so|lich thi|ngay thi)\b/.test(normalisedForRouting(value));
 
   if (isSpecificAdmissionFactQuestion(question)) return true;
 
