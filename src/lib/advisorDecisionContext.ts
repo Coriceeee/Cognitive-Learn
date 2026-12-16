@@ -271,8 +271,8 @@ export function answerPersonalCareerAdvice(
     if (strongestSubjects.length) lines.push('- Môn có điểm cao hơn trong học kỳ này: ' + strongestSubjects.map(row => row.subject + ' ' + row.score.toFixed(1) + '/10').join(' · ') + '. Đây là kết quả học tập quan sát được, không tự chứng minh năng khiếu nghề.');
     if (subjectsToReview.length) lines.push('- Môn nên rà soát thêm: ' + subjectsToReview.map(row => row.subject + ' ' + row.score.toFixed(1) + '/10').join(' · ') + '. Không nên loại một ngành chỉ vì điểm một môn hiện tại.');
     if (!completeSubjects.length) lines.push('- Học kỳ gần nhất chỉ có điểm tạm tính/chưa đủ điểm trung bình hoàn chỉnh; CLA không xếp hạng môn và không lấy học kỳ cũ thay thế.');
-  } else if (transcriptReady) {
-    lines.push('- Học bạ đã mở được nhưng chưa có điểm quan sát đủ điều kiện trong các học kỳ; chưa thể phân tích thế mạnh môn học.');
+  } else if (transcriptReady || (state?.userId === uid && state.status === 'empty')) {
+    lines.push('- Học bạ đã được xác minh nhưng hiện chưa có điểm quan sát đủ điều kiện; CLA chưa thể phân tích thế mạnh môn học.');
   } else {
     lines.push('- Học bạ chưa sẵn sàng hoặc chưa được xác minh cho tài khoản này; CLA không suy ra môn mạnh/yếu từ GPA mặc định.');
   }
