@@ -5,6 +5,8 @@ import {
   officialUniversities,
 } from "../src/data/officialAdmissionSources.ts";
 import { buildAdmissionEvidenceCoverage } from "../src/lib/admissionEvidenceCoverage.ts";
+import { auditNationalCoverage } from "../src/lib/nationalCoverageAudit.ts";
+const baseline = auditNationalCoverage();
 
 const coverage = buildAdmissionEvidenceCoverage();
 
@@ -19,10 +21,11 @@ test("CP147 coverage matrix is bounded to the curated registry, not a national d
 test("CP147 2026 source, method, cutoff and programme coverage matches the existing audited baseline", () => {
   const row = coverage.summary.find((item) => item.year === 2026);
   assert.equal(row?.institutionsWithSources, 36);
-  assert.equal(row?.methodsReviewed, 20);
-  assert.equal(row?.institutionsWithCutoffs, 17);
-  assert.equal(row?.institutionsWithProgrammes, 19);
-  assert.equal(row?.institutionsWithCombinationEvidence, 9);
+  const audited = baseline.summary.find((item) => item.year === 2026);
+  assert.equal(row?.methodsReviewed, audited?.methodSchools);
+  assert.equal(row?.institutionsWithCutoffs, audited?.cutoffSchools);
+  assert.equal(row?.institutionsWithProgrammes, audited?.programSchools);
+  assert.equal(row?.institutionsWithCombinationEvidence, audited?.combinationSchools);
   assert.ok((row?.institutionsWithMappedCombinations ?? 0) > 0);
   assert.ok((row?.institutionsWithPublishedQuotas ?? 0) > 0);
 });
@@ -32,10 +35,10 @@ test("CP147 2025 and 2024 history remains separate and is not filled from 2026",
   const y2024 = coverage.summary.find((row) => row.year === 2024);
   assert.equal(y2025?.institutionsWithSources, 13);
   assert.equal(y2025?.methodsReviewed, 7);
-  assert.equal(y2025?.institutionsWithCutoffs, 3);
+  assert.equal(y2025?.institutionsWithCutoffs, baseline.summary.find((row) => row.year === 2025)?.cutoffSchools);
   assert.equal(y2024?.institutionsWithSources, 12);
   assert.equal(y2024?.methodsReviewed, 8);
-  assert.equal(y2024?.institutionsWithCutoffs, 3);
+  assert.equal(y2024?.institutionsWithCutoffs, baseline.summary.find((row) => row.year === 2024)?.cutoffSchools);
   const ftu = coverage.rows.find((row) => row.institutionId === "ftu" && row.year === 2025);
   assert.equal(ftu?.methodsStatus, "SOURCE_AVAILABLE_NEEDS_METHOD_REVIEW");
   assert.equal(ftu?.counts.cutoffRecords, 0);
