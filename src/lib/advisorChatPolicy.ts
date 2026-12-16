@@ -59,7 +59,9 @@ export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, hist
 
       if (isDependent(prior)) continue;
 
-      if (isSpecificAdmissionFactQuestion(turn.text)) return true;
+      // Once the learner asks a dependent numeric follow-up after a domestic
+      // admission/career-selection topic, keep the evidence gate for the follow-up.
+      if (isDomesticAdmissionQuestion(turn.text)) return true;
       break;
     }
   }
