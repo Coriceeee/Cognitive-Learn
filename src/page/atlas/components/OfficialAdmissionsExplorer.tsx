@@ -80,7 +80,7 @@ export default function OfficialAdmissionsExplorer() {
         <p>Snapshot từ cổng tuyển sinh Bộ GD&amp;ĐT ngày {officialMoetDirectorySource.asOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
         <p className="cla-source-caution" role="note">Danh mục trong CLA hiện chỉ là snapshot một phần, chưa phải danh sách đủ 405 đơn vị. Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
         <label>Tìm theo mã đơn vị hoặc tên cơ sở
-          <input type="search" maxLength={120} value={ministryQuery} onChange={event => setMinistryQuery(event.target.value)} placeholder="Ví dụ: BKA, C05, dbdhss, Bách khoa…" />
+          <input type="search" maxLength={120} value={ministryQuery} onChange={event => setMinistryQuery(event.target.value)} placeholder="Ví dụ: BKA, C05, dbdhss, YHB-THC…" />
         </label>
         <p className="cla-source-count" role="status">{ministryRows.length}/{ministrySummary.snapshotEntries} dòng trong snapshot khớp tìm kiếm.</p>
         <ul className="cla-institution-directory">

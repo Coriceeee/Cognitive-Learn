@@ -58,6 +58,10 @@ test("official code search and accent-insensitive name search work", () => {
   assert.equal(searchNationalAdmissionUnits("C05")[0].name, "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG");
   assert.equal(searchNationalAdmissionUnits("cao dang cao bang")[0].code, "C06");
   assert.equal(searchNationalAdmissionUnits("BKA")[0].name, "ĐẠI HỌC BÁCH KHOA HÀ NỘI");
+  const lowercaseCode = { ...nationalAdmissionUnits[0], code: "dbdhss" };
+  const hyphenatedCode = { ...nationalAdmissionUnits[1], code: "YHB-THC" };
+  assert.equal(searchNationalAdmissionUnits("DBDHSS", [lowercaseCode])[0].code, "dbdhss");
+  assert.equal(searchNationalAdmissionUnits("yhb-thc", [hyphenatedCode])[0].code, "YHB-THC");
   assert.equal(searchNationalAdmissionUnits("not-a-real-unit").length, 0);
 });
 
