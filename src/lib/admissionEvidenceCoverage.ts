@@ -29,6 +29,7 @@ export type AdmissionEvidenceTask = {
   sourceUrl: string;
   action:
     | "CHECK_2027_OFFICIAL_SOURCE"
+    | "VERIFY_OFFICIAL_YEAR_SOURCE"
     | "REVIEW_METHODS_AND_CONDITIONS"
     | "IMPORT_OFFICIAL_PROGRAMMES"
     | "MAP_PUBLISHED_COMBINATIONS"
@@ -42,6 +43,7 @@ export type AdmissionEvidenceCoverageRow = {
   institutionName: string;
   year: AdmissionYear;
   sourceUrl: string | null;
+  reviewUrl: string;
   sourceStatus: "SOURCE_AVAILABLE" | "NOT_IN_LOCAL_REGISTRY";
   methodsStatus:
     | "METHODS_REVIEWED"
@@ -76,7 +78,7 @@ export type AdmissionEvidenceCoverageRow = {
 };
 
 const taskAction: Record<AdmissionEvidenceFacet, AdmissionEvidenceTask["action"]> = {
-  official_source: "CHECK_2027_OFFICIAL_SOURCE",
+  official_source: "VERIFY_OFFICIAL_YEAR_SOURCE",
   methods: "REVIEW_METHODS_AND_CONDITIONS",
   programmes: "IMPORT_OFFICIAL_PROGRAMMES",
   combinations: "MAP_PUBLISHED_COMBINATIONS",
@@ -166,6 +168,7 @@ export function buildAdmissionEvidenceCoverage(
         institutionName: school.name,
         year,
         sourceUrl: source?.schemeUrl ?? null,
+        reviewUrl: source?.schemeUrl ?? school.portalUrl,
         sourceStatus,
         methodsStatus,
         programmeStatus,
@@ -219,7 +222,7 @@ export function buildAdmissionEvidenceCoverage(
       year: row.year,
       facet,
       priority: row.priority,
-      sourceUrl: row.sourceUrl ?? "https://tuyensinh.moet.gov.vn/ts/",
+      sourceUrl: row.reviewUrl,
       action: row.year === 2027 && facet === "official_source"
         ? "CHECK_2027_OFFICIAL_SOURCE"
         : taskAction[facet],
