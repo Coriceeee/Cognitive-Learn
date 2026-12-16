@@ -53,8 +53,8 @@ MODULE_GUIDE_ALIASES = {
     'pulse': 'praxis',
     'haven': 'haven',
 }
-VIEWPORTS = ((1280, 800), (390, 844))
-SCHEMA = 'cla-cp68-student-ux-e2e-v5'
+VIEWPORTS = ((1280, 800), (768, 1024), (390, 844))
+SCHEMA = 'cla-cp68-student-ux-e2e-v6'
 EXPECTED_CASES = len(VIEWPORTS) * (1 + 3 + 2 + 1 + len(CORE_WORKSPACES) + len(EVIDENCE_WORKSPACES)) + 2 + len(ALL_MODULE_GUIDES)
 DEFAULT_OUTPUT = ROOT / 'reports' / 'e2e' / 'cp68_student_ux.json'
 

@@ -193,7 +193,7 @@ async function main() {
     await runPython(["tools/cp31_browser_gate.py"], qaEnv);
     await seedStudentProductConsent(accountUids.STUDENT);
     await runPython(["tools/cp68_student_ux_e2e.py", "--base-url", APP_ORIGIN, "--project-id", PROJECT_ID], qaEnv);
-    process.stdout.write("CP31 + CP68 ISOLATED EMULATOR BROWSER QA PASS: 72 Nexus + 37 Student UX cases; synthetic accounts only; not production attestation.\n");
+    process.stdout.write("CP31 + CP68 ISOLATED EMULATOR BROWSER QA PASS: 72 Nexus + 51 Student UX cases; synthetic accounts only; not production attestation.\n");
   } finally {
     if (vite) await vite.close();
     if (envCreated) await unlink(ENV_PATH).catch(() => {});

@@ -42,7 +42,8 @@ test('CP68 checks the current always-visible student journey, seven module guide
   assert.match(runner, /student-welcome-guide-save-and-start/);
   assert.match(runner, /guided-tour-state-persists-across-viewport/);
   assert.match(runner, /safe_error_detail/);
-  assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v5'/);
+  assert.match(runner, /SCHEMA = 'cla-cp68-student-ux-e2e-v6'/);
+  assert.match(runner, /VIEWPORTS = \\(\\(1280, 800\\), \\(768, 1024\\), \\(390, 844\\)\\)/);
   assert.match(runner, /def exercise_assistant_chat\(page, width: int, height: int, results: list\[dict\]\)/);
   assert.match(runner, /get_by_role\('button', name='Mở trợ lý CLA'\)/);
   assert.match(runner, /get_by_label\('Câu hỏi cho trợ lý'\)/);
@@ -70,7 +71,7 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(harness, /await seedStudentProductConsent\(accountUids\.STUDENT\)/);
   assert.match(harness, /tools\/cp68_student_ux_e2e\.py/);
   assert.match(workflow, /CP31 \+ CP68/);
-  assert.match(harness, /37 Student UX cases/);
-  assert.match(workflow, /37 Student browser acceptance/);
+  assert.match(harness, /51 Student UX cases/);
+  assert.match(workflow, /51 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });
