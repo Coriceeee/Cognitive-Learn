@@ -42,8 +42,13 @@ export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, hist
   if (!/[0-9]|https?:\/\/|www\./i.test(cleanAnswer)) return false;
   const current = normalisedForRouting(question).trim().replace(/[?!.]+$/g, "").trim();
   const isDependent = (value: string) => /^(?:(?:con|vay|the)\s+)?(?:bao nhieu|la bao nhieu|nam nao|nam nay|nam sau|truong do|nganh do|cu the hon|noi ro hon|tai sao|vi sao|the nao|nhu the nao|co khong|thi sao|con nam\s+20\d{2}|nam\s+20\d{2})(?:\s+thi sao)?$/.test(value);
-  // CP141: chained admission context
-  if (isDomesticAdmissionQuestion(question)) return true;
+  // Only requests for specific, current admission facts should abstain.
+  // Open-ended career exploration (e.g. "Tôi nên chọn ngành học như thế nào?")
+  // is guidance, not a request for a verified cutoff or admission record.
+  const isSpecificAdmissionFactQuestion = (value: string) =>
+    /\\b(diem chuan|diem trung tuyen|chi tieu|hoc phi|le phi|han nop|deadline|ngay nop|ma nganh|ma truong|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so|lich thi|ngay thi)\\b/.test(normalisedForRouting(value));
+
+  if (isSpecificAdmissionFactQuestion(question)) return true;
 
   if (isDependent(current)) {
     for (const turn of [...history].reverse()) {
@@ -54,7 +59,7 @@ export function shouldAbstainFromGeneratedAdmissionAnswer(question: string, hist
 
       if (isDependent(prior)) continue;
 
-      if (isDomesticAdmissionQuestion(turn.text)) return true;
+      if (isSpecificAdmissionFactQuestion(turn.text)) return true;
       break;
     }
   }
