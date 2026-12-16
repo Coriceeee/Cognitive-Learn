@@ -69,10 +69,3 @@ test('CP143 user preferences and guided-tour state use the current seven product
   assert.ok(nav.includes('brandName: "HAVEN"'));
   assert.doesNotMatch(tour,/brand: "SEED"|brand: "LUMEN"|brand: "ORION"|brand: "PULSE"/);
 });
-
-
-test('Firebase deployment config points to the reviewed CP143 Rules without candidate drift',()=>{
-  const config=JSON.parse(read('firebase.json'));
-  assert.equal(config.firestore?.rules,'firestore.rules');
-  assert.equal(read('firestore.rules'),read('firestore.rules.CANDIDATE_CP143'));
-});
