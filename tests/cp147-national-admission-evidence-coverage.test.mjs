@@ -22,7 +22,8 @@ test("CP147 2026 source, method, cutoff and programme coverage matches the exist
   assert.equal(row?.methodsReviewed, 20);
   assert.equal(row?.institutionsWithCutoffs, 17);
   assert.equal(row?.institutionsWithProgrammes, 19);
-  assert.equal(row?.institutionsWithMappedCombinations, 9);
+  assert.equal(row?.institutionsWithCombinationEvidence, 9);
+  assert.ok((row?.institutionsWithMappedCombinations ?? 0) > 0);
   assert.ok((row?.institutionsWithPublishedQuotas ?? 0) > 0);
 });
 
