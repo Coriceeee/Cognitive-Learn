@@ -13,6 +13,13 @@ import { answerClaKnowledge } from "../../lib/claKnowledgeRetrieval";
 import { answerVerifiedCutoff, safeCutoffSource } from "../../lib/atlasDecisionComparison";
 
 type AdvisorDisplayTurn = AdvisorTurn & { source?: string; destination?: AdvisorRoute["destination"] | AdvisorLocalAnswer["destination"]; linkLabel?: string; remote?: boolean; privateIntent?: string };
+
+function advisorFailureMessage(error: unknown, fallback: string): string {
+  if (error && typeof error === "object" && "code" in error && error.code === "permission-denied") {
+    return "Firestore đang từ chối quyền lưu lịch sử CLA. Câu hỏi vẫn được giữ trong ô nhập và chưa được gửi lên Gemini. Cần kiểm tra trạng thái tài khoản học sinh và xác nhận quyền sử dụng sản phẩm.";
+  }
+  return error instanceof Error ? error.message : fallback;
+}
 export default function FloatingAdvisorChat() {
   const currentPath = window.location.pathname;
   const pageContext = advisorPageContextFromPath(currentPath);
@@ -64,7 +71,7 @@ export default function FloatingAdvisorChat() {
     try{message=prepareAdvisorMessage(raw);}catch(error){setNotice(error instanceof Error?error.message:"Câu hỏi chưa hợp lệ.");return;}
     const uid=auth.currentUser?.uid;
     if(!authenticated||!uid||uid!==sessionUid){setNotice("Bạn cần đăng nhập để trò chuyện với trợ lý CLA.");return;}
-    if(historyStatus!=="ready"){setNotice("Lịch sử chưa được xác nhận trên Firestore. Chưa gửi câu hỏi.");return;}
+    if(historyStatus==="loading"){setNotice("CLA đang xác minh lịch sử trên Firestore. Bạn có thể nhập câu hỏi; hãy gửi lại khi quá trình xác minh hoàn tất.");return;}
     const ownerUid = uid!; // Guard above requires a verified, non-empty UID.
 
     async function storeLocal(answer:string,options:{privateIntent?:string;source?:string;destination?:string;linkLabel?:string}={}){
@@ -91,7 +98,7 @@ export default function FloatingAdvisorChat() {
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
         await storeLocal(local.answer,{privateIntent: "learning",destination:local.destination,linkLabel:local.linkLabel});
-      }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      }catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
 
@@ -105,7 +112,7 @@ export default function FloatingAdvisorChat() {
           additionalDailyHours: additionalDailyStudyHours(message) ?? undefined, question: message,
         });
         await storeLocal(local.answer,{privateIntent: "learning",destination:local.destination,linkLabel:local.linkLabel});
-      }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      }catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
     if(localIntent||(privateFollowup&&previousPrivate!=="learning")){
@@ -113,25 +120,25 @@ export default function FloatingAdvisorChat() {
         const intent=localIntent??"personal";
         const local=answerLocalDecision(intent,ownerUid,window.location.pathname);
         await storeLocal(local.answer,{privateIntent:intent,destination:local.destination,linkLabel:local.linkLabel});
-      }catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      }catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
     const verified=answerVerifiedCutoff(message);
     if(verified){
       try{await storeLocal(verified.answer,{source:verified.source,destination:"/atlas/vietnam",linkLabel:"Xem Atlas"});}
-      catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
     const knowledge=answerClaKnowledge(message);
     if(knowledge){
       try{await storeLocal(knowledge.answer);}
-      catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
     const localRedirect = routeAdvisorQuestion(message);
     if(localRedirect){
       try{await storeLocal(localRedirect.answer,{source:localRedirect.source,destination:localRedirect.destination,linkLabel:localRedirect.label});}
-      catch(error){setNotice(error instanceof Error?error.message:"Không lưu được câu hỏi vào Firestore. Hãy thử lại.");}
+      catch(error){setNotice(advisorFailureMessage(error,"Không lưu được câu hỏi vào Firestore. Hãy thử lại."));}
       return;
     }
 
@@ -170,7 +177,7 @@ export default function FloatingAdvisorChat() {
       if(turnId&&auth.currentUser?.uid===ownerUid){
         try{await failAdvisorTurn(ownerUid,turnId);}catch{/* pending Firestore turn remains visible and can be retried */}
       }
-      if(isCurrent())setNotice(error instanceof Error?error.message:"Chưa kết nối được trợ lý Gemini.");
+      if(isCurrent())setNotice(advisorFailureMessage(error,"Chưa kết nối được trợ lý Gemini."));
     }finally{
       if(controllerRef.current===controller){setLoading(false);controllerRef.current=null;}
     }
@@ -196,10 +203,23 @@ export default function FloatingAdvisorChat() {
       {notice && <p className="cla-chat-notice" role="alert">{notice}</p>}
       <form className="cla-chat-form" onSubmit={event => { event.preventDefault(); void send(); }}>
         <label htmlFor="cla-chat-input" className="sr-only">Câu hỏi cho trợ lý</label>
-        <textarea id="cla-chat-input" ref={inputRef} rows={2} maxLength={1500} value={question} onChange={e => setQuestion(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }} placeholder={authenticated ? "Hỏi về ngành, trường, tuyển sinh…" : "Đăng nhập để trò chuyện"} disabled={loading || !authenticated || historyStatus!=="ready"} />
-        <button type="submit" disabled={loading || !authenticated || historyStatus!=="ready" || question.trim().length < 2}>{loading ? "Đang gửi" : "Gửi"}</button>
+        <textarea
+          id="cla-chat-input"
+          ref={inputRef}
+          rows={2}
+          maxLength={1500}
+          value={question}
+          onChange={e => setQuestion(e.target.value)}
+          onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
+          placeholder={!authenticated ? "Đăng nhập để trò chuyện" : historyStatus === "error" ? "Nhập câu hỏi… (lịch sử chưa đồng bộ)" : "Hỏi về ngành, trường, tuyển sinh…"}
+          disabled={loading || !authenticated}
+        />
+        <button
+          type="submit"
+          disabled={loading || !authenticated || historyStatus === "loading" || question.trim().length < 2}
+        >{loading ? "Đang gửi" : "Gửi"}</button>
       </form>
-      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/atlas/scholarships">Học bổng</a><button type="button" disabled={loading} onClick={() => { const owner=sessionUid; if(!owner||auth.currentUser?.uid!==owner)return; controllerRef.current?.abort();controllerRef.current=null;setLoading(false);setQuestion("");void clearAdvisorConversation(owner).then(()=>setNotice("Đã xóa lịch sử trò chuyện khỏi Firestore.")).catch(error=>setNotice(error instanceof Error?error.message:"Không xóa được lịch sử trên Firestore.")); }}>Xóa hội thoại</button></div>
+      <div className="cla-chat-footer"><a href="/atlas/vietnam">Atlas</a><a href="/atlas/study-abroad">Du học</a><a href="/atlas/scholarships">Học bổng</a><button type="button" disabled={loading} onClick={() => { const owner=sessionUid; if(!owner||auth.currentUser?.uid!==owner)return; controllerRef.current?.abort();controllerRef.current=null;setLoading(false);setQuestion("");void clearAdvisorConversation(owner).then(()=>setNotice("Đã xóa lịch sử trò chuyện khỏi Firestore.")).catch(error=>setNotice(advisorFailureMessage(error,"Không xóa được lịch sử trên Firestore."))); }}>Xóa hội thoại</button></div>
     </section>}
     <button
       className={`cla-chat-launcher${open ? " is-open" : ""}`}
