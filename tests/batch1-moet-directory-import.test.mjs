@@ -29,7 +29,7 @@ test("CP141 accepts semicolon exports and quoted delimiters without splitting in
 });
 
 test("CP145 requires an official STT value for every row before a source-complete declaration",()=>{
-  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\\n,ABC,Trường A\\n2,DEF,Trường B\\n',2);
+  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n,ABC,Trường A\n2,DEF,Trường B\n',2);
   assert.equal(result.sourceRowSource,"OFFICIAL_STT");
   assert.equal(result.sourceRowsContiguous,true);
   assert.equal(result.entries[0].sourceRowProvided,false);
