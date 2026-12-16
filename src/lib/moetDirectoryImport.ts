@@ -65,7 +65,7 @@ export function parseMoetDirectoryCsv(text: string, reportedUnits = 405): MoetDi
     const row = rows[rowIndex];
     const code = (row[codeIndex] ?? "").trim();
     const name = (row[nameIndex] ?? "").trim().replace(/\s+/g, " ");
-    if (!/^[A-Za-z0-9]{2,12}$/.test(code)) throw new Error("Mã đơn vị không hợp lệ tại dòng " + (rowIndex + 1) + ".");
+    if (code.length < 2 || code.length > 20 || !/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(code)) throw new Error("Mã đơn vị không hợp lệ tại dòng " + (rowIndex + 1) + ".");
     if (!name || name.length > 300) throw new Error("Tên đơn vị không hợp lệ tại dòng " + (rowIndex + 1) + ".");
     const supplied = sourceRowIndex >= 0 ? Number((row[sourceRowIndex] ?? "").trim()) : NaN;
     const sourceRowProvided = Number.isSafeInteger(supplied) && supplied > 0;

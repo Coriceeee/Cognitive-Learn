@@ -35,7 +35,7 @@ export function validateNationalAdmissionUnits(
       seenRows.add(row.sourceRow);
     }
 
-    if (typeof row.code !== "string" || !/^[A-Za-z0-9]{2,12}$/.test(row.code)) {
+    if (typeof row.code !== "string" || row.code.length < 2 || row.code.length > 20 || !/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(row.code)) {
       errors.push("invalid official unit code at source row " + row.sourceRow);
     } else {
       codeCounts.set(row.code, (codeCounts.get(row.code) ?? 0) + 1);

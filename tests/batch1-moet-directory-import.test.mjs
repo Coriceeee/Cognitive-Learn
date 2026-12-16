@@ -18,10 +18,11 @@ test("CP141 parses official Ministry code/name columns and never guesses local I
   assert.deepEqual(result.duplicateCodes,[]);
 });
 
-test("CP141 preserves the exact case of official unit codes",()=>{
-  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n1,dbdhss,TRƯỜNG DỰ BỊ ĐẠI HỌC DÂN TỘC SẦM SƠN\n2,AIS,HỌC VIỆN QUỐC TẾ\n',2);
+test("CP141 preserves official code case and supports hyphenated unit codes",()=>{
+  const result=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n1,dbdhss,TRƯỜNG DỰ BỊ ĐẠI HỌC DÂN TỘC SẦM SƠN\n2,AIS,HỌC VIỆN QUỐC TẾ\n3,YHB-THC,PHÂN HIỆU TRƯỜNG ĐẠI HỌC Y HÀ NỘI TẠI TỈNH THANH HÓA\n',3);
   assert.equal(result.entries[0].code,"dbdhss");
   assert.equal(result.entries[1].code,"AIS");
+  assert.equal(result.entries[2].code,"YHB-THC");
   assert.deepEqual(result.duplicateCodes,[]);
 });
 
@@ -55,6 +56,7 @@ test("CP141 rejects missing columns, malformed codes, blank names and duplicate 
   assert.throws(()=>parseMoetDirectoryCsv('Code,Name\nAIS,Academy\n'),/Không tìm thấy/);
   assert.throws(()=>parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nA!,Trường A\n'),/Mã đơn vị không hợp lệ/);
   assert.throws(()=>parseMoetDirectoryCsv('Mã đơn vị,Tên đơn vị\nAIS,\n'),/Tên đơn vị không hợp lệ/);
+  assert.throws(()=>parseMoetDirectoryCsv("Mã đơn vị,Tên đơn vị\nA--B,Trường A\n"),/Mã đơn vị không hợp lệ/);
   const duplicate=parseMoetDirectoryCsv('STT,Mã đơn vị,Tên đơn vị\n1,AIS,Trường A\n2,AIS,Trường B\n',2);
   assert.equal(duplicate.entries.length,2);
   assert.deepEqual(duplicate.duplicateCodes,["AIS"]);

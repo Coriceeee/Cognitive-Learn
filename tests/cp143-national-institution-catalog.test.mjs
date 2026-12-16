@@ -25,18 +25,21 @@ test("official portal snapshot preserves exact source identity and partial scope
   assert.deepEqual(validateNationalAdmissionUnits().errors, []);
 });
 
-test("official admission unit codes preserve published lowercase characters", () => {
-  const html = "<table><tr><th>STT</th><th>Mã đơn vị</th><th>Tên đơn vị</th></tr><tr><td>1</td><td>dbdhss</td><td>TRƯỜNG DỰ BỊ ĐẠI HỌC DÂN TỘC SẦM SƠN</td></tr></table>";
+test("official admission unit codes preserve case and accept hyphenated identifiers", () => {
+  const html = "<table><tr><th>STT</th><th>Mã đơn vị</th><th>Tên đơn vị</th></tr><tr><td>1</td><td>dbdhss</td><td>TRƯỜNG DỰ BỊ ĐẠI HỌC DÂN TỘC SẦM SƠN</td></tr><tr><td>2</td><td>YHB-THC</td><td>PHÂN HIỆU TRƯỜNG ĐẠI HỌC Y HÀ NỘI TẠI TỈNH THANH HÓA</td></tr></table>";
   const parsed = parseMoetDirectoryHtml(html);
   assert.equal(parsed[0].code, "dbdhss");
+  assert.equal(parsed[1].code, "YHB-THC");
   const snapshot = buildMoetAdmissionSnapshot(parsed, {
     asOf: "2026-11-25",
-    reportedTotal: 1,
+    reportedTotal: 2,
     retrievedAt: "2026-12-16T00:00:00.000Z",
   });
   assert.equal(snapshot.entries[0].code, "dbdhss");
+  assert.equal(snapshot.entries[1].code, "YHB-THC");
   const audit = validateNationalAdmissionUnits([
     { ...nationalAdmissionUnits2026[0], sourceRow: 21, code: "dbdhss" },
+    { ...nationalAdmissionUnits2026[1], sourceRow: 22, code: "YHB-THC" },
   ]);
   assert.deepEqual(audit.errors, []);
 });

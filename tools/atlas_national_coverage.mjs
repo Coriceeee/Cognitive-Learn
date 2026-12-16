@@ -15,7 +15,7 @@ if(arg>=0){
  if(!doc.complete&&doc.reviewStatus!=='PENDING_OPERATOR_REVIEW') throw Error('Partial directory manifest must remain pending operator review.');
  const localIds=new Set(local.rows.map(r=>r.id)),mapped=new Set(),codeCounts=new Map();
  for(const row of doc.entries){
-  if(typeof row.code!=='string'||!/^[A-Za-z0-9]{2,12}$/.test(row.code)||typeof row.name!=='string'||!row.name.trim()||row.name.length>300) throw Error('Invalid directory row');
+  if(typeof row.code!=='string'||row.code.length<2||row.code.length>20||!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(row.code)||typeof row.name!=='string'||!row.name.trim()||row.name.length>300) throw Error('Invalid directory row');
   codeCounts.set(row.code,(codeCounts.get(row.code)??0)+1);
  }
  const codeNames=new Map();

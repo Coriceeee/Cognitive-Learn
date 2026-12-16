@@ -22,6 +22,7 @@ The parser:
 - validates required code/name fields and preserves the official `STT` row number when present;
 - preserves duplicate codes as separate source rows, flags same-name repeats versus conflicting names, and never silently merges them;
 - preserves the exact case of official unit codes (for example, `dbdhss` is published in lowercase);
+- accepts hyphens inside official unit codes (for example, `YHB-THC`) while rejecting malformed separators;
 - keeps duplicate-code rows unmapped until a human resolves the ambiguity; unique rows also start with `localId: null`;
 - reports count mismatches, missing/repeated source row numbers and duplicate-code review status;
 - creates a versioned v2 manifest with `complete: false` by default. `--reviewed-complete` requires the full reported count and continuous official STT values, but duplicate codes remain a separate pending review state.
