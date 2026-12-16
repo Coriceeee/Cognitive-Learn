@@ -52,7 +52,18 @@ Do not build the missing rows from search snippets, third-party school lists, or
 
 Primary source: https://data.moet.gov.vn/
 
-The public portal currently advertises shared catalogues and data services, but its open-data page reports no published downloadable datasets. The service descriptions show that some integrations require registration and an authorization token. A catalogue API or service description is not the same as public access to a complete institution directory.
+A fresh public-page review on 2026-12-17 confirms that the portal currently displays **0 published open datasets**, **5 data services** and **89 shared catalogues**. The public dataset page says that no datasets have been published. This is important: the portal's existence and its catalogue count do not provide a downloadable national school directory.
+
+The listed data services are primarily integrations for the digital student-record database. Their published service specifications require an authorization token; the token is issued through the Ministry's integration process, and participating software providers/schools must register and have their server IP authorized. The portal explicitly states that it does not expose the actual connection address or credentials and does not open the connection merely because a user views the service description. CLA must not probe protected endpoints, reuse undocumented credentials, or put tokens in source control.
+
+Consequently, the portal is a valid place to monitor for future open datasets and a possible formal data-sharing route, but it is **not currently a public source for the 405-row admission-unit export**. A catalogue API or service description is not the underlying institution data.
+
+Reviewed public pages:
+- Open-data landing page: https://data.moet.gov.vn/ (0 datasets; 5 services; 89 shared catalogues at review time).
+- Published datasets page: https://data.moet.gov.vn/du-lieu-mo (no datasets available).
+- Shared catalogues: https://data.moet.gov.vn/danh-muc-dung-chung (89 catalogues, not the admissions institution register).
+- Data services: https://data.moet.gov.vn/dich-vu-du-lieu (service descriptions only; authorization required for protected integrations).
+- Example service authorization specification: https://data.moet.gov.vn/dich-vu-du-lieu/tra-cuu-danh-sach-loai-danh-muc-dung-chung.
 
 Do not attempt to use a protected integration endpoint without authorization, and do not place credentials or tokens in the repository.
 
@@ -65,7 +76,7 @@ The vocational provider register must remain separate from the university and Mi
 
 The Ministry's specialized vocational database is a candidate authoritative source at https://gdnn.moet.gov.vn (the endpoint is referenced by a vocational college's official data-update plan); the current public access path and a complete downloadable provider export have not yet been verified. Obtain an authorized export or a public Ministry dataset before creating the provider register.
 
-The public-policy update on system restructuring reported 234 public vocational education institutions as of 2026-10-27 and stated that restructuring was continuing: https://xaydungchinhsach.chinhphu.vn/tap-trung-trien-khai-thuc-hien-quyet-liet-viec-sap-xep-co-so-giao-duc-dai-hoc-giao-duc-nghe-nghiep-119261102110104149.htm. That figure is a dated count of public institutions only; it is not a complete count of public and private vocational providers.
+A public-policy update on system restructuring reported 234 public vocational education institutions as of 2026-10-27 and stated that restructuring was continuing: https://xaydungchinhsach.chinhphu.vn/tap-trung-trien-khai-thuc-hien-quyet-liet-viec-sap-xep-co-so-giao-duc-dai-hoc-giao-duc-nghe-nghiep-119261102110104149.htm. That figure is a dated count of public institutions only; it is not a complete count of public and private vocational providers.
 
 ### 2027 admission monitoring
 
