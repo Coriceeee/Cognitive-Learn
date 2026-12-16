@@ -199,6 +199,7 @@ export function exploreCareer(
     highestPreferenceIds: comparable.filter(row => row.preferenceIndex === highest).map(row => row.id),
     probability: null,
     limitations: [
+      "Mức sở thích là tự báo cáo của học sinh; không phải trắc nghiệm tâm lý hoặc đo lường khách quan.",
       "Rubric khám phá do CLA đề xuất; chưa kiểm định tâm trắc hoặc dự báo thành công nghề nghiệp.",
       "Điểm học kỳ chỉ là bằng chứng học tập tham khảo, không phải năng lực nghề, điều kiện tuyển sinh hay điểm thi.",
       "Các nhóm nghề là ví dụ để khám phá, không phải danh mục nghề đầy đủ hoặc chuẩn đầu ra nghề nghiệp.",
