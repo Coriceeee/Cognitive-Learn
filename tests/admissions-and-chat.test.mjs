@@ -9,7 +9,7 @@ import { ADVISOR_PAGE_CONTEXTS, advisorPageContextFromPath, advisorSuggestionsFo
 import { readFileSync } from "node:fs";
 
 test("CP25-01: Curated universities have sourced years without inventing unverified archives", () => {
-  assert.equal(officialUniversities.length, 32);
+  assert.equal(officialUniversities.length, 36);
   const threeYearSources = officialUniversities.filter(item => item.years.length === 3);
   assert.equal(threeYearSources.length, 12);
   for (const item of threeYearSources) {
