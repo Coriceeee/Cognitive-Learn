@@ -1,4 +1,14 @@
 import { test } from "node:test";
+import {
+  officialUniversities,
+  officialAdmissionRegistryMeta,
+  getAdmissionYearStatus,
+} from "../src/data/officialAdmissionSources.ts";
+import {
+  institutionDiscovery,
+  institutionDiscoverySummary,
+} from "../src/lib/institutionDiscovery.ts";
+import { institutionDiscoveryCrosswalk } from "../src/data/institutionDiscovery2026.ts";
 import assert from "node:assert/strict";
 import {
   nationalAdmissionUnits2026,
@@ -14,6 +24,48 @@ import {
   buildMoetAdmissionSnapshot,
   parseMoetDirectoryHtml,
 } from "../tools/import_moet_admission_units.mjs";
+
+
+test("CP141 expands the curated admission registry with four source-verified 2026 institutions", () => {
+  const expected = [
+    ["hvnh", "NHH", "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html"],
+    ["hvtc", "HTC", "https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf"],
+    ["haui", "DCN", "https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026"],
+    ["ntu", "TSN", "https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh"],
+  ];
+  for (const [id, code, source] of expected) {
+    const school = officialUniversities.find(row => row.id === id);
+    assert.ok(school, `missing registry record: ${id}`);
+    assert.equal(school.admissionCode, code);
+    assert.ok(school.admissionCodeSource);
+    const year = school.years.find(row => row.year === 2026);
+    assert.ok(year);
+    assert.equal(year.schemeUrl, source);
+    assert.equal(year.detailsStatus, "institution_method_verified");
+    assert.ok(year.methods.length > 0);
+    assert.equal(year.cutoffUrl, undefined, "do not invent a cutoff source");
+    assert.equal(school.years.some(row => row.year === 2025 || row.year === 2024), false);
+  }
+  assert.equal(officialUniversities.length, 36);
+  assert.equal(new Set(officialUniversities.map(row => row.id)).size, 36);
+  assert.equal(officialAdmissionRegistryMeta.lastReviewedAt, "2026-12-16");
+  const year2026 = getAdmissionYearStatus(2026);
+  assert.equal(year2026.institutionsWithSources, 36);
+  assert.equal(year2026.methodVerifiedCount, 20);
+});
+
+test("CP141 links only the exact survey identities that now have reviewed admission sources", () => {
+  assert.equal(institutionDiscoveryCrosswalk[12], "ntu");
+  assert.equal(institutionDiscoveryCrosswalk[64], "haui");
+  assert.equal(institutionDiscoveryCrosswalk[75], "hvtc");
+  const summary = institutionDiscoverySummary();
+  assert.equal(summary.entries, 109);
+  assert.equal(summary.surveyEntries, 99);
+  assert.equal(summary.registryEntries, 36);
+  assert.equal(summary.explicitlyLinked, 26);
+  assert.equal(summary.discoveryOnly, 73);
+  assert.ok(institutionDiscovery.some(row => row.registryId === "hvnh" && row.directoryRow === null));
+});
 
 test("official portal snapshot preserves exact source identity and partial scope", () => {
   assert.equal(nationalAdmissionUnitSource.url, "https://tuyensinh.moet.gov.vn/ts/thong-tin");

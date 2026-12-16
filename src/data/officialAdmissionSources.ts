@@ -26,6 +26,7 @@ export type YearAdmissionSource = {
 export type OfficialUniversity = {
   id: string;
   admissionCode?: string; // exact published code, not inferred from acronym
+  admissionCodeSource?: string; // source that explicitly publishes the code
   name: string;
   region: "Bắc" | "Trung" | "Nam";
   fieldTags: string[];
@@ -42,8 +43,8 @@ export const admissionCoverageYears: AdmissionYear[] = [2026, 2025, 2024, 2027];
  * This is a human-reviewed snapshot, not a live national feed.
  */
 export const officialAdmissionRegistryMeta = {
-  version: "cla-admissions-source-registry-2026-11-11",
-  lastReviewedAt: "2026-11-11",
+  version: "cla-admissions-source-registry-2026-12-16",
+  lastReviewedAt: "2026-12-16",
   freshnessWindowDays: 14,
   updateMode: "weekly_source_watch_with_human_review",
   watchCadence: "weekly",
@@ -62,7 +63,7 @@ export const officialAdmissionRegistryMeta = {
       purpose: "Lưu dữ liệu lịch sử có năm, mã ngành/cơ sở, phương thức và thang điểm tương ứng."
     }
   ],
-  coverageStatement: "Danh mục chọn lọc, không phải toàn bộ đại học Việt Nam. Bản ghi có thể thiếu ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn."
+  coverageStatement: "Danh mục chọn lọc gồm 36 cơ sở có nguồn tuyển sinh được rà soát, không phải toàn bộ đại học Việt Nam. Bản ghi có thể thiếu ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn."
 } as const;
 export const officialUniversities: OfficialUniversity[] = [
   {
@@ -179,7 +180,7 @@ export const officialUniversities: OfficialUniversity[] = [
   },
   {id:"hueuni",name:"Đại học Huế",region:"Trung",fieldTags:["Khoa học","Kinh tế","Luật","Y Dược","Sư phạm","Nông nghiệp","Ngoại ngữ"],portalUrl:"https://tuyensinh.hueuni.edu.vn/",years:[{year:2026,schemeUrl:"https://tuyensinh.hueuni.edu.vn/",schemeLabel:"Cổng tuyển sinh Đại học Huế",cutoffUrl:"https://tuyensinh.hueuni.edu.vn/News/Detail/quyet-dinh-ve-viec-cong-bo-diem-trung-tuyen-dot-1-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026-cua-dai-hoc-hue_20260810083011",methods:[],methodNotes:"Đã tìm thông báo đợt 1; chưa nhập bảng theo trường thành viên.",detailsStatus:"official_archive_only"}]},
   {id:"ued",name:"Trường Đại học Sư phạm – Đại học Đà Nẵng",region:"Trung",fieldTags:["Sư phạm","Giáo dục"],portalUrl:"https://tuyensinh.ued.udn.vn/",years:[{year:2026,schemeUrl:"https://tuyensinh.ued.udn.vn/index.php/dai-hoc-chinh-quy/tuyen-sinh-dai-hoc-chinh-quy/",schemeLabel:"Thông tin tuyển sinh",cutoffUrl:"https://tuyensinh.ued.udn.vn/index.php/2026/08/10/cong-bo-diem-trung-tuyen-vao-cac-nganh-tuyen-sinh-trinh-do-dai-hoc-hinh-thuc-dao-tao-chinh-quy-nam-2026/",methods:[],methodNotes:"Đã tìm thông báo đợt 1; chưa nhập bảng điểm.",detailsStatus:"official_archive_only"}]},
-  {id:"neu",name:"Đại học Kinh tế Quốc dân (NEU)",region:"Bắc",fieldTags:["Kinh tế","Tài chính","Logistics","Công nghệ thông tin","Luật","Quản trị"],portalUrl:"https://neu.edu.vn/",years:[{year:2026,schemeUrl:"https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",schemeLabel:"Điểm chuẩn toàn bộ 88 mã NEU 2026",cutoffUrl:"https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",methods:[],methodNotes:"Điểm chung quy đổi thang 30; chưa chuẩn hóa công thức từng phương thức.",detailsStatus:"official_archive_only"}]},
+  {id:"neu",admissionCode:"NEU",admissionCodeSource:"https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",name:"Đại học Kinh tế Quốc dân (NEU)",region:"Bắc",fieldTags:["Kinh tế","Tài chính","Logistics","Công nghệ thông tin","Luật","Quản trị"],portalUrl:"https://neu.edu.vn/",years:[{year:2026,schemeUrl:"https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",schemeLabel:"Thông tin tuyển sinh đại học chính quy 2026 · QĐ 289/QĐ-ĐHKTQD ngày 06/03/2026",cutoffUrl:"https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",methods:["TAI_NANG","SAT_ACT","DGNL","TSA","NGOAI_NGU_KET_HOP","THPT"],methodNotes:"Nguồn chính thức ghi nhận tuyển thẳng; xét tuyển kết hợp với SAT/ACT; HSA, V-ACT hoặc TSA; chứng chỉ tiếng Anh kết hợp kết quả đánh giá năng lực; và điểm thi tốt nghiệp THPT. Các điều kiện, ngưỡng và quy đổi áp dụng theo từng nhóm phương thức trong đề án; không suy ra một ngưỡng chung cho mọi ngành.",detailsStatus:"institution_method_verified"}]},
   {id:"hnue",name:"Trường Đại học Sư phạm Hà Nội (HNUE)",region:"Bắc",fieldTags:["Sư phạm","Giáo dục"],portalUrl:"https://tuyensinh.hnue.edu.vn/",years:[{year:2026,schemeUrl:"https://tuyensinh.hnue.edu.vn/tuyensinh2026",schemeLabel:"Cổng tuyển sinh 2026",cutoffUrl:"https://tuyensinh.hnue.edu.vn/tuyensinh2026/698",methods:[],methodNotes:"Tìm thấy liên kết chính thức; chưa đọc được bảng điểm khi kiểm tra.",detailsStatus:"official_archive_only"}]},
   {id:"ump",name:"Đại học Y Dược Thành phố Hồ Chí Minh (UMP)",region:"Nam",fieldTags:["Y khoa","Dược","Điều dưỡng","Răng hàm mặt"],portalUrl:"https://ump.edu.vn/",years:[{year:2026,schemeUrl:"https://ump.edu.vn/tin-tuc-su-kien/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026/10140",schemeLabel:"Thông tin tuyển sinh 2026",cutoffUrl:"https://ump.edu.vn/tuyen-sinh-dao-tao/dai-hoc/tuyen-sinh/10836/thong-bao-diem-trung-tuyen-dai-hoc-he-chinh-quy-nam-2026",methods:[],methodNotes:"Chưa đọc được bảng điểm; không nhập dữ liệu cá nhân.",detailsStatus:"official_archive_only"},{year:2025,schemeUrl:"https://ump.edu.vn/tin-tuc-su-kien/thong-bao/thong-bao-diem-trung-tuyen-dai-hoc-he-chinh-quy-nam-2025/9062",schemeLabel:"Thông báo điểm trúng tuyển 2025",methods:[],methodNotes:"Liên kết nguồn; chưa chuẩn hóa bảng điểm.",detailsStatus:"official_archive_only"}]},
   {id:"ctump",name:"Trường Đại học Y Dược Cần Thơ (CTUMP)",region:"Nam",fieldTags:["Y khoa","Dược","Điều dưỡng","Răng hàm mặt","Khoa học sức khỏe"],portalUrl:"https://tuyensinh.ctump.edu.vn/",years:[{year:2026,schemeUrl:"https://news.ctump.edu.vn/thong-bao-tuyen-sinh-ai-hoc-nam-2026-37329",schemeLabel:"Thông báo tuyển sinh 2026",cutoffUrl:"https://tuyensinh.ctump.edu.vn/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026.html",methods:["THPT","KHAC"],methodNotes:"THPT và V-SAT theo thông báo trường; bảng điểm chưa nhập.",detailsStatus:"institution_method_verified"}]},
@@ -206,6 +207,19 @@ export const officialUniversities: OfficialUniversity[] = [
     {year:2026,schemeUrl:DTHU_SCHEME_2026,schemeLabel:"Thông tin tuyển sinh dự kiến 2026 · mục 4.1–4.2",methods:["THPT","DGNL","TAI_NANG","KHAC"],methodNotes:"Đề án dự kiến có 57 mã đại học; năm phương thức cấp trường, không đồng nghĩa mọi ngành áp dụng tất cả. Mã 7620302 trong bảng điểm chưa đối chiếu tổ hợp.",cutoffUrl:DTHU_CUTOFF_SOURCE,detailsStatus:"institution_method_verified"},
     {year:2025,schemeUrl:DTHU_CUTOFF_SOURCE,schemeLabel:"Bảng điểm trúng tuyển 2025",methods:["THPT","DGNL","KHAC"],methodNotes:"Bảng điểm theo THPT, học bạ, V-SAT và ĐGNL; chưa nhập đủ điều kiện từng ngành.",cutoffUrl:DTHU_CUTOFF_SOURCE,detailsStatus:"institution_method_verified"},
     {year:2024,schemeUrl:DTHU_CUTOFF_SOURCE,schemeLabel:"Bảng điểm trúng tuyển 2024",methods:["THPT","DGNL","KHAC"],methodNotes:"Bảng điểm theo THPT, học bạ, ĐGNL; không có giá trị V-SAT trong bảng năm này.",cutoffUrl:DTHU_CUTOFF_SOURCE,detailsStatus:"institution_method_verified"}]},
+
+  {id:"hvnh",admissionCode:"NHH",admissionCodeSource:"https://tuyensinh.moet.gov.vn/ts/thong-tin?q=NHH",name:"Học viện Ngân hàng (HVNH)",region:"Bắc",fieldTags:["Ngân hàng","Tài chính","Kế toán","Kinh doanh","Kinh tế","Công nghệ thông tin"],portalUrl:"https://hvnh.edu.vn/",years:[
+    {year:2026,schemeUrl:"https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html",schemeLabel:"Thông tin tuyển sinh đại học chính quy 2026 · công bố 01/04/2026",methods:["TAI_NANG","SAT_ACT","DGNL","NGOAI_NGU_KET_HOP","THPT","KHAC"],methodNotes:"Bốn phương thức: tuyển thẳng; xét tuyển kết hợp học bạ với chứng chỉ quốc tế (IELTS/TOEFL/SAT/ACT/JLPT), HSA hoặc V-SAT; xét học bạ THPT; và điểm thi tốt nghiệp THPT. Chứng chỉ, ngưỡng và cách tính điểm khác nhau theo từng nhóm; không gộp thành một điều kiện chung.",detailsStatus:"institution_method_verified"}
+  ]},
+  {id:"hvtc",admissionCode:"HTC",admissionCodeSource:"https://tuyensinh.moet.gov.vn/ts/thong-tin?q=HTC",name:"Học viện Tài chính (AOF)",region:"Bắc",fieldTags:["Tài chính","Kế toán","Kiểm toán","Kinh doanh","Quản trị","Luật"],portalUrl:"https://hvtc.edu.vn/",years:[
+    {year:2026,schemeUrl:"https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf",schemeLabel:"Thông tin tuyển sinh đại học chính quy 2026",methods:["TAI_NANG","SAT_ACT","NGOAI_NGU_KET_HOP","THPT","KHAC"],methodNotes:"Tài liệu công bố tuyển thẳng; xét tuyển kết hợp theo thành tích/chứng chỉ quốc tế và kết quả học tập; xét điểm thi tốt nghiệp THPT. Phương thức học bạ chỉ áp dụng riêng cho chương trình liên kết với Đại học Toulon, không áp dụng đại trà cho toàn bộ chương trình. Tài liệu có chỉ tiêu và học phí dự kiến; cần giữ nhãn dự kiến.",detailsStatus:"institution_method_verified"}
+  ]},
+  {id:"haui",admissionCode:"DCN",admissionCodeSource:"https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",name:"Đại học Công nghiệp Hà Nội (HaUI)",region:"Bắc",fieldTags:["Công nghệ thông tin","Kỹ thuật","Cơ khí","Điện - điện tử","Tự động hóa","Kinh doanh","Ngôn ngữ"],portalUrl:"https://haui.edu.vn/",years:[
+    {year:2026,schemeUrl:"https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",schemeLabel:"Thông báo tuyển sinh đại học chính quy 2026 · mã trường DCN",methods:["TAI_NANG","THPT","DGNL","TSA","KHAC"],methodNotes:"Năm 2026 trường công bố 5 phương thức: tuyển thẳng; xét giải học sinh giỏi cấp tỉnh/thành phố hoặc chứng chỉ quốc tế kết hợp học bạ; điểm thi tốt nghiệp THPT; đánh giá năng lực HSA; đánh giá tư duy TSA. Nguồn công bố 8.300 chỉ tiêu và 72 ngành/chương trình; đây là chỉ tiêu của năm 2026, không phải dự báo năm sau.",detailsStatus:"institution_method_verified"}
+  ]},
+  {id:"ntu",admissionCode:"TSN",admissionCodeSource:"https://tuyensinh.moet.gov.vn/ts/thong-tin?q=TSN",name:"Trường Đại học Nha Trang (NTU)",region:"Trung",fieldTags:["Thủy sản","Hàng hải","Công nghệ thực phẩm","Kỹ thuật","Du lịch","Kinh tế","Công nghệ thông tin"],portalUrl:"https://tuyensinh.ntu.edu.vn/",years:[
+    {year:2026,schemeUrl:"https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh",schemeLabel:"Đề án tuyển sinh đại học năm 2026",methods:["THPT","DGNL","TAI_NANG"],methodNotes:"Nguồn tuyển sinh 2026 công bố ba nhóm phương thức: điểm thi tốt nghiệp THPT (tổ hợp 4 môn, thang 40); điểm ĐGNL ĐHQG-HCM (thang 1.200) hoặc HSA ĐHQG-Hà Nội (thang 150); và tuyển thẳng/ưu tiên theo quy chế Bộ. Không quy đổi hoặc so sánh trực tiếp các thang điểm khác nhau.",detailsStatus:"institution_method_verified"}
+  ]},
 ]; 
 /** Registry coverage for a requested intake year. Missing means not recorded in CLA,
  * not proof that an institution has no admissions for that year. */

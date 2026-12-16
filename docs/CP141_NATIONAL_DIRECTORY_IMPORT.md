@@ -7,6 +7,18 @@
 - The current admission-source registry contains 32 institutions. A name in the discovery list is not, by itself, a verified admission source.
 - CLA does not yet contain an independently verified 405-row local snapshot. Do not describe national coverage as complete.
 
+## Admission-source registry expansion — 16 December 2026
+
+The curated admissions-source registry is now 36 institutions. This is a separate layer from the Ministry portal's 405-unit directory snapshot; adding a school's official admission page does not add an unreviewed row to the 405-row snapshot.
+
+New 2026 source-verified records:
+- Học viện Ngân hàng (NHH): four admission methods documented by the Academy; official Ministry code lookup and Academy source.
+- Học viện Tài chính (HTC): direct admission, combined review, THPT examination; school-record method is limited to the Toulon-linked programme.
+- Đại học Công nghiệp Hà Nội (DCN): five methods, 72 programmes and 8,300 planned places for 2026.
+- Trường Đại học Nha Trang (TSN): THPT (four-subject scale 40), HSA/V-ACT assessment and direct admission.
+
+The existing NEU record was upgraded from archive-only to method-verified using its 2026 admission information. No 2025/2024 method or cutoff data was inferred for these additions. Cutoff URLs remain absent until a year-specific official cutoff source is reviewed.
+
 ## Prepare a review manifest
 
 1. Open the Ministry admissions directory and export its table to CSV with the columns `Mã đơn vị` and `Tên đơn vị`.

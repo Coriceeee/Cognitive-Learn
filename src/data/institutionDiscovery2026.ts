@@ -114,5 +114,5 @@ export const institutionDiscoveryNames = [
 export const institutionDiscoveryCrosswalk: Readonly<Record<number,string>> = {
  4:'hueuni',6:'hust',7:'neu',8:'ueh',9:'ctu',11:'qnu',17:'ptit',20:'ump',23:'hnue',
  39:'hus',40:'uet',41:'usshhn',42:'ueb',43:'vnuump',44:'vnuued',45:'hcmus',46:'uit',48:'uel',
- 58:'tnue',61:'ued',66:'tdtu',76:'ftu',83:'ctump',
+ 12:'ntu',58:'tnue',61:'ued',64:'haui',66:'tdtu',75:'hvtc',76:'ftu',83:'ctump',
 };

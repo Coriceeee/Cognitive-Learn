@@ -570,8 +570,8 @@
         "years": [
           {
             "year": 2026,
-            "source": "https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",
-            "methodReviewed": false,
+            "source": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
+            "methodReviewed": true,
             "cutoffRecords": 88,
             "programRecords": 88,
             "combinationRecords": 0,
@@ -1282,21 +1282,181 @@
             "programmeMethodRecords": null
           }
         ]
+      },
+      {
+        "id": "hvnh",
+        "name": "Học viện Ngân hàng (HVNH)",
+        "portal": "https://hvnh.edu.vn/",
+        "years": [
+          {
+            "year": 2026,
+            "source": "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html",
+            "methodReviewed": true,
+            "cutoffRecords": 0,
+            "programRecords": 0,
+            "combinationRecords": 0,
+            "mappedCombinationRecords": 0,
+            "unmappedOrConditionalRecords": 0,
+            "programmeMethodRecords": 0
+          },
+          {
+            "year": 2025,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          },
+          {
+            "year": 2024,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          }
+        ]
+      },
+      {
+        "id": "hvtc",
+        "name": "Học viện Tài chính (AOF)",
+        "portal": "https://hvtc.edu.vn/",
+        "years": [
+          {
+            "year": 2026,
+            "source": "https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf",
+            "methodReviewed": true,
+            "cutoffRecords": 0,
+            "programRecords": 0,
+            "combinationRecords": 0,
+            "mappedCombinationRecords": 0,
+            "unmappedOrConditionalRecords": 0,
+            "programmeMethodRecords": 0
+          },
+          {
+            "year": 2025,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          },
+          {
+            "year": 2024,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          }
+        ]
+      },
+      {
+        "id": "haui",
+        "name": "Đại học Công nghiệp Hà Nội (HaUI)",
+        "portal": "https://haui.edu.vn/",
+        "years": [
+          {
+            "year": 2026,
+            "source": "https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
+            "methodReviewed": true,
+            "cutoffRecords": 0,
+            "programRecords": 0,
+            "combinationRecords": 0,
+            "mappedCombinationRecords": 0,
+            "unmappedOrConditionalRecords": 0,
+            "programmeMethodRecords": 0
+          },
+          {
+            "year": 2025,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          },
+          {
+            "year": 2024,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          }
+        ]
+      },
+      {
+        "id": "ntu",
+        "name": "Trường Đại học Nha Trang (NTU)",
+        "portal": "https://tuyensinh.ntu.edu.vn/",
+        "years": [
+          {
+            "year": 2026,
+            "source": "https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh",
+            "methodReviewed": true,
+            "cutoffRecords": 0,
+            "programRecords": 0,
+            "combinationRecords": 0,
+            "mappedCombinationRecords": 0,
+            "unmappedOrConditionalRecords": 0,
+            "programmeMethodRecords": 0
+          },
+          {
+            "year": 2025,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          },
+          {
+            "year": 2024,
+            "source": null,
+            "methodReviewed": false,
+            "cutoffRecords": 0,
+            "programRecords": null,
+            "combinationRecords": null,
+            "mappedCombinationRecords": null,
+            "unmappedOrConditionalRecords": null,
+            "programmeMethodRecords": null
+          }
+        ]
       }
     ],
     "summary": [
       {
         "year": 2026,
-        "registrySchools": 32,
-        "sourceSchools": 32,
-        "methodSchools": 15,
+        "registrySchools": 36,
+        "sourceSchools": 36,
+        "methodSchools": 20,
         "cutoffSchools": 17,
         "programSchools": 19,
         "combinationSchools": 9
       },
       {
         "year": 2025,
-        "registrySchools": 32,
+        "registrySchools": 36,
         "sourceSchools": 13,
         "methodSchools": 7,
         "cutoffSchools": 3,
@@ -1305,7 +1465,7 @@
       },
       {
         "year": 2024,
-        "registrySchools": 32,
+        "registrySchools": 36,
         "sourceSchools": 12,
         "methodSchools": 8,
         "cutoffSchools": 3,
@@ -1682,7 +1842,6 @@
         "year": 2026,
         "source": "https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",
         "missing": [
-          "methods",
           "combinations"
         ]
       },
@@ -2226,6 +2385,134 @@
           "combinations",
           "combination_mapping_or_conditions"
         ]
+      },
+      {
+        "schoolId": "hvnh",
+        "school": "Học viện Ngân hàng (HVNH)",
+        "year": 2026,
+        "source": "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html",
+        "missing": [
+          "cutoffs",
+          "combinations"
+        ]
+      },
+      {
+        "schoolId": "hvnh",
+        "school": "Học viện Ngân hàng (HVNH)",
+        "year": 2025,
+        "source": "https://hvnh.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "hvnh",
+        "school": "Học viện Ngân hàng (HVNH)",
+        "year": 2024,
+        "source": "https://hvnh.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "hvtc",
+        "school": "Học viện Tài chính (AOF)",
+        "year": 2026,
+        "source": "https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf",
+        "missing": [
+          "cutoffs",
+          "combinations"
+        ]
+      },
+      {
+        "schoolId": "hvtc",
+        "school": "Học viện Tài chính (AOF)",
+        "year": 2025,
+        "source": "https://hvtc.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "hvtc",
+        "school": "Học viện Tài chính (AOF)",
+        "year": 2024,
+        "source": "https://hvtc.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "haui",
+        "school": "Đại học Công nghiệp Hà Nội (HaUI)",
+        "year": 2026,
+        "source": "https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
+        "missing": [
+          "cutoffs",
+          "combinations"
+        ]
+      },
+      {
+        "schoolId": "haui",
+        "school": "Đại học Công nghiệp Hà Nội (HaUI)",
+        "year": 2025,
+        "source": "https://haui.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "haui",
+        "school": "Đại học Công nghiệp Hà Nội (HaUI)",
+        "year": 2024,
+        "source": "https://haui.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "ntu",
+        "school": "Trường Đại học Nha Trang (NTU)",
+        "year": 2026,
+        "source": "https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh",
+        "missing": [
+          "cutoffs",
+          "combinations"
+        ]
+      },
+      {
+        "schoolId": "ntu",
+        "school": "Trường Đại học Nha Trang (NTU)",
+        "year": 2025,
+        "source": "https://tuyensinh.ntu.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
+      },
+      {
+        "schoolId": "ntu",
+        "school": "Trường Đại học Nha Trang (NTU)",
+        "year": 2024,
+        "source": "https://tuyensinh.ntu.edu.vn/",
+        "missing": [
+          "source",
+          "methods",
+          "cutoffs"
+        ]
       }
     ]
   },
@@ -2233,11 +2520,11 @@
   "discovery": {
     "scope": "PARTIAL_DISCOVERY_INDEX",
     "nationalDenominator": null,
-    "entries": 108,
+    "entries": 109,
     "surveyEntries": 99,
-    "registryEntries": 32,
-    "discoveryOnly": 76,
-    "explicitlyLinked": 23,
+    "registryEntries": 36,
+    "discoveryOnly": 73,
+    "explicitlyLinked": 26,
     "source": {
       "id": "moet-survey-oct2026",
       "url": "https://hubt.edu.vn/wp-content/uploads/CV-370.pdf",
@@ -2354,27 +2641,6 @@
         "admissionCode": null
       },
       {
-        "directoryId": "moet-survey-oct2026:12",
-        "name": "Trường Đại học Nha Trang",
-        "year": 2026,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:12",
-        "name": "Trường Đại học Nha Trang",
-        "year": 2025,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:12",
-        "name": "Trường Đại học Nha Trang",
-        "year": 2024,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
         "directoryId": "moet-survey-oct2026:13",
         "name": "Trường Đại học Xây dựng Hà Nội",
         "year": 2026,
@@ -3152,27 +3418,6 @@
         "admissionCode": null
       },
       {
-        "directoryId": "moet-survey-oct2026:64",
-        "name": "Đại học Công nghiệp Hà Nội",
-        "year": 2026,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:64",
-        "name": "Đại học Công nghiệp Hà Nội",
-        "year": 2025,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:64",
-        "name": "Đại học Công nghiệp Hà Nội",
-        "year": 2024,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
         "directoryId": "moet-survey-oct2026:65",
         "name": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh",
         "year": 2026,
@@ -3357,27 +3602,6 @@
       {
         "directoryId": "moet-survey-oct2026:74",
         "name": "Trường Đại học Tài nguyên và Môi trường Hà Nội",
-        "year": 2024,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:75",
-        "name": "Trường Đại học Thương mại",
-        "year": 2026,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:75",
-        "name": "Trường Đại học Thương mại",
-        "year": 2025,
-        "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
-        "admissionCode": null
-      },
-      {
-        "directoryId": "moet-survey-oct2026:75",
-        "name": "Trường Đại học Thương mại",
         "year": 2024,
         "status": "FIND_AND_VERIFY_ADMISSION_SOURCE",
         "admissionCode": null
