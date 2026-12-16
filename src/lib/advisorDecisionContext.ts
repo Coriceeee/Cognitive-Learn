@@ -42,7 +42,7 @@ export function advisorLocalIntent(message:string):AdvisorLocalIntent|null {
   if(/(phu hop|co hoi|xac suat|kha nang|nen chon|nen hoc|co dau|co do).*(voi (toi|em|minh)|cua (toi|em|minh))|dua (vao|tren) (ho so|diem|hoc ba)|ho so (cua )?(toi|em|minh)|diem (cua )?(toi|em|minh)|\b(toi|em|minh) co (dau|do)\b/.test(q))return 'personal';
   return null;
 }
-export type AdvisorLocalAnswer={answer:string;destination?:'/atlas/subjects'|'/pronoia/inputs'|'/origo/profile'|'/origo/transcript';linkLabel?:string};
+export type AdvisorLocalAnswer={answer:string;destination?:'/atlas/subjects'|'/atlas/vietnam'|'/pronoia/inputs'|'/origo/profile'|'/origo/transcript';linkLabel?:string};
 const missing:Record<AdvisorLocalIntent,AdvisorLocalAnswer>={
   projection:{answer:'Chưa có kịch bản NOESIS đã xác nhận còn hiệu lực trong màn hình Atlas hiện tại. Chuyển kịch bản từ NOESIS và bấm “Dùng kịch bản NOESIS” để kiểm tra lại. CLA không suy ra điểm từ hồ sơ thiếu.',destination:'/atlas/subjects',linkLabel:'Mở công cụ điểm thi'},
   goal:{answer:'Chưa có nguyện vọng Atlas đã xác nhận còn hiệu lực trong PRONOIA hiện tại. Chọn nguyện vọng tại Atlas và bấm “Dùng mục tiêu này” ở PRONOIA. Lựa chọn không phải xác nhận đủ điều kiện xét tuyển.',destination:'/pronoia/inputs',linkLabel:'Mở mục tiêu PRONOIA'},
@@ -73,7 +73,8 @@ import type { CognitiveResult } from '../engines/cognitive/cognitiveEngine';
 import type { DynamicStudentState } from './dynamicStudentState';
 import type { TemporalStudentReport } from './temporalStudentIntelligence';
 import { careerSubjectLabels, exploreCareer } from './careerExploration.ts';
-import type { SchoolEvidence } from './atlasPersonalMatching.ts';
+import { matchNationalPrograms, interestDomains, type InterestDomainId, type SchoolEvidence } from './atlasPersonalMatching.ts';
+import { officialAdmissionRegistryMeta } from '../data/officialAdmissionSources.ts';
 
 
 export function isFocusLearningAdviceRequest(message: string): boolean {
@@ -141,13 +142,38 @@ const observedCognitive = (result: CognitiveResult | undefined, code: 'SCI'|'CSL
 };
 
 
-/** Route open-ended career questions to a profile-aware, on-device answer. */
+const careerDomainRules: Array<{id:InterestDomainId;pattern:RegExp}> = [
+  {id:'technology',pattern:/\b(cong nghe thong tin|cntt|lap trinh|phan mem|khoa hoc may tinh|tri tue nhan tao|khoa hoc du lieu|an toan thong tin|\bit\b)/},
+  {id:'engineering',pattern:/\b(ky thuat|co khi|dien tu|tu dong hoa|robot|co dien tu|xay dung)\b/},
+  {id:'health',pattern:/\b(y khoa|duoc hoc|dieu duong|rang ham mat|y hoc|suc khoe|cong nghe sinh hoc|dinh duong)\b/},
+  {id:'business',pattern:/\b(kinh doanh|quan tri|marketing|tai chinh|ke toan|kiem toan|logistics|kinh te)\b/},
+  {id:'humanities',pattern:/\b(ngon ngu|bao chi|truyen thong|tam ly|quan he quoc te|xa hoi hoc|van hoc)\b/},
+  {id:'education',pattern:/\b(su pham|giao duc|giang day|giao vien)\b/},
+  {id:'science',pattern:/\b(toan hoc|vat ly|hoa hoc|sinh hoc|nghien cuu khoa hoc|khoa hoc moi truong)\b/},
+  {id:'law',pattern:/\b(luat|phap luat|chinh sach cong)\b/},
+  {id:'creative',pattern:/\b(thiet ke|my thuat|kien truc|do hoa|sang tao noi dung|da phuong tien)\b/},
+];
+
+function inferCareerDomain(value:string):InterestDomainId|null {
+  const q=norm(value);
+  return careerDomainRules.find(rule=>rule.pattern.test(q))?.id??null;
+}
+
+function asksForSchoolRecommendations(value:string):boolean {
+  const q=norm(value);
+  return /\b(truong nao|chon duoc truong|chon dc truong|danh sach truong|truong phu hop|hoc truong nao|co the hoc truong nao)\b/.test(q);
+}
+
+/** Route career and school-choice questions to this account's verified, on-device context. */
 export function isPersonalCareerAdviceQuestion(message: string): boolean {
   const q = norm(message);
   if (/\b(diem chuan|diem trung tuyen|ma nganh|ma truong|chi tieu|hoc phi|han nop|deadline|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so)\b/.test(q)) return false;
   const careerTopic = /\b(huong nghiep|dinh huong nghe|chon nganh|chon nghe|tu van nganh|nganh hoc|nganh nao|nganh nghe|nghe nghiep)\b/.test(q);
   const asksForGuidance = /\b(nao|the nao|nen|phu hop|voi toi|voi em|cua toi|cua em|ban than|chon|dinh huong|tu van)\b/.test(q);
-  return careerTopic && asksForGuidance;
+  const schoolChoice = asksForSchoolRecommendations(message);
+  const profileBasis = /\b(diem|hoc ba|ho so|ket qua hoc tap|dua vao|dua tren|cua toi|cua em|cua tui|cua minh|tui|em|minh)\b/.test(q);
+  const explicitField = inferCareerDomain(message)!==null;
+  return (careerTopic && asksForGuidance) || (schoolChoice && (profileBasis || explicitField));
 }
 
 const careerSubjectCode = (subject: string): keyof typeof careerSubjectLabels | null => {
@@ -287,6 +313,46 @@ export function answerPersonalCareerAdvice(
       '. Đây chỉ là gợi ý hoạt động/ngành để trải nghiệm dựa trên môn học liên quan, không phải bảng xếp hạng độ phù hợp nghề nghiệp.');
   }
 
+  const schoolChoiceIntent=asksForSchoolRecommendations(question);
+  const selectedDomain=inferCareerDomain(question)??inferCareerDomain(goalMajor);
+  if(schoolChoiceIntent&&!selectedDomain){
+    lines.push('ĐỂ LỌC TRƯỜNG THEO HỒ SƠ: ORIGO chưa ghi ngành mục tiêu và câu hỏi chưa nêu rõ lĩnh vực. Bạn muốn tìm trường theo nhóm ngành nào?');
+  } else if(schoolChoiceIntent&&selectedDomain){
+    const domainLabel=interestDomains.find(item=>item.id===selectedDomain)?.label??'lĩnh vực đã chọn';
+    const programs=matchNationalPrograms(
+      {year:2026,interest:'',region:'ALL',combination:''},
+      [selectedDomain],
+      schoolEvidence,
+    );
+    const supported=programs.flatMap(program=>program.academicEvidence.map(evidence=>({program,evidence})))
+      .sort((a,b)=>b.evidence.schoolTotal-a.evidence.schoolTotal||a.program.university.localeCompare(b.program.university,'vi'));
+    const selected:Array<typeof supported[number]>=[];
+    const seenPrograms=new Set<string>();
+    for(const item of supported){
+      const key=[item.program.universityId,item.program.campus,item.program.code].join('|');
+      if(seenPrograms.has(key))continue;
+      seenPrograms.add(key);selected.push(item);
+      if(selected.length===5)break;
+    }
+    if(selected.length){
+      lines.push('ĐỐI CHIẾU TRƯỜNG CÓ NGÀNH LIÊN QUAN — '+domainLabel+' (dữ liệu tuyển sinh 2026):');
+      lines.push(selected.map((item,index)=>{
+        const subjects=item.evidence.subjectScores.map(subject=>careerSubjectLabels[subject.subject]+' '+subject.score.toFixed(1)).join(' + ');
+        return (index+1)+'. '+item.program.university+' — '+item.program.major+' ('+item.program.code+') · tổ hợp '+item.evidence.combination+' · điểm các môn trong học kỳ '+item.evidence.schoolTotal.toFixed(2)+'/30 ['+subjects+'] · '+item.evidence.method;
+      }).join('\n'));
+      lines.push('CÁCH ĐỌC: danh sách trên ưu tiên các chương trình có tổ hợp tuyển sinh được nguồn ghi nhận và có đủ môn để đối chiếu với điểm học bạ cùng học kỳ của bạn. Tổng /30 ở đây là tổng điểm học bạ tham khảo, KHÔNG phải điểm thi THPT, điểm xét tuyển chính thức hay xác suất đỗ. Không dùng nó để kết luận đủ điều kiện trúng tuyển.');
+    } else {
+      const catalogue=programs.slice(0,5);
+      lines.push('CHƯA CÓ TRƯỜNG NÀO ĐỦ BẰNG CHỨNG ĐỂ XẾP THEO ĐIỂM: dữ liệu hiện tại chưa có tổ hợp công bố khớp đầy đủ với các môn có điểm đã xác minh trong cùng học kỳ. Điều này không có nghĩa bạn không đủ điều kiện.');
+      if(catalogue.length){
+        lines.push('Một số chương trình '+domainLabel+' có trong danh mục 2026 để tiếp tục đối chiếu: '+catalogue.map(item=>item.university+' — '+item.major+' ('+item.code+')').join('; ')+'. Danh sách này chưa được xếp theo điểm của bạn.');
+      } else {
+        lines.push('Danh mục hiện tại chưa có chương trình '+domainLabel+' đủ thông tin để liệt kê; không suy rộng ra rằng không có trường đào tạo lĩnh vực này.');
+      }
+    }
+    lines.push('PHẠM VI NGUỒN: danh mục tuyển sinh rà soát đến '+officialAdmissionRegistryMeta.lastReviewedAt+'. '+officialAdmissionRegistryMeta.coverageStatement+' Bộ đối chiếu này chưa có dữ liệu 2027; cần kiểm tra đề án chính thức của từng trường khi công bố.');
+  }
+
   lines.push('GIỚI HẠN CỦA HỒ SƠ: ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; chưa có dữ liệu đã xác minh về sở thích nghề nghiệp, hoạt động bạn thích, giá trị công việc hoặc môi trường làm việc mong muốn. Vì vậy CLA chưa thể kết luận một ngành duy nhất chỉ từ điểm số.');
   lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
   lines.push(askedForPersonalFit
@@ -295,8 +361,8 @@ export function answerPersonalCareerAdvice(
 
   return {
     answer: lines.join('\n\n'),
-    destination: latestTerm ? '/origo/transcript' : '/origo/profile',
-    linkLabel: latestTerm ? 'Xem học bạ ORIGO' : 'Mở hồ sơ ORIGO',
+    destination: schoolChoiceIntent ? '/atlas/vietnam' : latestTerm ? '/origo/transcript' : '/origo/profile',
+    linkLabel: schoolChoiceIntent ? 'Mở danh mục ngành và trường ATLAS' : latestTerm ? 'Xem học bạ ORIGO' : 'Mở hồ sơ ORIGO',
   };
 }
 
