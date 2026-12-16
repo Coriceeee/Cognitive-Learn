@@ -330,6 +330,32 @@ test('career advice cites this student profile, same-term transcript evidence an
   assert.doesNotMatch(answer,/student-A|UIT.*xác suất/);
 });
 
+test('career advice incorporates structured self-reported activities, skills, values and experience without scoring fit',()=>{
+  const context=makeContext(makeState([row('Toán',8.5),row('Tin học',9.2)]),{
+    hasProfile:true,loading:false,syncing:false,
+    profile:{targetMajor:'Khoa học dữ liệu'},
+    dynamicState:{scope:'student',academic:{},behavior:{},cognitive:{}},
+    careerExploration:{
+      ratings:{},conditionAnswers:{},combineWithAcademic:false,interestWeight:50,
+      activities:['analyze','help'],skills:{problemSolving:4,communication:3},
+      values:['impact','learning'],workPreferences:['teamwork','data'],
+      experienceSummary:'Tham gia câu lạc bộ và làm dự án phân tích dữ liệu.',
+      evidenceSummary:'Có sản phẩm demo và phản hồi của giáo viên.',
+    },
+    careerExplorationStatus:'ready',
+  });
+  const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
+  assert.match(answer,/Phân tích dữ liệu và tìm quy luật/);
+  assert.match(answer,/Hỗ trợ, chăm sóc hoặc giải quyết vấn đề cho người khác/);
+  assert.match(answer,/Giải quyết vấn đề 4\\/4/);
+  assert.match(answer,/Tạo tác động tích cực cho xã hội/);
+  assert.match(answer,/Làm việc cùng đội nhóm/);
+  assert.match(answer,/Tham gia câu lạc bộ và làm dự án phân tích dữ liệu/);
+  assert.match(answer,/Có sản phẩm demo và phản hồi của giáo viên/);
+  assert.match(answer,/dữ liệu tự khai/);
+  assert.doesNotMatch(answer,/xác suất phù hợp nghề|xác suất thành công/);
+});
+
 test('career advice never treats demo, admin-preview or another account transcript as this learner evidence',()=>{
   const base=makeContext(makeState([row('Toán',9),row('Tin học',10)]),{
     hasProfile:true,loading:false,syncing:false,

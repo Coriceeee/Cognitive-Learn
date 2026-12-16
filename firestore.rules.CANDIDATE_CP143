@@ -463,16 +463,52 @@ service cloud.firestore {
         && (!('law' in value) || validCareerConditionPair(value.law))
         && (!('creative' in value) || validCareerConditionPair(value.creative));
     }
+    function validCareerActivities(value) {
+      return value is list && value.size() <= 6
+        && value.hasOnly(['analyze','build','help','create','organize','research','communicate','teach','handsOn','lead']);
+    }
+    function validCareerSkills(value) {
+      return value is map
+        && value.keys().hasOnly(['problemSolving','communication','teamwork','creativity','dataAnalysis','selfLearning','organization','empathy','digitalTools','presentation'])
+        && (!('problemSolving' in value) || value.problemSolving is int && value.problemSolving >= 0 && value.problemSolving <= 4)
+        && (!('communication' in value) || value.communication is int && value.communication >= 0 && value.communication <= 4)
+        && (!('teamwork' in value) || value.teamwork is int && value.teamwork >= 0 && value.teamwork <= 4)
+        && (!('creativity' in value) || value.creativity is int && value.creativity >= 0 && value.creativity <= 4)
+        && (!('dataAnalysis' in value) || value.dataAnalysis is int && value.dataAnalysis >= 0 && value.dataAnalysis <= 4)
+        && (!('selfLearning' in value) || value.selfLearning is int && value.selfLearning >= 0 && value.selfLearning <= 4)
+        && (!('organization' in value) || value.organization is int && value.organization >= 0 && value.organization <= 4)
+        && (!('empathy' in value) || value.empathy is int && value.empathy >= 0 && value.empathy <= 4)
+        && (!('digitalTools' in value) || value.digitalTools is int && value.digitalTools >= 0 && value.digitalTools <= 4)
+        && (!('presentation' in value) || value.presentation is int && value.presentation >= 0 && value.presentation <= 4);
+    }
+    function validCareerValues(value) {
+      return value is list && value.size() <= 5
+        && value.hasOnly(['learning','stability','creativity','impact','autonomy','income','balance','recognition']);
+    }
+    function validCareerWorkPreferences(value) {
+      return value is list && value.size() <= 5
+        && value.hasOnly(['teamwork','independent','people','data','technology','handsOn','office','lab','field','flexible']);
+    }
+    function validCareerText(value, maximum) {
+      return value is string && value.size() <= maximum;
+    }
     function validCareerExplorationProfile(uid) {
       let data = request.resource.data;
       return studentMayPersist(uid)
-        && data.keys().hasOnly(['userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight','updatedAt'])
-        && data.keys().hasAll(['userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight','updatedAt'])
-        && data.userId == uid && data.schemaVersion == 1
+        && data.keys().hasOnly([
+          'userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight',
+          'activities','skills','values','workPreferences','experienceSummary','evidenceSummary','updatedAt'])
+        && data.keys().hasAll([
+          'userId','schemaVersion','revision','ratings','conditionAnswers','combineWithAcademic','interestWeight',
+          'activities','skills','values','workPreferences','experienceSummary','evidenceSummary','updatedAt'])
+        && data.userId == uid && data.schemaVersion == 2
         && data.revision is int && data.revision >= 1
         && validCareerRatings(data.ratings) && validCareerConditionAnswers(data.conditionAnswers)
         && data.combineWithAcademic is bool
         && data.interestWeight is int && data.interestWeight >= 0 && data.interestWeight <= 100
+        && validCareerActivities(data.activities) && validCareerSkills(data.skills)
+        && validCareerValues(data.values) && validCareerWorkPreferences(data.workPreferences)
+        && validCareerText(data.experienceSummary, 1200) && validCareerText(data.evidenceSummary, 800)
         && data.updatedAt == request.time;
     }
     match /career_exploration_profiles/{uid} {

@@ -5,7 +5,11 @@ import { isMatchingAccountRecord, isServerConfirmedSnapshot } from "../page/seed
 import { copyCareerExplorationProfile, DEFAULT_CAREER_EXPLORATION_PROFILE, isCareerExplorationProfile, type CareerExplorationProfile } from "./careerExploration";
 
 const COLLECTION = "career_exploration_profiles";
-const DOCUMENT_KEYS = ["userId","schemaVersion","revision","ratings","conditionAnswers","combineWithAcademic","interestWeight","updatedAt"] as const;
+const DOCUMENT_KEYS_V1 = ["userId","schemaVersion","revision","ratings","conditionAnswers","combineWithAcademic","interestWeight","updatedAt"] as const;
+const DOCUMENT_KEYS_V2 = [
+  "userId","schemaVersion","revision","ratings","conditionAnswers","combineWithAcademic","interestWeight",
+  "activities","skills","values","workPreferences","experienceSummary","evidenceSummary","updatedAt",
+] as const;
 export type CareerExplorationRepositoryState =
   | { status: "syncing" }
   | { status: "empty"; profile: CareerExplorationProfile; revision: 0 }
@@ -19,18 +23,37 @@ function signature(profile: CareerExplorationProfile): string {
   const ratings = Object.fromEntries(Object.entries(profile.ratings).sort(([a], [b]) => a.localeCompare(b)));
   const conditionAnswers = Object.fromEntries(Object.entries(profile.conditionAnswers).sort(([a], [b]) => a.localeCompare(b))
     .map(([domain, pair]) => [domain, Object.fromEntries(Object.entries(pair ?? {}).sort(([a], [b]) => a.localeCompare(b)))]));
-  return JSON.stringify({ ratings, conditionAnswers, combineWithAcademic: profile.combineWithAcademic, interestWeight: profile.interestWeight });
+  const skills = Object.fromEntries(Object.entries(profile.skills).sort(([a], [b]) => a.localeCompare(b)));
+  return JSON.stringify({
+    ratings, conditionAnswers, combineWithAcademic: profile.combineWithAcademic, interestWeight: profile.interestWeight,
+    activities: profile.activities, skills, values: profile.values, workPreferences: profile.workPreferences,
+    experienceSummary: profile.experienceSummary, evidenceSummary: profile.evidenceSummary,
+  });
 }
 function readStored(raw: Record<string, unknown>, uid: string): { profile: CareerExplorationProfile; revision: number } {
-  if (!isMatchingAccountRecord(raw, uid) || raw.userId !== uid || raw.schemaVersion !== 1
-    || Object.keys(raw).some(key => !(DOCUMENT_KEYS as readonly string[]).includes(key))
-    || !DOCUMENT_KEYS.every(key => key in raw) || !Number.isSafeInteger(raw.revision) || Number(raw.revision) < 1) {
+  const schemaVersion = raw.schemaVersion;
+  const expectedKeys = schemaVersion === 1 ? DOCUMENT_KEYS_V1 : schemaVersion === 2 ? DOCUMENT_KEYS_V2 : null;
+  if (!expectedKeys || !isMatchingAccountRecord(raw, uid) || raw.userId !== uid
+    || Object.keys(raw).some(key => !(expectedKeys as readonly string[]).includes(key))
+    || !expectedKeys.every(key => key in raw) || !Number.isSafeInteger(raw.revision) || Number(raw.revision) < 1) {
     throw new Error("Hồ sơ hướng nghiệp trên Firestore sai chủ sở hữu, phiên bản hoặc cấu trúc.");
   }
-  const profile = { ratings: raw.ratings, conditionAnswers: raw.conditionAnswers, combineWithAcademic: raw.combineWithAcademic, interestWeight: raw.interestWeight };
+  const profile: CareerExplorationProfile = {
+    ratings: raw.ratings as CareerExplorationProfile["ratings"],
+    conditionAnswers: raw.conditionAnswers as CareerExplorationProfile["conditionAnswers"],
+    combineWithAcademic: raw.combineWithAcademic as boolean,
+    interestWeight: raw.interestWeight as number,
+    activities: schemaVersion === 1 ? [] : raw.activities as CareerExplorationProfile["activities"],
+    skills: schemaVersion === 1 ? {} : raw.skills as CareerExplorationProfile["skills"],
+    values: schemaVersion === 1 ? [] : raw.values as CareerExplorationProfile["values"],
+    workPreferences: schemaVersion === 1 ? [] : raw.workPreferences as CareerExplorationProfile["workPreferences"],
+    experienceSummary: schemaVersion === 1 ? "" : raw.experienceSummary as string,
+    evidenceSummary: schemaVersion === 1 ? "" : raw.evidenceSummary as string,
+  };
   if (!isCareerExplorationProfile(profile)) throw new Error("Hồ sơ hướng nghiệp trên Firestore có dữ liệu không hợp lệ; hệ thống không tự ghi đè.");
   return { profile: copyCareerExplorationProfile(profile), revision: Number(raw.revision) };
 }
+
 export function watchCareerExplorationProfile(uid: string, onState: (state: CareerExplorationRepositoryState) => void): Unsubscribe {
   assertOwner(uid);
   return onSnapshot(doc(db, COLLECTION, uid), { includeMetadataChanges: true }, snapshot => {
@@ -68,7 +91,7 @@ export async function saveCareerExplorationProfile(uid: string, profile: CareerE
     const actualRevision = raw ? readStored(raw, uid).revision : 0;
     if (actualRevision !== expectedRevision) throw new DraftConflictError();
     const nextRevision = actualRevision + 1;
-    transaction.set(reference, { userId: uid, schemaVersion: 1, revision: nextRevision, ...nextProfile, updatedAt: serverTimestamp() });
+    transaction.set(reference, { userId: uid, schemaVersion: 2, revision: nextRevision, ...nextProfile, updatedAt: serverTimestamp() });
     return nextRevision;
   });
   assertOwner(uid);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DEFAULT_CAREER_EXPLORATION_PROFILE, copyCareerExplorationProfile, exploreCareer, isCareerExplorationProfile } from "../src/lib/careerExploration.ts";
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const profile = { ratings: { technology: 4, health: 2 }, conditionAnswers: { technology: { first: "YES", second: "UNSURE" } }, combineWithAcademic: true, interestWeight: 65 };
+const profile = { ratings: { technology: 4, health: 2 }, conditionAnswers: { technology: { first: "YES", second: "UNSURE" } }, combineWithAcademic: true, interestWeight: 65, activities: ["analyze", "build"], skills: { problemSolving: 4, communication: 3 }, values: ["impact", "learning"], workPreferences: ["teamwork", "data"], experienceSummary: "Làm dự án phân tích dữ liệu ở câu lạc bộ.", evidenceSummary: "Có sản phẩm demo và phản hồi của giáo viên." };
 test("CP144 accepts the exact bounded self-reported career profile schema", () => {
   assert.equal(isCareerExplorationProfile(DEFAULT_CAREER_EXPLORATION_PROFILE), true);
   assert.equal(isCareerExplorationProfile(profile), true);
@@ -14,6 +14,11 @@ test("CP144 rejects unknown domains, out-of-range ratings, invalid answers and w
     { ...profile, ratings: { unknown: 4 } }, { ...profile, conditionAnswers: { technology: { first: "MAYBE" } } },
     { ...profile, conditionAnswers: { technology: { third: "YES" } } }, { ...profile, interestWeight: 101 },
     { ...profile, combineWithAcademic: "true" }, { ...profile, privateNote: "not in schema" },
+    { ...profile, activities: ["unknown"] }, { ...profile, activities: Array(7).fill("analyze") },
+    { ...profile, activities: ["analyze", "analyze"] }, { ...profile, skills: { unknown: 3 } },
+    { ...profile, skills: { problemSolving: 5 } }, { ...profile, values: ["unknown"] },
+    { ...profile, workPreferences: ["unknown"] }, { ...profile, experienceSummary: "x".repeat(1201) },
+    { ...profile, evidenceSummary: "x".repeat(801) },
   ]) assert.equal(isCareerExplorationProfile(invalid), false);
 });
 test("CP144 keeps partial interest data missing instead of treating it as a negative preference", () => {
@@ -26,7 +31,11 @@ test("CP144 keeps partial interest data missing instead of treating it as a nega
 test("CP144 copy helper isolates nested condition answers from later UI edits", () => {
   const copy = copyCareerExplorationProfile(profile);
   copy.conditionAnswers.technology.first = "NO";
+  copy.activities.push("help");
+  copy.skills.problemSolving = 1;
   assert.equal(profile.conditionAnswers.technology.first, "YES");
+  assert.deepEqual(profile.activities, ["analyze", "build"]);
+  assert.equal(profile.skills.problemSolving, 4);
 });
 test("CP144 profile storage is owner-scoped, server-confirmed, revisioned and included in privacy inventory", () => {
   const repository = read("src/lib/careerExplorationRepository.ts");
@@ -38,8 +47,14 @@ test("CP144 profile storage is owner-scoped, server-confirmed, revisioned and in
   assert.match(repository,/runTransaction\(db/);
   assert.match(repository,/isServerConfirmedSnapshot/);
   assert.match(repository,/new DraftConflictError/);
+  assert.match(repository,/schemaVersion === 1/);
+  assert.match(repository,/schemaVersion: 2/);
   assert.match(rules,/match \/career_exploration_profiles\/\{uid\}/);
   assert.match(rules,/validCareerExplorationProfile\(uid\)/);
+  assert.match(rules,/validCareerActivities/);
+  assert.match(rules,/validCareerSkills/);
+  assert.match(rules,/validCareerValues/);
+  assert.match(rules,/validCareerWorkPreferences/);
   assert.match(status,/career_exploration_profiles/);
   assert.match(lifecycle,/career_exploration_profiles/);
   assert.doesNotMatch(component,/localStorage|sessionStorage|indexedDB/);

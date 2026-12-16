@@ -96,16 +96,108 @@ export type InterestRatings = Partial<Record<InterestDomainId, number>>;
 export type CareerConditionAnswer = "YES" | "NO" | "UNSURE";
 export type CareerConditionSlot = "first" | "second";
 export type CareerConditionAnswers = Partial<Record<InterestDomainId, Partial<Record<CareerConditionSlot, CareerConditionAnswer>>>>;
-export type CareerExplorationProfile = { ratings: InterestRatings; conditionAnswers: CareerConditionAnswers; combineWithAcademic: boolean; interestWeight: number; };
+
+export const careerActivityOptions = [
+  { id: "analyze", label: "Phân tích dữ liệu và tìm quy luật" },
+  { id: "build", label: "Xây dựng sản phẩm, công cụ hoặc hệ thống" },
+  { id: "help", label: "Hỗ trợ, chăm sóc hoặc giải quyết vấn đề cho người khác" },
+  { id: "create", label: "Thiết kế, sáng tạo nội dung hoặc nghệ thuật" },
+  { id: "organize", label: "Tổ chức công việc, sự kiện hoặc dự án" },
+  { id: "research", label: "Tìm hiểu, nghiên cứu và kiểm chứng thông tin" },
+  { id: "communicate", label: "Giao tiếp, thuyết trình hoặc thuyết phục" },
+  { id: "teach", label: "Hướng dẫn, chia sẻ kiến thức và giúp người khác học" },
+  { id: "handsOn", label: "Thực hành với thiết bị, vật liệu hoặc môi trường thực tế" },
+  { id: "lead", label: "Điều phối nhóm và đưa ra quyết định" },
+] as const;
+export type CareerActivityId = typeof careerActivityOptions[number]["id"];
+
+export const careerSkillOptions = [
+  { id: "problemSolving", label: "Giải quyết vấn đề" },
+  { id: "communication", label: "Giao tiếp" },
+  { id: "teamwork", label: "Làm việc nhóm" },
+  { id: "creativity", label: "Sáng tạo" },
+  { id: "dataAnalysis", label: "Phân tích dữ liệu" },
+  { id: "selfLearning", label: "Tự học" },
+  { id: "organization", label: "Tổ chức công việc" },
+  { id: "empathy", label: "Lắng nghe và thấu hiểu" },
+  { id: "digitalTools", label: "Sử dụng công cụ số" },
+  { id: "presentation", label: "Trình bày và diễn đạt" },
+] as const;
+export type CareerSkillId = typeof careerSkillOptions[number]["id"];
+export type CareerSkillRatings = Partial<Record<CareerSkillId, number>>;
+
+export const careerValueOptions = [
+  { id: "learning", label: "Cơ hội học hỏi và phát triển" },
+  { id: "stability", label: "Sự ổn định" },
+  { id: "creativity", label: "Không gian sáng tạo" },
+  { id: "impact", label: "Tạo tác động tích cực cho xã hội" },
+  { id: "autonomy", label: "Tính chủ động và tự chủ" },
+  { id: "income", label: "Thu nhập và khả năng tự chủ tài chính" },
+  { id: "balance", label: "Cân bằng công việc và cuộc sống" },
+  { id: "recognition", label: "Được ghi nhận thành quả" },
+] as const;
+export type CareerValueId = typeof careerValueOptions[number]["id"];
+
+export const careerWorkPreferenceOptions = [
+  { id: "teamwork", label: "Làm việc cùng đội nhóm" },
+  { id: "independent", label: "Làm việc độc lập" },
+  { id: "people", label: "Thường xuyên tương tác với con người" },
+  { id: "data", label: "Làm việc với dữ liệu và thông tin" },
+  { id: "technology", label: "Làm việc với công nghệ và hệ thống" },
+  { id: "handsOn", label: "Thực hành, thao tác hoặc di chuyển" },
+  { id: "office", label: "Môi trường văn phòng" },
+  { id: "lab", label: "Phòng thí nghiệm hoặc không gian chuyên môn" },
+  { id: "field", label: "Hiện trường hoặc môi trường bên ngoài" },
+  { id: "flexible", label: "Lịch làm việc linh hoạt" },
+] as const;
+export type CareerWorkPreferenceId = typeof careerWorkPreferenceOptions[number]["id"];
+
+export type CareerExplorationProfile = {
+  ratings: InterestRatings;
+  conditionAnswers: CareerConditionAnswers;
+  combineWithAcademic: boolean;
+  interestWeight: number;
+  activities: CareerActivityId[];
+  skills: CareerSkillRatings;
+  values: CareerValueId[];
+  workPreferences: CareerWorkPreferenceId[];
+  experienceSummary: string;
+  evidenceSummary: string;
+};
+
 const careerDomainIds = new Set<InterestDomainId>(interestDomains.map(domain => domain.id));
-export const DEFAULT_CAREER_EXPLORATION_PROFILE: CareerExplorationProfile = { ratings: {}, conditionAnswers: {}, combineWithAcademic: false, interestWeight: 50 };
+const careerActivityIds = new Set<string>(careerActivityOptions.map(item => item.id));
+const careerSkillIds = new Set<string>(careerSkillOptions.map(item => item.id));
+const careerValueIds = new Set<string>(careerValueOptions.map(item => item.id));
+const careerWorkPreferenceIds = new Set<string>(careerWorkPreferenceOptions.map(item => item.id));
+export const DEFAULT_CAREER_EXPLORATION_PROFILE: CareerExplorationProfile = {
+  ratings: {},
+  conditionAnswers: {},
+  combineWithAcademic: false,
+  interestWeight: 50,
+  activities: [],
+  skills: {},
+  values: [],
+  workPreferences: [],
+  experienceSummary: "",
+  evidenceSummary: "",
+};
+function validCareerSelection(value: unknown, allowed: Set<string>, max: number): value is string[] {
+  return Array.isArray(value) && value.length <= max
+    && value.every(item => typeof item === "string" && allowed.has(item))
+    && new Set(value).size === value.length;
+}
 export function isCareerExplorationProfile(value: unknown): value is CareerExplorationProfile {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const record = value as Record<string, unknown>;
-  const required = ["ratings", "conditionAnswers", "combineWithAcademic", "interestWeight"];
+  const required = [
+    "ratings", "conditionAnswers", "combineWithAcademic", "interestWeight",
+    "activities", "skills", "values", "workPreferences", "experienceSummary", "evidenceSummary",
+  ];
   if (Object.keys(record).some(key => !required.includes(key)) || !required.every(key => key in record)) return false;
   if (!record.ratings || typeof record.ratings !== "object" || Array.isArray(record.ratings)
-    || !record.conditionAnswers || typeof record.conditionAnswers !== "object" || Array.isArray(record.conditionAnswers)) return false;
+    || !record.conditionAnswers || typeof record.conditionAnswers !== "object" || Array.isArray(record.conditionAnswers)
+    || !record.skills || typeof record.skills !== "object" || Array.isArray(record.skills)) return false;
   const ratings = record.ratings as Record<string, unknown>;
   if (Object.entries(ratings).some(([key, score]) => !careerDomainIds.has(key as InterestDomainId)
     || !Number.isInteger(score) || Number(score) < 0 || Number(score) > 4)) return false;
@@ -116,13 +208,32 @@ export function isCareerExplorationProfile(value: unknown): value is CareerExplo
     return Object.keys(values).some(slot => !["first", "second"].includes(slot))
       || Object.values(values).some(answer => !["YES", "NO", "UNSURE"].includes(String(answer)));
   })) return false;
-  return typeof record.combineWithAcademic === "boolean" && Number.isInteger(record.interestWeight)
-    && Number(record.interestWeight) >= 0 && Number(record.interestWeight) <= 100;
+  const skills = record.skills as Record<string, unknown>;
+  if (Object.entries(skills).some(([key, score]) => !careerSkillIds.has(key)
+    || !Number.isInteger(score) || Number(score) < 0 || Number(score) > 4)) return false;
+  return typeof record.combineWithAcademic === "boolean"
+    && Number.isInteger(record.interestWeight) && Number(record.interestWeight) >= 0 && Number(record.interestWeight) <= 100
+    && validCareerSelection(record.activities, careerActivityIds, 6)
+    && validCareerSelection(record.values, careerValueIds, 5)
+    && validCareerSelection(record.workPreferences, careerWorkPreferenceIds, 5)
+    && typeof record.experienceSummary === "string" && record.experienceSummary.length <= 1200
+    && typeof record.evidenceSummary === "string" && record.evidenceSummary.length <= 800;
 }
 export function copyCareerExplorationProfile(value: CareerExplorationProfile): CareerExplorationProfile {
   const conditionAnswers: CareerConditionAnswers = {};
   for (const [domain, pair] of Object.entries(value.conditionAnswers)) conditionAnswers[domain as InterestDomainId] = { ...(pair ?? {}) };
-  return { ratings: { ...value.ratings }, conditionAnswers, combineWithAcademic: value.combineWithAcademic, interestWeight: value.interestWeight };
+  return {
+    ratings: { ...value.ratings },
+    conditionAnswers,
+    combineWithAcademic: value.combineWithAcademic,
+    interestWeight: value.interestWeight,
+    activities: [...value.activities],
+    skills: { ...value.skills },
+    values: [...value.values],
+    workPreferences: [...value.workPreferences],
+    experienceSummary: value.experienceSummary,
+    evidenceSummary: value.evidenceSummary,
+  };
 }
 const valid = (x: unknown, max: number): x is number =>
   typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= max;

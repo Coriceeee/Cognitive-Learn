@@ -72,7 +72,7 @@ import type { StudentProfile } from '../page/seed/types';
 import type { CognitiveResult } from '../engines/cognitive/cognitiveEngine';
 import type { DynamicStudentState } from './dynamicStudentState';
 import type { TemporalStudentReport } from './temporalStudentIntelligence';
-import { careerSubjectLabels, exploreCareer, type CareerConditionAnswer, type CareerExplorationProfile } from './careerExploration.ts';
+import { careerSubjectLabels, careerActivityOptions, careerSkillOptions, careerValueOptions, careerWorkPreferenceOptions, exploreCareer, type CareerConditionAnswer, type CareerExplorationProfile } from './careerExploration.ts';
 import { matchNationalPrograms, interestDomains, type InterestDomainId, type SchoolEvidence } from './atlasPersonalMatching.ts';
 import { officialAdmissionRegistryMeta } from '../data/officialAdmissionSources.ts';
 
@@ -266,15 +266,34 @@ export function answerPersonalCareerAdvice(
     savedCareerProfile?.combineWithAcademic?savedCareerProfile.interestWeight:null);
   const ratedCareerDomains=careerPreferenceEvidence.rows.filter(row=>row.interest!==null)
     .sort((a,b)=>(b.interest??-1)-(a.interest??-1)).slice(0,3);
+  const selectedActivities=careerActivityOptions.filter(item=>savedCareerProfile?.activities.includes(item.id)).map(item=>item.label);
+  const selectedSkills=careerSkillOptions
+    .filter(item=>savedCareerProfile?.skills[item.id]!==undefined)
+    .sort((a,b)=>(savedCareerProfile?.skills[b.id]??-1)-(savedCareerProfile?.skills[a.id]??-1))
+    .slice(0,4);
+  const selectedValues=careerValueOptions.filter(item=>savedCareerProfile?.values.includes(item.id)).map(item=>item.label);
+  const selectedWorkPreferences=careerWorkPreferenceOptions.filter(item=>savedCareerProfile?.workPreferences.includes(item.id)).map(item=>item.label);
+  const hasOtherSelfReport=Boolean(savedCareerProfile && (
+    selectedActivities.length || selectedSkills.length || selectedValues.length || selectedWorkPreferences.length
+    || savedCareerProfile.experienceSummary.trim() || savedCareerProfile.evidenceSummary.trim()
+  ));
   const askedForPersonalFit = /phu hop|nen chon|chon nganh/.test(norm(question));
   const lines: string[] = ['MÌNH ĐÃ ĐỐI CHIẾU HỒ SƠ ĐÃ XÁC MINH CỦA BẠN'];
   if(ratedCareerDomains.length){
     lines.push('- Sở thích nghề nghiệp bạn tự đánh giá và đã lưu trong ATLAS: '+ratedCareerDomains.map(row=>row.label+' '+row.interest+'/100').join(' · ')+'. Đây là tự báo cáo, không phải kết quả trắc nghiệm tâm lý.');
+  }else if(hasOtherSelfReport){
+    lines.push('- Hồ sơ ATLAS có hoạt động, kỹ năng, giá trị hoặc môi trường làm việc do bạn tự khai; đây là manh mối để chọn trải nghiệm, chưa phải kết quả đánh giá nghề nghiệp.');
   }else if(context?.careerExplorationStatus==='unavailable'){
-    lines.push('- Chưa thể xác minh đánh giá sở thích đã lưu trong ATLAS vì quyền đọc Firestore chưa sẵn sàng; CLA không giả định hoặc tự điền sở thích.');
+    lines.push('- Chưa thể xác minh hồ sơ hướng nghiệp đã lưu trong ATLAS vì quyền đọc Firestore chưa sẵn sàng; CLA không giả định hoặc tự điền sở thích.');
   }else{
     lines.push('- Chưa có dữ liệu đã xác minh về sở thích nghề nghiệp được lưu trong ATLAS; CLA không tự suy ra sở thích từ điểm học bạ.');
   }
+  if(selectedActivities.length) lines.push('- Hoạt động bạn muốn làm: '+selectedActivities.join(' · ')+'. Đây là lựa chọn tự khai, không phải bằng chứng năng lực.');
+  if(selectedSkills.length) lines.push('- Kỹ năng bạn tự đánh giá (thang 0–4): '+selectedSkills.map(item=>item.label+' '+savedCareerProfile!.skills[item.id]+'/4').join(' · ')+'. Cần đối chiếu với sản phẩm hoặc phản hồi thực tế.');
+  if(selectedValues.length) lines.push('- Giá trị nghề nghiệp bạn ưu tiên: '+selectedValues.join(' · ')+'.');
+  if(selectedWorkPreferences.length) lines.push('- Môi trường làm việc bạn mong muốn: '+selectedWorkPreferences.join(' · ')+'. Đây là sở thích hiện tại, không phải điều kiện loại trừ ngành.');
+  if(savedCareerProfile?.experienceSummary.trim()) lines.push('- Dự án, kinh nghiệm và hoạt động bạn tự mô tả: '+savedCareerProfile.experienceSummary.trim());
+  if(savedCareerProfile?.evidenceSummary.trim()) lines.push('- Minh chứng bạn cho biết có thể đối chiếu: '+savedCareerProfile.evidenceSummary.trim());
   if (goalMajor || goalUniversity) {
     lines.push('- Mục tiêu đang lưu trong ORIGO: ' + [goalMajor ? 'ngành ' + goalMajor : '', goalUniversity ? 'trường ' + goalUniversity : ''].filter(Boolean).join(' · ') + '. Đây là nguyện vọng bạn đã khai báo, không phải kết luận hệ thống rằng ngành đó chắc chắn phù hợp.');
   } else {
@@ -378,18 +397,20 @@ export function answerPersonalCareerAdvice(
     lines.push('PHẠM VI NGUỒN: danh mục tuyển sinh rà soát đến '+officialAdmissionRegistryMeta.lastReviewedAt+'. '+officialAdmissionRegistryMeta.coverageStatement+' Bộ đối chiếu này chưa có dữ liệu 2027; cần kiểm tra đề án chính thức của từng trường khi công bố.');
   }
 
-  lines.push(ratedCareerDomains.length
-    ? 'GIỚI HẠN CỦA HỒ SƠ: sở thích và điều kiện cá nhân trong ATLAS là tự báo cáo, chưa phải thang đo tâm trắc đã kiểm định. Điểm học tập chỉ là bằng chứng học tập tham khảo; CLA không kết luận nghề phù hợp duy nhất hay xác suất thành công.'
+  lines.push(ratedCareerDomains.length || hasOtherSelfReport
+    ? 'GIỚI HẠN CỦA HỒ SƠ: sở thích, kỹ năng, giá trị, môi trường làm việc và trải nghiệm trong ATLAS là dữ liệu tự khai, chưa phải thang đo tâm trắc hoặc năng lực nghề đã kiểm định. Điểm học tập chỉ là bằng chứng học tập tham khảo; CLA không kết luận nghề phù hợp duy nhất hay xác suất thành công.'
     : context?.careerExplorationStatus==='unavailable'
-      ? 'GIỚI HẠN CỦA HỒ SƠ: không thể xác minh đánh giá sở thích đã lưu vì quyền đọc Firestore chưa sẵn sàng. CLA chỉ sử dụng dữ liệu ORIGO đã xác minh và lĩnh vực bạn nêu trong câu hỏi.'
+      ? 'GIỚI HẠN CỦA HỒ SƠ: không thể xác minh hồ sơ hướng nghiệp đã lưu vì quyền đọc Firestore chưa sẵn sàng. CLA chỉ sử dụng dữ liệu ORIGO đã xác minh và lĩnh vực bạn nêu trong câu hỏi.'
       : 'GIỚI HẠN CỦA HỒ SƠ: chưa có đánh giá sở thích và điều kiện nghề nghiệp được lưu. ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; CLA không tự suy ra sở thích từ điểm số.');
   if(schoolChoiceIntent){
     lines.push('BƯỚC TIẾP THEO ĐỂ XẾP PHƯƠNG ÁN: Bạn dự định xét tuyển theo học bạ, điểm thi tốt nghiệp THPT, HSA, TSA, V-SAT hay chứng chỉ quốc tế? Khi biết phương thức, CLA sẽ đối chiếu đúng thang điểm và điều kiện của từng trường; không lấy điểm học bạ so trực tiếp với điểm chuẩn thi.');
   } else {
     lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
-    lines.push(askedForPersonalFit
-      ? 'Để xác định hướng phù hợp hơn, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?'
-      : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
+    lines.push(hasOtherSelfReport
+      ? 'Bước tiếp theo: chọn 2–3 hoạt động trong hồ sơ để thực hiện một dự án nhỏ; ghi lại vai trò, sản phẩm và phản hồi. Sau đó đối chiếu trải nghiệm với chương trình đào tạo, không dùng tự đánh giá đơn lẻ để chốt ngành.'
+      : askedForPersonalFit
+        ? 'Để xác định hướng phù hợp hơn, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?'
+        : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
   }
 
   return {

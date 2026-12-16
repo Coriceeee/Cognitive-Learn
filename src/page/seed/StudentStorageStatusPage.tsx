@@ -25,7 +25,7 @@ const sources:Source[]=[
   {label:"Bằng chứng phân tích NOESIS",collection:"users",child:"noesis_evidence_records"},
   {label:"Biên nhận xóa bằng chứng",collection:"users",child:"noesis_evidence_erasure_receipts"},
   {label:"Kho ngành và trường cá nhân",collection:"atlas_workspaces"},
-  {label:"Sở thích và điều kiện hướng nghiệp",collection:"career_exploration_profiles"},
+  {label:"Hồ sơ hướng nghiệp cá nhân",collection:"career_exploration_profiles"},
   {label:"Bản nháp nguyện vọng",collection:"atlas_aspiration_drafts"},
   {label:"Kế hoạch học tập",collection:"orion_drafts"},
   {label:"Theo dõi tiến độ",collection:"pulse_drafts"},
