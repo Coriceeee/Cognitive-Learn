@@ -74,5 +74,6 @@ test("CP141 import source metadata matches the Ministry admissions portal snapsh
   assert.match(cli,/sourceRowsContiguous/);
   assert.match(coverage,/duplicateCodes/);
   assert.match(coverage,/DUPLICATE_CODES_PENDING_REVIEW/);
+  assert.match(coverage,/A-Za-z0-9/);
   assert.match(coverage,/nationalCoverage:null/);
 });
