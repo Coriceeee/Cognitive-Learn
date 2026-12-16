@@ -294,7 +294,7 @@ export function answerPersonalCareerAdvice(
     : 'Để mình thu hẹp hướng đi thay vì đoán sở thích, bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
 
   return {
-    answer: lines.join('\\n\\n'),
+    answer: lines.join('\n\n'),
     destination: latestTerm ? '/origo/transcript' : '/origo/profile',
     linkLabel: latestTerm ? 'Xem học bạ ORIGO' : 'Mở hồ sơ ORIGO',
   };
