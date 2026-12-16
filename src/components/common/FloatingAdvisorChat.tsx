@@ -9,6 +9,7 @@ import { ADVISOR_PAGE_CONTEXTS, advisorPageContextFromPath, advisorSuggestionsFo
 import { advisorLocalIntent, answerLocalDecision, isPersonalCareerAdviceQuestion, answerPersonalCareerAdvice, isPersonalLearningAdviceQuestion, isFocusLearningAdviceRequest, additionalDailyStudyHours, answerPersonalLearningAdvice, remoteAdvisorTurns, type AdvisorLocalIntent, type AdvisorLocalAnswer } from "../../lib/advisorDecisionContext";
 import { useOptionalVerifiedStudentProfile } from "../../page/seed/hooks/StudentProfileContext";
 import { safeAdmissionAdvisorSource } from "../../lib/advisorAdmissionAnswers";
+import { loadCareerExplorationProfile } from "../../lib/careerExplorationRepository";
 import { answerClaKnowledge } from "../../lib/claKnowledgeRetrieval";
 import { answerVerifiedCutoff, safeCutoffSource } from "../../lib/atlasDecisionComparison";
 
@@ -96,7 +97,12 @@ export default function FloatingAdvisorChat() {
     // Grades and NOESIS proxies are processed locally; no student profile is sent to Gemini.
     if(isPersonalCareerAdviceQuestion(message) || (previousPrivate === "career" && privateFollowup)){
       try{
-        const local=answerPersonalCareerAdvice(studentContext, ownerUid, message);
+        const savedCareerProfile=await loadCareerExplorationProfile(ownerUid);
+        const local=answerPersonalCareerAdvice({
+          ...(studentContext??{}),
+          careerExploration:savedCareerProfile.profile,
+          careerExplorationStatus:savedCareerProfile.status,
+        }, ownerUid, message);
         await storeLocal(local.answer,{privateIntent: "career",destination:local.destination,linkLabel:local.linkLabel});
       }catch(error){setNotice(advisorFailureMessage(error,"Không thể đối chiếu hồ sơ hướng nghiệp. Hãy thử lại."));}
       return;

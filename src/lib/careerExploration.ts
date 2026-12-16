@@ -93,6 +93,37 @@ export const careerSubjectLabels: Record<SubjectCode, string> = {
 };
 
 export type InterestRatings = Partial<Record<InterestDomainId, number>>;
+export type CareerConditionAnswer = "YES" | "NO" | "UNSURE";
+export type CareerConditionSlot = "first" | "second";
+export type CareerConditionAnswers = Partial<Record<InterestDomainId, Partial<Record<CareerConditionSlot, CareerConditionAnswer>>>>;
+export type CareerExplorationProfile = { ratings: InterestRatings; conditionAnswers: CareerConditionAnswers; combineWithAcademic: boolean; interestWeight: number; };
+const careerDomainIds = new Set<InterestDomainId>(interestDomains.map(domain => domain.id));
+export const DEFAULT_CAREER_EXPLORATION_PROFILE: CareerExplorationProfile = { ratings: {}, conditionAnswers: {}, combineWithAcademic: false, interestWeight: 50 };
+export function isCareerExplorationProfile(value: unknown): value is CareerExplorationProfile {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const record = value as Record<string, unknown>;
+  const required = ["ratings", "conditionAnswers", "combineWithAcademic", "interestWeight"];
+  if (Object.keys(record).some(key => !required.includes(key)) || !required.every(key => key in record)) return false;
+  if (!record.ratings || typeof record.ratings !== "object" || Array.isArray(record.ratings)
+    || !record.conditionAnswers || typeof record.conditionAnswers !== "object" || Array.isArray(record.conditionAnswers)) return false;
+  const ratings = record.ratings as Record<string, unknown>;
+  if (Object.entries(ratings).some(([key, score]) => !careerDomainIds.has(key as InterestDomainId)
+    || !Number.isInteger(score) || Number(score) < 0 || Number(score) > 4)) return false;
+  const answers = record.conditionAnswers as Record<string, unknown>;
+  if (Object.entries(answers).some(([key, pair]) => {
+    if (!careerDomainIds.has(key as InterestDomainId) || !pair || typeof pair !== "object" || Array.isArray(pair)) return true;
+    const values = pair as Record<string, unknown>;
+    return Object.keys(values).some(slot => !["first", "second"].includes(slot))
+      || Object.values(values).some(answer => !["YES", "NO", "UNSURE"].includes(String(answer)));
+  })) return false;
+  return typeof record.combineWithAcademic === "boolean" && Number.isInteger(record.interestWeight)
+    && Number(record.interestWeight) >= 0 && Number(record.interestWeight) <= 100;
+}
+export function copyCareerExplorationProfile(value: CareerExplorationProfile): CareerExplorationProfile {
+  const conditionAnswers: CareerConditionAnswers = {};
+  for (const [domain, pair] of Object.entries(value.conditionAnswers)) conditionAnswers[domain as InterestDomainId] = { ...(pair ?? {}) };
+  return { ratings: { ...value.ratings }, conditionAnswers, combineWithAcademic: value.combineWithAcademic, interestWeight: value.interestWeight };
+}
 const valid = (x: unknown, max: number): x is number =>
   typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= max;
 const round = (n: number) => Math.round(n * 100) / 100;

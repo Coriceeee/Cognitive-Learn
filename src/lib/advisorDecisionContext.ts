@@ -72,7 +72,7 @@ import type { StudentProfile } from '../page/seed/types';
 import type { CognitiveResult } from '../engines/cognitive/cognitiveEngine';
 import type { DynamicStudentState } from './dynamicStudentState';
 import type { TemporalStudentReport } from './temporalStudentIntelligence';
-import { careerSubjectLabels, exploreCareer } from './careerExploration.ts';
+import { careerSubjectLabels, exploreCareer, type CareerConditionAnswer, type CareerExplorationProfile } from './careerExploration.ts';
 import { matchNationalPrograms, interestDomains, type InterestDomainId, type SchoolEvidence } from './atlasPersonalMatching.ts';
 import { officialAdmissionRegistryMeta } from '../data/officialAdmissionSources.ts';
 
@@ -127,6 +127,8 @@ type PersonalLearningContext = {
   loading?: boolean;
   syncing?: boolean;
   isAdminPreview?: boolean;
+  careerExploration?: CareerExplorationProfile;
+  careerExplorationStatus?: 'ready'|'empty'|'unavailable';
 };
 
 const gradeLabel = (grade: string) => grade === 'grade10' ? 'Lớp 10' : grade === 'grade11' ? 'Lớp 11' : 'Lớp 12';
@@ -256,14 +258,23 @@ export function answerPersonalCareerAdvice(
   const strongestSubjects = [...completeSubjects].sort((a,b) => b.score - a.score).slice(0,3);
   const subjectsToReview = [...completeSubjects].sort((a,b) => a.score - b.score).slice(0,2);
   const domainEvidence = schoolEvidence
-    ? exploreCareer({}, schoolEvidence, null).rows
-      .filter(row => row.academic !== null)
-      .sort((a,b) => (b.academic ?? -1) - (a.academic ?? -1))
-      .slice(0,3)
+    ? exploreCareer({}, schoolEvidence, null).rows.filter(row => row.academic !== null)
+      .sort((a,b) => (b.academic ?? -1) - (a.academic ?? -1)).slice(0,3)
     : [];
-
+  const savedCareerProfile=context?.careerExploration??null;
+  const careerPreferenceEvidence=exploreCareer(savedCareerProfile?.ratings??{},schoolEvidence,
+    savedCareerProfile?.combineWithAcademic?savedCareerProfile.interestWeight:null);
+  const ratedCareerDomains=careerPreferenceEvidence.rows.filter(row=>row.interest!==null)
+    .sort((a,b)=>(b.interest??-1)-(a.interest??-1)).slice(0,3);
   const askedForPersonalFit = /phu hop|nen chon|chon nganh/.test(norm(question));
   const lines: string[] = ['MÌNH ĐÃ ĐỐI CHIẾU HỒ SƠ ĐÃ XÁC MINH CỦA BẠN'];
+  if(ratedCareerDomains.length){
+    lines.push('- Sở thích nghề nghiệp bạn tự đánh giá và đã lưu trong ATLAS: '+ratedCareerDomains.map(row=>row.label+' '+row.interest+'/100').join(' · ')+'. Đây là tự báo cáo, không phải kết quả trắc nghiệm tâm lý.');
+  }else if(context?.careerExplorationStatus==='unavailable'){
+    lines.push('- Chưa thể xác minh đánh giá sở thích đã lưu trong ATLAS vì quyền đọc Firestore chưa sẵn sàng; CLA không giả định hoặc tự điền sở thích.');
+  }else{
+    lines.push('- Chưa có đánh giá sở thích nghề nghiệp được lưu trong ATLAS; CLA không tự suy ra sở thích từ điểm học bạ.');
+  }
   if (goalMajor || goalUniversity) {
     lines.push('- Mục tiêu đang lưu trong ORIGO: ' + [goalMajor ? 'ngành ' + goalMajor : '', goalUniversity ? 'trường ' + goalUniversity : ''].filter(Boolean).join(' · ') + '. Đây là nguyện vọng bạn đã khai báo, không phải kết luận hệ thống rằng ngành đó chắc chắn phù hợp.');
   } else {
@@ -315,6 +326,20 @@ export function answerPersonalCareerAdvice(
 
   const schoolChoiceIntent=asksForSchoolRecommendations(question);
   const selectedDomain=inferCareerDomain(question)??inferCareerDomain(goalMajor);
+  if(selectedDomain){
+    const preference=careerPreferenceEvidence.rows.find(row=>row.id===selectedDomain);
+    if(preference&&preference.interest!==null){
+      lines.push('SỞ THÍCH ĐÃ LƯU CHO NHÓM '+preference.label.toUpperCase()+': '+preference.interest+'/100 theo tự đánh giá của bạn.');
+      const answers=savedCareerProfile?.conditionAnswers[selectedDomain];
+      const answerLabel=(value:CareerConditionAnswer|undefined)=>value==='YES'?'Có':value==='NO'?'Không':value==='UNSURE'?'Chưa chắc':null;
+      const reflections=[
+        answerLabel(answers?.first)?preference.conditionChecks[0]+' — '+answerLabel(answers?.first):'',
+        answerLabel(answers?.second)?preference.conditionChecks[1]+' — '+answerLabel(answers?.second):'',
+      ].filter(Boolean);
+      if(reflections.length)lines.push('TỰ ĐỐI CHIẾU ĐIỀU KIỆN CÁ NHÂN: '+reflections.join(' · ')+'. Đây là phản hồi tự khai, không phải tiêu chí tự động loại ngành.');
+      if(preference.preferenceIndex!==null)lines.push('Chỉ số ưu tiên do bạn tự chọn trọng số: '+preference.preferenceIndex+'/100. Không phải chỉ số phù hợp nghề đã kiểm định.');
+    }
+  }
   if(schoolChoiceIntent&&!selectedDomain){
     lines.push('ĐỂ LỌC TRƯỜNG THEO HỒ SƠ: ORIGO chưa ghi ngành mục tiêu và câu hỏi chưa nêu rõ lĩnh vực. Bạn muốn tìm trường theo nhóm ngành nào?');
   } else if(schoolChoiceIntent&&selectedDomain){
@@ -353,7 +378,11 @@ export function answerPersonalCareerAdvice(
     lines.push('PHẠM VI NGUỒN: danh mục tuyển sinh rà soát đến '+officialAdmissionRegistryMeta.lastReviewedAt+'. '+officialAdmissionRegistryMeta.coverageStatement+' Bộ đối chiếu này chưa có dữ liệu 2027; cần kiểm tra đề án chính thức của từng trường khi công bố.');
   }
 
-  lines.push('GIỚI HẠN CỦA HỒ SƠ: ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; chưa có dữ liệu đã xác minh về sở thích nghề nghiệp, hoạt động bạn thích, giá trị công việc hoặc môi trường làm việc mong muốn. Vì vậy CLA chưa thể kết luận một ngành duy nhất chỉ từ điểm số.');
+  lines.push(ratedCareerDomains.length
+    ? 'GIỚI HẠN CỦA HỒ SƠ: sở thích và điều kiện cá nhân trong ATLAS là tự báo cáo, chưa phải thang đo tâm trắc đã kiểm định. Điểm học tập chỉ là bằng chứng học tập tham khảo; CLA không kết luận nghề phù hợp duy nhất hay xác suất thành công.'
+    : context?.careerExplorationStatus==='unavailable'
+      ? 'GIỚI HẠN CỦA HỒ SƠ: không thể xác minh đánh giá sở thích đã lưu vì quyền đọc Firestore chưa sẵn sàng. CLA chỉ sử dụng dữ liệu ORIGO đã xác minh và lĩnh vực bạn nêu trong câu hỏi.'
+      : 'GIỚI HẠN CỦA HỒ SƠ: chưa có đánh giá sở thích và điều kiện nghề nghiệp được lưu. ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; CLA không tự suy ra sở thích từ điểm số.');
   if(schoolChoiceIntent){
     lines.push('BƯỚC TIẾP THEO ĐỂ XẾP PHƯƠNG ÁN: Bạn dự định xét tuyển theo học bạ, điểm thi tốt nghiệp THPT, HSA, TSA, V-SAT hay chứng chỉ quốc tế? Khi biết phương thức, CLA sẽ đối chiếu đúng thang điểm và điều kiện của từng trường; không lấy điểm học bạ so trực tiếp với điểm chuẩn thi.');
   } else {
