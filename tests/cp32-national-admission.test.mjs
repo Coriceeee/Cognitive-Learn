@@ -24,7 +24,7 @@ test('independently checked numeric spot values and distinct campus codes',()=>{
  assert.match(answerVerifiedCutoff('Điểm chuẩn AGU CNTT 2026 tổng hợp').answer,/50\.00\/100/);
  assert.match(answerVerifiedCutoff('Điểm chuẩn HUST EE2 2026 TSA A00').answer,/76\.50\/100/);
 });
-test('official links include central region, missing numeric sources remain missing',()=>{assert.equal(officialUniversities.length,32);assert.ok(officialUniversities.some(u=>u.region==='Trung'));assert.ok(!nationalCutoffs.some(r=>['hueuni','ued'].includes(r.universityId)));});
+test('official links include central region, missing numeric sources remain missing',()=>{assert.equal(officialUniversities.length,36);assert.ok(officialUniversities.some(u=>u.region==='Trung'));assert.ok(!nationalCutoffs.some(r=>['hueuni','ued'].includes(r.universityId)));});
 
 test('CTU 2024 and 2025 preserve source, method and exact known values',()=>{
  const rows=externalCutoffs.filter(r=>r.universityId==='ctu');
