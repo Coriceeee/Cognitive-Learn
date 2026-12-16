@@ -353,7 +353,7 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
       </button>
       <p className="cla-source-caution">
         {result.version} · {result.limitations.join(' ')}
-        Hồ sơ chỉ được lưu sau khi bạn chọn Lưu. Dữ liệu cá nhân được lưu theo UID trong Firestore; CLA Assistant xử lý tư vấn hồ sơ cục bộ, không gửi học bạ và dữ liệu hướng nghiệp sang Gemini.
+        Hồ sơ chỉ được lưu sau khi bạn chọn Lưu. Dữ liệu cá nhân được lưu theo UID trong Firestore; học bạ và hồ sơ hướng nghiệp không được gửi sang Gemini. CLA Assistant xử lý tư vấn hồ sơ cục bộ.
       </p>
     </details>
   );
