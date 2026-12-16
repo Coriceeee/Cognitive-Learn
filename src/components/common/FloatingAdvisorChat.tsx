@@ -90,7 +90,7 @@ export default function FloatingAdvisorChat() {
     }
 
     const previousPrivate = turns[turns.length - 1]?.privateIntent;
-    const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\\b/i.test(message.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")));
+    const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\b/i.test(message.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
 
     // Career guidance is grounded in this account's verified ORIGO/Seed profile.
     // Grades and NOESIS proxies are processed locally; no student profile is sent to Gemini.
