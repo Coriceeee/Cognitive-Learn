@@ -6,7 +6,7 @@ import { getClaApiBaseUrl } from "../../lib/claApiBase";
 import claChatMascot from "../../assets/cla-chat-mascot.webp";
 import { ADVISOR_PAGE_CONTEXTS, advisorPageContextFromPath, advisorSuggestionsFor, normaliseAdvisorHistory, prepareAdvisorMessage, routeAdvisorQuestion, safeAdvisorDestination, type AdvisorTurn, type AdvisorRoute } from "../../lib/advisorChatPolicy";
 
-import { advisorLocalIntent, answerLocalDecision, isPersonalLearningAdviceQuestion, isFocusLearningAdviceRequest, additionalDailyStudyHours, answerPersonalLearningAdvice, remoteAdvisorTurns, type AdvisorLocalIntent, type AdvisorLocalAnswer } from "../../lib/advisorDecisionContext";
+import { advisorLocalIntent, answerLocalDecision, isPersonalCareerAdviceQuestion, answerPersonalCareerAdvice, isPersonalLearningAdviceQuestion, isFocusLearningAdviceRequest, additionalDailyStudyHours, answerPersonalLearningAdvice, remoteAdvisorTurns, type AdvisorLocalIntent, type AdvisorLocalAnswer } from "../../lib/advisorDecisionContext";
 import { useOptionalVerifiedStudentProfile } from "../../page/seed/hooks/StudentProfileContext";
 import { safeAdmissionAdvisorSource } from "../../lib/advisorAdmissionAnswers";
 import { answerClaKnowledge } from "../../lib/claKnowledgeRetrieval";
@@ -89,6 +89,19 @@ export default function FloatingAdvisorChat() {
       }finally{setLoading(false);}
     }
 
+    const previousPrivate = turns[turns.length - 1]?.privateIntent;
+    const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\\b/i.test(message.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")));
+
+    // Career guidance is grounded in this account's verified ORIGO/Seed profile.
+    // Grades and NOESIS proxies are processed locally; no student profile is sent to Gemini.
+    if(isPersonalCareerAdviceQuestion(message) || (previousPrivate === "career" && privateFollowup)){
+      try{
+        const local=answerPersonalCareerAdvice(studentContext, ownerUid, message);
+        await storeLocal(local.answer,{privateIntent: "career",destination:local.destination,linkLabel:local.linkLabel});
+      }catch(error){setNotice(advisorFailureMessage(error,"Không thể đối chiếu hồ sơ hướng nghiệp. Hãy thử lại."));}
+      return;
+    }
+
     // Personal learning guidance uses this account's server-confirmed transcript and observed profile.
     // Dữ liệu học tập cá nhân, chỉ số nhận thức và tín hiệu thời gian được xử lý cục bộ, không gửi sang Gemini.
     if(isPersonalLearningAdviceQuestion(message)){
@@ -103,8 +116,6 @@ export default function FloatingAdvisorChat() {
     }
 
     const localIntent=advisorLocalIntent(message);
-    const previousPrivate = turns[turns.length - 1]?.privateIntent;
-    const privateFollowup=Boolean(previousPrivate&&/^(vay|the|con|tiep|tai sao|vi sao|sao|neu|bao nhieu|lam sao|co nen|cu the|chi tiet|giai thich|them|tang)\b/i.test(message.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
     if (previousPrivate === "learning" && privateFollowup) {
       try{
         const local=answerPersonalLearningAdvice(studentContext, ownerUid,{
