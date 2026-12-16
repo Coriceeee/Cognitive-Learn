@@ -234,7 +234,7 @@ def exercise_assistant_chat(page, width: int, height: int, results: list[dict]) 
               );
               return count > before || !!notice;
             }""",
-            previous_answers,
+            arg=previous_answers,
             timeout=30000,
         )
         if remote_requests:
