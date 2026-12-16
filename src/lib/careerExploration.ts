@@ -235,6 +235,113 @@ export function copyCareerExplorationProfile(value: CareerExplorationProfile): C
     evidenceSummary: value.evidenceSummary,
   };
 }
+
+export type CareerExplorationReflection = {
+  activities: Array<{ id: CareerActivityId; label: string }>;
+  skills: Array<{ id: CareerSkillId; label: string; selfRating: number }>;
+  values: Array<{ id: CareerValueId; label: string }>;
+  workPreferences: Array<{ id: CareerWorkPreferenceId; label: string }>;
+  experienceProvided: boolean;
+  evidenceProvided: boolean;
+  conditionAnswerCounts: { yes: number; no: number; unsure: number };
+  validationActions: string[];
+  reflectionPrompts: string[];
+};
+
+const careerActivityValidationActions: Record<CareerActivityId, string> = {
+  analyze: "Chọn một câu hỏi nhỏ, phân tích dữ liệu mẫu và ghi rõ nguồn.",
+  build: "Tạo một bản mẫu nhỏ và mô tả phần bạn trực tiếp thực hiện.",
+  help: "Tham gia hoạt động hỗ trợ phù hợp và xin phản hồi từ người hướng dẫn.",
+  create: "Tạo một sản phẩm sáng tạo và lưu lại các phiên bản chỉnh sửa.",
+  organize: "Tổ chức một nhiệm vụ nhỏ và ghi lại cách bạn lập kế hoạch, phân công.",
+  research: "So sánh ít nhất hai nguồn đáng tin cậy và ghi rõ điểm khác biệt.",
+  communicate: "Thử trình bày trong ba phút và ghi nhận câu hỏi, phản hồi.",
+  teach: "Hướng dẫn một bạn học nội dung nhỏ rồi kiểm tra xem bạn ấy đã hiểu chưa.",
+  handsOn: "Thực hiện một mô hình an toàn và ghi lại quy trình thử nghiệm.",
+  lead: "Điều phối một nhóm nhỏ và ghi nhận cách ra quyết định, phối hợp.",
+};
+
+const careerValueReflectionPrompts: Record<CareerValueId, string> = {
+  learning: "Trong hoạt động gần đây, bạn đã học thêm điều gì và chủ động tìm hiểu ra sao?",
+  stability: "Bạn cần biết những điều kiện hoặc lộ trình nào để cảm thấy an tâm khi theo đuổi lựa chọn?",
+  creativity: "Bạn có thể tạo một sản phẩm nhỏ để thể hiện cách nghĩ riêng của mình không?",
+  impact: "Ai có thể nhận được lợi ích từ sản phẩm hoặc công việc bạn muốn làm?",
+  autonomy: "Bạn muốn tự quyết phần nào và khi nào bạn cần phối hợp với người khác?",
+  income: "Bạn sẽ tìm nguồn chính thức nào để hiểu về thu nhập, chi phí đào tạo và lộ trình nghề?",
+  balance: "Lịch học và làm việc nào giúp bạn duy trì sức khỏe cùng những trách nhiệm khác?",
+  recognition: "Bạn muốn nhận phản hồi dựa trên sản phẩm hoặc kết quả cụ thể nào?",
+};
+
+const careerWorkReflectionPrompts: Record<CareerWorkPreferenceId, string> = {
+  teamwork: "Thử một nhiệm vụ nhóm và ghi lại vai trò bạn thấy phù hợp.",
+  independent: "Thử hoàn thành một phần việc độc lập rồi tự đánh giá cách bạn xử lý.",
+  people: "Thử một hoạt động có tương tác và ghi lại điều khiến bạn thấy thoải mái hoặc khó khăn.",
+  data: "Thử phân tích một bộ dữ liệu nhỏ và giải thích cách bạn đi đến nhận xét.",
+  technology: "Thử một công cụ số mới và ghi lại vấn đề bạn đã giải quyết.",
+  handsOn: "Thử một hoạt động thực hành an toàn và ghi lại trải nghiệm thực tế.",
+  office: "Tìm hiểu một ngày làm việc điển hình của nghề bạn quan tâm từ nguồn đáng tin cậy.",
+  lab: "Tìm hiểu quy trình và yêu cầu an toàn của một môi trường phòng thí nghiệm.",
+  field: "Tìm hiểu hoặc tham gia một hoạt động hiện trường an toàn, có người hướng dẫn.",
+  flexible: "Quan sát cách bạn tự sắp xếp lịch và mức độ hoàn thành khi có quyền chủ động.",
+};
+
+/**
+ * Organizes self-reported career inputs into reflection prompts and small validation
+ * actions. It deliberately does not rank occupations or calculate a career-fit score.
+ */
+export function buildCareerExplorationReflection(profile: CareerExplorationProfile): CareerExplorationReflection {
+  const activities = profile.activities.map(id => ({
+    id,
+    label: careerActivityOptions.find(option => option.id === id)!.label,
+  }));
+  const skills = careerSkillOptions.flatMap(option => {
+    const selfRating = profile.skills[option.id];
+    return selfRating === undefined ? [] : [{ id: option.id, label: option.label, selfRating }];
+  });
+  const values = profile.values.map(id => ({
+    id,
+    label: careerValueOptions.find(option => option.id === id)!.label,
+  }));
+  const workPreferences = profile.workPreferences.map(id => ({
+    id,
+    label: careerWorkPreferenceOptions.find(option => option.id === id)!.label,
+  }));
+  const answers = Object.values(profile.conditionAnswers).flatMap(pair => Object.values(pair ?? {}));
+  const conditionAnswerCounts = {
+    yes: answers.filter(answer => answer === "YES").length,
+    no: answers.filter(answer => answer === "NO").length,
+    unsure: answers.filter(answer => answer === "UNSURE").length,
+  };
+  const validationActions = profile.activities
+    .map(id => careerActivityValidationActions[id])
+    .slice(0, 3);
+  const reflectionPrompts = [
+    ...profile.values.slice(0, 2).map(id => careerValueReflectionPrompts[id]),
+    ...profile.workPreferences.slice(0, 2).map(id => careerWorkReflectionPrompts[id]),
+  ];
+  if (skills.length) {
+    reflectionPrompts.push("Chọn một kỹ năng bạn tự đánh giá và đối chiếu bằng sản phẩm, quá trình thực hiện hoặc phản hồi cụ thể; mức tự đánh giá chưa phải minh chứng năng lực.");
+  }
+  const experienceProvided = profile.experienceSummary.trim().length > 0;
+  const evidenceProvided = profile.evidenceSummary.trim().length > 0;
+  if (experienceProvided && !evidenceProvided) {
+    reflectionPrompts.push("Bạn đã mô tả trải nghiệm; hãy ghi thêm sản phẩm, kết quả hoặc phản hồi có thể đối chiếu nếu có.");
+  } else if (evidenceProvided && !experienceProvided) {
+    reflectionPrompts.push("Bạn đã ghi minh chứng; hãy mô tả vai trò và phần việc bạn trực tiếp thực hiện.");
+  }
+  return {
+    activities,
+    skills,
+    values,
+    workPreferences,
+    experienceProvided,
+    evidenceProvided,
+    conditionAnswerCounts,
+    validationActions,
+    reflectionPrompts,
+  };
+}
+
 const valid = (x: unknown, max: number): x is number =>
   typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= max;
 const round = (n: number) => Math.round(n * 100) / 100;

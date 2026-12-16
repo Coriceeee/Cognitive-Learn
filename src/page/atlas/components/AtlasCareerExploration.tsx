@@ -1,7 +1,7 @@
 import { MetricBar } from '../../../components/common/charts/AnalyticCharts';
 import { useEffect, useRef, useState } from 'react';
 import {
-  exploreCareer, careerSubjectLabels, careerActivityOptions, careerSkillOptions, careerValueOptions,
+  exploreCareer, buildCareerExplorationReflection, careerSubjectLabels, careerActivityOptions, careerSkillOptions, careerValueOptions,
   careerWorkPreferenceOptions, type InterestRatings, type CareerConditionAnswers, type CareerConditionAnswer,
   type CareerExplorationProfile, type CareerActivityId, type CareerSkillId, type CareerSkillRatings,
   type CareerValueId, type CareerWorkPreferenceId,
@@ -189,6 +189,11 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
     markDirty();
   }
 
+  const profileSnapshot: CareerExplorationProfile = {
+    ratings, conditionAnswers, combineWithAcademic: combine, interestWeight: weight,
+    activities, skills, values, workPreferences, experienceSummary, evidenceSummary,
+  };
+  const reflection = buildCareerExplorationReflection(profileSnapshot);
   const result = exploreCareer(ratings, evidence, combine ? weight : null);
   const statusText = storageStatus === 'ready'
     ? 'Đã tải hồ sơ đã lưu từ Firestore.'
@@ -284,7 +289,46 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
       </section>
 
       <section className="cla-major-card">
-        <h3>6. Khám phá nhóm nghề theo sở thích và môn học</h3>
+        <h3>6. Tổng hợp từ hồ sơ tự phản ánh</h3>
+        <p>Phần này sắp xếp lại những gì bạn tự khai để giúp bạn chọn trải nghiệm tiếp theo. Đây không phải điểm phù hợp nghề nghiệp, bài trắc nghiệm hay kết luận tự động.</p>
+        <div className="cla-viz-rows">
+          <div>
+            <strong>Hoạt động bạn quan tâm</strong>
+            <p>{reflection.activities.length ? reflection.activities.map(item => item.label).join(' · ') : 'Bạn chưa chọn hoạt động nào.'}</p>
+          </div>
+          <div>
+            <strong>Kỹ năng bạn tự đánh giá</strong>
+            {reflection.skills.length
+              ? <ul>{reflection.skills.map(item => <li key={item.id}>{item.label}: {item.selfRating}/4 · tự nhận xét</li>)}</ul>
+              : <p>Bạn chưa tự đánh giá kỹ năng nào.</p>}
+          </div>
+          <div>
+            <strong>Giá trị nghề nghiệp bạn ưu tiên</strong>
+            <p>{reflection.values.length ? reflection.values.map(item => item.label).join(' · ') : 'Bạn chưa chọn giá trị ưu tiên.'}</p>
+          </div>
+          <div>
+            <strong>Môi trường làm việc bạn mong muốn</strong>
+            <p>{reflection.workPreferences.length ? reflection.workPreferences.map(item => item.label).join(' · ') : 'Bạn chưa chọn môi trường làm việc.'}</p>
+          </div>
+          <div>
+            <strong>Trải nghiệm và minh chứng</strong>
+            <p>{reflection.experienceProvided ? 'Đã có mô tả trải nghiệm tự khai.' : 'Chưa có mô tả trải nghiệm.'} {reflection.evidenceProvided ? 'Đã có mô tả minh chứng tự khai.' : 'Chưa có mô tả minh chứng.'} Hệ thống chưa xác minh độc lập các nội dung này.</p>
+          </div>
+        </div>
+        {reflection.validationActions.length > 0 && <div>
+          <strong>Trải nghiệm nhỏ để kiểm chứng điều bạn quan tâm</strong>
+          <ul>{reflection.validationActions.map((action, index) => <li key={index}>{action}</li>)}</ul>
+        </div>}
+        {reflection.reflectionPrompts.length > 0 && <div>
+          <strong>Câu hỏi giúp bạn suy nghĩ sâu hơn</strong>
+          <ul>{reflection.reflectionPrompts.map((prompt, index) => <li key={index}>{prompt}</li>)}</ul>
+        </div>}
+        {(reflection.conditionAnswerCounts.yes + reflection.conditionAnswerCounts.no + reflection.conditionAnswerCounts.unsure) > 0
+          && <p>Bạn đã tự đối chiếu {reflection.conditionAnswerCounts.yes} câu trả lời “Có”, {reflection.conditionAnswerCounts.no} câu “Không” và {reflection.conditionAnswerCounts.unsure} câu “Chưa chắc”. Các câu trả lời này không tự động loại bỏ bất kỳ ngành nghề nào.</p>}
+      </section>
+
+      <section className="cla-major-card">
+        <h3>7. Khám phá nhóm nghề theo sở thích và môn học</h3>
         <p>Bạn tự đánh giá mức yêu thích (0–4) ở chín nhóm nghề. Nếu chủ động bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ. Kết quả mở rộng hướng khám phá; không phải trắc nghiệm tâm lý, chẩn đoán năng lực hay kết luận nghề phù hợp.</p>
         <label><input type="checkbox" checked={combine} onChange={event => { setCombine(event.target.checked); markDirty(); }} />
           Hiển thị chỉ số ưu tiên do tôi chọn (không phải Career Fit đã kiểm định)
