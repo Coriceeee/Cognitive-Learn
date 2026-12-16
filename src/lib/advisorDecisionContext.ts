@@ -72,6 +72,8 @@ import type { StudentProfile } from '../page/seed/types';
 import type { CognitiveResult } from '../engines/cognitive/cognitiveEngine';
 import type { DynamicStudentState } from './dynamicStudentState';
 import type { TemporalStudentReport } from './temporalStudentIntelligence';
+import { careerSubjectLabels, exploreCareer } from './careerExploration.ts';
+import type { SchoolEvidence } from './atlasPersonalMatching.ts';
 
 
 export function isFocusLearningAdviceRequest(message: string): boolean {
@@ -123,6 +125,7 @@ type PersonalLearningContext = {
   hasProfile?: boolean;
   loading?: boolean;
   syncing?: boolean;
+  isAdminPreview?: boolean;
 };
 
 const gradeLabel = (grade: string) => grade === 'grade10' ? 'Lớp 10' : grade === 'grade11' ? 'Lớp 11' : 'Lớp 12';
@@ -136,6 +139,163 @@ const observedCognitive = (result: CognitiveResult | undefined, code: 'SCI'|'CSL
   const value = result[code];
   return dimension?.available === true && finiteIn(value, 0, 100) ? value : null;
 };
+
+
+/** Route open-ended career questions to a profile-aware, on-device answer. */
+export function isPersonalCareerAdviceQuestion(message: string): boolean {
+  const q = norm(message);
+  if (/\\b(diem chuan|diem trung tuyen|ma nganh|ma truong|chi tieu|hoc phi|han nop|deadline|to hop xet tuyen|phuong thuc xet tuyen|dieu kien xet tuyen|nguong nhan ho so)\\b/.test(q)) return false;
+  const careerTopic = /\\b(huong nghiep|dinh huong nghe|chon nganh|chon nghe|tu van nganh|nganh hoc|nganh nao|nganh nghe|nghe nghiep)\\b/.test(q);
+  const asksForGuidance = /\\b(nao|the nao|nen|phu hop|voi toi|voi em|cua toi|cua em|ban than|chon|dinh huong|tu van)\\b/.test(q);
+  return careerTopic && asksForGuidance;
+}
+
+const careerSubjectCode = (subject: string): keyof typeof careerSubjectLabels | null => {
+  const match = Object.entries(careerSubjectLabels).find(([, label]) => norm(label) === norm(subject));
+  return match ? match[0] as keyof typeof careerSubjectLabels : null;
+};
+
+/**
+ * Uses only this signed-in learner's server-confirmed ORIGO/Seed snapshot.
+ * Academic marks identify evidence to explore, never occupational aptitude.
+ * SCI/MAS/CSL proxies are disclosed but never used to rank careers.
+ */
+export function answerPersonalCareerAdvice(
+  context: PersonalLearningContext | null,
+  uid: string,
+  question: string,
+): AdvisorLocalAnswer {
+  if (context?.isAdminPreview === true) {
+    return { answer: 'Chế độ xem trước của quản trị viên không được dùng để kết luận hướng nghiệp cá nhân. Hãy đăng nhập bằng tài khoản học sinh để CLA đối chiếu đúng hồ sơ ORIGO của người học.' };
+  }
+  if (context?.dynamicState?.scope === 'demo') {
+    return { answer: 'Hồ sơ hiện thuộc phạm vi DEMO. CLA không dùng dữ liệu minh họa để tư vấn ngành cho một học sinh thật. Hãy chuyển sang hồ sơ học sinh đã được xác minh trong ORIGO.' };
+  }
+
+  const profileReady = context?.hasProfile === true && context.loading !== true && context.syncing !== true;
+  const state = context?.transcript ?? null;
+  const transcriptReady = Boolean(
+    state && state.userId === uid && state.status === 'ready' && state.data && state.source
+  );
+  if (!profileReady && !transcriptReady) {
+    const waiting = context?.loading === true || context?.syncing === true
+      || state?.status === 'loading' || state?.status === 'syncing';
+    return {
+      answer: waiting
+        ? 'CLA đang xác minh hồ sơ ORIGO và học bạ của tài khoản này. Mình chưa đưa ra nhận định ngành học cho đến khi dữ liệu máy chủ được xác nhận; bạn thử gửi lại sau khi đồng bộ hoàn tất.'
+        : 'Mình chưa có hồ sơ ORIGO hoặc học bạ đã xác minh của tài khoản này, nên chưa thể tư vấn cá nhân mà không đoán. Hãy hoàn thiện mục tiêu trong ORIGO và đồng bộ học bạ trước nhé.',
+      destination: '/origo/profile',
+      linkLabel: 'Mở hồ sơ ORIGO',
+    };
+  }
+
+  const profile = profileReady ? context?.profile : undefined;
+  const dynamic = profileReady ? context?.dynamicState ?? null : null;
+  const goalMajor = profile?.targetMajor && profile.targetMajor !== '--' ? profile.targetMajor.trim() : '';
+  const goalUniversity = profile?.targetUniversity && profile.targetUniversity !== '--' ? profile.targetUniversity.trim() : '';
+
+  let latestTerm: TranscriptView['terms'][number] | null = null;
+  if (transcriptReady && state?.data) {
+    for (let i = state.data.terms.length - 1; i >= 0; i--) {
+      const term = state.data.terms[i];
+      if (term.subjects.some(row => row.average !== null || row.provisional !== null)) {
+        latestTerm = term;
+        break;
+      }
+    }
+  }
+
+  let schoolEvidence: SchoolEvidence | null = null;
+  if (latestTerm && state?.source) {
+    const scores: SchoolEvidence['scores'] = {};
+    for (const row of latestTerm.subjects) {
+      if (!finiteIn(row.average, 0, 10)) continue;
+      const code = careerSubjectCode(row.subject);
+      if (code) scores[code] = row.average;
+    }
+    if (Object.keys(scores).length) {
+      schoolEvidence = {
+        termId: latestTerm.grade + ':' + latestTerm.semester,
+        termLabel: gradeLabel(latestTerm.grade) + ' · ' + semesterLabel(latestTerm.semester),
+        scores,
+        source: state.source,
+      };
+    }
+  }
+
+  const completeSubjects = latestTerm?.subjects
+    .filter(row => finiteIn(row.average, 0, 10))
+    .map(row => ({ subject: row.subject, score: row.average as number }))
+    ?? [];
+  const strongestSubjects = [...completeSubjects].sort((a,b) => b.score - a.score).slice(0,3);
+  const subjectsToReview = [...completeSubjects].sort((a,b) => a.score - b.score).slice(0,2);
+  const domainEvidence = schoolEvidence
+    ? exploreCareer({}, schoolEvidence, null).rows
+      .filter(row => row.academic !== null)
+      .sort((a,b) => (b.academic ?? -1) - (a.academic ?? -1))
+      .slice(0,3)
+    : [];
+
+  const lines: string[] = ['MÌNH ĐÃ ĐỐI CHIẾU HỒ SƠ ĐÃ XÁC MINH CỦA BẠN'];
+  if (goalMajor || goalUniversity) {
+    lines.push('- Mục tiêu đang lưu trong ORIGO: ' + [goalMajor ? 'ngành ' + goalMajor : '', goalUniversity ? 'trường ' + goalUniversity : ''].filter(Boolean).join(' · ') + '. Đây là nguyện vọng bạn đã khai báo, không phải kết luận hệ thống rằng ngành đó chắc chắn phù hợp.');
+  } else {
+    lines.push('- ORIGO hiện chưa ghi nhận ngành hoặc trường mục tiêu.');
+  }
+
+  if (profileReady && dynamic) {
+    const gpa = [
+      ['Lớp 10', dynamic.academic.gpa10],
+      ['Lớp 11', dynamic.academic.gpa11],
+      ['Lớp 12', dynamic.academic.gpa12],
+      ['Tổng quan', dynamic.academic.overall],
+    ].filter(([,value]) => finiteIn(value,0,10)) as Array<[string,number]>;
+    if (gpa.length) lines.push('- Điểm trung bình đã ghi nhận: ' + gpa.map(([label,value]) => label + ' ' + value.toFixed(2) + '/10').join(' · ') + '.');
+    const behavior = dynamic.behavior;
+    const behaviorNotes = [
+      finiteIn(behavior.hours,0,168) ? 'quỹ học tự ghi nhận ' + behavior.hours.toFixed(1) + ' giờ/tuần' : '',
+      finiteIn(behavior.completion,0,100) ? 'hoàn thành kế hoạch ' + behavior.completion.toFixed(0) + '%' : '',
+      finiteIn(behavior.motivation,0,100) ? 'động lực tự đánh giá ' + behavior.motivation.toFixed(0) + '/100' : '',
+    ].filter(Boolean);
+    if (behaviorNotes.length) lines.push('- Điều kiện triển khai việc khám phá ngành: ' + behaviorNotes.join(' · ') + '. Các dữ liệu này dùng để thiết kế bước trải nghiệm vừa sức, không dùng để chấm mức độ hợp nghề.');
+    const proxy = (['SCI','MAS','CSL'] as const)
+      .filter(code => finiteIn(dynamic.cognitive[code],0,100))
+      .map(code => code + ' ' + dynamic.cognitive[code] + '/100');
+    if (proxy.length) lines.push('- NOESIS hiện có proxy thử nghiệm: ' + proxy.join(' · ') + '. Đây là chỉ báo về quá trình học/động lực/chiến lược theo dữ liệu hiện có, chưa phải thang đo tâm trắc hay bài kiểm tra năng khiếu; CLA không dùng chúng để xếp hạng ngành.');
+  }
+
+  if (latestTerm) {
+    const sourceLabel = state?.source === 'legacy' ? 'hồ sơ lịch sử đã đối soát' : 'bảng điểm ORIGO';
+    lines.push('- Học bạ: học kỳ gần nhất có dữ liệu là ' + gradeLabel(latestTerm.grade) + ' · ' + semesterLabel(latestTerm.semester) + ' (' + sourceLabel + ').');
+    if (strongestSubjects.length) lines.push('- Môn có điểm cao hơn trong học kỳ này: ' + strongestSubjects.map(row => row.subject + ' ' + row.score.toFixed(1) + '/10').join(' · ') + '. Đây là kết quả học tập quan sát được, không tự chứng minh năng khiếu nghề.');
+    if (subjectsToReview.length) lines.push('- Môn nên rà soát thêm: ' + subjectsToReview.map(row => row.subject + ' ' + row.score.toFixed(1) + '/10').join(' · ') + '. Không nên loại một ngành chỉ vì điểm một môn hiện tại.');
+    if (!completeSubjects.length) lines.push('- Học kỳ gần nhất chỉ có điểm tạm tính/chưa đủ điểm trung bình hoàn chỉnh; CLA không xếp hạng môn và không lấy học kỳ cũ thay thế.');
+  } else if (transcriptReady) {
+    lines.push('- Học bạ đã mở được nhưng chưa có điểm quan sát đủ điều kiện trong các học kỳ; chưa thể phân tích thế mạnh môn học.');
+  } else {
+    lines.push('- Học bạ chưa sẵn sàng hoặc chưa được xác minh cho tài khoản này; CLA không suy ra môn mạnh/yếu từ GPA mặc định.');
+  }
+
+  if (domainEvidence.length) {
+    lines.push('- Nhóm lĩnh vực có môn học liên quan đã có đủ điểm trong cùng học kỳ để tham khảo: ' +
+      domainEvidence.map(row => {
+        const subjects = row.subjects.filter(subject => subject.score !== null)
+          .map(subject => careerSubjectLabels[subject.code] + ' ' + subject.score!.toFixed(1) + '/10').join(' + ');
+        return row.label + ' — ' + subjects + ' (điểm học tập tham khảo ' + row.academic + '/100; ví dụ lĩnh vực: ' + row.careerAreas.slice(0,3).join(', ') + ')';
+      }).join('; ') +
+      '. Đây chỉ là gợi ý hoạt động/ngành để trải nghiệm dựa trên môn học liên quan, không phải bảng xếp hạng độ phù hợp nghề nghiệp.');
+  }
+
+  lines.push('GIỚI HẠN CỦA HỒ SƠ: ORIGO hiện ghi nhận mục tiêu, học bạ và một số thói quen học tập; chưa có dữ liệu đã xác minh về sở thích nghề nghiệp, hoạt động bạn thích, giá trị công việc hoặc môi trường làm việc mong muốn. Vì vậy CLA chưa thể kết luận một ngành duy nhất chỉ từ điểm số.');
+  lines.push('CÁCH CHỌN NGÀNH TỪ HỒ SƠ NÀY: (1) dùng các môn học và nhóm lĩnh vực nêu trên để chọn 2–3 hướng trải nghiệm; (2) thử một nhiệm vụ nhỏ ở mỗi hướng và tự ghi nhận mức hứng thú, mức kiên trì, sản phẩm tạo ra; (3) đưa các hướng còn quan tâm sang ATLAS để đối chiếu chương trình đào tạo, tổ hợp, phương thức và điều kiện tuyển sinh bằng nguồn chính thức.');
+  lines.push('Để mình thu hẹp hướng đi thay vì đoán sở thích: bạn thích hoạt động nào nhất — phân tích số liệu/công nghệ, chăm sóc và hỗ trợ con người, nghiên cứu khoa học, thiết kế sáng tạo, hay tổ chức/kinh doanh?');
+
+  return {
+    answer: lines.join('\\n\\n'),
+    destination: latestTerm ? '/origo/transcript' : '/origo/profile',
+    linkLabel: latestTerm ? 'Xem học bạ ORIGO' : 'Mở hồ sơ ORIGO',
+  };
+}
 
 /** Build a weekly study plan from this account's verified transcript and observed study capacity.
  * Time is never invented: when weekly study hours are missing, the response gives priorities but no hour allocation.
