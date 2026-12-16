@@ -56,7 +56,8 @@ export type AdmissionEvidenceCoverageRow = {
   combinationStatus:
     | "MAPPED_RECORDS_PRESENT"
     | "PARTIALLY_MAPPED"
-    | "NO_MAPPED_COMBINATIONS"
+    | "NO_LOCAL_COMBINATION_EVIDENCE"
+    | "UNMAPPED_EVIDENCE_ONLY"
     | "NOT_TRACKED_FOR_YEAR";
   quotaStatus:
     | "PUBLISHED_QUOTA_RECORDS_PRESENT"
@@ -138,9 +139,11 @@ export function buildAdmissionEvidenceCoverage(
           : "NO_LOCAL_PROGRAMME_RECORDS";
       const combinationStatus = !programmeTracked
         ? "NOT_TRACKED_FOR_YEAR"
-        : mappedCombinationEvidence === 0
-          ? "NO_MAPPED_COMBINATIONS"
-          : unmappedCombinationEvidence > 0
+        : combinationEvidence === 0
+          ? "NO_LOCAL_COMBINATION_EVIDENCE"
+          : mappedCombinationEvidence === 0
+            ? "UNMAPPED_EVIDENCE_ONLY"
+            : unmappedCombinationEvidence > 0
             ? "PARTIALLY_MAPPED"
             : "MAPPED_RECORDS_PRESENT";
       const quotaStatus = !programmeTracked
@@ -207,6 +210,9 @@ export function buildAdmissionEvidenceCoverage(
       ).length,
       institutionsWithCutoffs: yearRows.filter((row) => row.counts.cutoffRecords > 0).length,
       institutionsWithProgrammes: yearRows.filter((row) => row.counts.programmeRecords > 0).length,
+      institutionsWithCombinationEvidence: yearRows.filter(
+        (row) => row.counts.combinationEvidence > 0,
+      ).length,
       institutionsWithMappedCombinations: yearRows.filter(
         (row) => row.counts.mappedCombinationEvidence > 0,
       ).length,
