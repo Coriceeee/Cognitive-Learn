@@ -278,8 +278,10 @@ def browser_run(origin: str, account: tuple[str, str], screenshots: Path | None,
 
                 def record_failed_request(request) -> None:
                     url = request.url
-                    if url.startswith(origin) and ('/src/' in url or '/@vite/client' in url):
-                        failed_module_requests.append(url.split('?', 1)[0])
+                    failure = (request.failure or '').upper()
+                    # Navigating away can legitimately cancel an obsolete lazy chunk.
+                    if url.startswith(origin) and ('/src/' in url or '/@vite/client' in url) and 'ERR_ABORTED' not in failure:
+                        failed_module_requests.append(url.split('?', 1)[0] + ' (' + (failure or 'unknown failure') + ')')
 
                 page.on('requestfailed', record_failed_request)
                 try:
