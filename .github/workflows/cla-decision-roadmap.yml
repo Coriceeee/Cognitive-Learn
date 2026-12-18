@@ -58,7 +58,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: '25'
       - name: CP140 — Firestore Emulator authorization and atomic erasure tests
         run: npx --yes firebase-tools@15.39.0 emulators:exec --project demo-cla-cp140-evidence --config firebase.emulator.cp140.json --only firestore "npm run test:cp140:rules:emulator"
       - name: P2 — Goal Gap Optimizer and Decision Snapshot
@@ -188,7 +188,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Install Firebase CLI for fixed demo-project emulator
         run: npm install --global firebase-tools@15.39.0
       - name: CP142 aspiration Firestore Rules authorization acceptance (isolated demo emulator only)
