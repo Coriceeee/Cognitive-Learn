@@ -18,6 +18,16 @@ const DIMENSIONS: CognitiveDimensionCode[] = [
 
 
 
+const RISK_DIMENSIONS = new Set<CognitiveDimensionCode>([
+  "GVI", "BDI", "FRI",
+]);
+
+function orientedDelta(change: CognitiveChange): number {
+  return RISK_DIMENSIONS.has(change.code)
+    ? -change.delta
+    : change.delta;
+}
+
 function getMagnitude(
   delta: number
 ): CognitiveChange["magnitude"] {
@@ -244,7 +254,7 @@ export function compareCognitiveSnapshots(
   const improving =
     changes.filter(
       item =>
-        item.direction === "UP"
+        orientedDelta(item) > 2
     );
 
 
@@ -252,7 +262,7 @@ export function compareCognitiveSnapshots(
   const declining =
     changes.filter(
       item =>
-        item.direction === "DOWN"
+        orientedDelta(item) < -2
     );
 
 
@@ -286,7 +296,7 @@ export function compareCognitiveSnapshots(
     improving.length > 0
       ? [...improving].sort(
           (a, b) =>
-            b.delta - a.delta
+            orientedDelta(b) - orientedDelta(a)
         )[0]
       : null;
 
@@ -296,7 +306,7 @@ export function compareCognitiveSnapshots(
     declining.length > 0
       ? [...declining].sort(
           (a, b) =>
-            a.delta - b.delta
+            orientedDelta(a) - orientedDelta(b)
         )[0]
       : null;
 
