@@ -28,6 +28,41 @@ function orientedDelta(change: CognitiveChange): number {
     : change.delta;
 }
 
+function isComparablePair(
+  current: CognitiveSnapshot,
+  previous: CognitiveSnapshot
+): boolean {
+  return Boolean(
+    current.studentId &&
+    current.studentId === previous.studentId &&
+    current.mappingVersion &&
+    current.mappingVersion === previous.mappingVersion &&
+    Number.isFinite(Date.parse(current.createdAt)) &&
+    Number.isFinite(Date.parse(previous.createdAt)) &&
+    Date.parse(current.createdAt) > Date.parse(previous.createdAt)
+  );
+}
+
+function isValidScore(value: number): boolean {
+  return Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
+function isComparableDimension(
+  code: CognitiveDimensionCode,
+  current: CognitiveSnapshot,
+  previous: CognitiveSnapshot
+): boolean {
+  return (
+    isComparablePair(current, previous) &&
+    Array.isArray(current.missingDimensions) &&
+    Array.isArray(previous.missingDimensions) &&
+    !current.missingDimensions.includes(code) &&
+    !previous.missingDimensions.includes(code) &&
+    isValidScore(current[code]) &&
+    isValidScore(previous[code])
+  );
+}
+
 function getMagnitude(
   delta: number
 ): CognitiveChange["magnitude"] {
@@ -71,44 +106,17 @@ function getDirection(
 
 
 
-function calculateConfidence(
-  changes: CognitiveChange[]
-) {
-
-  const active =
-    changes.filter(
-      item =>
-        item.direction !== "STABLE"
-    ).length;
-
-
-  if (active === 0) {
-    return 0.4;
-  }
-
-
-  return Math.min(
-    0.95,
-    0.4 + active * 0.08
-  );
-
+// Compatibility only: no calibrated confidence.
+function calculateConfidence(_changes: CognitiveChange[]) {
+  return 0;
 }
-
-
 
 function getTrendStatus(
   improving: number,
   declining: number
 ) {
 
-  if (
-    improving >= 4 &&
-    improving > declining
-  ) {
 
-    return "ACCELERATING";
-
-  }
 
 
   if (
@@ -150,12 +158,12 @@ function buildSummary(
 
     case "IMPROVING":
 
-      return `Xu hướng phát triển tích cực với ${improving} chiều nhận thức đang tăng.`;
+      return `Xu hướng phát triển tích cực với ${improving} chiều chỉ số đang cải thiện.`;
 
 
     case "DECLINING":
 
-      return `Một số chiều nhận thức có dấu hiệu giảm với ${declining} vùng cần theo dõi.`;
+      return `Một số chỉ số thay đổi theo hướng bất lợi với ${declining} vùng cần theo dõi.`;
 
 
     default:
@@ -170,6 +178,10 @@ function buildSummary(
 
 export interface CognitiveTrendAnalysis
   extends CognitiveTrendSummary {
+  comparisonAvailable: boolean;
+  comparableDimensionCount: number;
+  overallComparisonAvailable: boolean;
+  confidenceCalibrated: false;
 
   strongestImprovement:
     CognitiveChange | null;
@@ -204,7 +216,9 @@ export function compareCognitiveSnapshots(
 
 
   const changes: CognitiveChange[] =
-    DIMENSIONS.map(
+    DIMENSIONS.filter(code =>
+      isComparableDimension(code, current, previous)
+    ).map(
       (code) => {
 
 
@@ -275,13 +289,25 @@ export function compareCognitiveSnapshots(
 
 
 
-  const overallDelta =
+  const overallComparisonAvailable =
+    isComparablePair(current, previous) &&
+    current.scoreAvailable === true &&
+    previous.scoreAvailable === true &&
+    ["SCI", "MAS", "CSL", "CRI"].every(code =>
+      isComparableDimension(
+        code as CognitiveDimensionCode, current, previous
+      )
+    ) &&
+    isValidScore(current.overallScore) &&
+    isValidScore(previous.overallScore);
+
+  const overallDelta = overallComparisonAvailable ?
     Math.round(
       (
         current.overallScore -
         previous.overallScore
       ) * 10
-    ) / 10;
+    ) / 10 : 0;
 
 
 
@@ -337,6 +363,10 @@ export function compareCognitiveSnapshots(
     overallDirection,
 
 
+    comparisonAvailable: changes.length > 0,
+    comparableDimensionCount: changes.length,
+    overallComparisonAvailable,
+    confidenceCalibrated: false,
     strongestImprovement,
 
 
@@ -353,7 +383,12 @@ export function compareCognitiveSnapshots(
 
 
     summary:
-      buildSummary(
+      changes.length === 0
+        ? "Chưa đủ dữ liệu tương thích để so sánh."
+        : improving.length === declining.length &&
+          improving.length > 0
+        ? "Các chỉ số thay đổi theo nhiều hướng khác nhau."
+        : buildSummary(
         status,
         improving.length,
         declining.length
