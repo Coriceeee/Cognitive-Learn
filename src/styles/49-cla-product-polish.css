@@ -598,14 +598,6 @@
   .cla-public-module[data-module] { transition: none; }
 }
 
-/* Fix About hero heading contrast */
-.cla-about-page .cla-public-hero .cla-public-hero-copy > h1#cla-about-title {
-  color: #f8fafc;
-  -webkit-text-fill-color: #f8fafc;
-  opacity: 1;
-}
-
-
 /* CP148: About hero contrast */
 .cla-about-page .cla-public-hero .cla-public-hero-copy > h1#cla-about-title {
   color: #f8fafc;
