@@ -1,0 +1,23 @@
+{
+  "moetRows": 405,
+  "moetReportedTotal": 405,
+  "moetUniqueCodes": 405,
+  "publicRows": 382,
+  "publicUniqueCodes": 382,
+  "rawSourceRows": 787,
+  "uniqueExactNameCandidates": 117,
+  "publicWithoutExactNameMatch": 265,
+  "publicAmbiguousName": 0,
+  "moetNameCandidatesNotLinked": 288,
+  "nationalDenominator": null,
+  "nationalCoverageConfirmed": false,
+  "moetScope": "COMPLETE_USER_SUPPLIED_TRANSCRIPTION_OF_PORTAL_ROWS_1_TO_405",
+  "sourceCaptureDate": "2026-12-24",
+  "independentSourceRecheck": false,
+  "publicFileAsOf": null,
+  "notes": [
+    "Exact name candidates require identity and active-status review. No automatic deduplication.",
+    "No proof of active 2027 admissions, legal status, or all vocational institutions.",
+    "MOET names transcribed from user paste; verify against original portal before publication."
+  ]
+}

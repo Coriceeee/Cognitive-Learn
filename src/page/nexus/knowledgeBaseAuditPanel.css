@@ -1,0 +1,17 @@
+.cla-kb-audit {padding:1.25rem; margin-block:1rem; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 18%,transparent); border-radius:14px; min-width:0; scroll-margin-top:1rem;}
+.cla-kb-audit h2,.cla-kb-audit h3 {margin:0 0 .6rem;}
+.cla-kb-audit h3 {margin-top:1.2rem;}
+.cla-kb-audit p {margin:.6rem 0; line-height:1.5;}
+.cla-kb-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.75rem;margin:1rem 0;}
+.cla-kb-metrics>div {padding:.9rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;display:grid;gap:.3rem;}
+.cla-kb-metrics strong {font-size:1.5rem;}
+.cla-kb-metrics span {font-size:.85rem;}
+.cla-kb-scroll {overflow-x:auto;max-height:32rem;overflow-y:auto;}
+.cla-kb-audit table {width:100%;border-collapse:collapse;font-size:.86rem;}
+.cla-kb-audit th,.cla-kb-audit td {text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:.65rem;}
+.cla-kb-audit td:first-child {min-width:5rem;max-width:22rem;overflow-wrap:anywhere;}
+.cla-kb-audit a {color:inherit;text-decoration:underline;}
+.cla-kb-filters {display:flex;flex-wrap:wrap;gap:1rem;}
+.cla-kb-filters label {display:grid;gap:.3rem;flex:1;min-width:160px;}
+.cla-kb-filters input,.cla-kb-filters select {font:inherit;padding:.55rem;min-width:0;border:1px solid currentColor;border-radius:6px;color:inherit;background:transparent;}
+.cla-kb-fingerprint {font-size:.8rem;overflow-wrap:anywhere;}

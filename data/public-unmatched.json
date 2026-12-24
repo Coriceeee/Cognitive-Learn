@@ -1,0 +1,1592 @@
+[
+  {
+    "sourceRow": 1,
+    "code": "CĐ.II.224.0",
+    "name": "TRƯỜNG CAO ĐẲNG THUỶ LỢI BẮC BỘ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 2,
+    "code": "CĐ.VI.286.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP CAO SU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 3,
+    "code": "CĐ.IX.336.0",
+    "name": "TRƯỜNG CAO ĐẲNG AN NINH NHÂN DÂN II",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 4,
+    "code": "CĐ.I.172.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HOÀ BÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 5,
+    "code": "CĐ.IV.266.0",
+    "name": "TRƯỜNG CAO ĐẲNG THƯƠNG MẠI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 7,
+    "code": "CĐ.V.278.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM ĐĂK LĂK",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 8,
+    "code": "CĐ.II.232.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ BẠCH MAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 10,
+    "code": "CĐ.VI.294.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ TP.HỒ CHÍ MINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 12,
+    "code": "CĐ.VI.305.0",
+    "name": "TRƯỜNG CAO ĐẲNG XÂY DỰNG SỐ 2",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 13,
+    "code": "CĐ.VI.307.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ ĐỒNG NAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 14,
+    "code": "CĐ.VII.319.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ KỸ THUẬT KIÊN GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 16,
+    "code": "ĐH.III.75.9",
+    "name": "- KHOA LUẬT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 19,
+    "code": "ĐH.II.8.8",
+    "name": "- KHOA Y DƯỢC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 20,
+    "code": "CĐ.II.235.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 21,
+    "code": "ĐH.IV.85.6",
+    "name": "- TRƯỜNG CAO ĐẲNG CÔNG NGHỆ THÔNG TIN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 22,
+    "code": "CĐ.II.199.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP PHÚC YÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 25,
+    "code": "ĐH.II.8.0",
+    "name": "ĐẠI HỌC QUỐC GIA HÀ NỘI (06 trường ĐH, 03 Khoa)",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 27,
+    "code": "ĐH.I.1.8",
+    "name": "- KHOA NGOẠI NGỮ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 28,
+    "code": "ĐH.IV.85.8",
+    "name": "- KHOA Y DƯỢC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 29,
+    "code": "CĐ.VI.302.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TRUNG ƯƠNG TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 30,
+    "code": "CĐ.II.229.0",
+    "name": "TRƯỜNG CAO ĐẲNG XÂY DỰNG CÔNG TRÌNH ĐÔ THỊ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 31,
+    "code": "CĐ.I.155.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VÀ KINH TẾ CÔNG NGHIỆP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 32,
+    "code": "CĐ.IX.337.0",
+    "name": "TRƯỜNG CAO ĐẲNG CẢNH SÁT NHÂN DÂN I",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 33,
+    "code": "CĐ.II.207.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT TRUNG ƯƠNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 36,
+    "code": "ĐH.VII.127.0",
+    "name": "TRƯỜNG ĐẠI HỌC CẦN THƠ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 37,
+    "code": "CĐ.I.181.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT VÀ DU LỊCH HẠ LONG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 38,
+    "code": "CĐ.VII.325.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM VĨNH LONG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 39,
+    "code": "CĐ.IV.270.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ ĐẶNG THÙY TRÂM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 42,
+    "code": "CĐ.I.151.0",
+    "name": "TRƯỜNG CAO ĐẲNG CƠ KHÍ LUYỆN KIM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 43,
+    "code": "CĐ.VII.316.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG VĨNH LONG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 44,
+    "code": "CĐ.II.239.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ THÁI BÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 45,
+    "code": "ĐH.III.75.2",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 46,
+    "code": "ĐH.III.81.0",
+    "name": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT VINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 47,
+    "code": "CĐ.I.165.0",
+    "name": "TRƯỜNG CAO ĐẲNG KỸ THUẬT CÔNG NGHIỆP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 48,
+    "code": "ĐH.I.1.4",
+    "name": "- TRƯỜNG ĐẠI HỌC Y DƯỢC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 50,
+    "code": "CĐ.VI.291.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT PHÚ LÂM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 53,
+    "code": "ĐH.VIII.139.0",
+    "name": "TRƯỜNG ĐẠI HỌC VĂN HÓA - NGHỆ THUẬT QUÂN ĐỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 54,
+    "code": "CĐ.IV.255.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ - KINH TẾ VÀ THỦY LỢI MIỀN TRUNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 55,
+    "code": "ĐH.VI.106.0",
+    "name": "TRƯỜNG ĐẠI HỌC LUẬT TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 56,
+    "code": "ĐH.VI.97.3",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC XÃ HỘI NHÂN VĂN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 59,
+    "code": "ĐH.VII.131.0",
+    "name": "TRƯỜNG ĐẠI HỌC TRÀ VINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 62,
+    "code": "ĐH.I.1.2",
+    "name": "- TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 64,
+    "code": "CĐ.IV.267.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HÓA NGHỆ THUẬT VÀ DU LỊCH NHA TRANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 68,
+    "code": "ĐH.II.8.4",
+    "name": "- TRƯỜNG ĐẠI HỌC CÔNG NGHỆ ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 70,
+    "code": "ĐH.VI.101.0",
+    "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 71,
+    "code": "ĐH.VI.97.2",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 74,
+    "code": "CĐ.II.208.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT VĨNH PHÚC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 75,
+    "code": "CĐ.III.246.0",
+    "name": "TRƯỜNG CAO ĐẲNG TÀI NGUYÊN VÀ MÔI TRƯỜNG MIỀN TRUNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 78,
+    "code": "CĐ.III.250.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HÀ TĨNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 79,
+    "code": "CĐ.I.173.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM LẠNG SƠN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 80,
+    "code": "CĐ.IV.264.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NINH THUẬN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 81,
+    "code": "CĐ.VI.298.0",
+    "name": "TRƯỜNG CAO ĐẲNG PHÁT THANH TRUYỀN HÌNH II",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 82,
+    "code": "CĐ.I.187.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ SƠN LA",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 84,
+    "code": "CĐ.II.190.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 85,
+    "code": "ĐH.II.37.0",
+    "name": "TRƯỜNG ĐẠI HỌC HÀNG HẢI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 86,
+    "code": "ĐH.III.75.8",
+    "name": "- PHÂN HIỆU ĐẠI HỌC HUẾ TẠI QUẢNG TRỊ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 88,
+    "code": "CĐ.IV.262.0",
+    "name": "TRƯỜNG CAO ĐẲNG LƯƠNG THỰC THỰC PHẨM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 89,
+    "code": "ĐH.VI.97.4",
+    "name": "- TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 91,
+    "code": "CĐ.II.227.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT THÁI BÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 92,
+    "code": "ĐH.III.75.3",
+    "name": "- TRƯỜNG ĐẠI HỌC NÔNG LÂM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 95,
+    "code": "ĐH.IV.85.0",
+    "name": "ĐẠI HỌC ĐÀ NẴNG (04 trường ĐH, 02 trường CĐ, 01 Phân hiệu, 01 Khoa)",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 96,
+    "code": "CĐ.III.241.0",
+    "name": "TRƯỜNG CAO ĐẲNG GIAO THÔNG VẬN TẢI MIỀN TRUNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 101,
+    "code": "ĐH.VIII.142.0",
+    "name": "TRƯỜNG ĐẠI HỌC THÔNG TIN LIÊN LẠC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 102,
+    "code": "CĐ.III.252.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ THANH HOÁ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 103,
+    "code": "CĐ.IV.259.0",
+    "name": "TRƯỜNG CAO ĐẲNG GIAO THÔNG VẬN TẢI II",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 104,
+    "code": "CĐ.II.198.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP NAM ĐỊNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 105,
+    "code": "CĐ.VII.320.0",
+    "name": "TRƯỜNG CAO ĐẲNG NÔNG NGHIỆP NAM BỘ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 107,
+    "code": "ĐH.II.54.0",
+    "name": "TRƯỜNG ĐẠI HỌC SÂN KHẤU ĐIỆN ẢNH HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 108,
+    "code": "CĐ.I.164.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ KỸ THUẬT PHÚ THỌ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 109,
+    "code": "CĐ.VI.290.0",
+    "name": "TRƯỜNG CAO ĐẲNG GIAO THÔNG VẬN TẢI TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 110,
+    "code": "CĐ.II.191.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG HÀ TÂY",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 112,
+    "code": "CĐ.VI.287.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 113,
+    "code": "CĐ.II.206.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT THƯƠNG MẠI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 114,
+    "code": "ĐH.IV.85.4",
+    "name": "- TRƯỜNG ĐẠI HỌC NGOẠI NGỮ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 115,
+    "code": "CĐ.I.174.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM LÀO CAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 116,
+    "code": "ĐH.II.69.0",
+    "name": "TRƯỜNG ĐẠI HỌC XÂY DỰNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 117,
+    "code": "CĐ.III.240.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP HUẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 121,
+    "code": "CĐ.VI.300.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM BÌNH PHƯỚC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 122,
+    "code": "CĐ.III.249.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ, THỂ THAO VÀ DU LỊCH NGUYỄN DU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 123,
+    "code": "ĐH.IV.85.2",
+    "name": "- TRƯỜNG ĐẠI HỌC KINH TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 124,
+    "code": "CĐ.IV.257.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP TUY HOÀ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 126,
+    "code": "CĐ.II.201.0",
+    "name": "TRƯỜNG CAO ĐẲNG DU LỊCH HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 127,
+    "code": "CĐ.I.167.0",
+    "name": "TRƯỜNG CAO ĐẲNG NÔNG LÂM ĐÔNG BẮC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 131,
+    "code": "CĐ.III.248.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT NGHỆ AN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 132,
+    "code": "ĐH.VI.115.0",
+    "name": "TRƯỜNG ĐẠI HỌC SƯ PHẠM TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 133,
+    "code": "ĐH.VI.100.0",
+    "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP THỰC PHẨM TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 134,
+    "code": "ĐH.I.1.0",
+    "name": "ĐẠI HỌC THÁI NGUYÊN (7 trường ĐH, 2 Khoa, 1 trường CĐ)",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 135,
+    "code": "CĐ.IV.256.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ THÔNG TIN HỮU NGHỊ VIỆT - HÀN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 136,
+    "code": "CĐ.II.200.0",
+    "name": "TRƯỜNG CAO ĐẲNG ĐIỆN TỬ - ĐIỆN LẠNH HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 137,
+    "code": "CĐ.VI.288.0",
+    "name": "TRƯỜNG CAO ĐẲNG ĐIỆN LỰC TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 138,
+    "code": "ĐH.II.13.0",
+    "name": "HỌC VIỆN CHÍNH TRỊ - HÀNH CHÍNH KHU VỰC I",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 140,
+    "code": "ĐH.III.75.1",
+    "name": "- TRƯỜNG ĐẠI HỌC SƯ PHẠM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 141,
+    "code": "CĐ.VI.304.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 142,
+    "code": "CĐ.IV.263.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NHA TRANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 146,
+    "code": "CĐ.VI.284.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ THỦ ĐỨC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 147,
+    "code": "CĐ.II.215.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ NAM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 148,
+    "code": "ĐH.VI.103.0",
+    "name": "TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 149,
+    "code": "CĐ.II.222.0",
+    "name": "TRƯỜNG CAO ĐẲNG THỐNG KÊ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 150,
+    "code": "ĐH.III.75.5",
+    "name": "- TRƯỜNG ĐẠI HỌC NGOẠI NGỮ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 151,
+    "code": "CĐ.IX.335.0",
+    "name": "TRƯỜNG CAO ĐẲNG AN NINH NHÂN DÂN I",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 152,
+    "code": "CĐ.V.275.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT KON TUM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 154,
+    "code": "CĐ.II.194.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VIETTRONICS",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 156,
+    "code": "CĐ.I.178.0",
+    "name": "TRƯỜNG CAO ĐẲNG THƯƠNG MẠI VÀ DU LỊCH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 157,
+    "code": "CĐ.IX.338.0",
+    "name": "TRƯỜNG CAO ĐẲNG CẢNH SÁT NHÂN DÂN II",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 158,
+    "code": "ĐH.II.8.3",
+    "name": "- TRƯỜNG ĐẠI HỌC NGOẠI NGỮ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 159,
+    "code": "CĐ.I.189.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ YÊN BÁI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 160,
+    "code": "CĐ.II.205.0",
+    "name": "TRƯỜNG CAO ĐẲNG HÀNG HẢI I",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 162,
+    "code": "CĐ.VII.331.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ TIỀN GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 163,
+    "code": "ĐH.III.75.11",
+    "name": "- KHOA DU LỊCH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 165,
+    "code": "ĐH.VI.121.0",
+    "name": "TRƯỜNG ĐẠI HỌC VĂN HOÁ TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 166,
+    "code": "CĐ.VII.330.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ KIÊN GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 167,
+    "code": "CĐ.II.210.0",
+    "name": "TRƯỜNG CAO ĐẲNG MÚA VIỆT NAM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 168,
+    "code": "CĐ.V.281.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT ĐĂK LĂK",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 171,
+    "code": "CĐ.V.279.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM GIA LAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 172,
+    "code": "CĐ.II.231.0",
+    "name": "TRƯỜNG CAO ĐẲNG XÂY DỰNG SỐ 1",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 173,
+    "code": "CĐ.VII.312.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG ĐỒNG THÁP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 175,
+    "code": "ĐH.II.27.0",
+    "name": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 176,
+    "code": "CĐ.IV.268.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ BÌNH ĐỊNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 177,
+    "code": "CĐ.I.176.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM THÁI NGUYÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 179,
+    "code": "CĐ.IV.254.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG BÌNH THUẬN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 180,
+    "code": "CĐ.VII.327.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ CÀ MAU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 181,
+    "code": "ĐH.VI.97.0",
+    "name": "ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH (06 trường ĐH, 01 Khoa)",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 183,
+    "code": "ĐH.III.75.0",
+    "name": "ĐẠI HỌC HUẾ (07 trường ĐH, 01 Phân hiệu, 03 Khoa)",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 186,
+    "code": "CĐ.I.186.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ QUẢNG NINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 187,
+    "code": "CĐ.II.236.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HẢI PHÒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 188,
+    "code": "CĐ.I.153.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG LAI CHÂU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 189,
+    "code": "CĐ.VI.292.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT VINATEX TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 191,
+    "code": "CĐ.VIII.333.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP QUỐC PHÒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 192,
+    "code": "CĐ.I.152.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG BẮC KẠN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 194,
+    "code": "CĐ.I.183.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ ĐIỆN BIÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 196,
+    "code": "CĐ.III.245.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM THỪA THIÊN HUẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 197,
+    "code": "CĐ.VII.310.0",
+    "name": "TRƯỜNG CAO ĐẲNG CƠ ĐIỆN VÀ NÔNG NGHIỆP NAM BỘ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 198,
+    "code": "CĐ.IV.258.0",
+    "name": "TRƯỜNG CAO ĐẲNG ĐIỆN LỰC MIỀN TRUNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 199,
+    "code": "CĐ.VII.324.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM SÓC TRĂNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 200,
+    "code": "ĐH.VI.97.5",
+    "name": "- TRƯỜNG ĐẠI HỌC QUỐC TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 201,
+    "code": "ĐH.VI.112.0",
+    "name": "TRƯỜNG ĐẠI HỌC SÂN KHẤU, ĐIỆN ẢNH TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 204,
+    "code": "ĐH.II.15.0",
+    "name": "HỌC VIỆN HÀNH CHÍNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 205,
+    "code": "ĐH.II.52.0",
+    "name": "TRƯỜNG ĐẠI HỌC NỘI VỤ HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 206,
+    "code": "ĐH.VI.114.0",
+    "name": "TRƯỜNG ĐẠI HỌC SƯ PHẠM THỂ DỤC THỂ THAO TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 207,
+    "code": "CĐ.I.162.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - TÀI CHÍNH THÁI NGUYÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 208,
+    "code": "CĐ.I.158.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP THÁI NGUYÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 209,
+    "code": "CĐ.I.184.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ LẠNG SƠN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 210,
+    "code": "CĐ.II.193.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VÀ KINH TẾ HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 212,
+    "code": "CĐ.I.156.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP CẨM PHẢ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 214,
+    "code": "ĐH.VIII.140.0",
+    "name": "TRƯỜNG ĐẠI HỌC TRẦN ĐẠI NGHĨA",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 216,
+    "code": "ĐH.VI.123.0",
+    "name": "TRƯỜNG ĐẠI HỌC Y DƯỢC TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 218,
+    "code": "ĐH.II.40.0",
+    "name": "TRƯỜNG ĐẠI HỌC KIỂM SÁT HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 219,
+    "code": "ĐH.II.8.9",
+    "name": "- KHOA QUỐC TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 220,
+    "code": "CĐ.II.233.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HÀ ĐÔNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 221,
+    "code": "CĐ.II.234.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HÀ NAM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 223,
+    "code": "ĐH.VI.108.0",
+    "name": "TRƯỜNG ĐẠI HỌC MỸ THUẬT TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 225,
+    "code": "ĐH.VI.105.0",
+    "name": "TRƯỜNG ĐẠI HỌC KINH TẾ TP. HỒ CHÍ MINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 226,
+    "code": "CĐ.II.237.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HƯNG YÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 227,
+    "code": "ĐH.II.48.0",
+    "name": "TRƯỜNG ĐẠI HỌC MỎ ĐỊA CHẤT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 229,
+    "code": "CĐ.I.157.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP HOÁ CHẤT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 230,
+    "code": "ĐH.II.74.0",
+    "name": "VIỆN ĐẠI HỌC MỞ HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 231,
+    "code": "CĐ.VII.314.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG KIÊN GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 232,
+    "code": "CĐ.I.166.0",
+    "name": "TRƯỜNG CAO ĐẲNG NGÔ GIA TỰ - BẮC GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 233,
+    "code": "CĐ.VI.296.0",
+    "name": "TRƯỜNG CAO ĐẲNG KỸ THUẬT LÝ TỰ TRỌNG TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 235,
+    "code": "ĐH.II.8.1",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 236,
+    "code": "CĐ.VIII.334.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VÀ KỸ THUẬT Ô TÔ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 239,
+    "code": "ĐH.IV.85.3",
+    "name": "- TRƯỜNG ĐẠI HỌC SƯ PHẠM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 240,
+    "code": "ĐH.I.1.5",
+    "name": " -TRƯỜNG ĐẠI HỌC KINH TẾ VÀ QUẢN TRỊ KINH DOANH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 241,
+    "code": "CĐ.II.196.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP HƯNG YÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 242,
+    "code": "CĐ.V.282.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ LÂM ĐỒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 243,
+    "code": "CĐ.II.195.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP DỆT MAY THỜI TRANG HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 245,
+    "code": "ĐH.IV.86.0",
+    "name": "TRƯỜNG ĐẠI HỌC KỸ THUẬT Y DƯỢC ĐÀ NẴNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 247,
+    "code": "CĐ.I.185.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ PHÚ THỌ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 249,
+    "code": "CĐ.VI.293.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ ĐỐI NGOẠI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 253,
+    "code": "CĐ.VII.332.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ TRÀ VINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 256,
+    "code": "CĐ.II.203.0",
+    "name": "TRƯỜNG CAO ĐẲNG DƯỢC TRUNG ƯƠNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 257,
+    "code": "ĐH.II.8.5",
+    "name": "- TRƯỜNG ĐẠI HỌC KINH TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 258,
+    "code": "ĐH.III.75.10",
+    "name": "- KHOA GIÁO DỤC THỂ CHẤT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 259,
+    "code": "CĐ.I.182.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT VIỆT BẮC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 260,
+    "code": "ĐH.III.75.4",
+    "name": "- TRƯỜNG ĐẠI HỌC Y DƯỢC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 261,
+    "code": "CĐ.I.180.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT TÂY BẮC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 262,
+    "code": "CĐ.II.230.0",
+    "name": "TRƯỜNG CAO ĐẲNG XÂY DỰNG NAM ĐỊNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 264,
+    "code": "ĐH.I.1.7",
+    "name": "- TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 266,
+    "code": "CĐ.I.175.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM QUẢNG NINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 267,
+    "code": "ĐH.VI.113.0",
+    "name": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 270,
+    "code": "CĐ.IV.269.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ BÌNH THUẬN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 271,
+    "code": "ĐH.VI.99.0",
+    "name": "NHẠC VIỆN TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 272,
+    "code": "CĐ.V.277.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM ĐÀ LẠT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 273,
+    "code": "ĐH.II.42.0",
+    "name": "TRƯỜNG ĐẠI HỌC KINH TẾ KỸ THUẬT CÔNG NGHIỆP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 274,
+    "code": "ĐH.VI.97.6",
+    "name": "- TRƯỜNG ĐẠI HỌC KINH TẾ - LUẬT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 275,
+    "code": "CĐ.V.280.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM KON TUM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 276,
+    "code": "ĐH.II.8.6",
+    "name": "- TRƯỜNG ĐẠI HỌC GIÁO DỤC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 277,
+    "code": "CĐ.VII.328.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ CẦN THƠ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 278,
+    "code": "ĐH.VI.104.0",
+    "name": "TRƯỜNG ĐẠI HỌC KIẾN TRÚC THÀNH PHỐ HỒ CHÍ MINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 279,
+    "code": "CĐ.II.212.0",
+    "name": "TRƯỜNG CAO ĐẲNG NÔNG NGHIỆP VÀ PHÁT TRIỂN NÔNG THÔN BẮC BỘ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 280,
+    "code": "CĐ.VI.289.0",
+    "name": "TRƯỜNG CAO ĐẲNG GIAO THÔNG VẬN TẢI III",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 282,
+    "code": "CĐ.I.160.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP VÀ XÂY DỰNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 283,
+    "code": "ĐH.III.75.7",
+    "name": "- TRƯỜNG ĐẠI HỌC NGHỆ THUẬT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 284,
+    "code": "ĐH.VI.117.0",
+    "name": "TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 285,
+    "code": "CĐ.IV.253.0",
+    "name": "TRƯỜNG CAO ĐẲNG BÌNH ĐỊNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 288,
+    "code": "ĐH.I.1.6",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 290,
+    "code": "CĐ.VII.318.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - TÀI CHÍNH VĨNH LONG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 291,
+    "code": "ĐH.I.1.9",
+    "name": "- KHOA QUỐC TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 292,
+    "code": "ĐH.IV.85.5",
+    "name": "- TRƯỜNG CAO ĐẲNG CÔNG NGHỆ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 294,
+    "code": "CĐ.VI.299.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM BÀ RỊA-VŨNG TÀU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 296,
+    "code": "ĐH.VI.110.0",
+    "name": "TRƯỜNG ĐẠI HỌC NÔNG LÂM TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 300,
+    "code": "CĐ.II.202.0",
+    "name": "TRƯỜNG CAO ĐẲNG DU LỊCH VÀ THƯƠNG MẠI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 302,
+    "code": "CĐ.VI.297.0",
+    "name": "TRƯỜNG CAO ĐẲNG MỸ THUẬT TRANG TRÍ ĐỒNG NAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 304,
+    "code": "CĐ.I.170.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM ĐIỆN BIÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 305,
+    "code": "CĐ.I.161.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP VIỆT ĐỨC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 306,
+    "code": "ĐH.II.62.0",
+    "name": "TRƯỜNG ĐẠI HỌC TÀI CHÍNH - QUẢN TRỊ KINH DOANH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 307,
+    "code": "ĐH.III.75.6",
+    "name": "- TRƯỜNG ĐẠI HỌC KINH TẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 309,
+    "code": "ĐH.I.1.3",
+    "name": "- TRƯỜNG ĐẠI HỌC NÔNG LÂM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 311,
+    "code": "CĐ.II.192.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG HẢI PHÒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 312,
+    "code": "ĐH.IV.92.0",
+    "name": "TRƯỜNG ĐẠI HỌC TÀI CHÍNH - KẾ TOÁN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 313,
+    "code": "ĐH.VII.129.0",
+    "name": "TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHỆ CẦN THƠ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 314,
+    "code": "CĐ.I.179.0",
+    "name": "TRƯỜNG CAO ĐẲNG VĂN HOÁ NGHỆ THUẬT DU LỊCH YÊN BÁI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 315,
+    "code": "CĐ.VI.285.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VÀ QUẢN TRỊ SONADEZI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 316,
+    "code": "CĐ.II.226.0",
+    "name": "TRƯỜNG CAO ĐẲNG TRUYỀN HÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 317,
+    "code": "CĐ.III.242.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT CÔNG THƯƠNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 318,
+    "code": "CĐ.I.169.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM CAO BẰNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 319,
+    "code": "CĐ.II.209.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ CÔNG NGHIỆP HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 320,
+    "code": "CĐ.II.238.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ NINH BÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 322,
+    "code": "CĐ.V.276.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT LÂM ĐỒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 323,
+    "code": "ĐH.VI.97.7",
+    "name": "- KHOA Y",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 324,
+    "code": "CĐ.I.188.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ THÁI NGUYÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 325,
+    "code": "CĐ.VII.317.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT CẦN THƠ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 326,
+    "code": "CĐ.VI.303.0",
+    "name": "TRƯỜNG CAO ĐẲNG TÀI CHÍNH HẢI QUAN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 327,
+    "code": "CĐ.IV.261.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT QUẢNG NAM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 328,
+    "code": "ĐH.III.79.0",
+    "name": "TRƯỜNG ĐẠI HỌC KINH TẾ NGHỆ AN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 329,
+    "code": "ĐH.VII.125.0",
+    "name": "TRƯỜNG ĐẠI HỌC AN GIANG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 331,
+    "code": "CĐ.I.163.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ KỸ THUẬT ĐIỆN BIÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 332,
+    "code": "CĐ.II.218.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HƯNG YÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 334,
+    "code": "ĐH.II.73.0",
+    "name": "TRƯỜNG ĐẠI HỌC Y THÁI BÌNH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 335,
+    "code": "CĐ.I.159.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP THỰC PHẨM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 336,
+    "code": "ĐH.I.1.1",
+    "name": "- TRƯỜNG ĐẠI HỌC SƯ PHẠM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 337,
+    "code": "CĐ.II.223.0",
+    "name": "TRƯỜNG CAO ĐẲNG THƯƠNG MẠI VÀ DU LỊCH HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 339,
+    "code": "ĐH.II.43.0",
+    "name": "TRƯỜNG ĐẠI HỌC KINH TẾ QUỐC DÂN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 344,
+    "code": "ĐH.III.82.0",
+    "name": "TRƯỜNG ĐẠI HỌC VĂN HOÁ, THỂ THAO VÀ DU LỊCH THANH HOÁ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 345,
+    "code": "ĐH.II.53.0",
+    "name": "TRƯỜNG ĐẠI HỌC NÔNG NGHIỆP HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 346,
+    "code": "CĐ.III.251.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ HUẾ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 347,
+    "code": "ĐH.II.71.0",
+    "name": "TRƯỜNG ĐẠI HỌC Y HẢI PHÒNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 348,
+    "code": "CĐ.II.225.0",
+    "name": "TRƯỜNG CAO ĐẲNG THUỶ SẢN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 349,
+    "code": "ĐH.II.68.0",
+    "name": "TRƯỜNG ĐẠI HỌC VĂN HOÁ HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 350,
+    "code": "ĐH.I.1.10",
+    "name": "- TRƯỜNG CAO ĐẲNG KINH TẾ - KỸ THUẬT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 351,
+    "code": "CĐ.II.197.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHIỆP IN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 352,
+    "code": "CĐ.VI.295.0",
+    "name": "TRƯỜNG CAO ĐẲNG KỸ THUẬT CAO THẮNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 353,
+    "code": "ĐH.II.8.2",
+    "name": "- TRƯỜNG ĐẠI HỌC KHOA HỌC XÃ HỘI NHÂN VĂN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 354,
+    "code": "CĐ.I.154.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG LÀO CAI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 355,
+    "code": "CĐ.V.274.0",
+    "name": "TRƯỜNG CAO ĐẲNG CÔNG NGHỆ VÀ KINH TẾ BẢO LỘC",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 356,
+    "code": "CĐ.IV.260.0",
+    "name": "TRƯỜNG CAO ĐẲNG KINH TẾ - KẾ HOẠCH ĐÀ NẴNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 357,
+    "code": "ĐH.IV.85.1",
+    "name": "- TRƯỜNG ĐẠI HỌC BÁCH KHOA",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 358,
+    "code": "CĐ.II.213.0",
+    "name": "TRƯỜNG CAO ĐẲNG PHÁT THANH TRUYỀN HÌNH I",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 359,
+    "code": "ĐH.VI.118.0",
+    "name": "TRƯỜNG ĐẠI HỌC THỂ DỤC THỂ THAO THÀNH PHỐ HỒ CHÍ MINH",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 361,
+    "code": "ĐH.VI.97.1",
+    "name": "- TRƯỜNG ĐẠI HỌC BÁCH KHOA",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 362,
+    "code": "CĐ.II.216.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 363,
+    "code": "ĐH.II.24.0",
+    "name": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 365,
+    "code": "CĐ.II.211.0",
+    "name": "TRƯỜNG CAO ĐẲNG NGHỆ THUẬT HÀ NỘI",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 366,
+    "code": "ĐH.II.8.7",
+    "name": "- KHOA LUẬT",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 367,
+    "code": "ĐH.VI.107.0",
+    "name": "TRƯỜNG ĐẠI HỌC MỞ TP.HCM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 369,
+    "code": "CĐ.IV.271.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ KHÁNH HOÀ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 370,
+    "code": "ĐH.IV.85.7",
+    "name": "- PHÂN HIỆU ĐẠI HỌC ĐÀ NẴNG TẠI KONTUM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 371,
+    "code": "CĐ.III.247.0",
+    "name": "TRƯỜNG CAO ĐẲNG THỂ DỤC THỂ THAO THANH HOÁ",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 372,
+    "code": "CĐ.VI.283.0",
+    "name": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG BÀ RỊA – VŨNG TÀU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 374,
+    "code": "CĐ.IV.272.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ PHÚ YÊN",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 375,
+    "code": "CĐ.VI.306.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ BÌNH DƯƠNG",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 376,
+    "code": "CĐ.IV.273.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ QUẢNG NAM",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 378,
+    "code": "CĐ.VII.329.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ ĐỒNG THÁP",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 380,
+    "code": "CĐ.VII.321.0",
+    "name": "TRƯỜNG CAO ĐẲNG SƯ PHẠM CÀ MAU",
+    "status": "NO_EXACT_NAME_MATCH"
+  },
+  {
+    "sourceRow": 381,
+    "code": "CĐ.VII.326.0",
+    "name": "TRƯỜNG CAO ĐẲNG Y TẾ BẠC LIÊU",
+    "status": "NO_EXACT_NAME_MATCH"
+  }
+]

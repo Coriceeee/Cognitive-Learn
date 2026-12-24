@@ -1,0 +1,13 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { nationalAdmissionUnits2026 as rows, nationalAdmissionUnitSource as meta } from './nationalAdmissionUnits2026.ts';
+const get = n => JSON.parse(readFileSync(new URL('./data/'+n+'.json',import.meta.url),'utf8'));
+const pub=get('national-public'), links=get('crosswalk-candidates'), missing=get('public-unmatched'), ambiguous=get('ambiguous'), summary=get('summary');
+const raw=readFileSync(new URL('./data/moet-paste.tsv',import.meta.url),'utf8').trimEnd().split('\n').map((line,i)=>{const [code,name]=line.split('|');return {sourceRow:i+1,code,name};});
+test('405 sequential portal rows and exact source transcription',()=>{assert.equal(rows.length,405);assert.deepEqual(rows.map(({sourceRow,code,name})=>({sourceRow,code,name})),raw);assert.equal(new Set(rows.map(r=>r.code)).size,405);assert.equal(meta.snapshotEntries,405);});
+test('code spelling and campus identity preserved',()=>{assert.equal(rows[176].code,'hcn');assert.equal(rows.find(r=>r.code==='BVS').parentCode,'BVH');assert.ok(rows.some(r=>r.code==='BVH'));});
+test('382 public directory records retained with original namespace',()=>{assert.equal(pub.length,382);assert.deepEqual(pub.map(r=>r.sourceRow),Array.from({length:382},(_,i)=>i+1));assert.equal(new Set(pub.map(r=>r.code)).size,382);});
+test('crosswalk covers every public record exactly once, without automatic merge',()=>{assert.equal(links.length+missing.length+ambiguous.length,pub.length);const keys=[...links.map(r=>r.publicCode),...missing.map(r=>r.code),...ambiguous.map(r=>r.publicRecord.code)];assert.equal(new Set(keys).size,pub.length);assert.ok(keys.every(k=>pub.some(r=>r.code===k)));assert.ok(links.every(r=>r.status==='CANDIDATE_EXACT_NAME_NOT_VERIFIED'&&rows.some(s=>s.code===r.moetCode)));});
+test('no national or current-year completeness assertion',()=>{assert.equal(meta.nationalDenominator,null);assert.equal(meta.completeness,'PARTIAL');assert.equal(summary.nationalCoverageConfirmed,false);assert.equal(summary.rawSourceRows,787);});
+test('new classifications do not assert inferred parent relations',()=>{assert.ok(rows.slice(20).every(r=>r.parentCode===null&&r.unitKind==='UNKNOWN'));assert.ok(rows.every(r=>['HIGHER_EDUCATION','COLLEGE','UNKNOWN'].includes(r.educationLevel)));});

@@ -64,7 +64,7 @@ export const moduleSubmoduleDirectory: Record<ModuleKey, ModuleSubmoduleDirector
       { id: "joint", title: "Liên kết quốc tế tại Việt Nam", description: "Chương trình do trường tại Việt Nam tiếp nhận hồ sơ, không trộn với du học trực tiếp.", group: "Trong nước", href: "/atlas/joint", status: "partial" },
       { id: "fit", title: "Gợi ý ngành & trường", description: "Phân tích mức phù hợp theo hồ sơ và dữ liệu có nguồn; không bịa xác suất đậu.", group: "Cá nhân hóa", href: "/atlas#atlas-engine", status: "partial" },
       { id: "scholarships", title: "Học bổng có nguồn", description: "Tra điều kiện, đơn vị cấp, kỳ tuyển và nguồn gốc; không suy ra xác suất nhận học bổng.", group: "Cơ hội", href: "/atlas/scholarships", status: "partial" },
-      { id: "sources", title: "Kiểm toán Knowledge Base (Admin)", description: "Tra chứng cứ, năm áp dụng, ngày cập nhật và các bản nháp cần kiểm chứng.", group: "Dữ liệu", href: "/atlas#atlas-programs", status: "partial" },
+      { id: "sources", title: "Kiểm toán Knowledge Base (Admin)", description: "Tra chứng cứ, năm áp dụng, ngày cập nhật và các bản nháp cần kiểm chứng.", group: "Dữ liệu", href: "/admin?cluster=atlas-admission#atlas-kb-audit", status: "partial" },
       { id: "reader", title: "Nhập / kiểm tra đề án (Admin)", description: "Hỗ trợ nhập và kiểm tra thông tin từ nguồn tuyển sinh.", group: "Dữ liệu", href: "/atlas#atlas-gemini-reader", status: "partial" },
     ],
   },

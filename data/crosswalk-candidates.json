@@ -1,0 +1,821 @@
+[
+  {
+    "publicCode": "CĐ.II.228.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG VĨNH PHÚC",
+    "moetCode": "C16",
+    "moetName": "TRƯỜNG CAO ĐẲNG VĨNH PHÚC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.64.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THÁI BÌNH",
+    "moetCode": "DTB",
+    "moetName": "TRƯỜNG ĐẠI HỌC THÁI BÌNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.57.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI 2",
+    "moetCode": "SP2",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI 2",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.217.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ TÂY",
+    "moetCode": "C20",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ TÂY",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.34.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HÀ NỘI",
+    "moetCode": "NHF",
+    "moetName": "TRƯỜNG ĐẠI HỌC HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.30.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC ĐIỆN LỰC",
+    "moetCode": "DDL",
+    "moetName": "TRƯỜNG ĐẠI HỌC ĐIỆN LỰC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.66.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THƯƠNG MẠI",
+    "moetCode": "TMU",
+    "moetName": "TRƯỜNG ĐẠI HỌC THƯƠNG MẠI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.80.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC QUẢNG BÌNH",
+    "moetCode": "DQB",
+    "moetName": "TRƯỜNG ĐẠI HỌC QUẢNG BÌNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.18.0",
+    "publicName": "HỌC VIỆN NGOẠI GIAO",
+    "moetCode": "HQT",
+    "moetName": "HỌC VIỆN NGOẠI GIAO",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.V.95.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC ĐÀ LẠT",
+    "moetCode": "TDL",
+    "moetName": "TRƯỜNG ĐẠI HỌC ĐÀ LẠT",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.44.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC KỸ THUẬT Y TẾ HẢI DƯƠNG",
+    "moetCode": "DKY",
+    "moetName": "TRƯỜNG ĐẠI HỌC KỸ THUẬT Y TẾ HẢI DƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.60.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM NGHỆ THUẬT TRUNG ƯƠNG",
+    "moetCode": "GNT",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM NGHỆ THUẬT TRUNG ƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.16.0",
+    "publicName": "HỌC VIỆN KHOA HỌC XÃ HỘI",
+    "moetCode": "HXH",
+    "moetName": "HỌC VIỆN KHOA HỌC XÃ HỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.I.168.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƠN LA",
+    "moetCode": "C14",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƠN LA",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.11.0",
+    "publicName": "HỌC VIỆN BÁO CHÍ  VÀ TUYÊN TRUYỀN",
+    "moetCode": "HBT",
+    "moetName": "HỌC VIỆN BÁO CHÍ VÀ TUYÊN TRUYỀN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VIII.141.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC NGÔ QUYỀN",
+    "moetCode": "SNH",
+    "moetName": "TRƯỜNG ĐẠI HỌC NGÔ QUYỀN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.124.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC Y KHOA PHẠM NGỌC THẠCH",
+    "moetCode": "TYS",
+    "moetName": "TRƯỜNG ĐẠI HỌC Y KHOA PHẠM NGỌC THẠCH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.83.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC VINH",
+    "moetCode": "TDV",
+    "moetName": "TRƯỜNG ĐẠI HỌC VINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.14.0",
+    "publicName": "HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG",
+    "moetCode": "BVH",
+    "moetName": "HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.26.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI",
+    "moetCode": "GTP",
+    "moetName": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VIII.135.0",
+    "publicName": "HỌC VIỆN KỸ THUẬT QUÂN SỰ",
+    "moetCode": "KQH",
+    "moetName": "HỌC VIỆN KỸ THUẬT QUÂN SỰ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.147.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC AN NINH NHÂN DÂN",
+    "moetCode": "ANS",
+    "moetName": "TRƯỜNG ĐẠI HỌC AN NINH NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.50.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC MỸ THUẬT VIỆT NAM",
+    "moetCode": "MTH",
+    "moetName": "TRƯỜNG ĐẠI HỌC MỸ THUẬT VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.120.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG",
+    "moetCode": "DTT",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.3.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP VIỆT TRÌ",
+    "moetCode": "VUI",
+    "moetName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP VIỆT TRÌ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.94.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG",
+    "moetCode": "XDT",
+    "moetName": "TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TRUNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.35.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HẢI DƯƠNG",
+    "moetCode": "DKT",
+    "moetName": "TRƯỜNG ĐẠI HỌC HẢI DƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.150.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC PHÒNG CHÁY CHỮA CHÁY",
+    "moetCode": "PCH",
+    "moetName": "TRƯỜNG ĐẠI HỌC PHÒNG CHÁY CHỮA CHÁY",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.98.0",
+    "publicName": "HỌC VIỆN HÀNG KHÔNG VIỆT NAM",
+    "moetCode": "HHK",
+    "moetName": "HỌC VIỆN HÀNG KHÔNG VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.221.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TRUNG ƯƠNG",
+    "moetCode": "CM1",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TRUNG ƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.88.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC PHẠM VĂN ĐỒNG",
+    "moetCode": "DPQ",
+    "moetName": "TRƯỜNG ĐẠI HỌC PHẠM VĂN ĐỒNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.87.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC NHA TRANG",
+    "moetCode": "TSN",
+    "moetName": "TRƯỜNG ĐẠI HỌC NHA TRANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.308.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG BẾN TRE",
+    "moetCode": "C56",
+    "moetName": "TRƯỜNG CAO ĐẲNG BẾN TRE",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.65.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THỂ DỤC THỂ THAO BẮC NINH",
+    "moetCode": "TDB",
+    "moetName": "TRƯỜNG ĐẠI HỌC THỂ DỤC THỂ THAO BẮC NINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.12.0",
+    "publicName": "HỌC VIỆN CHÍNH SÁCH VÀ PHÁT TRIỂN",
+    "moetCode": "HCP",
+    "moetName": "HỌC VIỆN CHÍNH SÁCH VÀ PHÁT TRIỂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.45.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC LÂM NGHIỆP",
+    "moetCode": "LNH",
+    "moetName": "TRƯỜNG ĐẠI HỌC LÂM NGHIỆP",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.111.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SÀI GÒN",
+    "moetCode": "SGD",
+    "moetName": "TRƯỜNG ĐẠI HỌC SÀI GÒN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.19.0",
+    "publicName": "HỌC VIỆN PHỤ NỮ VIỆT NAM",
+    "moetCode": "HPN",
+    "moetName": "HỌC VIỆN PHỤ NỮ VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.38.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HOA LƯ",
+    "moetCode": "DNB",
+    "moetName": "TRƯỜNG ĐẠI HỌC HOA LƯ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.311.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG CÀ MAU",
+    "moetCode": "D61",
+    "moetName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG CÀ MAU",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.313.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG HẬU GIANG",
+    "moetCode": "D64",
+    "moetName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG HẬU GIANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.204.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG HẢI DƯƠNG",
+    "moetCode": "C21",
+    "moetName": "TRƯỜNG CAO ĐẲNG HẢI DƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.133.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TÂY",
+    "moetCode": "MTU",
+    "moetName": "TRƯỜNG ĐẠI HỌC XÂY DỰNG MIỀN TÂY",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VIII.138.0",
+    "publicName": "HỌC VIỆN HẬU CẦN",
+    "moetCode": "HEH",
+    "moetName": "HỌC VIỆN HẬU CẦN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.89.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC PHÚ YÊN",
+    "moetCode": "DPY",
+    "moetName": "TRƯỜNG ĐẠI HỌC PHÚ YÊN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.214.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM BẮC NINH",
+    "moetCode": "C19",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM BẮC NINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.145.0",
+    "publicName": "HỌC VIỆN CHÍNH TRỊ CÔNG AN NHÂN DÂN",
+    "moetCode": "HCA",
+    "moetName": "HỌC VIỆN CHÍNH TRỊ CÔNG AN NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VI.301.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TÂY NINH",
+    "moetCode": "C46",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TÂY NINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.84.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC Y KHOA VINH",
+    "moetCode": "YKV",
+    "moetName": "TRƯỜNG ĐẠI HỌC Y KHOA VINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.116.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÀI CHÍNH - MARKETING",
+    "moetCode": "DMS",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÀI CHÍNH - MARKETING",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.IV.265.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TRUNG ƯƠNG NHA TRANG",
+    "moetCode": "CM2",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM TRUNG ƯƠNG NHA TRANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.36.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HẢI PHÒNG",
+    "moetCode": "THP",
+    "moetName": "TRƯỜNG ĐẠI HỌC HẢI PHÒNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.76.0",
+    "publicName": "HỌC VIỆN ÂM NHẠC HUẾ",
+    "moetCode": "HVA",
+    "moetName": "HỌC VIỆN ÂM NHẠC HUẾ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.46.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC LAO ĐỘNG - XÃ HỘI",
+    "moetCode": "DLX",
+    "moetName": "TRƯỜNG ĐẠI HỌC LAO ĐỘNG - XÃ HỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.25.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CÔNG ĐOÀN",
+    "moetCode": "LDA",
+    "moetName": "TRƯỜNG ĐẠI HỌC CÔNG ĐOÀN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.28.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP VIỆT - HUNG",
+    "moetCode": "VHD",
+    "moetName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP VIỆT - HUNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.22.0",
+    "publicName": "HỌC VIỆN THANH THIẾU NIÊN VIỆT NAM",
+    "moetCode": "HTN",
+    "moetName": "HỌC VIỆN THANH THIẾU NIÊN VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.20.0",
+    "publicName": "HỌC VIỆN QUẢN LÝ GIÁO DỤC",
+    "moetCode": "HVQ",
+    "moetName": "HỌC VIỆN QUẢN LÝ GIÁO DỤC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.23.0",
+    "publicName": "HỌC VIỆN Y DƯỢC HỌC CỔ TRUYỀN VIỆT NAM",
+    "moetCode": "HYD",
+    "moetName": "HỌC VIỆN Y DƯỢC HỌC CỔ TRUYỀN VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.148.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CẢNH SÁT NHÂN DÂN",
+    "moetCode": "CSS",
+    "moetName": "TRƯỜNG ĐẠI HỌC CẢNH SÁT NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.49.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC MỸ THUẬT CÔNG NGHIỆP",
+    "moetCode": "MTC",
+    "moetName": "TRƯỜNG ĐẠI HỌC MỸ THUẬT CÔNG NGHIỆP",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.31.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC ĐIỀU DƯỠNG NAM ĐỊNH",
+    "moetCode": "YDD",
+    "moetName": "TRƯỜNG ĐẠI HỌC ĐIỀU DƯỠNG NAM ĐỊNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.323.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM LONG AN",
+    "moetCode": "C49",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM LONG AN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.130.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TIỀN GIANG",
+    "moetCode": "TTG",
+    "moetName": "TRƯỜNG ĐẠI HỌC TIỀN GIANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.33.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI",
+    "moetCode": "GHA",
+    "moetName": "TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.55.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SAO ĐỎ",
+    "moetCode": "SDU",
+    "moetName": "TRƯỜNG ĐẠI HỌC SAO ĐỎ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.149.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC KỸ THUẬT - HẬU CẦN CÔNG AN NHÂN DÂN",
+    "moetCode": "hcn",
+    "moetName": "TRƯỜNG ĐẠI HỌC KỸ THUẬT - HẬU CẦN CÔNG AN NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.134.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC Y DƯỢC CẦN THƠ",
+    "moetCode": "YCT",
+    "moetName": "TRƯỜNG ĐẠI HỌC Y DƯỢC CẦN THƠ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.144.0",
+    "publicName": "HỌC VIỆN CẢNH SÁT NHÂN DÂN",
+    "moetCode": "CSH",
+    "moetName": "HỌC VIỆN CẢNH SÁT NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.I.171.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG",
+    "moetCode": "C05",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM HÀ GIANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.132.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT VĨNH LONG",
+    "moetCode": "VLU",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT VĨNH LONG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.63.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG HÀ NỘI",
+    "moetCode": "DMT",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÀI NGUYÊN VÀ MÔI TRƯỜNG HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.6.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÂN TRÀO",
+    "moetCode": "TQU",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÂN TRÀO",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.V.96.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÂY NGUYÊN",
+    "moetCode": "TTN",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÂY NGUYÊN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.4.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HÙNG VƯƠNG",
+    "moetCode": "THV",
+    "moetName": "TRƯỜNG ĐẠI HỌC HÙNG VƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.59.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT NAM ĐỊNH",
+    "moetCode": "SKN",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT NAM ĐỊNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.78.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HỒNG ĐỨC",
+    "moetCode": "HDT",
+    "moetName": "TRƯỜNG ĐẠI HỌC HỒNG ĐỨC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.III.244.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM QUẢNG TRỊ",
+    "moetCode": "C32",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM QUẢNG TRỊ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.128.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC ĐỒNG THÁP",
+    "moetCode": "SPD",
+    "moetName": "TRƯỜNG ĐẠI HỌC ĐỒNG THÁP",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.III.77.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC HÀ TĨNH",
+    "moetCode": "HHT",
+    "moetName": "TRƯỜNG ĐẠI HỌC HÀ TĨNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VIII.137.0",
+    "publicName": "HỌC VIỆN KHOA HỌC QUÂN SỰ",
+    "moetCode": "NQH",
+    "moetName": "HỌC VIỆN KHOA HỌC QUÂN SỰ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.5.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC NÔNG LÂM BẮC GIANG",
+    "moetCode": "DBG",
+    "moetName": "TRƯỜNG ĐẠI HỌC NÔNG LÂM BẮC GIANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.61.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM THỂ DỤC THỂ THAO HÀ NỘI",
+    "moetCode": "TDH",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM THỂ DỤC THỂ THAO HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.122.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC VIỆT ĐỨC",
+    "moetCode": "VGU",
+    "moetName": "TRƯỜNG ĐẠI HỌC VIỆT ĐỨC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.29.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC DẦU KHÍ VIỆT NAM",
+    "moetCode": "PVU",
+    "moetName": "TRƯỜNG ĐẠI HỌC DẦU KHÍ VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.32.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC DƯỢC HÀ NỘI",
+    "moetCode": "DKH",
+    "moetName": "TRƯỜNG ĐẠI HỌC DƯỢC HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.10.0",
+    "publicName": "HỌC VIỆN ÂM NHẠC QUỐC GIA VIỆT NAM",
+    "moetCode": "NVH",
+    "moetName": "HỌC VIỆN ÂM NHẠC QUỐC GIA VIỆT NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.220.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM THÁI BÌNH",
+    "moetCode": "C26",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM THÁI BÌNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VII.126.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC BẠC LIÊU",
+    "moetCode": "DBL",
+    "moetName": "TRƯỜNG ĐẠI HỌC BẠC LIÊU",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.119.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THỦ DẦU MỘT",
+    "moetCode": "TDM",
+    "moetName": "TRƯỜNG ĐẠI HỌC THỦ DẦU MỘT",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.143.0",
+    "publicName": "HỌC VIỆN AN NINH NHÂN DÂN",
+    "moetCode": "ANH",
+    "moetName": "HỌC VIỆN AN NINH NHÂN DÂN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.93.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THỂ DỤC THỂ THAO ĐÀ NẴNG",
+    "moetCode": "TTD",
+    "moetName": "TRƯỜNG ĐẠI HỌC THỂ DỤC THỂ THAO ĐÀ NẴNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.39.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC KHOA HỌC VÀ CÔNG NGHỆ HÀ NỘI",
+    "moetCode": "KCN",
+    "moetName": "TRƯỜNG ĐẠI HỌC KHOA HỌC VÀ CÔNG NGHỆ HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.56.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI",
+    "moetCode": "SPH",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.7.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC TÂY BẮC",
+    "moetCode": "TTB",
+    "moetName": "TRƯỜNG ĐẠI HỌC TÂY BẮC",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.109.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC NGÂN HÀNG TP. HỒ CHÍ MINH",
+    "moetCode": "NHS",
+    "moetName": "TRƯỜNG ĐẠI HỌC NGÂN HÀNG TP. HỒ CHÍ MINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.41.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC KIẾN TRÚC HÀ NỘI",
+    "moetCode": "KTA",
+    "moetName": "TRƯỜNG ĐẠI HỌC KIẾN TRÚC HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.21.0",
+    "publicName": "HỌC VIỆN TÀI CHÍNH",
+    "moetCode": "HTC",
+    "moetName": "HỌC VIỆN TÀI CHÍNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VIII.136.0",
+    "publicName": "HỌC VIỆN QUÂN Y",
+    "moetCode": "YQH",
+    "moetName": "HỌC VIỆN QUÂN Y",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.I.177.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM YÊN BÁI",
+    "moetCode": "C13",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM YÊN BÁI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.322.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM KIÊN GIANG",
+    "moetCode": "C54",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM KIÊN GIANG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.90.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC QUẢNG NAM",
+    "moetCode": "DQU",
+    "moetName": "TRƯỜNG ĐẠI HỌC QUẢNG NAM",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.17.0",
+    "publicName": "HỌC VIỆN NGÂN HÀNG",
+    "moetCode": "NHH",
+    "moetName": "HỌC VIỆN NGÂN HÀNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.315.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG SÓC TRĂNG",
+    "moetCode": "CST",
+    "moetName": "TRƯỜNG CAO ĐẲNG CỘNG ĐỒNG SÓC TRĂNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IV.91.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC QUY NHƠN",
+    "moetCode": "DQN",
+    "moetName": "TRƯỜNG ĐẠI HỌC QUY NHƠN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.51.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC NGOẠI THƯƠNG",
+    "moetCode": "NTH",
+    "moetName": "TRƯỜNG ĐẠI HỌC NGOẠI THƯƠNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.III.243.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NGHỆ AN",
+    "moetCode": "C29",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NGHỆ AN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.VII.309.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG CẦN THƠ",
+    "moetCode": "C55",
+    "moetName": "TRƯỜNG CAO ĐẲNG CẦN THƠ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.VI.102.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC ĐỒNG NAI",
+    "moetCode": "DNU",
+    "moetName": "TRƯỜNG ĐẠI HỌC ĐỒNG NAI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.72.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC Y TẾ CÔNG CỘNG",
+    "moetCode": "YTC",
+    "moetName": "TRƯỜNG ĐẠI HỌC Y TẾ CÔNG CỘNG",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.67.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC THUỶ LỢI",
+    "moetCode": "TLA",
+    "moetName": "TRƯỜNG ĐẠI HỌC THUỶ LỢI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.47.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC LUẬT HÀ NỘI",
+    "moetCode": "LPH",
+    "moetName": "TRƯỜNG ĐẠI HỌC LUẬT HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.70.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC Y HÀ NỘI",
+    "moetCode": "YHB",
+    "moetName": "TRƯỜNG ĐẠI HỌC Y HÀ NỘI",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.I.2.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP QUẢNG NINH",
+    "moetCode": "DDM",
+    "moetName": "TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP QUẢNG NINH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "CĐ.II.219.0",
+    "publicName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NAM ĐỊNH",
+    "moetCode": "C25",
+    "moetName": "TRƯỜNG CAO ĐẲNG SƯ PHẠM NAM ĐỊNH",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.IX.146.0",
+    "publicName": "HỌC VIỆN QUỐC TẾ",
+    "moetCode": "AIS",
+    "moetName": "HỌC VIỆN QUỐC TẾ",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  },
+  {
+    "publicCode": "ĐH.II.58.0",
+    "publicName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT HƯNG YÊN",
+    "moetCode": "SKH",
+    "moetName": "TRƯỜNG ĐẠI HỌC SƯ PHẠM KỸ THUẬT HƯNG YÊN",
+    "status": "CANDIDATE_EXACT_NAME_NOT_VERIFIED"
+  }
+]

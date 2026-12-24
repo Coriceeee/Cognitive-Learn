@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {EMPTY_SHA256,classifyObservation as c,captureObservation as capture,auditBaseline} from '../tools/cla_source_integrity.mjs';
+const good = 'a'.repeat(64);
+test('empty SHA-256 with HTTP 468 is not usable evidence',()=>{const r=c({status:468,contentHash:EMPTY_SHA256});assert.equal(r.hashState,'EMPTY_PAYLOAD_HASH');assert.equal(r.integrity,'NO_USABLE_CONTENT_EVIDENCE');});
+test('404 with hash remains unusable',()=>assert.equal(c({status:404,contentHash:good}).integrity,'NO_USABLE_CONTENT_EVIDENCE'));
+test('network failure distinct from HTTP error',()=>assert.equal(c({status:0,contentHash:null}).transport,'FETCH_FAILED'));
+test('200 empty hash fails',()=>assert.equal(c({status:200,contentHash:EMPTY_SHA256}).integrity,'EMPTY_CONTENT'));
+test('200 missing or malformed hash fails',()=>{for(const h of [null,'invalid'])assert.equal(c({status:200,contentHash:h}).integrity,'HASH_UNAVAILABLE');});
+test('200 legacy hash does not prove nonempty length or semantic review',()=>{const r=c({status:200,contentHash:good});assert.equal(r.integrity,'HASH_PRESENT_LENGTH_UNKNOWN');assert.equal(r.contentReview,'NOT_ASSESSED_BY_THIS_TOOL');});
+test('zero length overrides claimed digest',()=>assert.equal(c({status:200,contentHash:good,contentLength:0}).integrity,'EMPTY_CONTENT'));
+test('capture successful actual bytes',()=>{const r=capture({status:200,body:Buffer.from('abc')});assert.equal(r.contentLength,3);assert.equal(r.contentHash,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');assert.equal(c(r).integrity,'NONEMPTY_PAYLOAD_HASH_PRESENT');});
+test('capture empty response does not create content hash',()=>assert.equal(capture({status:200,body:Buffer.alloc(0)}).contentHash,null));
+test('error page only has diagnostic body hash',()=>{const r=capture({status:404,body:Buffer.from('error')});assert.equal(r.contentHash,null);assert.ok(r.diagnosticBodyHash);});
+test('baseline audit leaves original input intact and no accuracy claim',()=>{const b={sources:{a:{status:200,contentHash:good},b:{status:0,contentHash:null},c:{status:468,contentHash:EMPTY_SHA256}}};const orig=JSON.stringify(b);const r=auditBaseline(b);assert.equal(r.totalSources,3);assert.equal(r.http200,1);assert.equal(r.reviewQueue.length,3);assert.equal(r.verifiedSources,null);assert.equal(JSON.stringify(b),orig);});
+test('invalid baseline fails closed',()=>assert.throws(()=>auditBaseline({sources:[]})));

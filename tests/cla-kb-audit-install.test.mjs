@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {patchAdmin,patchMenu,snapshot,install} from '../tools/cla_install_kb_audit.mjs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+const admin='function A(){return <main>{activeCluster.key}<section className="nexus-submodule-workspace" aria-labelledby="nexus-submodule-heading"></section></main>;}';
+const menu='[{ id: "sources", title: "Kiểm toán Knowledge Base (Admin)", href: "/atlas#atlas-programs", status: "partial" }]';
+const baseline={sources:{'https://example.test/a':{status:200,contentHash:'a'.repeat(64)},'https://example.test/b':{status:404,contentHash:'b'.repeat(64)}}};
+test('mounts only existing atlas admin workspace; repeat is idempotent',()=>{const out=patchAdmin(admin);assert.match(out,/activeCluster.key === "atlas" && <KnowledgeBaseAuditPanel/);assert.equal(patchAdmin(out),out);});
+test('menu points to existing admin path and keeps partial',()=>{const out=patchMenu(menu);assert.match(out,/\/admin\?cluster=atlas-admission#atlas-kb-audit/);assert.match(out,/status: "partial"/);assert.equal(patchMenu(out),out);});
+test('unknown anchors fail closed',()=>{assert.throws(()=>patchAdmin('x'));assert.throws(()=>patchMenu('x'));});
+test('snapshot preserves CP149 classification and does not claim approval',()=>{const data=snapshot(baseline,'fixture');assert.equal(data.totalSources,2);assert.equal(data.nonHttp200,1);assert.equal(data.rows[0].integrity,'HASH_PRESENT_LENGTH_UNKNOWN');assert.equal(data.rows[1].integrity,'NO_USABLE_CONTENT_EVIDENCE');assert.equal(data.scope,'LOCAL_BASELINE_ONLY');});
+test('installer modifies only expected paths, no source baseline overwrite, refresh works',()=>{const root=mkdtempSync(join(tmpdir(),'cla-kb-'));try{const put=(p,v)=>{mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),v);};put('src/page/nexus/AdminPage.tsx',admin);put('src/data/moduleSubmodules.ts',menu);put('src/page/nexus/KnowledgeBaseAuditPanel.tsx','fixture');const raw=JSON.stringify(baseline);put('.github/admissions-source-baseline.json',raw);assert.equal(install(root).changedAdmin,true);assert.equal(install(root,true).changedAdmin,false);assert.equal(readFileSync(join(root,'.github/admissions-source-baseline.json'),'utf8'),raw);}finally{rmSync(root,{recursive:true,force:true});}});

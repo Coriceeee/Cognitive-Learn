@@ -1,0 +1,122 @@
+[
+  {
+    "code": "DBC",
+    "candidateParentCode": "DBD",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DDP",
+    "candidateParentCode": "DN",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DHQ",
+    "candidateParentCode": "DH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DLS",
+    "candidateParentCode": "DLX",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DTG",
+    "candidateParentCode": "TN",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DTO",
+    "candidateParentCode": "TN",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "DTP",
+    "candidateParentCode": "TN",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "FMH",
+    "candidateParentCode": "DMS",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "FMQ",
+    "candidateParentCode": "DMS",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "GSA",
+    "candidateParentCode": "GHA",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "HTH",
+    "candidateParentCode": "HTN",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "HTY",
+    "candidateParentCode": "HTC",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "IUQ",
+    "candidateParentCode": "IUH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "KSV",
+    "candidateParentCode": "KSA",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "LNA",
+    "candidateParentCode": "LNH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "LNS",
+    "candidateParentCode": "LNH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "NHB",
+    "candidateParentCode": "NHH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "NHP",
+    "candidateParentCode": "NHH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "NLN",
+    "candidateParentCode": "NLS",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "NTS",
+    "candidateParentCode": "NTH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "PCS",
+    "candidateParentCode": "PCH",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "QSP",
+    "candidateParentCode": "QS",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "TLS",
+    "candidateParentCode": "TLA",
+    "status": "NEEDS_REVIEW"
+  },
+  {
+    "code": "XDN",
+    "candidateParentCode": "XDT",
+    "status": "NEEDS_REVIEW"
+  }
+]
