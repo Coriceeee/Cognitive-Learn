@@ -71,10 +71,10 @@ test("CP141 links only the exact survey identities that now have reviewed admiss
 test("official portal snapshot preserves exact source identity and partial scope", () => {
   assert.equal(nationalAdmissionUnitSource.url, "https://tuyensinh.moet.gov.vn/ts/thong-tin");
   assert.equal(nationalAdmissionUnitSource.sourceReportedTotal, 405);
-  assert.equal(nationalAdmissionUnitSource.snapshotEntries, 20);
+  assert.equal(nationalAdmissionUnitSource.snapshotEntries, 405);
   assert.equal(nationalAdmissionUnitSource.completeness, "PARTIAL");
   assert.equal(nationalAdmissionUnitSource.nationalDenominator, null);
-  assert.equal(nationalAdmissionUnits.length, 20);
+  assert.equal(nationalAdmissionUnits.length, 405);
   assert.deepEqual(validateNationalAdmissionUnits().errors, []);
 });
 
@@ -100,8 +100,8 @@ test("official admission unit codes preserve case and accept hyphenated identifi
 test("university, college, and unclassified units are counted separately", () => {
   const summary = summarizeNationalAdmissionUnits();
   assert.equal(summary.higherEducationUnits, 10);
-  assert.equal(summary.collegeUnits, 9);
-  assert.equal(summary.unclassifiedUnits, 1);
+  assert.equal(summary.collegeUnits, 39);
+  assert.equal(summary.unclassifiedUnits, 356);
   assert.equal(summary.campusUnits, 1);
   assert.equal(summary.nationalDenominator, null);
   assert.equal(summary.sourceComplete, false);
@@ -130,7 +130,7 @@ test("campus parent relation is explicit and does not merge the parent identity"
 test("duplicate official codes are surfaced for review instead of silently merged", () => {
   const rows = [
     ...nationalAdmissionUnits2026,
-    { ...nationalAdmissionUnits2026[0], sourceRow: 21, name: "HỌC VIỆN QUỐC TẾ - DÒNG LẶP" },
+    { ...nationalAdmissionUnits2026[0], sourceRow: 406, name: "HỌC VIỆN QUỐC TẾ - DÒNG LẶP" },
   ];
   const audit = validateNationalAdmissionUnits(rows);
   assert.equal(audit.valid, true);
@@ -214,7 +214,7 @@ test("import preserves duplicate codes and requires full row count before comple
 test("CP146 Ministry admission units are searchable in the student discovery directory without upgrading evidence status", () => {
   const ui = readFileSync("src/components/common/InstitutionDiscoveryDirectory.tsx", "utf8");
   const summary = summarizeNationalAdmissionUnits();
-  assert.equal(summary.snapshotEntries, 20);
+  assert.equal(summary.snapshotEntries, 405);
   assert.equal(summary.sourceReportedUnits, 405);
   assert.equal(summary.nationalDenominator, null);
   assert.equal(summary.sourceComplete, false);
