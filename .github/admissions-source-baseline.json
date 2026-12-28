@@ -4,52 +4,52 @@
     "https://admission.tdtu.edu.vn/": {
       "status": 200,
       "finalUrl": "https://admission.tdtu.edu.vn/",
-      "contentHash": "19bbf7248fe1809f239e3e8c5632ce43b6ca7a47fdd239f52c4d8856923913fc"
+      "contentHash": "d56b350f9bdc00d42bcbcd35cca541453486184ca37c845d235ca4a90ba0f8da"
     },
     "https://admission.tdtu.edu.vn/dai-hoc/diem-trung-tuyen-va-thu-tuc-nhap-hoc-trinh-do-dai-hoc-nam-2026": {
       "status": 200,
       "finalUrl": "https://admission.tdtu.edu.vn/dai-hoc/diem-trung-tuyen-va-thu-tuc-nhap-hoc-trinh-do-dai-hoc-nam-2026",
-      "contentHash": "4bdb05768fcb14f25003a61baf0e460d2252d3dfc16b4e6bc42412ddfc817411"
+      "contentHash": "5670f84e722c8cf704a18412116b295d1e89e4a8f4aab499f0fbd322aed50a4d"
     },
     "https://admission.tdtu.edu.vn/dai-hoc/thong-bao-phuong-thuc-tuyen-sinh-dai-hoc-nam-2026": {
       "status": 200,
       "finalUrl": "https://admission.tdtu.edu.vn/dai-hoc/thong-bao-phuong-thuc-tuyen-sinh-dai-hoc-nam-2026",
-      "contentHash": "b5539949f91592721588d4bd1db6922b656ae7254dd882fba8793e0650f2b981"
+      "contentHash": "05d05b50a5434cd565812425c76daeb4f121562fd39a9051941a8f9e87d0f466"
     },
     "https://admission.tdtu.edu.vn/dai-hoc/tuyen-sinh/phuong-thuc-2024": {
       "status": 200,
       "finalUrl": "https://admission.tdtu.edu.vn/dai-hoc/tuyen-sinh/phuong-thuc-2024",
-      "contentHash": "7fc6994a16472f219aa331c0de7eda791e8ab3286b2083c47e5431e41ada3c8e"
+      "contentHash": "0ac83b4cb4ad943e414c8a65ca80416073e1e34997e09e024c63f81155b9d63b"
     },
     "https://admission.tdtu.edu.vn/dai-hoc/tuyen-sinh/phuong-thuc-2025": {
       "status": 200,
       "finalUrl": "https://admission.tdtu.edu.vn/dai-hoc/tuyen-sinh/phuong-thuc-2025",
-      "contentHash": "b42066a347438250a09c68100ee6e44daf4b8ffd52879cb75f8993b182d4eccc"
+      "contentHash": "23d15169a4863785693bf53df6e596d2875828ec77fcca6a08f732f558749490"
     },
     "https://dacc.ufm.edu.vn/ufm-cong-bo-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026--148.html": {
       "status": 200,
       "finalUrl": "https://dacc.ufm.edu.vn/ufm-cong-bo-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026--148.html",
-      "contentHash": "9bd27ced7b1428d1662468c465d087f427ec19308a887a247bfabf6fa0f7f48e"
+      "contentHash": "709a650fd34c1841ef9999ddacbfa1dfdf1973100a343b4eaf154f389f5da584"
     },
     "https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh": {
       "status": 200,
       "finalUrl": "https://fit.neu.edu.vn/post/diem-chuan-dai-hoc-chinh-quy-2026-toan-bo-nganh",
-      "contentHash": "0a553c8c9d7daa0643ad9c3a9a6859dacedad23bc051d10663af0d7b49193aa5"
+      "contentHash": "f221ac1edcf4036c0337332b277180881cf120d7c9cf1de94b29b9b42e94533c"
     },
     "https://geopet.hcmut.edu.vn/tin-tuc/bai-viet-302": {
       "status": 200,
       "finalUrl": "https://geopet.hcmut.edu.vn/tin-tuc/bai-viet-302",
-      "contentHash": "ae398ea49d0d600cf90fb335c75c44986e2410b8f75f045e2a2e34a5048dac44"
+      "contentHash": "b6c90d3ef3e8d3601e9d83ca72a3b0df660f5456546fef4514f85b12e0a23de6"
     },
     "https://haui.edu.vn/": {
       "status": 200,
       "finalUrl": "https://haui.edu.vn/",
-      "contentHash": "18fc62ad7432956042f067e27bf36c1a4adeb832d6fc44f14e280e0ced46e32c"
+      "contentHash": "4b149f61626f71dfeebb9ae1afb7ec1207c897c47a5b4cce83929239b336ce08"
     },
     "https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026": {
       "status": 200,
       "finalUrl": "https://haui.edu.vn/tin-tuc/thong-bao-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
-      "contentHash": "83727d50a666cd58719a0e2f03a4f17244025a4d904dfb82d62254548104696e"
+      "contentHash": "64d2e4432e6a50d549831f31f2ec1ab609ebf1e5d516f8548f4150f917713511"
     },
     "https://hcmut.edu.vn/": {
       "status": 200,
@@ -69,22 +69,22 @@
     "https://hvnh.edu.vn/": {
       "status": 200,
       "finalUrl": "https://hvnh.edu.vn/",
-      "contentHash": "68f25c3e78f88a5b6cf5bde0c45827434fb674886b69f1860b32aedd6e239c43"
+      "contentHash": "e1ada2fde60fcd4f60426ddfd5ab5ef06c198e8f5f4865ff8e24e7e0c6d74a32"
     },
     "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html": {
       "status": 200,
       "finalUrl": "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/hoc-vien-ngan-hang-cong-bo-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-nam-2026-3537.html",
-      "contentHash": "2e85f5cf23cae2d5132ab6c056e673faf0fa56b0bdbf7dd89ce26e2c8663ac4c"
+      "contentHash": "2ed865e667805d53fe540da6e5b55b5fb9d66509770637e7e60fc3f77cf5fe8a"
     },
     "https://hvtc.edu.vn/": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 200,
+      "finalUrl": "https://hvtc.edu.vn/",
+      "contentHash": "fc35d96138f3dcb6f92bd39a1fdc527433acccdea2cfd473bd433e9162eff823"
     },
     "https://neu.edu.vn/": {
       "status": 200,
       "finalUrl": "https://neu.edu.vn/",
-      "contentHash": "5f3cd13516b2e44bdc635220a2f809c92b6ee49f86cc969b77045ace77c10cba"
+      "contentHash": "bb25cc4af6d2855d8032a3b1b7c8c34a80cac2bdbcf6dd04d7cbf4fa59579bb3"
     },
     "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf": {
       "status": 200,
@@ -109,7 +109,7 @@
     "https://qldt.ftu.edu.vn/category/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy-2025/": {
       "status": 200,
       "finalUrl": "https://qldt.ftu.edu.vn/category/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy-2025/",
-      "contentHash": "a06e41cd83d6ad83633ed47cccc12cf930a66eef34b275659f1e7bd4aa406c2b"
+      "contentHash": "e37c3d3deea02382f3a62b69e6d37b184ff7cea0e1787bf903c54a4f289d56a2"
     },
     "https://qldt.ftu.edu.vn/category/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy-2025/thong-tin-tuyen-sinh-chung-2025/": {
       "status": 200,
@@ -119,7 +119,7 @@
     "https://qldt.ftu.edu.vn/category/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy-2025/thong-tin-tuyen-sinh-chung-2026/": {
       "status": 200,
       "finalUrl": "https://qldt.ftu.edu.vn/category/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy-2025/thong-tin-tuyen-sinh-chung-2026/",
-      "contentHash": "db6ba5c22dd51e27c910458a79e5f3329cb7ee82a0ce79e31cedd083c0ac84ef"
+      "contentHash": "e095525371b1ce0a687398e1a0e7bd17eb1ee53aa125835ca5940f50d654fb95"
     },
     "https://ts-hn.hust.edu.vn/": {
       "status": 200,
@@ -127,9 +127,9 @@
       "contentHash": "b96c890a4ed6d39d7b7779cfddbe8abc07883e20379adfe794443960deb1e10a"
     },
     "https://ts.htu.edu.vn/ts-dh/xet-tuyen-bs-2025": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 200,
+      "finalUrl": "https://ts.htu.edu.vn/ts-dh/xet-tuyen-bs-2025",
+      "contentHash": "bcac341ab4b840d94284d60e422c95178e797b00e870b235cb66c606f7eed127"
     },
     "https://ts.hust.edu.vn/index.php/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2024": {
       "status": 0,
@@ -167,24 +167,24 @@
       "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "https://tuyensinh.agu.edu.vn/tuyen-sinh": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 468,
+      "finalUrl": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "https://tuyensinh.ctu.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ctu.edu.vn/",
-      "contentHash": "91b94a3f18ad77142516dfc9777fcd23f19495e366796ad73d1b196dadd15e6a"
+      "contentHash": "b8bed158709ade4a1605522f4c6b424b094b98528fc6fb88d76ef2baa7d306e1"
     },
     "https://tuyensinh.ctu.edu.vn/chuong-trinh-dai-tra/177-thong-tin/1163-thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026.html": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ctu.edu.vn/chuong-trinh-dai-tra/177-thong-tin/1163-thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026.html",
-      "contentHash": "c19ba481ee0543dfc35bc4d9e02fdfeaba80b2120b04d814855a89c1c7b257d1"
+      "contentHash": "58c848337d49f32ed7cc9a2dbd2b9005782445055de9d02193656291d0288ecf"
     },
     "https://tuyensinh.ctu.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ctu.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh",
-      "contentHash": "91e8de993ee7692e54b2002aa222e13f782741b2b329c9f01673118b802e3c48"
+      "contentHash": "6023a91b21f7a3016cbbb5b810da0b71b7493120ef177b3e4b20c083982b7125"
     },
     "https://tuyensinh.ctu.edu.vn/images/upload/TT_TS/2024/diemchuanhocba.pdf": {
       "status": 200,
@@ -209,17 +209,17 @@
     "https://tuyensinh.ctump.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ctump.edu.vn/",
-      "contentHash": "f7f046e57257cbc064c7db6f966814dce055e246a44b634ebc6c7ff5c18ba6b1"
+      "contentHash": "886c6b3a13df14c7937cf1cc474087b8f24ff6048cdaae4957d6af68204c89c8"
     },
     "https://tuyensinh.ctump.edu.vn/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026.html": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ctump.edu.vn/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026.html",
-      "contentHash": "369e7f95dc47ee7c09852e47b5a655f8ed223f044b8b80879feb4d95d5dcfc23"
+      "contentHash": "b648695f7891821b3c5d951926358535f634ec8306d72e945e6b7c2b9b304f3b"
     },
     "https://tuyensinh.dthu.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.dthu.edu.vn/",
-      "contentHash": "541e76ad4f92985b101f0a382498698d749f2b8a2e549bb4edac4b78951f2400"
+      "contentHash": "055667be30f13f118a680280ddf316a793a5ebab2602ddf06d3618aeb57e7c80"
     },
     "https://tuyensinh.hcmus.edu.vn/": {
       "status": 200,
@@ -239,7 +239,7 @@
     "https://tuyensinh.hcmus.edu.vn/2026-diem-chuan/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hcmus.edu.vn/2026-diem-chuan/",
-      "contentHash": "915297b69270f8b86965cb8e9b96756118dd13040f2b921da8dcdc13dd85af0d"
+      "contentHash": "51c0652055e26f53032e50b6562a6e77fb5f0c6d86bcbb0c3ea04b1752f72700"
     },
     "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/": {
       "status": 200,
@@ -254,52 +254,52 @@
     "https://tuyensinh.hnue.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hnue.edu.vn/",
-      "contentHash": "8b4914bf31d18b426b70289fc6125fe14d41475b78b8d82ed6710f329132f666"
+      "contentHash": "69de34d21e29458476f41e8c6b6fb3119725c1f656a081373d145768652c4708"
     },
     "https://tuyensinh.hnue.edu.vn/tuyensinh2026": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hnue.edu.vn/tuyen-sinh-2026",
-      "contentHash": "6251858403254d90b800fe343ded38c4240e6e3ee35f1481d51b5a28348f90db"
+      "contentHash": "cc6106ac9edd44327e428c705506e9806b2bc0d8ad7a7acf773ee0777f56f83c"
     },
     "https://tuyensinh.hnue.edu.vn/tuyensinh2026/698": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hnue.edu.vn/tin-tuc/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026-698",
-      "contentHash": "710c7228668a2cdeb35868e18ce8922ab3631c5eae2c64f8e91b98e68c95f86c"
+      "contentHash": "fb143c59b3b535c7cb1d963309e7e8bf524ca1913a365f135c22551f5d945f61"
     },
     "https://tuyensinh.htu.edu.vn/": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 200,
+      "finalUrl": "https://ts.htu.edu.vn/",
+      "contentHash": "08d5607a7387783bb7415633b328c65ff7aa7c7efd3665ef7fd44ecdeafb51e1"
     },
     "https://tuyensinh.htu.edu.vn/ts-dh/de-an-ts-2024": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 200,
+      "finalUrl": "https://ts.htu.edu.vn/ts-dh/de-an-ts-2024",
+      "contentHash": "c37bf6c8ae9dfb2b7983382d3ca0f738b81ae0519787c8896a861cf427ec20dd"
     },
     "https://tuyensinh.hueuni.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hueuni.edu.vn/",
-      "contentHash": "d6a1d646b1b36fbc8bdce1767973d1c8f19ff8a2e2365e21183daeefe2ccbfd4"
+      "contentHash": "683349b16f658c30908429977a74c487b4d704d7c669a0bd630b2c34270661f2"
     },
     "https://tuyensinh.hueuni.edu.vn/News/Detail/quyet-dinh-ve-viec-cong-bo-diem-trung-tuyen-dot-1-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026-cua-dai-hoc-hue_20260810083011": {
       "status": 200,
       "finalUrl": "https://tuyensinh.hueuni.edu.vn/News/Detail/quyet-dinh-ve-viec-cong-bo-diem-trung-tuyen-dot-1-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026-cua-dai-hoc-hue_20260810083011",
-      "contentHash": "d8c5ddfdca8a4d880c73e4cb9727d1144a0a5eff03cac6976606c45715b7a86b"
+      "contentHash": "4045d89c2d1115e5b2c86e96da0647b2da73ee1c24374112f026f532fd3171db"
     },
     "https://tuyensinh.ntu.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ntu.edu.vn/",
-      "contentHash": "a481d60ff63005f27950225b2a99544e6ed84d7c653d86ce243405d222761f10"
+      "contentHash": "e24d0a1545fd2ac9dd4b62f47a3aaecb06814abe55d4367b2eb711608e04b3b1"
     },
     "https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ntu.edu.vn/trang-chu/de-an-tuyen-sinh",
-      "contentHash": "92741a2b1209aa739012054c8dce28b1bb23bb7aa7eb3ff472eb24be4d8e021f"
+      "contentHash": "822d496cda537b8c8e5648cd510aa967bcd78a2b3d7b40180857b88908400776"
     },
     "https://tuyensinh.ptit.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.ptit.edu.vn/",
-      "contentHash": "d45199131ad5a95a522e81cb4f52c19c0c104de2e5cdecc2849ce4c45cc914c9"
+      "contentHash": "113c0017af83999f4d6c0c3caefb3eda1798649ba9171cf91d1cb332c0c794a7"
     },
     "https://tuyensinh.ptit.edu.vn/de-an-tuyen-sinh/de-an-2024/": {
       "status": 200,
@@ -337,34 +337,34 @@
       "contentHash": "2413a935dade9a57d9f43e8efbcbbfe4471c4f776ae3883414eca4fb24a87633"
     },
     "https://tuyensinh.ued.udn.vn/": {
-      "status": 200,
-      "finalUrl": "https://tuyensinh.ued.udn.vn/",
-      "contentHash": "03e7d50701207950a1713036783cef6273528d1cd4c8cb22e565bef0cc39e104"
-    },
-    "https://tuyensinh.ued.udn.vn/index.php/2026/08/10/cong-bo-diem-trung-tuyen-vao-cac-nganh-tuyen-sinh-trinh-do-dai-hoc-hinh-thuc-dao-tao-chinh-quy-nam-2026/": {
-      "status": 200,
-      "finalUrl": "https://tuyensinh.ued.udn.vn/index.php/2026/08/10/cong-bo-diem-trung-tuyen-vao-cac-nganh-tuyen-sinh-trinh-do-dai-hoc-hinh-thuc-dao-tao-chinh-quy-nam-2026/",
-      "contentHash": "219dcb9ccecd1c5db380974ad874151c7fe5f57a15749fa9ef4227e1aba16373"
-    },
-    "https://tuyensinh.ued.udn.vn/index.php/dai-hoc-chinh-quy/tuyen-sinh-dai-hoc-chinh-quy/": {
-      "status": 200,
-      "finalUrl": "https://tuyensinh.ued.udn.vn/index.php/dai-hoc-chinh-quy/tuyen-sinh-dai-hoc-chinh-quy/",
-      "contentHash": "ad812da923b525d29a928882f6a59135b96c2005e28a5848bb173f96f71d0041"
-    },
-    "https://tuyensinh.ueh.edu.vn/cu-nhan-chinh-quy/dai-hoc-chinh-quy/": {
       "status": 0,
       "finalUrl": null,
       "contentHash": null
     },
+    "https://tuyensinh.ued.udn.vn/index.php/2026/08/10/cong-bo-diem-trung-tuyen-vao-cac-nganh-tuyen-sinh-trinh-do-dai-hoc-hinh-thuc-dao-tao-chinh-quy-nam-2026/": {
+      "status": 0,
+      "finalUrl": null,
+      "contentHash": null
+    },
+    "https://tuyensinh.ued.udn.vn/index.php/dai-hoc-chinh-quy/tuyen-sinh-dai-hoc-chinh-quy/": {
+      "status": 0,
+      "finalUrl": null,
+      "contentHash": null
+    },
+    "https://tuyensinh.ueh.edu.vn/cu-nhan-chinh-quy/dai-hoc-chinh-quy/": {
+      "status": 200,
+      "finalUrl": "https://tuyensinh.ueh.edu.vn/cu-nhan-chinh-quy/dai-hoc-chinh-quy/",
+      "contentHash": "af8490f62d5541d486c2ccb5bfd23fb591cfcce82b3a527a707850406862d5d1"
+    },
     "https://tuyensinh.uel.edu.vn/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.uel.edu.vn/",
-      "contentHash": "8142206fde9bd990cdec49efdc40a588a75a6ae057829535465c729d3c3ef0d7"
+      "contentHash": "4e4de726145635c9a38a2fc6b33c0a7b72780ab02af55c38be50d2314fedd885"
     },
     "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/": {
       "status": 200,
       "finalUrl": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
-      "contentHash": "817facd060b08907c0db9ae37908217ad877e8812fe7606a548ffacaa220ec7a"
+      "contentHash": "a536a9dcc2d00e69d928d3327585c924fdf0aab6b7214f1d7d5af384a3088c6e"
     },
     "https://tuyensinh.uet.vnu.edu.vn/": {
       "status": 200,
@@ -377,9 +377,9 @@
       "contentHash": "3b69d3472122f16471fe9749b5e24934420e2b1e31d81eb852624cb2d79422cf"
     },
     "https://tuyensinh.uit.edu.vn/": {
-      "status": 200,
-      "finalUrl": "https://tuyensinh.uit.edu.vn/",
-      "contentHash": "d81226131ebcad9ef348adc7f062d7195e93f2abab12ed85752652197d0c0ede"
+      "status": 0,
+      "finalUrl": null,
+      "contentHash": null
     },
     "https://tuyensinh.uit.edu.vn/2025-phuong-thuc-tuyen-sinh-nam-2025": {
       "status": 200,
@@ -414,22 +414,22 @@
     "https://ufm.edu.vn/": {
       "status": 200,
       "finalUrl": "https://ufm.edu.vn/",
-      "contentHash": "cfb1c8dcdd3babbd3fbe844dc4fe5d81f8bdeb84e861bcfbc7e6bb92fb802fee"
+      "contentHash": "f9633b367be6b2cb22577fa65d56a8d425311450fd2893519fc1b1a6202abcc2"
     },
     "https://ump.edu.vn/": {
       "status": 200,
       "finalUrl": "https://ump.edu.vn/",
-      "contentHash": "5fea30c34dade306d06bd07511ab34ab93c8ba917ef11d41cb235bf5953292d5"
+      "contentHash": "260455ae97e12fc67651eaea43d3ec9c857738df56fdc61b6be45312b2815d9c"
     },
     "https://ump.edu.vn/tin-tuc-su-kien/thong-bao/thong-bao-diem-trung-tuyen-dai-hoc-he-chinh-quy-nam-2025/9062": {
       "status": 200,
       "finalUrl": "https://ump.edu.vn/tin-tuc-su-kien/thong-bao/thong-bao-diem-trung-tuyen-dai-hoc-he-chinh-quy-nam-2025/9062",
-      "contentHash": "89bfdf3d9e754b3f367e22ed2b4aa8c817a4db7e4a25394b2006e7b54093f7c0"
+      "contentHash": "a7ca250576d6ad26017e81a1bdea8feee317e0097b440c72b54e2385cab4128d"
     },
     "https://ump.edu.vn/tin-tuc-su-kien/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026/10140": {
       "status": 200,
       "finalUrl": "https://ump.edu.vn/tin-tuc-su-kien/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026/10140",
-      "contentHash": "098bac07f10a09d0c94f71603e7c24e06c00bcfd3c795e48fb8d50130f075f9a"
+      "contentHash": "a52d3e91aa713c9959f8db9fe5a674e6c759854142048f092801b50372eb1aa4"
     },
     "https://ump.edu.vn/tuyen-sinh-dao-tao/dai-hoc/tuyen-sinh/10836/thong-bao-diem-trung-tuyen-dai-hoc-he-chinh-quy-nam-2026": {
       "status": 200,
@@ -439,17 +439,17 @@
     "https://vnu.edu.vn/diem-chuan-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026-post40358.html-0": {
       "status": 200,
       "finalUrl": "https://vnu.edu.vn/diem-chuan-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2026-post40358.html-0",
-      "contentHash": "cbd1dd3385609245474df8eb7e4389b252e1ca173ca555905f6ee362f822908c"
+      "contentHash": "a906dc6d0db2fa88c8db4399727bebef9757c1e497e483cf34602cbaea215aa1"
     },
     "https://www.ueh.edu.vn/tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-khoa-52-nam-2026-76935": {
       "status": 200,
       "finalUrl": "https://www.ueh.edu.vn/tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-khoa-52-nam-2026-76935",
-      "contentHash": "b4023d1425aaeac03f4b54e9324cbed736f60b11c13bf89ae9796915dbabefc1"
+      "contentHash": "5113a53521fef10d751fd61cf51ff3569fb214a897de136c3cdcba934e636d0e"
     },
     "https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf": {
-      "status": 0,
-      "finalUrl": null,
-      "contentHash": null
+      "status": 200,
+      "finalUrl": "https://xettuyen.hvtc.edu.vn/Template/To%20gap%20TTTS%202026.pdf",
+      "contentHash": "a2c56cfa21f025cc6a9fd1809e9dd7f3c07545a140d53226b28e1f9ad56f1432"
     }
   }
 }
