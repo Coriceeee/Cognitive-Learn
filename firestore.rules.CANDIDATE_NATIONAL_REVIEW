@@ -1253,6 +1253,26 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Published identity-only catalogue. Only a trusted release operator using
+    // Admin SDK may write. Client evidence notes never authorize publication.
+    function nationalCatalogueReader() {
+      return activeRole('student') || activeRole('admin');
+    }
+    function currentNationalRelease(releaseId) {
+      let pointer = /databases/$(database)/documents/national_catalogue/current;
+      return exists(pointer) && get(pointer).data.releaseId == releaseId;
+    }
+    match /national_catalogue/current {
+      allow get: if nationalCatalogueReader();
+      allow list, write: if false;
+    }
+    match /national_catalogue_releases/{releaseId}/institutions/{institutionId} {
+      allow get: if nationalCatalogueReader() && currentNationalRelease(releaseId);
+      allow list: if nationalCatalogueReader() && currentNationalRelease(releaseId)
+        && request.query.limit != null && request.query.limit <= 25;
+      allow write: if false;
+    }
+
     match /system_health/{document} {
       allow read, write: if false;
     }

@@ -1,3 +1,4 @@
+import PublishedInstitutionDirectory from './PublishedInstitutionDirectory';
 import {useMemo,useState} from 'react';
 import {institutionDiscoverySource} from '../../data/institutionDiscovery2026';
 import {nationalAdmissionUnitSource} from '../../data/nationalAdmissionUnits2026';
@@ -22,6 +23,7 @@ export default function InstitutionDiscoveryDirectory({onChoose,disabled}:{onCho
  {rows.length===0&&<p>Không thấy trong danh mục từng phần. Vẫn có thể nhập trực tiếp tên trường hoặc ngành vào ô tra cứu.</p>}
  <div className="cla-study-actions"><button type="button" disabled={current===0} onClick={()=>setPage(current-1)}>Trang trước</button><button type="button" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>Trang sau</button></div>
  <p><a href={institutionDiscoverySource.url} target="_blank" rel="noopener noreferrer">Nguồn danh sách tên cơ sở · trang {institutionDiscoverySource.pages} ↗</a>. Không dùng danh sách này làm mẫu số toàn quốc hoặc xác nhận trường đang tuyển.</p>
+ <PublishedInstitutionDirectory onChoose={onChoose} disabled={disabled}/>
  <section className="cla-source-coverage" aria-label="Snapshot đơn vị tuyển sinh từ cổng Bộ Giáo dục và Đào tạo">
   <h3>Đơn vị trong cổng tuyển sinh Bộ GD&amp;ĐT</h3>
   <p><strong>{officialSummary.snapshotEntries}/{officialSummary.sourceReportedUnits} đơn vị</strong> đã được đưa vào snapshot · nguồn ghi nhận ngày {nationalAdmissionUnitSource.sourceAsOf}. Đây là danh mục đơn vị tuyển sinh của cổng Bộ, không phải số trường độc lập đã xác minh và hiện vẫn là dữ liệu từng phần.</p>
