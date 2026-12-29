@@ -1,3 +1,4 @@
+import NationalReviewNotes from './NationalReviewNotes';
 import {useMemo,useState} from 'react';
 import * as moet from '../../data/nationalAdmissionUnits2026';
 import * as publicDirectory from '../../data/nationalPublicDirectoryCP152';
@@ -43,7 +44,8 @@ export default function NationalIdentityReviewPanel(){
     {selectedEntry&&<section className="cla-kb-audit" aria-label="Chi tiết minh chứng"><h4>{selectedEntry.name}</h4>
       <p>Giữ nguyên mọi bản ghi thuộc nhóm, kể cả khi lọc một nguồn. Đối chiếu mã, địa chỉ, phân hiệu, quyết định pháp lý và tình trạng hoạt động trước khi kết luận.</p>
       <div className="cla-kb-scroll"><table><thead><tr><th>Nguồn / vị trí</th><th>Mã / tên nguyên bản</th><th>Địa chỉ theo nguồn</th><th>Phân loại nguồn</th></tr></thead><tbody>{selectedEntry.records.map(r=>{const url=safeLink(r.sourceUrl);return <tr key={r.id}><td>{url?<a href={url} target="_blank" rel="noopener noreferrer">{labels[r.source]}</a>:labels[r.source]} · {r.sourceRow!=null?'Dòng '+r.sourceRow:r.sourcePage!=null?'Trang '+r.sourcePage:'Chưa rõ vị trí'}</td><td>{r.code??'Chưa có mã'} · {r.name}</td><td>{r.addressAsListed??'Chưa có'}</td><td>{[r.educationLevel,r.unitKind,r.parentCode,r.typeHint,r.territoryStatus].filter(Boolean).join(' · ')||'Chưa xác định'}</td></tr>;})}</tbody></table></div>
-      <p role="note">Chỉ đọc, không tự động hợp nhất hoặc ghi Firestore. Cần minh chứng độc lập để phê duyệt.</p>
+      <p role="note">Dữ liệu nguồn chỉ đọc; nhật ký kiểm duyệt tách riêng. Cần minh chứng độc lập để phê duyệt.</p>
+      <NationalReviewNotes key={selectedEntry.key} entry={selectedEntry}/>
       <button type="button" onClick={()=>setSelected(null)}>Đóng chi tiết</button>
     </section>}
   </section>;

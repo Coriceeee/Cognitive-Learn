@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {identityReviewHash,identityReviewSubject,normalizeIdentityReviewDraft} from '../src/lib/nationalReviewContract.ts';
+const r=(id,name)=>({id,source:'MOET',name,code:'X',sourceUrl:'https://example.test'});
+const e={key:'a',name:'A',sourceCount:1,ambiguous:false,records:[r('1','A'),r('2','B')]};
+test('fingerprint stable across order and changes when source content changes',async()=>{assert.equal(identityReviewSubject(e),identityReviewSubject({...e,records:[...e.records].reverse()}));assert.match(await identityReviewHash(e),/^[a-f0-9]{64}$/);assert.notEqual(await identityReviewHash(e),await identityReviewHash({...e,records:[r('1','Changed'),r('2','B')]}));});
+test('only pending evidence notes, public https URLs and bounded note',()=>{const good={decision:'EVIDENCE_COLLECTED',evidenceUrl:'https://example.test/a',note:'Valid public evidence'};assert.deepEqual(normalizeIdentityReviewDraft(good),good);for(const x of [{decision:'APPROVED'},{evidenceUrl:'http://example.test'},{evidenceUrl:'https://user:pw@example.test'},{evidenceUrl:'https://example.test/?token=abc'},{note:'short'}])assert.throws(()=>normalizeIdentityReviewDraft({...good,...x}));});

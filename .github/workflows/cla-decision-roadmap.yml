@@ -195,6 +195,8 @@ jobs:
         run: npm run test:rules:cp142:emulator
       - name: CP143 all-user-data Firestore Rules authorization acceptance (isolated demo emulator only)
         run: npm run test:rules:cp143:emulator
+      - name: National identity review — isolated Admin authorization and immutable evidence notes
+        run: npm run test:rules:national-review:emulator
       - name: TypeScript API and production build
         env:
           VITE_CLA_NOESIS_EVIDENCE_ARCHIVE_ENABLED: "false"
