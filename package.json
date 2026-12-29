@@ -170,7 +170,7 @@
     "test:cp34:knowledge-xai": "node --experimental-strip-types --test tests/cp34-knowledge-xai.test.mjs",
     "research:cla:knowledge": "node --experimental-strip-types tools/cla_knowledge_benchmark.mjs",
     "research:cla:local-llm": "node --experimental-strip-types tools/cla_knowledge_local_llm.mjs",
-    "test:cp34:career-decision": "node --experimental-strip-types --test tests/cp34-career-decision.test.mjs tests/cla-acma-production-replay.test.mjs",
+    "test:cp34:career-decision": "node --experimental-strip-types --test tests/cp34-career-decision.test.mjs tests/cla-acma-production-replay.test.mjs tests/cla-career-explanation.test.mjs",
     "test:cp34:adaptive-decision": "node --experimental-strip-types --test tests/cp34-adaptive-next-cycle.test.mjs",
     "verify:cp35:local": "node tools/cp35_local_release.mjs",
     "verify:cp35:local-build": "node tools/cp35_local_release.mjs --build",

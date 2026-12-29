@@ -1,3 +1,4 @@
+import AtlasCareerExplanation from './AtlasCareerExplanation';
 import { MetricBar } from '../../../components/common/charts/AnalyticCharts';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -341,6 +342,7 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
           <p role="status">{result.comparableCount}/9 nhóm đủ cả hai chiều; không xếp hạng các nhóm thiếu dữ liệu.</p>
           {result.comparableCount >= 2 && <p>Ưu tiên cao nhất theo trọng số bạn chọn, chỉ trong các nhóm đủ dữ liệu: {result.rows.filter(row => result.highestPreferenceIds.includes(row.id)).map(row => row.label).join('; ')}. Đây không phải kết luận nghề phù hợp nhất.</p>}
         </>}
+        <AtlasCareerExplanation result={result} ratings={ratings} evidence={evidence} onExplore={onExplore}/>
         <div className="cla-viz-legend">
           <span className="is-blue">Sở thích</span><span className="is-teal">Học lực tham khảo</span>
           {combine && <span className="is-violet">Ưu tiên tự chọn</span>} · thang 100
