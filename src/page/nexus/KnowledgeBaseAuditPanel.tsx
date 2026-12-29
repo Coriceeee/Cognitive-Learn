@@ -1,3 +1,4 @@
+import NationalIdentityReviewPanel from "./NationalIdentityReviewPanel";
 import VocationalAuditCP153 from "./VocationalAuditCP153";
 import NationalDirectoryAuditCP152 from "./NationalDirectoryAuditCP152";
 import { useState } from "react";
@@ -34,6 +35,7 @@ export default function KnowledgeBaseAuditPanel(){
       <div><strong>{catalog.snapshotEntries}/{catalog.sourceReportedUnits}</strong><span>Dòng danh mục Bộ tại snapshot</span></div>
     </div>
     <p>Danh mục Bộ: {catalog.sourceComplete?"Đủ theo nguồn snapshot":"Chưa đầy đủ theo nguồn snapshot"}. Không phải tổng số trường Việt Nam. Danh mục chọn lọc: {officialAdmissionRegistryMeta.version}; rà soát ngày {officialAdmissionRegistryMeta.lastReviewedAt}.</p>
+    <NationalIdentityReviewPanel />
     <NationalDirectoryAuditCP152 />
     <VocationalAuditCP153 />
     <h3>Độ phủ minh chứng theo năm (danh mục chọn lọc)</h3>
