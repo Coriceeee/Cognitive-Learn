@@ -20,7 +20,11 @@ test('student directory uses explicit selection and no writes or live calls',()=
 
 test('CP146 official Ministry snapshot is a separate searchable source-listed layer',()=>{
  const summary=summarizeNationalAdmissionUnits();
- assert.equal(summary.snapshotEntries,20);assert.equal(summary.sourceReportedUnits,405);
+ assert.equal(summary.snapshotEntries,405);assert.equal(summary.sourceReportedUnits,405);
+ assert.equal(nationalAdmissionUnits.length,405);
+ assert.equal(new Set(nationalAdmissionUnits.map(r=>r.code)).size,405);
+ assert.ok(nationalAdmissionUnits.every(r=>r.evidenceStatus==='SOURCE_LISTED'));
+ assert.equal(searchNationalAdmissionUnits('ZNH')[0].code,'ZNH');
  assert.equal(summary.nationalDenominator,null);assert.equal(summary.sourceComplete,false);
  assert.equal(searchNationalAdmissionUnits('C05')[0].code,'C05');
  assert.equal(searchNationalAdmissionUnits('cao dang cao bang')[0].code,'C06');
