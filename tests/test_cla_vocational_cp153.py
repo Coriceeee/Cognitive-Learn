@@ -1,0 +1,32 @@
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from cla_collect_vocational_cp153 import hcm_page,kind,sha,qcvn_candidates
+
+HTML='''<html><body><a href="/">Trang chủ</a><p>Danh sách 2 trường, cơ sở giáo dục nghề nghiệp cập nhật thông tin mới nhất</p><div><h3><a href="/truong-a">Trường Cao đẳng A</a></h3><p>Địa chỉ: 12 A</p><p>Điện thoại: 123</p><p>Kết quả tuyển sinh đến 24/12/2026: 1/2</p></div><div><a href="/truong-b">Trường Trung cấp B</a><p>Địa chỉ: 13 B</p><p>Kết quả tuyển sinh: 0/0</p></div></body></html>'''
+class Checks(unittest.TestCase):
+ def test_count(self): self.assertEqual(hcm_page(HTML,1)[0],2)
+ def test_names(self): self.assertEqual([r['name'] for r in hcm_page(HTML,1)[1]],['Trường Cao đẳng A','Trường Trung cấp B'])
+ def test_address(self): self.assertEqual(hcm_page(HTML,1)[1][0]['addressAsListed'],'12 A')
+ def test_review(self): self.assertTrue(all(r['reviewStatus']=='PENDING_REVIEW' and r['admissionEligibility'] is None and r['code'] is None for r in hcm_page(HTML,1)[1]))
+ def test_missing_count(self):
+  with self.assertRaises(ValueError): hcm_page('<p>Login</p>',1)
+ def test_missing_cards(self):
+  with self.assertRaises(ValueError): hcm_page('<p>Danh sách 2 trường, cơ sở giáo dục nghề nghiệp</p>',1)
+ def test_hints(self): self.assertEqual(kind('Trung tâm GDNN - GDTX A'),'VOCATIONAL_CENTER_NAME_HINT'); self.assertEqual(kind('Trường A'),'UNKNOWN')
+ def test_no_fake_pdf(self):
+  with self.assertRaises(ValueError): qcvn_candidates(b'<html>404</html>')
+ def test_pdf_table(self):
+  import pymupdf
+  d=pymupdf.open();p=d.new_page()
+  p.insert_text((50,40),'E.1.77. CoSoDaoTao')
+  p.insert_text((50,60),'Bang E.1.77 - Du lieu danh muc co so dao tao')
+  for y in (80,110,140):p.draw_line((50,y),(500,y))
+  for x in (50,150,500):p.draw_line((x,80),(x,140))
+  p.insert_text((55,100),'Ma');p.insert_text((155,100),'Y nghia')
+  p.insert_text((55,130),'TCD0104');p.insert_text((155,130),'Truong Trung cap A')
+  p.insert_text((50,180),'E.1.78. LoaiCongBo')
+  rr,meta=qcvn_candidates(d.tobytes());d.close()
+  self.assertEqual([r['code'] for r in rr],['TCD0104']);self.assertTrue(meta['boundaryEndFound']);self.assertEqual(rr[0]['territoryStatus'],'UNVERIFIED')
+ def test_stable_id(self): self.assertEqual(hcm_page(HTML,1)[1][0]['id'],hcm_page(HTML,2)[1][0]['id'])
+if __name__=='__main__':unittest.main()

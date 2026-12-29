@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {directoryRecords,searchNationalDirectory,summarizeNationalDirectory} from '../src/lib/nationalDirectoryCP152.ts';
+import {publicDirectoryRows,directoryCrosswalk} from '../src/data/nationalPublicDirectoryCP152.ts';
+import {patchPanel} from '../tools/cla_install_national_directory_cp152.mjs';
+test('all source records retained, not counted as distinct schools',()=>{const s=summarizeNationalDirectory();assert.equal(s.moetRows,405);assert.equal(s.publicRows,382);assert.equal(s.sourceRecords,787);assert.equal(s.nationalDenominator,null);assert.equal(new Set(directoryRecords.map(r=>r.id)).size,787);});
+test('all public rows have one pending review and valid targets',()=>{assert.equal(directoryCrosswalk.length,382);assert.equal(new Set(directoryCrosswalk.map(r=>r.publicCode)).size,382);for(const r of directoryCrosswalk){assert.ok(publicDirectoryRows.some(p=>p.code===r.publicCode));assert.equal(r.reviewStatus,'PENDING_REVIEW');for(const code of r.moetCodes)assert.ok(directoryRecords.some(x=>x.id==='MOET:'+code));}});
+test('no automatic links, approval or eligibility',()=>{assert.equal(summarizeNationalDirectory().verifiedLinks,0);assert.ok(directoryRecords.every(r=>r.status==='SOURCE_LISTED'));});
+test('exact code retains original case and namespaces',()=>{assert.equal(searchNationalDirectory('hcn','MOET')[0].code,'hcn');assert.equal(searchNationalDirectory('CĐ.II.224.0','PUBLIC')[0].code,'CĐ.II.224.0');});
+test('accent-insensitive names return both source records without merging',()=>{const a=searchNationalDirectory('cao dang vinh phuc');assert.ok(a.some(r=>r.id==='MOET:C16'));assert.ok(a.some(r=>r.id==='PUBLIC:CĐ.II.228.0'));});
+test('all source filters preserve counts',()=>{assert.equal(searchNationalDirectory('','MOET').length,405);assert.equal(searchNationalDirectory('','PUBLIC').length,382);assert.equal(searchNationalDirectory('').length,787);});
+test('candidate counts partition public rows',()=>{const s=summarizeNationalDirectory();assert.equal(s.exactCandidates,117);assert.equal(s.exactCandidates+s.normalizedCandidates+s.ambiguous+s.unmatched,382);});
+test('admin patch idempotent and fails closed',()=>{const s='<h3>Độ phủ minh chứng theo năm (danh mục chọn lọc)</h3>';const p=patchPanel(s);assert.ok(p.includes('<NationalDirectoryAuditCP152 />'));assert.equal(patchPanel(p),p);assert.throws(()=>patchPanel('unknown'));});
