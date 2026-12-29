@@ -1,0 +1,87 @@
+{
+  "protocol": "cla-acma-replay-v1",
+  "mode": "SYNTHETIC",
+  "authorized": false,
+  "sameTermConfirmed": true,
+  "cases": [
+    {
+      "id": "P001",
+      "ratings": {
+        "technology": 4,
+        "engineering": 2,
+        "health": 1,
+        "business": 3,
+        "humanities": 1,
+        "science": 2,
+        "law": 1,
+        "creative": 4,
+        "education": 4
+      },
+      "scores": {
+        "math": 8,
+        "informatics": 10,
+        "physics": 7,
+        "biology": 7,
+        "chemistry": 8,
+        "civicEducation": 7,
+        "literature": 6,
+        "history": 7
+      },
+      "combine": true,
+      "interestWeight": 50,
+      "reference": [
+        [
+          "technology",
+          "engineering"
+        ],
+        [
+          "technology",
+          "business"
+        ],
+        [
+          "technology",
+          "science"
+        ]
+      ]
+    },
+    {
+      "id": "P002",
+      "ratings": {
+        "technology": 1,
+        "engineering": 2,
+        "health": 4,
+        "business": 3,
+        "humanities": 1,
+        "science": 4,
+        "law": 1,
+        "creative": 4,
+        "education": 4
+      },
+      "scores": {
+        "math": 8,
+        "informatics": 10,
+        "physics": 7,
+        "biology": 7,
+        "chemistry": 8,
+        "civicEducation": 7,
+        "literature": 6,
+        "history": 7
+      },
+      "combine": true,
+      "interestWeight": 80,
+      "reference": [
+        [
+          "health",
+          "science"
+        ],
+        [
+          "health"
+        ],
+        [
+          "health",
+          "science"
+        ]
+      ]
+    }
+  ]
+}

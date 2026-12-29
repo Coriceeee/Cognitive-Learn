@@ -31,7 +31,12 @@ function isAppRoute(pathname) {
 }
 
 function sourceForPath(pathname) {
-  if (pathname === "/admin") return admin;
+  if (pathname === "/admin") {
+    // The audit anchor lives in a mounted child, not directly in AdminPage.
+    assert.ok(admin.includes('import KnowledgeBaseAuditPanel from "./KnowledgeBaseAuditPanel"'));
+    assert.ok(admin.includes('activeCluster.key === "atlas" && <KnowledgeBaseAuditPanel />'));
+    return admin + read("src/page/nexus/KnowledgeBaseAuditPanel.tsx");
+  }
   if (pathname.startsWith("/origo/") || pathname === "/origo" || pathname.startsWith("/student/") || pathname === "/student") {
     return read("src/page/seed/StudentPage.tsx") + read("src/page/seed/StudentProfilePage.tsx");
   }
