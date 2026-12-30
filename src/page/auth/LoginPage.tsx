@@ -8,6 +8,10 @@ import {
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  type User,
+  type UserCredential,
 } from "firebase/auth";
 import { doc, getDocFromServer, setDoc } from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
@@ -18,13 +22,20 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
+import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
+
+// Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
+let googleRedirectResult: Promise<UserCredential | null> | undefined;
 
 type UserRole = AccountRole;
 type AuthMode = "login" | "register";
 
 function describeSignInError(error: unknown, authenticated = false): string {
   const code = firebaseErrorCode(error);
+
+  const googleGuidance = googleSignInGuidance(code);
+  if (googleGuidance) return googleGuidance;
 
   switch (code) {
     case "auth/invalid-credential":
@@ -64,6 +75,9 @@ export default function LoginPage() {
   const [authNetworkError, setAuthNetworkError] = useState(false);
   const [authProbeMessage, setAuthProbeMessage] = useState("");
   const [authProbeLoading, setAuthProbeLoading] = useState(false);
+  const [offerGoogleRedirect, setOfferGoogleRedirect] = useState(false);
+  const browser = googleBrowserHints(typeof navigator === "undefined" ? "" : navigator.userAgent, typeof navigator === "undefined" ? 0 : navigator.maxTouchPoints);
+  const redirectReady = sameOriginGoogleRedirect({protocol: typeof window === "undefined" ? undefined : window.location.protocol, host: typeof window === "undefined" ? undefined : window.location.host, authDomain: auth.app?.options?.authDomain, emulator: Boolean(auth.emulatorConfig)});
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(
@@ -245,32 +259,70 @@ export default function LoginPage() {
     }
   }
 
-  async function handleGoogleLogin() {
+  async function finishGoogleLogin(user: User) {
+    if (auth.currentUser?.uid !== user.uid) throw new Error("Google session changed");
+    const role: UserRole = "student";
+    await createUserProfile(user.uid, user.email, role, user.displayName);
+    if (auth.currentUser?.uid !== user.uid) throw new Error("Google session changed");
+    // Fresh server role check, including active flag; preserve existing Admin profile.
+    await verifyAndRedirect(user.uid);
+  }
+
+  useEffect(() => {
+    if (!redirectReady) return;
+    let active = true;
+    setLoading(true);
+    googleRedirectResult ??= getRedirectResult(auth);
+    void googleRedirectResult.then(async credential => {
+      if (!active || !credential) return;
+      setMessage("Đã xác thực Google. Đang kiểm tra tài khoản...");
+      await finishGoogleLogin(credential.user);
+    }).catch(error => {
+      if (active) setMessage(describeSignInError(error, Boolean(auth.currentUser)));
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
+  }, [redirectReady]);
+
+  async function handleGoogleLogin(explicitRedirect = false) {
+    setOfferGoogleRedirect(false);
+    setAuthNetworkError(false);
+    setAuthProbeMessage("");
+    const flow = googleLoginFlow({...browser, redirectReady, explicitRedirect});
+    if (flow === "external-browser") {
+      setMessage(googleExternalBrowserMessage);
+      return;
+    }
+    if (flow === "redirect-unavailable") {
+      setMessage("Chế độ chuyển trang chưa được cấu hình trên tên miền này. " + googleExternalBrowserMessage);
+      return;
+    }
     try {
       setLoading(true);
       setMessage("Đang đăng nhập bằng Google...");
-
       const provider = new GoogleAuthProvider();
-      const credential = await signInWithPopup(auth, provider);
-
-      const role: UserRole = "student";
-
-      const profile = await createUserProfile(
-        credential.user.uid,
-        credential.user.email,
-        role,
-        credential.user.displayName
-      );
-
-      const check = checkAccountDocument(true, profile);
-      if (check.status !== "ready") {
-        setMessage("Hồ sơ tài khoản không hợp lệ hoặc chưa được kích hoạt. Kiểm tra role và active: true trong Firestore.");
+      if (flow === "redirect") {
+        // Fail closed when session storage is inaccessible; no custom OAuth state or token.
+        try {
+          const key = "cla-google-storage-probe";
+          window.sessionStorage.setItem(key, "1");
+          window.sessionStorage.removeItem(key);
+        } catch {
+          setMessage("Trình duyệt không hỗ trợ lưu phiên. " + googleExternalBrowserMessage);
+          return;
+        }
+        await signInWithRedirect(auth, provider);
         return;
       }
-      redirectByRole(check.role);
+      const credential = await signInWithPopup(auth, provider);
+      await finishGoogleLogin(credential.user);
     } catch (error) {
-      console.error(error);
-      setMessage(describeSignInError(error));
+      const code = firebaseErrorCode(error);
+      console.warn("CLA Google sign-in failed:", code);
+      setOfferGoogleRedirect(code === "auth/popup-blocked" && redirectReady);
+      setAuthNetworkError(code === "auth/network-request-failed");
+      setMessage(describeSignInError(error, Boolean(auth.currentUser)));
     } finally {
       setLoading(false);
     }
@@ -530,7 +582,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 className="google-button cla-login-google-button"
-                onClick={handleGoogleLogin}
+                onClick={() => void handleGoogleLogin()}
                 disabled={loading}
               >
                 <span className="cla-login-google-mark" aria-hidden="true">
@@ -543,6 +595,13 @@ export default function LoginPage() {
                 </span>
                 <span>Đăng nhập bằng Google</span>
               </button>
+
+              {offerGoogleRedirect && (
+                <button type="button" className="cla-login-resume-button" disabled={loading} onClick={() => void handleGoogleLogin(true)}>
+                  Thử đăng nhập Google bằng chuyển trang
+                </button>
+              )}
+              {browser.embedded && <p className="login-message" role="note">{googleExternalBrowserMessage}</p>}
 
               <p className="auth-switch cla-login-auth-switch">
                 {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
