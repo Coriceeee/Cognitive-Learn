@@ -1,0 +1,162 @@
+[
+  {
+    "file": "raw\\hcm-001.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=1",
+    "sha256": "d56e5b5fb8bfa150f856020b42b675d1f5f281b21a4512056bbe173b994fc74a",
+    "bytes": 272988,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:11:52.584019+00:00"
+  },
+  {
+    "file": "raw\\hcm-002.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=2",
+    "sha256": "eaf311757e11f53f2b742236b4d8b322060faf065bff6cf5d3fbed0dbe1d3ac5",
+    "bytes": 273110,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:11:58.235637+00:00"
+  },
+  {
+    "file": "raw\\hcm-003.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=3",
+    "sha256": "9e32dbc903ee3fecca75484489161d96d04421ac81d9092c33ca75ad449a86bb",
+    "bytes": 272932,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:12:05.647370+00:00"
+  },
+  {
+    "file": "raw\\hcm-004.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=4",
+    "sha256": "d2d16634f136230c47ef8efe84fedf5c8f172d62d6056db4e28e90153db25b4d",
+    "bytes": 273552,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:12:14.481084+00:00"
+  },
+  {
+    "file": "raw\\hcm-005.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=5",
+    "sha256": "37d7997c750b7c842bff47821fbf38ce0ba42146f16b25d95ae1e8044d69d198",
+    "bytes": 272955,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:12:25.424288+00:00"
+  },
+  {
+    "file": "raw\\hcm-006.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=6",
+    "sha256": "4a8faa6920c0ea65d5c867b025c99dcc2865ed83cd19e933f2e9f187fdd7569f",
+    "bytes": 273599,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:12:37.623823+00:00"
+  },
+  {
+    "file": "raw\\hcm-007.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=7",
+    "sha256": "90b2c438f1d78f320d494016beef5d8b1c5d3cc49569c98956bf335cc147bf0d",
+    "bytes": 273177,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:12:51.634153+00:00"
+  },
+  {
+    "file": "raw\\hcm-008.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=8",
+    "sha256": "71a4a5a90610697915067691efd676479c0692d7d4b281dc253956af597cd3dd",
+    "bytes": 272835,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:13:07.083990+00:00"
+  },
+  {
+    "file": "raw\\hcm-009.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=9",
+    "sha256": "bd98402e920d432b6c67b13e87f4ca8014062564bfdb3d6fd88fb06485f37fe5",
+    "bytes": 272737,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:13:24.119898+00:00"
+  },
+  {
+    "file": "raw\\hcm-010.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=10",
+    "sha256": "3e871821ba0a88e087bb3401b180f84bfb73327f12d0d2ef747038b2dd847b48",
+    "bytes": 272887,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:13:42.484417+00:00"
+  },
+  {
+    "file": "raw\\hcm-011.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=11",
+    "sha256": "87c28263a87352d59df30125fcd8ad223726510889cd1a4f184eb3edfeb33021",
+    "bytes": 272826,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:14:02.663864+00:00"
+  },
+  {
+    "file": "raw\\hcm-012.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=12",
+    "sha256": "b8e147fde6791239f23b1ac7675992268897ada75c1d5c33740d25a6fc718041",
+    "bytes": 272758,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:14:24.813715+00:00"
+  },
+  {
+    "file": "raw\\hcm-013.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=13",
+    "sha256": "fde6017f70f628f8f8b2a8703328dae7aa422859a0eda779a46280e26c1784e7",
+    "bytes": 273047,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:14:49.504774+00:00"
+  },
+  {
+    "file": "raw\\hcm-014.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=14",
+    "sha256": "95f5043431037fb5e7009867a421db312a0783ac7000e7d4f66de937b115075a",
+    "bytes": 273682,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:15:15.501047+00:00"
+  },
+  {
+    "file": "raw\\hcm-015.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=15",
+    "sha256": "0420bdb0814956cd27f92fc228928a07258bda35f34c472632e2bfde22e5e713",
+    "bytes": 272595,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:15:42.519864+00:00"
+  },
+  {
+    "file": "raw\\hcm-016.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=16",
+    "sha256": "ed94b720624067723f0b92c20fe1a06e16dd0159928663c1d761a2a4697e59f7",
+    "bytes": 272417,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:16:11.264842+00:00"
+  },
+  {
+    "file": "raw\\hcm-017.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=17",
+    "sha256": "16e13da061771b477f64a34151270b00f95c91c3f761c75d0e4b733123289a51",
+    "bytes": 272891,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:16:42.092486+00:00"
+  },
+  {
+    "file": "raw\\hcm-018.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=18",
+    "sha256": "76004a32470c097f1e8996c907150897b4ee5f3c9638568f6a83ebbe4bad9f88",
+    "bytes": 272512,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:17:14.480080+00:00"
+  },
+  {
+    "file": "raw\\hcm-019.html",
+    "url": "https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep?pagenumber=19",
+    "sha256": "b24ca908dedf1c4e23c32ab4f3708881636d10f0bce4184b768d69fa3c2ef955",
+    "bytes": 252452,
+    "contentType": "text/html; charset=utf-8",
+    "retrievedAt": "2026-12-24T16:17:46.547808+00:00"
+  },
+  {
+    "file": "raw\\qcvn-2025.pdf",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/08-bcaa.pdf",
+    "sha256": "f219495f73753a9f01e59c34dcdc3ef5a3d91c58cb9bbc5d8b9df70a057daa31",
+    "bytes": 13930067,
+    "contentType": "application/pdf",
+    "retrievedAt": "2026-12-24T16:17:50.835046+00:00"
+  }
+]

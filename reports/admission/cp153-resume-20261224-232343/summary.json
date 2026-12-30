@@ -1,0 +1,184 @@
+{
+  "sourceRecords": 1897,
+  "nationalDenominator": null,
+  "verifiedLinks": 0,
+  "publishedRecords": 0,
+  "summary": {
+    "hcm": {
+      "reportedTotals": [
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281,
+        281
+      ],
+      "rows": 180,
+      "uniqueDetailUrls": 180,
+      "duplicateDetailUrls": [],
+      "sourceCountMatches": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    "qcvn": {
+      "pages": [
+        {
+          "pdfPage": 395,
+          "tables": 4
+        },
+        {
+          "pdfPage": 396,
+          "tables": 1
+        },
+        {
+          "pdfPage": 397,
+          "tables": 1
+        },
+        {
+          "pdfPage": 398,
+          "tables": 1
+        },
+        {
+          "pdfPage": 399,
+          "tables": 1
+        },
+        {
+          "pdfPage": 400,
+          "tables": 1
+        },
+        {
+          "pdfPage": 401,
+          "tables": 1
+        },
+        {
+          "pdfPage": 402,
+          "tables": 1
+        },
+        {
+          "pdfPage": 403,
+          "tables": 1
+        },
+        {
+          "pdfPage": 404,
+          "tables": 1
+        },
+        {
+          "pdfPage": 405,
+          "tables": 1
+        },
+        {
+          "pdfPage": 406,
+          "tables": 1
+        },
+        {
+          "pdfPage": 407,
+          "tables": 1
+        },
+        {
+          "pdfPage": 408,
+          "tables": 1
+        },
+        {
+          "pdfPage": 409,
+          "tables": 1
+        },
+        {
+          "pdfPage": 410,
+          "tables": 1
+        },
+        {
+          "pdfPage": 411,
+          "tables": 1
+        },
+        {
+          "pdfPage": 412,
+          "tables": 1
+        },
+        {
+          "pdfPage": 413,
+          "tables": 1
+        },
+        {
+          "pdfPage": 414,
+          "tables": 1
+        },
+        {
+          "pdfPage": 415,
+          "tables": 1
+        },
+        {
+          "pdfPage": 416,
+          "tables": 1
+        },
+        {
+          "pdfPage": 417,
+          "tables": 1
+        },
+        {
+          "pdfPage": 418,
+          "tables": 1
+        },
+        {
+          "pdfPage": 419,
+          "tables": 1
+        },
+        {
+          "pdfPage": 420,
+          "tables": 1
+        },
+        {
+          "pdfPage": 421,
+          "tables": 1
+        },
+        {
+          "pdfPage": 422,
+          "tables": 1
+        },
+        {
+          "pdfPage": 423,
+          "tables": 1
+        },
+        {
+          "pdfPage": 424,
+          "tables": 1
+        },
+        {
+          "pdfPage": 425,
+          "tables": 1
+        },
+        {
+          "pdfPage": 426,
+          "tables": 1
+        },
+        {
+          "pdfPage": 427,
+          "tables": 1
+        },
+        {
+          "pdfPage": 428,
+          "tables": 1
+        }
+      ],
+      "boundaryStartFound": true,
+      "boundaryEndFound": true,
+      "errors": [],
+      "status": "REVIEW_REQUIRED",
+      "rows": 1717
+    }
+  },
+  "issues": [
+    "HCM: page 19 could not be verified"
+  ],
+  "note": "Source candidates only; not unique active institutions; no automatic merge or eligibility. Prior pages retained; source not an atomic snapshot."
+}

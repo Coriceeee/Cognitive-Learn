@@ -1,0 +1,37 @@
+{
+  "sourceRecords": 2684,
+  "counts": {
+    "MOET": 405,
+    "PUBLIC": 382,
+    "QCVN2025": 1717,
+    "HCM_GDNN": 180
+  },
+  "nameCandidateGroups": 413,
+  "crossSourceGroups": 402,
+  "withinSourceOnlyGroups": 11,
+  "ambiguousGroups": 27,
+  "groupedRecords": 978,
+  "singletonRecords": 1706,
+  "repeatedCodeGroups": 0,
+  "verifiedLinks": 0,
+  "publishedRecords": 0,
+  "nationalDenominator": null,
+  "distinctActiveInstitutions": null,
+  "note": "Name matches only; no automatic identity, legal status, territory or admission determination.",
+  "hcmReported": 281,
+  "hcmCountMatches": false,
+  "inputs": [
+    {
+      "file": "src\\data\\nationalAdmissionUnits2026.ts",
+      "sha256": "72cca2170c27abe623bf23865086c51a7c9614e6bbb5ac33ac71e84ba362c13d"
+    },
+    {
+      "file": "src\\data\\nationalPublicDirectoryCP152.ts",
+      "sha256": "98b1bc1d8ce78eb469489c67c832abc833ae1fab0523102e33ad1eea4e1f5f2a"
+    },
+    {
+      "file": "src\\data\\vocationalDirectoryCP153.ts",
+      "sha256": "9905b71cf7412206f1cfe8c4ae826084e229a9a98c1f16c1a966606ed2c19a76"
+    }
+  ]
+}
