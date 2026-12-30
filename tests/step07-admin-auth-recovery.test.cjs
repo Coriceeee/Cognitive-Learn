@@ -100,10 +100,11 @@ test('AUTH-10: both login and route guard verify the latest server role, not cac
 
 // Render the real TSX module through a tiny deterministic React/Firebase harness.
 // These tests exercise its actual submit handler, not just strings in the source.
-function mockLogin({profile, failReads=0, firebaseCode='unavailable'}={}) {
+function mockLogin({profile, failReads=0, firebaseCode='unavailable', redirectReturn=false, popupCode=null, authDomain=undefined}={}) {
   let cursor=0, onAuthChange=null, reads=0;
   const state=[];
-  const auth={currentUser:null};
+  const auth={currentUser:null,app:{options:{authDomain}}};
+  const calls={popup:0,redirect:0,result:0,writes:0};
   const hooks={
     useState(value){const key=cursor++;if(!(key in state)) state[key]=value;
       return [state[key],next=>{state[key]=typeof next==='function'?next(state[key]):next;}];},
@@ -118,12 +119,26 @@ function mockLogin({profile, failReads=0, firebaseCode='unavailable'}={}) {
       if(reads<=failReads) throw issue(firebaseCode);
       return {exists:()=>profile!=null,data:()=>profile};
     },
-    async setDoc(){},
+    async setDoc(){calls.writes++;},
   };
   const firebaseAuth={
     async signInWithEmailAndPassword(){auth.currentUser={uid:'test-uid'};onAuthChange?.(auth.currentUser);return {user:auth.currentUser};},
     async createUserWithEmailAndPassword(){throw Error('not needed');},
-    async signInWithPopup(){throw Error('not needed');},
+    async signInWithPopup(){
+      calls.popup++;
+      if(popupCode)throw issue(popupCode);
+      auth.currentUser={uid:'test-uid',email:'synthetic@example.invalid',displayName:'Synthetic'};
+      onAuthChange?.(auth.currentUser);
+      return {user:auth.currentUser};
+    },
+    async signInWithRedirect(){calls.redirect++;},
+    async getRedirectResult(){
+      calls.result++;
+      if(!redirectReturn)return null;
+      auth.currentUser={uid:'test-uid',email:'synthetic@example.invalid',displayName:'Synthetic'};
+      onAuthChange?.(auth.currentUser);
+      return {user:auth.currentUser};
+    },
     GoogleAuthProvider: class {},
     onAuthStateChanged(_auth,listener){onAuthChange=listener;listener(auth.currentUser);return ()=>{};},
   };
@@ -147,7 +162,7 @@ function mockLogin({profile, failReads=0, firebaseCode='unavailable'}={}) {
       const found=find(child,predicate);if(found)return found;
     }
   };
-  return {render,find,auth,get reads(){return reads;}};
+  return {render,find,auth,calls,get reads(){return reads;}};
 }
 async function submitLogin(harness){
   const tree=harness.render();
@@ -258,4 +273,78 @@ ${verifyFunction.getText(source)}
   } finally {
     fs.rmSync(tempFile, { force: true });
   }
+});
+
+ 
+// Exercise the actual rendered handlers and redirect completion, without real OAuth.
+const flushGoogle=()=>new Promise(resolve=>setImmediate(resolve));
+async function withGoogleWindow(ua,fn){
+  const originalWindow=globalThis.window;
+  const originalNavigator=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+  globalThis.window={location:{href:'/login',protocol:'https:',host:'cognitivelearn.ai.vn'}};
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:ua,maxTouchPoints:0}});
+  try{await fn();}finally{
+    globalThis.window=originalWindow;
+    if(originalNavigator)Object.defineProperty(globalThis,'navigator',originalNavigator);
+    else delete globalThis.navigator;
+  }
+}
+function clickGoogle(h,tree){
+  const b=h.find(tree,node=>node.type==='button'&&String(node.props?.className).includes('cla-login-google-button'));
+  assert.ok(b);
+  b.props.onClick();
+}
+test('AUTH-G01: mobile starts SDK redirect without any application browser storage',async()=>{
+  await withGoogleWindow('Mozilla/5.0 iPhone Safari',async()=>{
+    const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
+    clickGoogle(h,h.render());
+    await flushGoogle();
+    assert.equal(h.calls.redirect,1);
+    assert.equal(h.calls.popup,0);
+    assert.equal(h.calls.writes,0);
+    assert.equal(h.reads,0);
+  });
+});
+test('AUTH-G02: redirect return preserves existing Admin and rechecks server role',async()=>{
+  await withGoogleWindow('Mozilla/5.0 iPhone Safari',async()=>{
+    const h=mockLogin({profile:{role:'admin',active:true},redirectReturn:true,authDomain:'cognitivelearn.ai.vn'});
+    h.render();
+    await flushGoogle();
+    assert.equal(globalThis.window.location.href,'/admin');
+    assert.equal(h.calls.result,1);
+    assert.equal(h.calls.writes,0);
+    assert.equal(h.reads,2);
+  });
+});
+test('AUTH-G03: inactive account cannot route on redirect return',async()=>{
+  await withGoogleWindow('Mozilla/5.0 Android Mobile',async()=>{
+    const h=mockLogin({profile:{role:'admin',active:false},redirectReturn:true,authDomain:'cognitivelearn.ai.vn'});
+    h.render();
+    await flushGoogle();
+    assert.equal(globalThis.window.location.href,'/login');
+    assert.equal(h.calls.writes,0);
+    assert.equal(h.reads,2);
+  });
+});
+test('AUTH-G04: known embedded browser does not start OAuth',async()=>{
+  await withGoogleWindow('Zalo iPhone',async()=>{
+    const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
+    clickGoogle(h,h.render());
+    await flushGoogle();
+    assert.equal(h.calls.redirect,0);
+    assert.equal(h.calls.popup,0);
+    assert.equal(h.calls.writes,0);
+  });
+});
+test('AUTH-G05: desktop popup still verifies existing account',async()=>{
+  await withGoogleWindow('Mozilla/5.0 Chrome',async()=>{
+    const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
+    clickGoogle(h,h.render());
+    await flushGoogle();
+    assert.equal(h.calls.popup,1);
+    assert.equal(h.calls.redirect,0);
+    assert.equal(globalThis.window.location.href,'/student');
+    assert.equal(h.calls.writes,0);
+    assert.equal(h.reads,2);
+  });
 });

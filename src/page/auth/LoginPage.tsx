@@ -303,15 +303,8 @@ export default function LoginPage() {
       setMessage("Đang đăng nhập bằng Google...");
       const provider = new GoogleAuthProvider();
       if (flow === "redirect") {
-        // Fail closed when session storage is inaccessible; no custom OAuth state or token.
-        try {
-          const key = "cla-google-storage-probe";
-          window.sessionStorage.setItem(key, "1");
-          window.sessionStorage.removeItem(key);
-        } catch {
-          setMessage("Trình duyệt không hỗ trợ lưu phiên. " + googleExternalBrowserMessage);
-          return;
-        }
+        // Firebase SDK owns OAuth state and reports unsupported browser storage.
+        // Do not create application-managed storage keys or OAuth credentials.
         await signInWithRedirect(auth, provider);
         return;
       }

@@ -30,5 +30,6 @@ test('login handles return credential and preserves server role verification for
  assert.ok(p.includes('await verifyAndRedirect(user.uid)'));
  assert.ok(p.includes('code === "auth/popup-blocked" && redirectReady'));
  assert.ok(p.includes('if (flow === "external-browser")'));
- assert.ok(p.includes('window.sessionStorage.removeItem(key)'));
+ assert.doesNotMatch(p,/\b(?:sessionStorage|localStorage|indexedDB)\b/);
+ assert.match(p,/Firebase SDK owns OAuth state/);
 });
