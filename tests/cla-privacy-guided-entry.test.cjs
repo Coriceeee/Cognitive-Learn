@@ -31,3 +31,22 @@ test("guided profile uses existing fields and requires review before the existin
  assert.ok(profile.includes('verifySeedTransaction'));
  assert.ok(css.includes('[hidden]{display:none!important}'));
 });
+
+
+test("privacy and user-data lifecycle controls retain safe deployment defaults",()=>{
+ const env=read(".env.example");
+ const qa=read(".env.mvp-qa.example");
+ const server=read("functions-privacy/.env.example");
+ const firebase=JSON.parse(read("firebase.json"));
+ const privacy=JSON.parse(read("firebase.privacy.json"));
+ assert.match(env,/VITE_CLA_STUDENT_CONSENT_GATE=false/);
+ assert.match(qa,/VITE_CLA_STUDENT_CONSENT_GATE=true/);
+ assert.match(env,/VITE_CLA_USER_DATA_EXPORT_ENABLED=false/);
+ assert.match(env,/VITE_CLA_ACCOUNT_ERASURE_ENABLED=false/);
+ assert.match(server,/CLA_CONSENT_REVOCATION_ENABLED=false/);
+ assert.match(server,/CLA_USER_DATA_EXPORT_ENABLED=false/);
+ assert.match(server,/CLA_ACCOUNT_ERASURE_ENABLED=false/);
+ assert.equal("functions" in firebase,false);
+ assert.equal(privacy.functions.source,"functions-privacy");
+ assert.match(read("docs/CLA_PRIVACY_UX_RELEASE_GATE.md"),/cannot create a new product-consent record/);
+});
