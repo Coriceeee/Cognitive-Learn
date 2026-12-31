@@ -122,6 +122,19 @@ function isStudentJourneyPath(path: string): boolean {
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+function friendlyGuideError(value: unknown): string {
+  const candidate = value && typeof value === "object" ? value as { code?: unknown; message?: unknown } : {};
+  const code = typeof candidate.code === "string" ? candidate.code : "";
+  const message = typeof value === "string" ? value : typeof candidate.message === "string" ? candidate.message : "";
+  if (code === "permission-denied" || /missing or insufficient permissions/i.test(message)) {
+    return "Tài khoản hiện chưa có quyền lưu tiến độ hướng dẫn. Bạn vẫn có thể bỏ qua hướng dẫn và sử dụng CLA bình thường.";
+  }
+  if (code === "unavailable" || /network|offline|unavailable/i.test(message)) {
+    return "Không thể kết nối để lưu tiến độ hướng dẫn. Hãy kiểm tra mạng hoặc tiếp tục mà không lưu tiến độ.";
+  }
+  return "Không thể lưu tiến độ hướng dẫn. Bạn vẫn có thể tiếp tục sử dụng CLA.";
+}
+
 export default function StudentGuidedTour({ path }: { path: string }) {
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [loadedUid, setLoadedUid] = useState<string | null>(null);
@@ -149,7 +162,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     const stop=watchStudentGuideState(uid,result=>{
       if(epoch!==authEpoch.current||auth.currentUser?.uid!==uid)return;
       if(result.status==="syncing"){setStorageStatus("loading");return;}
-      if(result.status==="error"){setStorageStatus("error");setStorageError(result.message);return;}
+      if(result.status==="error"){setStorageStatus("error");setStorageError(friendlyGuideError(result.message));return;}
       revisionRef.current=result.revision;setState(result.guide);setLoadedUid(uid);
       setStorageError("");setStorageStatus("ready");
     });
@@ -168,7 +181,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
       revisionRef.current=revision;setState(next);setStorageError("");return true;
     }).catch(error=>{
       if(epoch===authEpoch.current&&auth.currentUser?.uid===owner)
-        setStorageError(error instanceof Error?error.message:"Không thể lưu tiến độ hướng dẫn lên Firestore.");
+        setStorageError(friendlyGuideError(error));
       return false;
     });
     saveQueue.current=task.then(()=>undefined,()=>undefined);
@@ -253,7 +266,14 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   }, [active]);
 
   if (!uid) return null;
-  if (storageStatus==="error") return <p role="alert" className="cla-guided-tour-storage-error">{storageError}</p>;
+  if (storageStatus==="error") return (
+    <div role="alert" className="cla-guided-tour-storage-error">
+      <p>{storageError || "Không thể tải tiến độ hướng dẫn."}</p>
+      <button type="button" onClick={() => { setDeferred(true); setManualOpen(false); setActive(null); setLoadedUid(uid); setStorageStatus("ready"); }}>
+        Bỏ qua hướng dẫn, đến nội dung
+      </button>
+    </div>
+  );
   if (storageStatus==="loading" || loadedUid!==uid) return null;
   if (!active) return null;
 
@@ -268,8 +288,19 @@ export default function StudentGuidedTour({ path }: { path: string }) {
     setManualOpen(false);setActive(null);
   };
 
+  const skipWelcome = () => {
+    setDeferred(true);
+    setManualOpen(false);
+    setActive(null);
+  };
+
   const finishWelcome = async (destination?:string) => {
-    if(!await persist({ ...state,welcomeSeen:true }))return;
+    const saved = await persist({ ...state,welcomeSeen:true });
+    if(!saved){
+      skipWelcome();
+      if(destination)window.location.href=destination;
+      return;
+    }
     setManualOpen(false);setActive(null);
     if(destination)window.location.href=destination;
   };
@@ -305,7 +336,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
           <>
             <span className="cla-guided-tour-eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI COGNITIVE LEARN AI</span>
             <h2 id="cla-guided-tour-title">Tìm ngành phù hợp, chọn trường có căn cứ.</h2>
-            <p id="cla-guided-tour-description">CLA giúp bạn đi từ học bạ đến phân tích năng lực, khám phá ngành nghề, kiểm tra tuyển sinh trong nước hoặc tìm hiểu du học theo nguồn hiện có, rồi xây dựng kế hoạch hướng tới nguyện vọng.</p>
+            <p id="cla-guided-tour-description">Cognitive Learn AI (CLA) là hệ thống hỗ trợ học sinh THPT hiểu kết quả học tập, khám phá hoạt động mình yêu thích, tìm ngành và kiểm tra thông tin tuyển sinh. CLA giúp bạn xây dựng kế hoạch có căn cứ; mọi gợi ý chỉ mang tính tham khảo, bạn là người quyết định.</p>
             <div className="cla-guided-tour-welcome-steps">
               <article><b>01</b><strong>Phân tích học lực</strong><span>Học bạ và mục tiêu của bạn</span></article>
               <article><b>02</b><strong>Chọn ngành, trường</strong><span>Trong nước và du học theo nguồn hiện có</span></article>
@@ -315,6 +346,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <a className="is-primary" href="/origo/profile" onClick={event => { event.preventDefault(); void finishWelcome("/origo/profile"); }}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
               <a href="/atlas/recommendations" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/recommendations"); }}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
               <a href="/atlas/study-abroad" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/study-abroad"); }}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
+              <button type="button" className="cla-guided-tour-skip" onClick={skipWelcome}>Bỏ qua hướng dẫn, đến nội dung</button>
             </div>
           </>
         ) : module ? (

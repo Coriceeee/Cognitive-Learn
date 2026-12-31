@@ -16,6 +16,9 @@ test("CP130 has one first-use welcome and a guide for every current student work
   assert.match(source, /phương thức tuyển sinh/);
   assert.match(source, /kế hoạch hướng tới nguyện vọng/);
   assert.match(source, /không cần biết tên các phân hệ/i);
+  assert.match(source, /Cognitive Learn AI \(CLA\) là hệ thống hỗ trợ học sinh THPT/);
+  assert.match(source, /Bỏ qua hướng dẫn, đến nội dung/);
+  assert.match(source, /friendlyGuideError/);
 });
 
 test("legacy routes resolve to the correct canonical module guide without creating extra modules", () => {

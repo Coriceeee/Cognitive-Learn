@@ -121,3 +121,24 @@
 .cla-unverified-destination p{color:#e2e8f0;line-height:1.65}
 .cla-unverified-destination a{display:inline-block;margin:8px 0;color:#a5f3fc}
 .cla-explorer-filters select{max-width:100%;width:100%}
+
+
+/* CP149 — concrete activity choices: visible checkbox, readable examples and mobile-safe cards. */
+.cla-activity-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.cla-activity-choice{display:flex;flex-direction:row!important;align-items:flex-start;gap:11px;min-width:0;padding:13px;border:1px solid #536881;border-radius:13px;background:#10253f;color:#e7eefb;cursor:pointer}
+.cla-activity-choice input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:2px 0 0;padding:0;accent-color:#38bdf8}
+.cla-activity-choice>span{display:block;min-width:0}
+.cla-activity-choice strong{display:block;color:#f8fafc;font-size:.87rem;line-height:1.4}
+.cla-activity-choice small{display:block;margin-top:4px;color:#b9c9db;font-size:.76rem;font-weight:450;line-height:1.45}
+.cla-activity-choice.is-selected{border-color:#38bdf8;background:#123a54}
+.cla-activity-choice input:disabled{cursor:not-allowed;opacity:.65}
+.cla-activity-status{margin:9px 0;color:#a9dff8;font-size:.82rem;line-height:1.5}
+.cla-activity-reset{border:1px solid #4b9dc3;border-radius:10px;padding:9px 12px;background:#0e364c;color:#b9f1ff;font-size:.82rem;font-weight:750;cursor:pointer}
+.cla-activity-choice input:focus-visible,.cla-activity-reset:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+.cla-career-profile .cla-career-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.cla-career-profile .cla-career-skill-grid>label{display:flex;flex-direction:column;gap:8px;min-width:0;color:#e7eefb;font-size:.86rem}
+.cla-career-profile .cla-career-skill-grid select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;padding:10px 12px;border:1px solid #536881;border-radius:10px;background:#10253f;color:#f8fafc}
+.cla-career-profile textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:12px;border:1px solid #536881;border-radius:10px;background:#10253f;color:#f8fafc;font:inherit;line-height:1.5;resize:vertical}
+.cla-career-profile label{min-width:0}
+.cla-career-activity-summary{border-color:#3b647c}
+@media(max-width:700px){.cla-activity-filter-grid,.cla-career-profile .cla-career-skill-grid{grid-template-columns:1fr}}

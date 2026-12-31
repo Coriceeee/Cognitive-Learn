@@ -5,15 +5,15 @@ import type { SubjectScoreMap, SubjectCode } from './admissionTypes.ts';
 import {pathwayKindLabel} from './nationalAdmissionPathways2026.ts';
 export const ATLAS_MATCHING_VERSION = 'atlas-personal-matching-v2';
 export const interestDomains = [
- {id:'technology',label:'Lập trình, dữ liệu và công nghệ số',keywords:['công nghệ thông tin','khoa học máy tính','trí tuệ nhân tạo','khoa học dữ liệu','an toàn thông tin','kỹ thuật phần mềm','hệ thống thông tin','mạng máy tính','tin học']},
- {id:'engineering',label:'Thiết kế, chế tạo và hệ thống kỹ thuật',keywords:['kỹ thuật','cơ khí','tự động hóa','điện tử','điện -','xây dựng','robot','cơ điện tử']},
- {id:'health',label:'Chăm sóc sức khỏe và khoa học sự sống',keywords:['y khoa','dược học','điều dưỡng','răng hàm mặt','y học','hộ sinh','kỹ thuật xét nghiệm','công nghệ sinh học','dinh dưỡng']},
- {id:'business',label:'Kinh doanh, quản lý và tài chính',keywords:['kinh tế','quản trị','kinh doanh','marketing','tài chính','kế toán','kiểm toán','logistics','thương mại']},
- {id:'humanities',label:'Ngôn ngữ, xã hội và truyền thông',keywords:['ngôn ngữ','văn học','báo chí','truyền thông','xã hội học','tâm lý học','quan hệ quốc tế','đông phương','việt nam học','nhân học']},
- {id:'education',label:'Dạy học và phát triển giáo dục',keywords:['sư phạm','giáo dục','quản lý giáo dục']},
- {id:'science',label:'Khám phá và nghiên cứu khoa học',keywords:['toán học','vật lý học','hóa học','sinh học','khoa học môi trường','khoa học vật liệu','địa chất','khí tượng','hải dương']},
- {id:'law',label:'Pháp luật và chính sách',keywords:['luật','chính sách công','quản lý nhà nước']},
- {id:'creative',label:'Thiết kế và sáng tạo nội dung',keywords:['thiết kế','mỹ thuật','đa phương tiện','nghệ thuật','kiến trúc']},
+ {id:'technology',label:'Máy tính, lập trình và dữ liệu',keywords:['công nghệ thông tin','khoa học máy tính','trí tuệ nhân tạo','khoa học dữ liệu','an toàn thông tin','kỹ thuật phần mềm','hệ thống thông tin','mạng máy tính','tin học']},
+ {id:'engineering',label:'Máy móc, thiết bị và chế tạo',keywords:['kỹ thuật','cơ khí','tự động hóa','điện tử','điện -','xây dựng','robot','cơ điện tử']},
+ {id:'health',label:'Y tế, chăm sóc sức khỏe và sinh học',keywords:['y khoa','dược học','điều dưỡng','răng hàm mặt','y học','hộ sinh','kỹ thuật xét nghiệm','công nghệ sinh học','dinh dưỡng']},
+ {id:'business',label:'Kinh doanh, bán hàng và quản lý',keywords:['kinh tế','quản trị','kinh doanh','marketing','tài chính','kế toán','kiểm toán','logistics','thương mại']},
+ {id:'humanities',label:'Ngôn ngữ, viết lách và truyền thông',keywords:['ngôn ngữ','văn học','báo chí','truyền thông','xã hội học','tâm lý học','quan hệ quốc tế','đông phương','việt nam học','nhân học']},
+ {id:'education',label:'Dạy học và hỗ trợ học tập',keywords:['sư phạm','giáo dục','quản lý giáo dục']},
+ {id:'science',label:'Khoa học, thí nghiệm và môi trường',keywords:['toán học','vật lý học','hóa học','sinh học','khoa học môi trường','khoa học vật liệu','địa chất','khí tượng','hải dương']},
+ {id:'law',label:'Luật, quy định và chính sách',keywords:['luật','chính sách công','quản lý nhà nước']},
+ {id:'creative',label:'Thiết kế, nghệ thuật và sáng tạo',keywords:['thiết kế','mỹ thuật','đa phương tiện','nghệ thuật','kiến trúc']},
 ] as const;
 export type InterestDomainId = typeof interestDomains[number]['id'];
 export type SchoolEvidence = {termId:string;termLabel:string;scores:SubjectScoreMap;source:'student_transcripts'|'legacy'};

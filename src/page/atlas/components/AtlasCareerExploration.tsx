@@ -10,7 +10,15 @@ import {
 import { loadCareerExplorationProfile, saveCareerExplorationProfile, watchCareerExplorationProfile } from '../../../lib/careerExplorationRepository';
 import type { InterestDomainId, SchoolEvidence } from '../../../lib/atlasPersonalMatching';
 
-type Props = { uid: string; evidence: SchoolEvidence | null; onExplore: (domain: InterestDomainId) => void };
+type Props = {
+  uid: string;
+  evidence: SchoolEvidence | null;
+  activities: CareerActivityId[];
+  activitiesDirty: boolean;
+  onActivitiesLoaded: (activities: CareerActivityId[], force?: boolean) => void;
+  onActivitiesSaved: () => void;
+  onExplore: (domain: InterestDomainId) => void;
+};
 type StorageStatus = 'loading' | 'syncing' | 'empty' | 'ready' | 'error';
 const skillRatingLabels = ['Chưa thể hiện / chưa có cơ hội', 'Đang làm quen', 'Có thể thực hiện khi được hướng dẫn', 'Có thể tự thực hiện', 'Có thể hướng dẫn người khác'];
 
@@ -19,12 +27,11 @@ function toggleSelection<T extends string>(current: T[], value: T, checked: bool
   return current.filter(item => item !== value);
 }
 
-export default function AtlasCareerExploration({ uid, evidence, onExplore }: Props) {
+export default function AtlasCareerExploration({ uid, evidence, activities, activitiesDirty, onActivitiesLoaded, onActivitiesSaved, onExplore }: Props) {
   const [ratings, setRatings] = useState<InterestRatings>({});
   const [conditionAnswers, setConditionAnswers] = useState<CareerConditionAnswers>({});
   const [combine, setCombine] = useState(false);
   const [weight, setWeight] = useState(50);
-  const [activities, setActivities] = useState<CareerActivityId[]>([]);
   const [skills, setSkills] = useState<CareerSkillRatings>({});
   const [values, setValues] = useState<CareerValueId[]>([]);
   const [workPreferences, setWorkPreferences] = useState<CareerWorkPreferenceId[]>([]);
@@ -46,12 +53,12 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
     setNotice('');
   }
 
-  function applyProfile(profile: CareerExplorationProfile, nextRevision: number, status: 'empty' | 'ready') {
+  function applyProfile(profile: CareerExplorationProfile, nextRevision: number, status: 'empty' | 'ready', forceActivities = false) {
     setRatings({ ...profile.ratings });
     setConditionAnswers({ ...profile.conditionAnswers });
     setCombine(profile.combineWithAcademic);
     setWeight(profile.interestWeight);
-    setActivities([...profile.activities]);
+    onActivitiesLoaded([...profile.activities], forceActivities);
     setSkills({ ...profile.skills });
     setValues([...profile.values]);
     setWorkPreferences([...profile.workPreferences]);
@@ -96,6 +103,13 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
     };
   }, [uid]);
 
+  useEffect(() => {
+    if (!activitiesDirty || !['empty', 'ready'].includes(storageStatus)) return;
+    dirtyRef.current = true;
+    setDirty(true);
+    setNotice('');
+  }, [activitiesDirty, storageStatus]);
+
   async function save() {
     if (saving || !uid || !['empty', 'ready'].includes(storageStatus)) return;
     const current = generation.current;
@@ -122,6 +136,7 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
       setDirty(false);
       setRemoteChanged(false);
       setStorageStatus('ready');
+      onActivitiesSaved();
       setNotice('Đã lưu hồ sơ hướng nghiệp cá nhân vào Firestore theo tài khoản của bạn.');
     } catch (reason) {
       if (current === generation.current) {
@@ -148,7 +163,7 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
         setError('Chưa có quyền đọc hồ sơ hướng nghiệp từ Firestore.');
         return;
       }
-      applyProfile(loaded.profile, loaded.revision, loaded.status);
+      applyProfile(loaded.profile, loaded.revision, loaded.status, true);
     } catch (reason) {
       if (current === generation.current) {
         setStorageStatus('error');
@@ -207,7 +222,7 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
           : 'Đang tải hồ sơ hướng nghiệp…';
 
   return (
-    <details className="cla-major-card" id="atlas-career-exploration">
+    <details className="cla-major-card cla-career-profile" id="atlas-career-exploration">
       <summary>Hồ sơ hướng nghiệp cá nhân</summary>
       <p>Hãy ghi nhận điều bạn thích làm, kỹ năng bạn tự đánh giá, giá trị nghề nghiệp và trải nghiệm đã có. Đây là dữ liệu tự khai để hỗ trợ khám phá, không phải bài trắc nghiệm tâm lý hoặc kết luận nghề phù hợp.</p>
       <p>{evidence ? 'Nguồn học tập: ' + evidence.termLabel + ' · ' + (evidence.source === 'legacy' ? 'hồ sơ cũ đã đối soát' : 'ORIGO') : 'Chưa bật dữ liệu ORIGO; bạn vẫn có thể hoàn thiện hồ sơ sở thích và trải nghiệm.'}</p>
@@ -220,23 +235,19 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
         <button type="button" onClick={() => void reloadLatest()}>Tải bản mới nhất</button>
       </div>}
 
-      <section className="cla-major-card">
-        <h3>1. Nhóm hoạt động bạn muốn làm</h3>
-        <p>Chọn tối đa 6 hoạt động khiến bạn tò mò hoặc muốn dành thời gian thực hiện. Không cần chọn theo điểm số.</p>
-        <div className="cla-viz-rows">
-          {careerActivityOptions.map(item => <label key={item.id}>
-            <input type="checkbox" checked={activities.includes(item.id)}
-              disabled={!activities.includes(item.id) && activities.length >= 6}
-              onChange={event => { setActivities(current => toggleSelection(current, item.id, event.target.checked, 6)); markDirty(); }} />
-            {item.label}
-          </label>)}
-        </div>
+      <section className="cla-major-card cla-career-activity-summary">
+        <h3>1. Hoạt động bạn quan tâm</h3>
+        <p>Hoạt động được chọn ở phần “Khám phá ngành theo hoạt động” phía trên và sẽ được lưu cùng hồ sơ khi bạn chọn Lưu.</p>
+        <p>{activities.length
+          ? activities.map(id => careerActivityOptions.find(item => item.id === id)?.label ?? id).join(' · ')
+          : 'Bạn chưa chọn hoạt động nào.'}</p>
+        {activities.length > 3 && <small>Đây là các lựa chọn đã lưu từ phiên bản trước. Hãy bỏ bớt ở phần khám phá phía trên nếu muốn áp dụng giới hạn 3 hoạt động mới.</small>}
       </section>
 
       <section className="cla-major-card">
         <h3>2. Kỹ năng bạn tự đánh giá</h3>
         <p>Thang 0–4 là tự nhận xét hiện tại, không phải điểm năng lực đã được kiểm định.</p>
-        <div className="cla-viz-rows">
+        <div className="cla-viz-rows cla-career-skill-grid">
           {careerSkillOptions.map(item => <label key={item.id}>
             {item.label}
             <select value={skills[item.id] === undefined ? '' : String(skills[item.id])}
@@ -329,8 +340,8 @@ export default function AtlasCareerExploration({ uid, evidence, onExplore }: Pro
       </section>
 
       <section className="cla-major-card">
-        <h3>7. Khám phá nhóm nghề theo sở thích và môn học</h3>
-        <p>Bạn tự đánh giá mức yêu thích (0–4) ở chín nhóm nghề. Nếu chủ động bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ. Kết quả mở rộng hướng khám phá; không phải trắc nghiệm tâm lý, chẩn đoán năng lực hay kết luận nghề phù hợp.</p>
+        <h3>7. Tìm hiểu các nhóm nghề liên quan</h3>
+        <p>Chín nhóm dưới đây là cách gom các ngành để bạn dễ tra cứu. Bạn có thể tự đánh giá mức quan tâm (0–4) hoặc để trống nếu chưa rõ. Nếu bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ; kết quả không phải trắc nghiệm tâm lý hay kết luận nghề phù hợp.</p>
         <label><input type="checkbox" checked={combine} onChange={event => { setCombine(event.target.checked); markDirty(); }} />
           Hiển thị chỉ số ưu tiên do tôi chọn (không phải Career Fit đã kiểm định)
         </label>

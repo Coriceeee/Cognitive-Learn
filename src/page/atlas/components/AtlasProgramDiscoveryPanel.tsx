@@ -1,9 +1,10 @@
 import AtlasSourceGoalBridge from './AtlasSourceGoalBridge';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { type DiscoveryQuery } from '../../../lib/nationalProgramDiscovery';
 import { cutoffKey, compareNationalCutoff, getCutoff } from '../../../lib/nationalAdmissionRegistry';
 import { officialUniversities, admissionYears } from '../../../data/officialAdmissionSources';
 import { matchNationalPrograms, observedCombinations, interestDomains, type InterestDomainId, type SchoolEvidence } from '../../../lib/atlasPersonalMatching';
+import { careerActivityOptions, domainsForCareerActivities, type CareerActivityId } from '../../../lib/careerExploration';
 import { useStudentTranscript } from '../../seed/hooks/useStudentTranscript';
 import { chooseSeedAtlasScoreSnapshot } from '../../../lib/seedAtlasScoreAdapter';
 import { auth } from '../../../lib/firebase';
@@ -13,28 +14,72 @@ export default function AtlasProgramDiscoveryPanel(){
  const [criteria,setCriteria]=useState(empty); const [limit,setLimit]=useState(12);
  const [selected,setSelected]=useState(''); const [score,setScore]=useState('');
  const transcript=useStudentTranscript();
- const [domains,setDomains]=useState<InterestDomainId[]>([]);
+ const [activities,setActivities]=useState<CareerActivityId[]>([]);
+ const [activitiesDirty,setActivitiesDirty]=useState(false);
+ const activitiesDirtyRef=useRef(false);
+ const [focusedDomain,setFocusedDomain]=useState<InterestDomainId|null>(null);
  const [enabledUid,setEnabledUid]=useState<string|null>(null);
  const [onlyListed,setOnlyListed]=useState(false);
  const currentUid=transcript.userId===auth.currentUser?.uid?transcript.userId:null;
- useEffect(()=>{setEnabledUid(null);setOnlyListed(false);setDomains([]);setCriteria(empty);setSelected('');setScore('');setLimit(12);},[currentUid]);
+ useEffect(()=>{
+  activitiesDirtyRef.current=false;setActivities([]);setActivitiesDirty(false);setFocusedDomain(null);
+  setEnabledUid(null);setOnlyListed(false);setCriteria(empty);setSelected('');setScore('');setLimit(12);
+ },[currentUid]);
  const seed=useMemo(()=>transcript.status==='ready'&&transcript.data?chooseSeedAtlasScoreSnapshot(transcript.data):null,[transcript.status,transcript.data]);
  const evidence=useMemo<SchoolEvidence|null>(()=>currentUid&&enabledUid===currentUid&&seed&&transcript.source?{termId:seed.termId,termLabel:seed.termLabel,scores:seed.scores,source:transcript.source}:null,[currentUid,enabledUid,seed,transcript.source]);
+ function acceptLoadedActivities(next:CareerActivityId[],force=false){
+  if(force||!activitiesDirtyRef.current){activitiesDirtyRef.current=false;setActivitiesDirty(false);setActivities(next);}
+ }
+ function activitiesSaved(){activitiesDirtyRef.current=false;setActivitiesDirty(false);}
+ function updateActivitySelection(id:CareerActivityId,checked:boolean){
+  const next=checked
+   ?(activities.includes(id)||activities.length>=3?activities:[...activities,id])
+   :activities.filter(item=>item!==id);
+  if(next.length===activities.length&&next.every((item,index)=>item===activities[index]))return;
+  activitiesDirtyRef.current=true;setActivitiesDirty(true);setActivities(next);setFocusedDomain(null);
+  setLimit(12);setSelected('');setScore('');
+ }
+ function clearActivitySelection(){
+  if(!activities.length)return;
+  activitiesDirtyRef.current=true;setActivitiesDirty(true);setActivities([]);setFocusedDomain(null);
+  setLimit(12);setSelected('');setScore('');
+ }
+ const mappedDomains=useMemo(()=>activities.length<=3?domainsForCareerActivities(activities):[],[activities]);
+ const domains=useMemo(()=>focusedDomain?[...new Set([...mappedDomains,focusedDomain])]:mappedDomains,[focusedDomain,mappedDomains]);
  const matches=useMemo(()=>matchNationalPrograms(criteria,domains,evidence,!!evidence&&onlyListed),[criteria,domains,evidence,onlyListed]);
  const combos=useMemo(()=>observedCombinations(evidence),[evidence]);
  const row=getCutoff(selected); const comparison=selected?compareNationalCutoff(selected,score):null;
  function update(next:DiscoveryQuery){setCriteria(next);setLimit(12);setSelected('');setScore('');}
  return <section className="cla-source-explorer" id="atlas-personalized-discovery" aria-labelledby="atlas-personalized-title">
   <span className="cla-eyebrow">ATLAS · KHÁM PHÁ THEO TIÊU CHÍ CÁ NHÂN</span><h2 id="atlas-personalized-title">Tìm phương án ngành và trường phù hợp mục tiêu</h2>
-  <p>Chọn ngành yêu thích, nhóm hoạt động, khu vực và tổ hợp. Atlas lọc các mã xét tuyển đã có đề án hoặc điểm nguồn; đây là công cụ khám phá, không phải phép đo phù hợp nghề nghiệp hay xác suất đỗ. Điểm học bạ và điểm thi là hai loại dữ liệu riêng.</p>
-  <details open><summary>Khám phá nghề nghiệp theo hoạt động bạn yêu thích</summary><p>Chọn một hoặc nhiều nhóm hoạt động. Kết quả chỉ tìm các ngành có tên liên quan; không đo năng lực nghề nghiệp, không suy ra tính cách hay xếp hạng phù hợp.</p>
-   <div className="cla-explorer-filters">{interestDomains.map(d=><label key={d.id}><input type="checkbox" checked={domains.includes(d.id)} onChange={e=>{setDomains(prev=>e.target.checked?[...prev,d.id]:prev.filter(x=>x!==d.id));setLimit(12);setSelected('');setScore('');}}/>{d.label}</label>)}</div>
+  <p>Chọn hoạt động bạn yêu thích, sau đó lọc ngành, trường, khu vực và tổ hợp. Atlas tìm các mã xét tuyển đã có đề án hoặc điểm nguồn; đây là công cụ khám phá, không phải phép đo phù hợp nghề nghiệp hay xác suất đỗ. Điểm học bạ và điểm thi là hai loại dữ liệu riêng.</p>
+  <details open><summary>Khám phá ngành theo hoạt động bạn yêu thích</summary>
+   <p>Chọn tối đa 3 hoạt động cụ thể. Hệ thống dùng từ khóa ngành có liên quan để thu hẹp kết quả; không suy ra tính cách, không đo năng lực nghề nghiệp và không tự xếp hạng mức độ phù hợp. Bạn có thể để trống để xem tất cả ngành.</p>
+   <div className="cla-activity-filter-grid" role="group" aria-label="Chọn tối đa ba hoạt động yêu thích">
+    {careerActivityOptions.map(item=>{
+     const checked=activities.includes(item.id);
+     const disabled=!checked&&activities.length>=3;
+     return <label className={`cla-activity-choice${checked?' is-selected':''}`} key={item.id}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={event=>updateActivitySelection(item.id,event.target.checked)}/>
+      <span><strong>{item.label}</strong><small>{item.hint}</small></span>
+     </label>;
+    })}
+   </div>
+   <p className="cla-activity-status" role="status">{activities.length>3
+    ?`Hồ sơ đã lưu từ trước có ${activities.length} lựa chọn. Hãy bỏ bớt còn tối đa 3 để lọc ngành; CLA không tự xóa lựa chọn cũ.`
+    :activities.length>0?`${activities.length}/3 hoạt động đã chọn. Kết quả được lọc theo các nhóm ngành có từ khóa liên quan.`
+    :"Bạn chưa chọn hoạt động nào; kết quả chưa bị lọc theo sở thích."}</p>
+   {focusedDomain&&<p className="cla-activity-status">Đang xem thêm nhóm: {interestDomains.find(item=>item.id===focusedDomain)?.label}</p>}
+   {activities.length>0&&<button type="button" className="cla-activity-reset" onClick={clearActivitySelection}>Bỏ chọn tất cả hoạt động</button>}
   </details>
   <div className="cla-major-card"><h3>Đối chiếu học lực từ ORIGO</h3><p>Chỉ dùng điểm trung bình môn hoàn chỉnh trong cùng một học kỳ. Tổng điểm học tập không phải điểm thi hoặc điểm xét tuyển, không so trực tiếp với điểm chuẩn. Việc bật đối chiếu là lựa chọn riêng; NOESIS không tự chuyển chỉ số nhận thức thành điểm xét tuyển.</p>
    {currentUid&&seed&&transcript.status==='ready'?<button type="button" className="cla-study-jump" onClick={()=>{setEnabledUid(evidence?null:currentUid);setOnlyListed(false);setSelected('');setScore('');setLimit(12);}}>{evidence?'Ngừng sử dụng điểm ORIGO':'Dùng học kỳ gần nhất đủ dữ liệu'}</button>:<p role="status">{transcript.status==='error'?'Chưa xác minh được bảng điểm.':transcript.status==='loading'||transcript.status==='syncing'?'Đang xác minh bảng điểm…':'Chưa có dữ liệu học kỳ đủ điều kiện để đối chiếu.'} <a href="/origo/transcript">Mở bảng điểm</a></p>}
    {evidence&&<><p>{evidence.termLabel} · {evidence.source==='legacy'?'Hồ sơ cũ đã đối soát':'Bảng điểm ORIGO đã đồng bộ'}</p><p>{combos.length?combos.map(c=>`${c.code}: ${c.total.toFixed(2)}/30`).join(' · '):'Chưa có tổ hợp hỗ trợ đủ ba môn.'}</p><label><input type="checkbox" checked={onlyListed} onChange={e=>{setOnlyListed(e.target.checked);setLimit(12);setSelected('');setScore('');}}/>Chỉ xem mã có tổ hợp được nguồn liệt kê và đủ điểm môn</label></>}
   </div>
-  {currentUid&&<AtlasCareerExploration key={currentUid} uid={currentUid} evidence={evidence} onExplore={domain=>{setDomains([domain]);setCriteria(prev=>({...prev,interest:''}));setLimit(12);setSelected('');setScore('');}}/>}
+  {currentUid&&<AtlasCareerExploration key={currentUid} uid={currentUid} evidence={evidence}
+   activities={activities} activitiesDirty={activitiesDirty}
+   onActivitiesLoaded={acceptLoadedActivities} onActivitiesSaved={activitiesSaved}
+   onExplore={domain=>{setFocusedDomain(domain);setCriteria(prev=>({...prev,interest:''}));setLimit(12);setSelected('');setScore('');}}/>}
   <div className="cla-explorer-filters">
    <label>Ngành / mã xét tuyển<input type="search" maxLength={100} value={criteria.interest} placeholder="CNTT, Luật, Y khoa, QHX21..." onChange={e=>update({...criteria,interest:e.target.value})}/></label>
    <label>Năm<select value={criteria.year} onChange={e=>update({...criteria,year:Number(e.target.value)})}>{admissionYears.map(y=><option key={y} value={y}>{y}</option>)}</select></label>
@@ -46,7 +91,7 @@ export default function AtlasProgramDiscoveryPanel(){
   <div className="cla-major-grid">{matches.slice(0,limit).map(m=><article className="cla-major-card" key={`${m.universityId}|${m.campus}|${m.code}`}>
    <strong>{m.major}</strong><small>{m.university} · {m.campus} · {m.code}</small>
    {criteria.combination&&<p>{m.combinationStatus==='LISTED'?'Có tổ hợp trong nguồn đã nhập: '+criteria.combination:'Chưa xác nhận mã tổ hợp này; nguồn ghi tên môn có thể vẫn phù hợp. Xem đề án gốc.'}</p>}
-   {m.interestMatches.length>0&&<p><strong>Lý do xuất hiện:</strong> tên ngành khớp từ khóa {[...new Set(m.interestMatches.map(x=>x.keyword))].join(', ')} của nhóm bạn chọn. Đây là tìm kiếm từ khóa, không phải điểm phù hợp nghề.</p>}
+   {m.interestMatches.length>0&&<p><strong>Lý do xuất hiện:</strong> tên ngành có từ khóa {[...new Set(m.interestMatches.map(x=>x.keyword))].join(', ')} liên quan đến hoạt động bạn đã chọn. Đây là đối sánh từ khóa, không phải đánh giá mức độ phù hợp nghề.</p>}
    {evidence&&<p>{m.academicEvidence.length?`Có ${[...new Set(m.academicEvidence.map(x=>x.combination))].join(', ')} trong nguồn và đủ điểm môn ở ${evidence.termLabel}.`:'Chưa xác nhận được tổ hợp có đủ điểm môn theo nguồn; không kết luận không đủ điều kiện.'}</p>}
    {m.academicEvidence.length>0&&<details><summary>Chi tiết đối chiếu học tập</summary>{m.academicEvidence.map(x=><p key={`${x.recordKey}|${x.combination}`}>{x.combination} · {x.subjectScores.map(s=>s.subject+': '+s.score).join(' + ')} · tổng học kỳ {x.schoolTotal.toFixed(2)}/30 · {x.method} · <a href={x.source} target="_blank" rel="noopener noreferrer">Nguồn tổ hợp ↗</a></p>)}</details>}
    {m.publishedEvidence.length>0&&<details><summary>Tổ hợp từ danh mục / nguồn công bố 2026</summary>{Array.from(new Map(m.publishedEvidence.map(e=>[e.source,e.source])).keys()).map(src=><p key={src}>{[...new Set(m.publishedEvidence.filter(e=>e.source===src).map(e=>e.code))].join(', ')} · <a href={src} target="_blank" rel="noopener noreferrer">Nguồn tổ hợp ↗</a></p>)}<small>Không gán các tổ hợp này vào phương thức điểm chuẩn khác.</small></details>}

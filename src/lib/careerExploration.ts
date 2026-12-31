@@ -98,18 +98,40 @@ export type CareerConditionSlot = "first" | "second";
 export type CareerConditionAnswers = Partial<Record<InterestDomainId, Partial<Record<CareerConditionSlot, CareerConditionAnswer>>>>;
 
 export const careerActivityOptions = [
-  { id: "analyze", label: "Phân tích dữ liệu và tìm quy luật" },
-  { id: "build", label: "Xây dựng sản phẩm, công cụ hoặc hệ thống" },
-  { id: "help", label: "Hỗ trợ, chăm sóc hoặc giải quyết vấn đề cho người khác" },
-  { id: "create", label: "Thiết kế, sáng tạo nội dung hoặc nghệ thuật" },
-  { id: "organize", label: "Tổ chức công việc, sự kiện hoặc dự án" },
-  { id: "research", label: "Tìm hiểu, nghiên cứu và kiểm chứng thông tin" },
-  { id: "communicate", label: "Giao tiếp, thuyết trình hoặc thuyết phục" },
-  { id: "teach", label: "Hướng dẫn, chia sẻ kiến thức và giúp người khác học" },
-  { id: "handsOn", label: "Thực hành với thiết bị, vật liệu hoặc môi trường thực tế" },
-  { id: "lead", label: "Điều phối nhóm và đưa ra quyết định" },
+  { id: "analyze", label: "Tìm số liệu, so sánh và rút ra kết luận", hint: "Ví dụ: đọc biểu đồ, làm khảo sát hoặc tìm quy luật trong dữ liệu." },
+  { id: "build", label: "Lắp ráp, tạo thử hoặc cải tiến một sản phẩm", hint: "Ví dụ: làm mô hình, thử một công cụ hoặc sửa sản phẩm." },
+  { id: "help", label: "Hỗ trợ, chăm sóc hoặc giải quyết việc cho người khác", hint: "Ví dụ: hướng dẫn bạn học hoặc tham gia hoạt động cộng đồng." },
+  { id: "create", label: "Thiết kế hình ảnh, video hoặc nội dung sáng tạo", hint: "Ví dụ: làm poster, video, bài viết hoặc sản phẩm mỹ thuật." },
+  { id: "organize", label: "Lên kế hoạch và sắp xếp công việc cho một hoạt động", hint: "Ví dụ: phân công nhóm, tổ chức sự kiện hoặc theo dõi tiến độ." },
+  { id: "research", label: "Đặt câu hỏi, tìm tài liệu và kiểm chứng thông tin", hint: "Ví dụ: đọc tài liệu, làm thí nghiệm hoặc kiểm tra nguồn." },
+  { id: "communicate", label: "Trình bày ý tưởng, thảo luận hoặc thuyết phục", hint: "Ví dụ: thuyết trình, tranh biện hoặc giới thiệu sản phẩm." },
+  { id: "teach", label: "Giải thích bài học hoặc hướng dẫn người khác thực hành", hint: "Ví dụ: kèm bạn học hoặc làm tài liệu hướng dẫn." },
+  { id: "handsOn", label: "Thực hành thí nghiệm, dùng dụng cụ hoặc làm mô hình", hint: "Ví dụ: thao tác thiết bị, thử vật liệu hoặc ghi lại kết quả." },
+  { id: "lead", label: "Điều phối một nhóm để cùng hoàn thành mục tiêu", hint: "Ví dụ: chia nhiệm vụ, hỗ trợ phối hợp và theo dõi kết quả." },
 ] as const;
 export type CareerActivityId = typeof careerActivityOptions[number]["id"];
+
+export const careerActivityDomainMap: Record<CareerActivityId, readonly InterestDomainId[]> = {
+  analyze: ["technology", "business", "science"],
+  build: ["engineering", "technology", "creative"],
+  help: ["health", "education", "humanities"],
+  create: ["creative", "humanities"],
+  organize: ["business", "education"],
+  research: ["science", "technology", "health", "law"],
+  communicate: ["humanities", "business", "law"],
+  teach: ["education", "humanities"],
+  handsOn: ["engineering", "science", "health"],
+  lead: ["business", "education", "law"],
+};
+
+/** Converts selected actions into transparent keyword-search groups; it does not score career fit. */
+export function domainsForCareerActivities(activities: readonly CareerActivityId[]): InterestDomainId[] {
+  const selected = new Set<InterestDomainId>();
+  for (const activity of activities) {
+    for (const domain of careerActivityDomainMap[activity]) selected.add(domain);
+  }
+  return interestDomains.filter(domain => selected.has(domain.id)).map(domain => domain.id);
+}
 
 export const careerSkillOptions = [
   { id: "problemSolving", label: "Giải quyết vấn đề" },
