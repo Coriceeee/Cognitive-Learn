@@ -49,4 +49,6 @@ test("student-facing notice explains the optional Lumen Gemini payload and local
     assert.ok(consent.includes(text), "consent notice missing " + text);
     assert.ok(privacy.includes(text), "public privacy notice missing " + text);
   }
+  assert.equal((consent.match(/<p(?=[\\s>])/g) || []).length, (consent.match(/<\\/p>/g) || []).length,
+    "student consent JSX paragraphs must remain balanced");
 });
