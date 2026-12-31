@@ -201,6 +201,10 @@ jobs:
         env:
           VITE_CLA_NOESIS_EVIDENCE_ARCHIVE_ENABLED: "false"
         run: npm run build
+      - name: Startup asset contracts and production bundle audit
+        run: |
+          npm run test:startup-assets
+          npm run audit:bundle
       - name: CP98 — Firebase Spark + Vercel Gemini API contract
         run: npm run test:cp98:spark-vercel
       - name: Set up Python for CP31 Chromium browser QA

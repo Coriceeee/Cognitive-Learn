@@ -303,7 +303,9 @@
     "test:cp144:career-profile": "node --experimental-strip-types --test tests/cp144-career-exploration-profile.test.mjs",
     "test:cp145:career-reflection": "node --experimental-strip-types --test tests/cp145-career-exploration-reflection.test.mjs",
     "test:cp147:evidence-coverage": "node --experimental-strip-types --test tests/cp147-national-admission-evidence-coverage.test.mjs",
-    "test:cp153:split": "node --experimental-strip-types --test tests/cp153-vocational-split.test.mjs"
+    "test:cp153:split": "node --experimental-strip-types --test tests/cp153-vocational-split.test.mjs",
+    "test:startup-assets": "node --experimental-strip-types --test tests/cla-startup-assets.test.mjs",
+    "audit:bundle": "node tools/cla_bundle_audit.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.2",
