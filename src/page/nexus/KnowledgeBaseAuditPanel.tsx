@@ -1,7 +1,8 @@
-import NationalIdentityReviewPanel from "./NationalIdentityReviewPanel";
-import VocationalAuditCP153 from "./VocationalAuditCP153";
-import NationalDirectoryAuditCP152 from "./NationalDirectoryAuditCP152";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+
+const NationalIdentityReviewPanel = lazy(() => import("./NationalIdentityReviewPanel"));
+const VocationalAuditCP153 = lazy(() => import("./VocationalAuditCP153"));
+const NationalDirectoryAuditCP152 = lazy(() => import("./NationalDirectoryAuditCP152"));
 import { claKnowledgeAuditSnapshot as snapshot } from "../../data/claKnowledgeAuditSnapshot";
 import { buildAdmissionEvidenceCoverage } from "../../lib/admissionEvidenceCoverage";
 import { summarizeNationalAdmissionUnits } from "../../lib/nationalInstitutionCatalog";
@@ -35,9 +36,9 @@ export default function KnowledgeBaseAuditPanel(){
       <div><strong>{catalog.snapshotEntries}/{catalog.sourceReportedUnits}</strong><span>Dòng danh mục Bộ tại snapshot</span></div>
     </div>
     <p>Danh mục Bộ: {catalog.sourceComplete?"Đủ theo nguồn snapshot":"Chưa đầy đủ theo nguồn snapshot"}. Không phải tổng số trường Việt Nam. Danh mục chọn lọc: {officialAdmissionRegistryMeta.version}; rà soát ngày {officialAdmissionRegistryMeta.lastReviewedAt}.</p>
-    <NationalIdentityReviewPanel />
-    <NationalDirectoryAuditCP152 />
-    <VocationalAuditCP153 />
+    <Suspense fallback={<p role="status" aria-busy="true">Đang tải hàng đợi đối chiếu bốn nguồn...</p>}><NationalIdentityReviewPanel /></Suspense>
+    <Suspense fallback={<p role="status" aria-busy="true">Đang tải danh mục quốc gia...</p>}><NationalDirectoryAuditCP152 /></Suspense>
+    <Suspense fallback={<p role="status" aria-busy="true">Đang tải danh mục giáo dục nghề nghiệp...</p>}><VocationalAuditCP153 /></Suspense>
     <h3>Độ phủ minh chứng theo năm (danh mục chọn lọc)</h3>
     <div className="cla-kb-scroll"><table><thead><tr><th>Năm</th><th>Cơ sở</th><th>Có nguồn</th><th>Phương thức đã rà soát</th><th>Điểm chuẩn</th><th>Chương trình</th><th>Tổ hợp</th></tr></thead><tbody>{coverage.summary.map(r=><tr key={r.year}><td>{r.year}</td><td>{r.registryInstitutions}</td><td>{r.institutionsWithSources ?? "Chưa đánh giá"}</td><td>{r.methodsReviewed ?? "Chưa đánh giá"}</td><td>{r.institutionsWithCutoffs ?? "Chưa đánh giá"}</td><td>{r.institutionsWithProgrammes ?? "Chưa đánh giá"}</td><td>{r.institutionsWithCombinationEvidence ?? "Chưa đánh giá"}</td></tr>)}</tbody></table></div>
     <p>Thiếu dữ liệu nội bộ không có nghĩa trường chưa công bố. Không suy diễn dữ liệu 2027 từ năm trước.</p>

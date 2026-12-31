@@ -1,13 +1,22 @@
 import NationalReviewNotes from './NationalReviewNotes';
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import * as moet from '../../data/nationalAdmissionUnits2026';
 import * as publicDirectory from '../../data/nationalPublicDirectoryCP152';
-import * as vocational from '../../data/vocationalDirectoryCP153';
+import {loadVocationalDirectoryCP153} from '../../data/loadVocationalDirectoryCP153';
 import {adaptReview,selectReviewEntries,reviewSources,type ReviewSource,type ReviewFilter} from '../../lib/nationalIdentityReview';
 const labels:Record<ReviewSource,string>={MOET:'Bộ GD&ĐT',PUBLIC:'Danh mục công lập',QCVN2025:'QCVN 09:2025/BCA',HCM_GDNN:'GDNN TP.HCM'};
 const safeLink=(value?:string)=>{try{const u=new URL(value??'');return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}};
 export default function NationalIdentityReviewPanel(){
-  const audit=useMemo(()=>{try{return {data:adaptReview(moet,publicDirectory,vocational),error:false};}catch{return {data:null,error:true};}},[]);
+  const [audit,setAudit]=useState<{data:ReturnType<typeof adaptReview>|null;error:boolean;loading:boolean}>({data:null,error:false,loading:true});
+  useEffect(()=>{
+    let active=true;
+    void loadVocationalDirectoryCP153().then(vocational=>{
+      if(!active)return;
+      try{setAudit({data:adaptReview(moet,publicDirectory,vocational),error:false,loading:false});}
+      catch{setAudit({data:null,error:true,loading:false});}
+    }).catch(()=>{if(active)setAudit({data:null,error:true,loading:false});});
+    return()=>{active=false;};
+  },[]);
   const [filter,setFilter]=useState<ReviewFilter>('AMBIGUOUS');
   const [source,setSource]=useState<ReviewSource|'ALL'>('ALL');
   const [query,setQuery]=useState('');
@@ -17,6 +26,7 @@ export default function NationalIdentityReviewPanel(){
   const size=20,pages=Math.max(1,Math.ceil(entries.length/size)),current=Math.min(page,pages-1);
   const selectedEntry=entries.find(e=>e.key===selected);
   const reset=()=>{setPage(0);setSelected(null);};
+  if(audit.loading)return <section className="cla-kb-audit" aria-busy="true"><h3>Đối chiếu bốn nguồn</h3><p role="status">Đang tải và kiểm tra tính toàn vẹn dữ liệu nguồn...</p></section>;
   if(!audit.data)return <section className="cla-kb-audit"><h3>Đối chiếu bốn nguồn</h3><p role="alert">Không thể kiểm toán dữ liệu: cần rà soát cấu trúc và số lượng nguồn. Không công bố kết quả.</p></section>;
   const s=audit.data.summary;
   return <section className="cla-kb-audit" aria-labelledby="cla-identity-title">

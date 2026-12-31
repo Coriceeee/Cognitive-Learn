@@ -13,7 +13,7 @@ import { currentFocusedPath } from "./lib/focusedModuleRoute";
 import { subscribeNavigation, getLastNavigationKind, getNavigationSnapshot } from "./lib/clientNavigation";
 import { routeModules, preloadLikelyRoutes } from "./lib/routeModules";
 import { getRouteDisplayTitle, planRouteExperience } from "./lib/routeExperience";
-import FloatingAdvisorChat from "./components/common/FloatingAdvisorChat";
+const FloatingAdvisorChat = lazy(() => import("./components/common/FloatingAdvisorChat"));
 import AppFooter from "./components/common/AppFooter";
 import AccessGate from "./components/common/AccessGate";
 import RouteErrorBoundary from "./components/common/RouteErrorBoundary";
@@ -277,7 +277,7 @@ export default function App() {
                   <>
                     <AppNotificationCenter />
                     {routeView}
-                    {path !== "/student/consent" && <FloatingAdvisorChat />}
+                    {path !== "/student/consent" && <Suspense fallback={null}><FloatingAdvisorChat /></Suspense>}
                   </>
                 </Suspense>
               ) : (
@@ -290,7 +290,7 @@ export default function App() {
                     <Suspense fallback={<AppLoading />}>
                       {routeView}
                     </Suspense>
-                    <FloatingAdvisorChat />
+                    <Suspense fallback={null}><FloatingAdvisorChat /></Suspense>
                     <StudentGuidedTour path={path} />
                     <StudentFloatingNav href={routeSnapshot.href} />
                   </StudentProfileProvider>

@@ -1,4 +1,6 @@
-import KnowledgeBaseAuditPanel from "./KnowledgeBaseAuditPanel";
+import { lazy, Suspense } from "react";
+
+const KnowledgeBaseAuditPanel = lazy(() => import("./KnowledgeBaseAuditPanel"));
 import { navigateTo } from "../../lib/clientNavigation";
 import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
@@ -152,7 +154,11 @@ export default function TrangQuanTri() {
           <p className="nexus-module-launchpad-note" role="note">“Có trang” và “Đang hoàn thiện” chỉ mô tả trạng thái điều hướng, không phải kết quả kiểm thử hay nghiệm thu chức năng.</p>
         </section>
 
-        {activeCluster.key === "atlas" && <KnowledgeBaseAuditPanel />}
+        {activeCluster.key === "atlas" && (
+          <Suspense fallback={<p role="status" aria-busy="true">Đang tải công cụ kiểm toán ATLAS...</p>}>
+            <KnowledgeBaseAuditPanel />
+          </Suspense>
+        )}
         <section className="nexus-submodule-workspace" aria-labelledby="nexus-submodule-heading">
           <header className="nexus-submodule-heading">
             <span>CHỨC NĂNG QUẢN TRỊ · KHÔNG PHẢI MENU HỌC SINH</span>
