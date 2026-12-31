@@ -39,7 +39,8 @@ test("guide state is UID-scoped and persisted to Firestore with revision control
   assert.match(source, /watchStudentGuideState\(uid/);
   assert.match(source, /saveStudentGuideState\(owner,next,revisionRef\.current\)/);
   assert.match(source, /permanentlyDisabled/);
-  assert.match(source, /Tắt hướng dẫn vĩnh viễn/);
+  assert.match(source, /Không tự mở hướng dẫn lần sau/);
+  assert.match(source, /type="checkbox" checked={hideFutureGuide}/);
   assert.match(source, /cla:open-module-guide/);
   assert.match(repository, /student_preferences/);
   assert.match(repository, /getDocFromServer/);
@@ -73,7 +74,7 @@ test("guide supports mobile, keyboard dismissal and reduced motion", () => {
 test("welcome choices save the guide state before navigating and expose persistence failures", () => {
   const source = read("src/components/common/StudentGuidedTour.tsx");
   const css = read("src/styles/69-cla-guided-onboarding.css");
-  assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/origo\/profile"\); \}/);
+  assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/origo\/profile\?guided=1"\); \}/);
   assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/atlas\/recommendations"\); \}/);
   assert.match(source, /event => \{ event\.preventDefault\(\); void finishWelcome\("\/atlas\/study-abroad"\); \}/);
   assert.match(source, /storageError && <p className="cla-guided-tour-error" role="alert">/);

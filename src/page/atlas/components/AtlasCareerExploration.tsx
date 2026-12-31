@@ -22,6 +22,15 @@ type Props = {
 type StorageStatus = 'loading' | 'syncing' | 'empty' | 'ready' | 'error';
 const skillRatingLabels = ['Chưa thể hiện / chưa có cơ hội', 'Đang làm quen', 'Có thể thực hiện khi được hướng dẫn', 'Có thể tự thực hiện', 'Có thể hướng dẫn người khác'];
 
+function friendlyCareerError(value: unknown): string {
+  const detail = value && typeof value === 'object' ? value as {code?: unknown;message?: unknown} : {};
+  const message = typeof value === 'string' ? value : typeof detail.message === 'string' ? detail.message : '';
+  if (detail.code === 'permission-denied' || /permission|unauthorized/i.test(message)) return 'Tài khoản chưa có quyền truy cập hồ sơ hướng nghiệp. Dữ liệu chưa được xác nhận lưu.';
+  if (message.includes('thiết bị khác')) return 'Hồ sơ đã thay đổi trên thiết bị khác. Hãy tải bản mới nhất trước khi lưu lại.';
+  if (/network|offline|unavailable/i.test(message)) return 'Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.';
+  return 'Không thể xác nhận hồ sơ hướng nghiệp. Hãy thử lại; hệ thống chưa xác nhận dữ liệu đã lưu.';
+}
+
 function toggleSelection<T extends string>(current: T[], value: T, checked: boolean, max: number): T[] {
   if (checked) return current.includes(value) || current.length >= max ? current : [...current, value];
   return current.filter(item => item !== value);
@@ -87,7 +96,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
         return;
       }
       if (state.status === 'error') {
-        setError(state.message);
+        setError(friendlyCareerError(state.message));
         if (!dirtyRef.current) setStorageStatus('error');
         return;
       }
@@ -141,7 +150,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
     } catch (reason) {
       if (current === generation.current) {
         const message = reason instanceof Error ? reason.message : 'Không lưu được hồ sơ hướng nghiệp.';
-        setError(message);
+        setError(friendlyCareerError(message));
         if (message.includes('thiết bị khác')) setRemoteChanged(true);
       }
     } finally {
@@ -167,7 +176,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
     } catch (reason) {
       if (current === generation.current) {
         setStorageStatus('error');
-        setError(reason instanceof Error ? reason.message : 'Không tải được dữ liệu hướng nghiệp mới nhất.');
+        setError(friendlyCareerError(reason));
       }
     }
   }
@@ -224,8 +233,8 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
   return (
     <details className="cla-major-card cla-career-profile" id="atlas-career-exploration">
       <summary>Hồ sơ hướng nghiệp cá nhân</summary>
-      <p>Hãy ghi nhận điều bạn thích làm, kỹ năng bạn tự đánh giá, giá trị nghề nghiệp và trải nghiệm đã có. Đây là dữ liệu tự khai để hỗ trợ khám phá, không phải bài trắc nghiệm tâm lý hoặc kết luận nghề phù hợp.</p>
-      <p>{evidence ? 'Nguồn học tập: ' + evidence.termLabel + ' · ' + (evidence.source === 'legacy' ? 'hồ sơ cũ đã đối soát' : 'ORIGO') : 'Chưa bật dữ liệu ORIGO; bạn vẫn có thể hoàn thiện hồ sơ sở thích và trải nghiệm.'}</p>
+      <p>Phần này không bắt buộc. Bạn có thể chỉ chọn hoạt động ở phía trên để tìm ngành ngay, hoặc bổ sung sở thích, kỹ năng và trải nghiệm khi cần. Các câu trả lời là tự nhận xét, không phải bài trắc nghiệm tâm lý.</p>
+      <p>{evidence ? 'Nguồn học tập: ' + evidence.termLabel + ' · ' + (evidence.source === 'legacy' ? 'hồ sơ cũ đã đối soát' : 'bảng điểm học tập') : 'Chưa bật bảng điểm; bạn vẫn có thể hoàn thiện hồ sơ sở thích và trải nghiệm.'}</p>
       <p role="status">{statusText}</p>
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
@@ -286,7 +295,8 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
       </section>
 
       <section className="cla-major-card">
-        <h3>5. Dự án, kinh nghiệm và hoạt động ngoại khóa</h3>
+        <h3>5. Dự án, kinh nghiệm và hoạt động ngoại khóa (tùy chọn)</h3>
+        <p>Chỉ cần vài câu về việc bạn đã làm. Chưa có trải nghiệm hoặc minh chứng thì để trống.</p>
         <label>Hãy mô tả dự án, câu lạc bộ, cuộc thi, hoạt động tình nguyện, công việc hoặc việc bạn từng tự làm.
           <textarea maxLength={1200} rows={4} value={experienceSummary}
             onChange={event => { setExperienceSummary(event.target.value); markDirty(); }}
@@ -341,9 +351,9 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
 
       <section className="cla-major-card">
         <h3>7. Tìm hiểu các nhóm nghề liên quan</h3>
-        <p>Chín nhóm dưới đây là cách gom nhiều ngành để bạn dễ tra cứu; mỗi nhóm không phải một nghề cụ thể. Bạn có thể tự đánh giá mức quan tâm (0–4) hoặc để trống nếu chưa rõ. Nếu bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ; kết quả không phải trắc nghiệm tâm lý hay kết luận nghề phù hợp.</p>
+        <p>Chín nhóm dưới đây là cách gom nhiều ngành để bạn dễ tra cứu; mỗi nhóm không phải một nghề cụ thể. Bạn có thể tự đánh giá mức quan tâm (0–4) hoặc để trống nếu chưa rõ. Nếu bật đối chiếu bảng điểm, hệ thống chỉ dùng điểm môn học trong cùng học kỳ; kết quả không phải trắc nghiệm tâm lý hay kết luận nghề phù hợp.</p>
         <label><input type="checkbox" checked={combine} onChange={event => { setCombine(event.target.checked); markDirty(); }} />
-          Hiển thị chỉ số ưu tiên do tôi chọn (không phải Career Fit đã kiểm định)
+          Hiển thị chỉ số ưu tiên theo trọng số tôi chọn (chưa được kiểm chứng trên học sinh thật)
         </label>
         {combine && <>
           <label>Trọng số sở thích: {weight}% · học lực tham khảo: {100 - weight}%
@@ -410,7 +420,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
       </button>
       <p className="cla-source-caution">
         {result.version} · {result.limitations.join(' ')}
-        Hồ sơ chỉ được lưu sau khi bạn chọn Lưu. Dữ liệu cá nhân được lưu theo UID trong Firestore; học bạ và hồ sơ hướng nghiệp không được gửi sang Gemini. CLA Assistant xử lý tư vấn hồ sơ cục bộ.
+        Hồ sơ chỉ được lưu sau khi bạn chọn Lưu. Phần khám phá này xử lý dữ liệu nội bộ và lưu theo tài khoản trong Firestore; các chức năng Gemini riêng có quy trình và thông báo quyền dữ liệu riêng.
       </p>
     </details>
   );

@@ -184,3 +184,5 @@
 
 /* Late login-only polish (CP146–CP167) is loaded by LoginPage via login-polish.css. */
 @import "./styles/96-cla-privacy-guided-entry.css";
+
+@import "./styles/97-cla-figma-feedback.css";

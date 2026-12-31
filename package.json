@@ -273,7 +273,7 @@
     "test:handover:cp116:praxis": "node --test tests/handover-cp116-praxis-workspace.test.cjs",
     "test:cp111:origo-exam-choice": "node --experimental-strip-types --test tests/cp111-origo-exam-choice.test.mjs",
     "test:cp126:login-observatory": "node --test tests/cp126-login-observatory.test.cjs && node --experimental-strip-types --test tests/cla-google-login-policy.test.mjs",
-    "test:cp130:guided-onboarding": "node --test tests/cp130-guided-onboarding.test.cjs",
+    "test:cp130:guided-onboarding": "node --test tests/cp130-guided-onboarding.test.cjs tests/cla-figma-feedback.test.cjs",
     "test:cp131:visual-hierarchy": "node --test tests/cp131-visual-hierarchy.test.cjs",
     "test:cp132:student-header": "node --test tests/cp132-student-header-links.test.cjs",
     "test:cp134:origo-layout": "node --test tests/cp134-origo-layout.test.cjs",

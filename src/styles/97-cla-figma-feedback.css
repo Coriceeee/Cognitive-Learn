@@ -1,0 +1,11 @@
+/* Figma feedback: scoped controls, no change to academic measurement. */
+.cla-guided-tour .cla-guide-preference {display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;text-align:left;cursor:pointer}
+.cla-guided-tour .cla-guide-preference input[type=checkbox],.cla-source-explorer .cla-activity-choice input[type=checkbox]{appearance:auto!important;width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important;margin:0!important;position:static!important;accent-color:#2563eb}
+.cla-source-explorer .cla-activity-choice{display:flex!important;align-items:flex-start!important;gap:12px!important;min-width:0;text-align:left}
+.cla-source-explorer .cla-activity-choice span{min-width:0;overflow-wrap:anywhere}
+.cla-career-profile .cla-career-skill-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.cla-career-profile .cla-career-skill-grid>label,.cla-career-profile label:has(>textarea){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-width:0!important;width:100%!important;margin:0!important}
+.cla-career-profile .cla-career-skill-grid select,.cla-career-profile label>textarea{box-sizing:border-box!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;position:static!important;margin:0!important;font:inherit!important}
+.cla-career-profile label>textarea{min-height:100px;resize:vertical;line-height:1.5}
+.cla-career-profile label:has(>textarea)+label{margin-top:16px!important}
+@media(max-width:700px){.cla-career-profile .cla-career-skill-grid{grid-template-columns:minmax(0,1fr)!important}}

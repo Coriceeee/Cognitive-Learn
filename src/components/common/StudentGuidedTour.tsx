@@ -143,6 +143,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   const [step, setStep] = useState(0);
   const [deferred, setDeferred] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const [hideFutureGuide, setHideFutureGuide] = useState(false);
   const [storageStatus,setStorageStatus]=useState<"loading"|"ready"|"error">("loading");
   const [storageError,setStorageError]=useState("");
   const revisionRef=useRef(0);
@@ -154,7 +155,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   useEffect(() => onAuthStateChanged(auth,user=>setUid(user?.uid??null)),[]);
 
   useEffect(()=>{
-    setActive(null);setDeferred(false);setManualOpen(false);
+    setActive(null);setDeferred(false);setManualOpen(false);setHideFutureGuide(false);
     setState(EMPTY_STATE);setLoadedUid(null);setStorageError("");revisionRef.current=0;
     const epoch=++authEpoch.current;
     if(!uid){setStorageStatus("loading");return;}
@@ -295,7 +296,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
   };
 
   const finishWelcome = async (destination?:string) => {
-    const saved = await persist({ ...state,welcomeSeen:true });
+    const saved = await persist({ ...state,welcomeSeen:true, permanentlyDisabled: state.permanentlyDisabled || hideFutureGuide });
     if(!saved){
       skipWelcome();
       if(destination)window.location.href=destination;
@@ -343,7 +344,7 @@ export default function StudentGuidedTour({ path }: { path: string }) {
               <article><b>03</b><strong>Lập chiến lược</strong><span>Mô phỏng, hành động và theo dõi</span></article>
             </div>
             <div className="cla-guided-tour-actions cla-guided-tour-actions--welcome">
-              <a className="is-primary" href="/origo/profile" onClick={event => { event.preventDefault(); void finishWelcome("/origo/profile"); }}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
+              <a className="is-primary" href="/origo/profile?guided=1" onClick={event => { event.preventDefault(); void finishWelcome("/origo/profile?guided=1"); }}>Bắt đầu bằng hồ sơ học tập <span aria-hidden="true">↗</span></a>
               <a href="/atlas/recommendations" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/recommendations"); }}>Khám phá ngành nghề trước <span aria-hidden="true">↗</span></a>
               <a href="/atlas/study-abroad" onClick={event => { event.preventDefault(); void finishWelcome("/atlas/study-abroad"); }}>Tìm hiểu du học quốc tế <span aria-hidden="true">↗</span></a>
               <button type="button" className="cla-guided-tour-skip" onClick={skipWelcome}>Bỏ qua hướng dẫn, đến nội dung</button>
@@ -375,8 +376,9 @@ export default function StudentGuidedTour({ path }: { path: string }) {
         {storageError && <p className="cla-guided-tour-error" role="alert">{storageError}</p>}
 
         <div className="cla-guided-tour-footer">
-          <button type="button" onClick={() => void disableForever()}>Tắt hướng dẫn vĩnh viễn trên thiết bị này</button>
-          <span>Được lưu theo tài khoản trên trình duyệt này. Bạn vẫn có thể mở thủ công bằng nút “Hướng dẫn”.</span>
+          <label className="cla-guide-preference"><input type="checkbox" checked={hideFutureGuide} onChange={event=>setHideFutureGuide(event.target.checked)}/> Không tự mở hướng dẫn lần sau</label>
+          {hideFutureGuide && <button type="button" onClick={() => void disableForever()}>Lưu lựa chọn và đóng hướng dẫn</button>}
+          <span>Lựa chọn chỉ được lưu theo tài khoản khi Firestore xác nhận. Bạn vẫn có thể mở lại bằng nút “Hướng dẫn”.</span>
         </div>
       </section>
     </div>

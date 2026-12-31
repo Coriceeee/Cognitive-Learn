@@ -911,6 +911,7 @@ export default function TrangNhapHoSoHocTap() {
         <div className="cla-profile-step-intro" aria-label="Cách nhập hồ sơ">
           <strong>{profileStep === null ? "Nhập hồ sơ theo cách bạn muốn" : "Bước " + (profileStep + 1) + "/5 · " + profileSteps[profileStep].title}</strong>
           <p>{profileStep === null ? "Chọn nhập từng bước để tập trung vào một nhóm thông tin. Dữ liệu chỉ lưu lên máy chủ khi bạn kiểm tra và lưu toàn bộ hồ sơ." : profileSteps[profileStep].help}</p>
+          <p>Muốn xem ngành trước khi nhập học bạ? <a href="/atlas/recommendations" onClick={event=>{if(!window.confirm("Nếu rời trang, các thay đổi chưa lưu có thể bị mất. Tiếp tục khám phá ngành?"))event.preventDefault();}}>Khám phá ngành không cần hồ sơ hoàn chỉnh</a>. Các bước nhập liệu vẫn giữ nguyên dữ liệu trong phiên đang mở.</p>
           <div className="cla-profile-step-controls">
             <button type="button" disabled={loading} onClick={() => setProfileStep(profileStep === null ? 0 : null)}>{profileStep === null ? "Nhập theo từng bước" : "Xem toàn bộ hồ sơ"}</button>
             {profileStep !== null && <>
