@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {googleBrowserHints,sameOriginGoogleRedirect,googleLoginFlow,googleSignInGuidance,androidGoogleBrowserIntent} from '../src/lib/googleLoginPolicy.ts';
+import {googleBrowserHints,sameOriginGoogleRedirect,googleLoginFlow,googleSignInGuidance,androidGoogleBrowserIntent,iosGoogleBrowserHandoff} from '../src/lib/googleLoginPolicy.ts';
 const live={protocol:'https:',host:'cognitivelearn.ai.vn',authDomain:'cognitivelearn.ai.vn',emulator:false};
 test('mobile Safari and Android prefer same-origin redirect; desktop retains popup',()=>{
  for(const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/605.1','Mozilla/5.0 (Linux; Android 15) Chrome/130 Mobile'])assert.equal(googleLoginFlow({...googleBrowserHints(ua),redirectReady:sameOriginGoogleRedirect(live)}),'redirect');
@@ -42,4 +42,12 @@ test('Android browser handoff is fixed to CLA and never includes credentials or 
  assert.ok(intent.includes('S.browser_fallback_url='+encodeURIComponent(origin+'/')));
  for(const ua of ['Zalo iPhone','Mozilla Android Chrome','Zalo Desktop'])assert.equal(androidGoogleBrowserIntent(ua,origin),null);
  for(const url of ['https://evil.example','http://cognitivelearn.ai.vn','https://cognitivelearn.ai.vn.evil.example'])assert.equal(androidGoogleBrowserIntent('Zalo Android',url),null);
+});
+
+test('iOS handoff is user-initiated through Zalo only and fixed to the canonical public homepage',()=>{
+ const origin='https://cognitivelearn.ai.vn';
+ assert.equal(iosGoogleBrowserHandoff('Zalo iPhone',origin),'x-safari-https://cognitivelearn.ai.vn/');
+ assert.equal(iosGoogleBrowserHandoff('Zalo Macintosh',origin,5),'x-safari-https://cognitivelearn.ai.vn/');
+ for(const ua of ['Zalo Android','Safari iPhone','FBAN iPhone','Zalo Macintosh'])assert.equal(iosGoogleBrowserHandoff(ua,origin),null);
+ for(const url of ['https://evil.example','http://cognitivelearn.ai.vn','https://cognitivelearn.ai.vn.evil.example'])assert.equal(iosGoogleBrowserHandoff('Zalo iPhone',url),null);
 });

@@ -20,6 +20,14 @@ export function androidGoogleBrowserIntent(userAgent:string,origin:string):strin
  if(origin!=='https://cognitivelearn.ai.vn'||!/Android/i.test(userAgent)||!googleBrowserHints(userAgent).embedded)return null;
  return 'intent://cognitivelearn.ai.vn/#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(CLA_GOOGLE_LOGIN_URL)+';end';
 }
+/** Best-effort user-initiated iOS Safari handoff. The host may reject this
+ * non-standard scheme; never use it for an OAuth request or credentials. */
+export function iosGoogleBrowserHandoff(userAgent:string,origin:string,maxTouchPoints=0):string|null {
+ const hints=googleBrowserHints(userAgent,maxTouchPoints);
+ if(origin!=='https://cognitivelearn.ai.vn'||!hints.embedded||!/Zalo/i.test(userAgent))return null;
+ if(!/iPhone|iPad|iPod/i.test(userAgent)&&!(/Macintosh/i.test(userAgent)&&maxTouchPoints>1))return null;
+ return 'x-safari-https://cognitivelearn.ai.vn/';
+}
 export const googleExternalBrowserMessage='Chọn ⋯ → Mở bằng trình duyệt → Đăng nhập bằng Google. Dùng tài khoản hiện có.';
 export function googleSignInGuidance(code:string):string|null{
  switch(code){

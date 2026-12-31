@@ -362,20 +362,20 @@ test('AUTH-G06: Zalo Android Google button attempts only canonical external Chro
     assert.equal(h.calls.writes,0);
   });
 });
-test('AUTH-G07: iPhone Zalo retains the page and external browser guidance',async()=>{
+test('AUTH-G07: iPhone Zalo tries only canonical external Safari handoff, not OAuth',async()=>{
   await withGoogleWindow('Zalo iPhone',async()=>{
     globalThis.window.location.origin='https://cognitivelearn.ai.vn';
     const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
     clickGoogle(h,h.render());
     await flushGoogle();
-    assert.equal(globalThis.window.location.href,'/login');
+    assert.equal(globalThis.window.location.href,'x-safari-https://cognitivelearn.ai.vn/');
     assert.equal(h.calls.redirect,0);
     assert.equal(h.calls.popup,0);
   });
 });
 
 
-test('AUTH-G08: embedded Google guidance appears exactly once before and after pressing Google',async()=>{
+test('AUTH-G08: embedded Google guidance is hidden until requested and appears only once',async()=>{
   await withGoogleWindow('Zalo iPhone',async()=>{
     globalThis.window.location.origin='https://cognitivelearn.ai.vn';
     const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
@@ -386,8 +386,12 @@ test('AUTH-G08: embedded Google guidance appears exactly once before and after p
       return countGuidance(node.props?.children);
     };
     const initial=h.render();
-    assert.equal(countGuidance(initial),1);
+    assert.equal(countGuidance(initial),0);
     clickGoogle(h,initial);
+    await flushGoogle();
+    const after=h.render();
+    assert.equal(countGuidance(after),1);
+    clickGoogle(h,after);
     await flushGoogle();
     assert.equal(countGuidance(h.render()),1);
     assert.equal(h.calls.redirect,0);

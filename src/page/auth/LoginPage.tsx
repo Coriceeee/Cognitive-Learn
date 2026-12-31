@@ -22,7 +22,7 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
-import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance, androidGoogleBrowserIntent } from "../../lib/googleLoginPolicy";
+import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance, androidGoogleBrowserIntent, iosGoogleBrowserHandoff } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
 
 // Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
@@ -294,7 +294,8 @@ export default function LoginPage() {
       // A user-initiated Android handoff may be supported by the host app.
       // Never run Google OAuth inside a known embedded browser.
       setMessage(googleExternalBrowserMessage);
-      const intent = androidGoogleBrowserIntent(navigator.userAgent, window.location.origin);
+      const intent = androidGoogleBrowserIntent(navigator.userAgent, window.location.origin) ??
+        iosGoogleBrowserHandoff(navigator.userAgent, window.location.origin, navigator.maxTouchPoints);
       if (intent) {
         try { window.location.href = intent; } catch { /* Keep the manual browser instructions. */ }
       }
@@ -592,7 +593,7 @@ export default function LoginPage() {
                     <path fill="#EA4335" d="M12 5.89c1.43 0 2.72.49 3.73 1.47l2.8-2.8C16.83 2.97 14.63 2 12 2a9.74 9.74 0 0 0-8.7 5.39l3.24 2.53C7.31 7.61 9.46 5.89 12 5.89Z" />
                   </svg>
                 </span>
-                <span>Đăng nhập bằng Google</span>
+                <span>{browser.embedded ? "Đăng nhập bằng Google · Mở trình duyệt" : "Đăng nhập bằng Google"}</span>
               </button>
 
               {offerGoogleRedirect && (
@@ -600,7 +601,6 @@ export default function LoginPage() {
                   Thử đăng nhập Google bằng chuyển trang
                 </button>
               )}
-              {browser.embedded && <p className="login-message" role="status" aria-live="polite">{message === googleExternalBrowserMessage ? "Để đăng nhập Google: " : "Quét QR? "}{googleExternalBrowserMessage}</p>}
 
               <p className="auth-switch cla-login-auth-switch">
                 {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
@@ -628,7 +628,7 @@ export default function LoginPage() {
                 </button>
               )}
 
-              {message && !(browser.embedded && message === googleExternalBrowserMessage) && <p className="login-message" role="status" aria-live="polite">{message}</p>}
+              {message && <p className="login-message" role="status" aria-live="polite">{message}</p>}
 
               {authNetworkError && (
                 <div className="cla-auth-network-help">
