@@ -6,7 +6,7 @@ import App from './App';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './lib/firebase';
 import { clearExamProjection } from './lib/examProjectionHandoff';
-import { advisorDecisionStore } from './lib/advisorDecisionContext';
+import { advisorDecisionStore } from './lib/advisorDecisionStore';
 import { studentDecisionLedger } from './lib/studentDecisionSnapshot';
 import { clearAdmissionGoal } from './lib/admissionGoalHandoff';
 import { localPushOwner as revokeForeignPushOwner } from './lib/companionWebPush';

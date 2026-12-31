@@ -33,7 +33,9 @@ test("CP126: login card retains email, password, recovery, Google and registrati
  assert.match(login,/cla-password-eyes is-visible/);
  assert.match(login,/aria-label=\{passwordVisible \? "Ẩn mật khẩu" : "Hiện mật khẩu"\}/);
  assert.match(eyeCss,/\.cla-password-eyes__slash/);
- assert.ok(entry.includes("95-cla-login-copy-cleanup.css"));
+ assert.ok(read("src/styles/login-polish.css").includes("95-cla-login-copy-cleanup.css"));
+ assert.ok(login.includes('import "../../styles/login-polish.css";'));
+ assert.ok(!entry.includes('@import "./styles/95-cla-login-copy-cleanup.css";'));
  assert.match(css,/focus-visible/);
  assert.match(css,/prefers-reduced-motion/);
 });

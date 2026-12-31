@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import claLogo from "../../assets/logo cla.png";
+import claLogo from "../../assets/logo cla.webp";
 import { ArrowRight, LockKeyhole, Mail, UserRound } from "lucide-react";
 import {
   createUserWithEmailAndPassword,
@@ -24,6 +24,7 @@ import {
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance, androidGoogleBrowserIntent, iosGoogleBrowserHandoff } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
+import "../../styles/login-polish.css";
 
 // Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
 let googleRedirectResult: Promise<UserCredential | null> | undefined;

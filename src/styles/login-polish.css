@@ -1,0 +1,33 @@
+/* Login-only late polish. Preserve the original cascade order. */
+/* CP146: final login header atmosphere and password eye-state polish. */
+@import "./80-cla-login-header-eyes-polish.css";
+/* CP149: reposition the four-step journey into the marked hero area. */
+@import "./81-cla-login-journey-position.css";
+/* CP151: platform purpose, balanced login card and slightly lowered journey. */
+@import "./82-cla-login-purpose-and-card-scale.css";
+/* CP153: enlarge the journey illustration and restore a full-size sign-in card. */
+@import "./83-cla-login-journey-and-card-scale.css";
+/* CP154: pointer-responsive animated eyes on the password visibility toggle. */
+@import "./84-cla-password-eye-gaze.css";
+/* CP155: edge-to-edge desktop login, viewport fit and stronger hero headline. */
+@import "./85-cla-login-fullscreen-heading.css";
+/* CP156: single side-glancing password eye and compact icon control. */
+@import "./86-cla-password-single-side-eye.css";
+/* CP157: edge-to-edge login background and full viewport wrappers. */
+@import "./87-cla-login-full-bleed-background.css";
+/* CP158: large product-purpose headline above the login card. */
+@import "./88-cla-login-purpose-headline.css";
+/* CP159: move the complete login group toward the visual center on desktop. */
+@import "./89-cla-login-card-center-balance.css";
+/* CP160: unify login typography, enlarge cyan-marked text and remove account notice markup. */
+@import "./90-cla-login-unified-typography.css";
+/* CP161: paired sleepy/open eye pill toggle recreated from the user video. */
+@import "./91-cla-password-video-eye-toggle.css";
+/* CP162: fit the complete login composition at 100% browser zoom on common desktop viewports. */
+@import "./92-cla-login-100-percent-viewport-balance.css";
+/* CP163: match the supplied login reference proportions at 100% zoom. */
+@import "./93-cla-login-reference-layout.css";
+/* CP164: compact layout for short CSS viewport height at 100% browser zoom. */
+@import "./94-cla-login-short-desktop-fit.css";
+@import "./95-cla-login-copy-cleanup.css";
+

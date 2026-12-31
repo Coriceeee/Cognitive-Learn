@@ -25,6 +25,7 @@ export default defineConfig(({ command, mode }) => {
       __CLA_FIREBASE_QA__: JSON.stringify(qaOptIn),
     },
     build: {
+      manifest: true,
       rolldownOptions: {
         output: {
           codeSplitting: {

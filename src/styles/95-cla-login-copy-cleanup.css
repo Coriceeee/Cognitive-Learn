@@ -206,7 +206,7 @@
 
 
 /* CP167 — render the supplied full horizontal logo as one uncropped-proportion lockup.
-   The source PNG includes both the symbol and wordmark with transparent vertical padding;
+   The source artwork includes both the symbol and wordmark with transparent vertical padding;
    cover trims only that padding instead of squeezing the complete lockup into a square. */
 .cla-login-reference .cla-login-brand {
   display: inline-flex !important;

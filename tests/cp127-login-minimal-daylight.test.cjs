@@ -27,7 +27,7 @@ test("CP127: journey and decorative elements are native SVG, not a baked-in imag
 });
 
 test("CP127: header renders the official horizontal CLA logo as one complete lockup",()=>{
- assert.match(login,/import claLogo from "\.\.\/\.\.\/assets\/logo cla\.png";/);
+ assert.match(login,/import claLogo from "\.\.\/\.\.\/assets\/logo cla\.webp";/);
  assert.match(login,/<img src=\{claLogo\} alt="" aria-hidden="true" className="cla-login-brand__mark" \/>/);
  assert.doesNotMatch(login,/cla-login-brand__wordmark|appLogo/);
  assert.match(eyeCss,/\.cla-login-reference \.cla-login-brand\s*\{[\s\S]*?width: 180px/);
