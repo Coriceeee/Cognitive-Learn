@@ -76,6 +76,40 @@ export function ballotAgreement(cases){
   return {n:perCase.length,meanJaccard:mean(perCase.map(c=>c.jaccard)),meanExactSetAgreement:mean(perCase.map(c=>c.exactSet)),meanBinaryGroupAgreement:mean(perCase.map(c=>c.binaryGroupAgreement)),aggregation:'equal weight per case, then average rater pairs',perCase};
 }
 
+// A sensitivity analysis, not a replacement for the preregistered ASCII tie-break.
+export function tieHitBounds(r,ref,k){
+  check(Number.isInteger(k)&&k>=1,'Invalid rank cutoff');
+  if(r.ranked.length<k)return null;
+  const threshold=r.ranked[k-1].score;
+  const fixed=r.ranked.filter(x=>x.score>threshold);
+  const boundary=r.ranked.filter(x=>x.score===threshold);
+  const slots=k-fixed.length;
+  const positive=boundary.filter(x=>ref.includes(x.id)).length;
+  const fixedHit=fixed.some(x=>ref.includes(x.id));
+  return {min:Number(fixedHit||slots>boundary.length-positive),max:Number(fixedHit||positive>0)};
+}
+export function referenceDiagnostics(cases){
+  const labeled=cases.filter(c=>c.reference.length>0);
+  const paired=labeled.filter(c=>methods.every(m=>c.common[m].covered));
+  const coverage=Object.fromEntries(methods.map(m=>{
+    const rows=labeled.map(c=>{
+      const available=new Set(c.native[m].ranked.map(r=>r.id));
+      const reachable=c.reference.filter(id=>available.has(id)).length;
+      return {reachable,labels:c.reference.length,covered:c.native[m].covered};
+    });
+    return [m,{n:rows.length,anyReferenceReachable:rows.filter(r=>r.reachable>0).length,allReferencesReachable:rows.filter(r=>r.reachable===r.labels).length,noReferenceReachable:rows.filter(r=>r.reachable===0).length,coveredWithReference:rows.filter(r=>r.covered&&r.reachable>0).length}];
+  }));
+  const pairedTieBounds=Object.fromEntries(methods.map(m=>[m,Object.fromEntries([1,3].map(k=>{
+    const bounds=paired.map(c=>tieHitBounds(c.common[m],c.reference,k));
+    return ['hitAt'+k,{n:bounds.length,lower:mean(bounds.map(b=>b.min)),upper:mean(bounds.map(b=>b.max)),ambiguousCases:bounds.filter(b=>b.min!==b.max).length}];
+  }))]));
+  const pairedDeltaBounds=Object.fromEntries(['M0','M1','M2'].map(m=>{
+    const a=pairedTieBounds.M3.hitAt3,b=pairedTieBounds[m].hitAt3;
+    return [m,{n:a.n,lower:a.n?a.lower-b.upper:null,upper:a.n?a.upper-b.lower:null}];
+  }));
+  return {coverage,pairedTieBounds,pairedDeltaBounds,pairedCount:paired.length,unmappedReferenceCases:labeled.filter(c=>c.reference.some(id=>id==='education'||id==='creative')).length,note:'Reachability is label availability, not accuracy. Tie bounds are worst/best ordering at exact equal scores; delta bounds are conservative, not confidence intervals.'};
+}
+
 export function evaluate(input){
   check(keysOnly(input,['protocol','mode','authorized','sameTermConfirmed','cases'])&&input.protocol===PROTOCOL,'Invalid protocol');
   check(['SYNTHETIC','AUTHORIZED_DEIDENTIFIED'].includes(input.mode),'Declare mode');
@@ -95,7 +129,7 @@ export function evaluate(input){
   const pairedDeltaHitAt3=Object.fromEntries(['M0','M1','M2'].map(m=>[m,mean(paired.map(c=>metrics(c.common.M3,c.reference).hit3-metrics(c.common[m],c.reference).hit3))]));
   const pairedIntervals=Object.fromEntries(['M0','M1','M2'].map(m=>[m,pairedBootstrap95(paired.map(c=>metrics(c.common.M3,c.reference).hit3-metrics(c.common[m],c.reference).hit3))]));
   const interRaterAgreement=ballotAgreement(input.cases);
-  return {protocol:PROTOCOL,algorithm:CAREER_EXPLORATION_VERSION,mode:input.mode,pairedIntervals,interRaterAgreement,total:cases.length,noConsensus:cases.length-labeled.length,pairedCount:paired.length,excludedFromPaired:cases.length-paired.length,commonSupportMetrics,nativeCoverage,nativeIntentToEvaluate,pairedDeltaHitAt3,identicalM2M3:paired.filter(c=>c.m2m3Identical).length,cases,
+  return {protocol:PROTOCOL,algorithm:CAREER_EXPLORATION_VERSION,mode:input.mode,pairedIntervals,interRaterAgreement,referenceDiagnostics:referenceDiagnostics(cases),total:cases.length,noConsensus:cases.length-labeled.length,pairedCount:paired.length,excludedFromPaired:cases.length-paired.length,commonSupportMetrics,nativeCoverage,nativeIntentToEvaluate,pairedDeltaHitAt3,identicalM2M3:paired.filter(c=>c.m2m3Identical).length,cases,
     limitations:['Agreement, not career success or admission probability.','Common-support metrics conditional on all methods having >=3 comparable groups; report coverage.','Creative and education lack academic mappings.','M3 differs from M2 only by chosen weight or abstention; NOESIS does not enter this score.','Alphabetical tie-break for research export, not production policy.','Synthetic results are technical checks only.']};
 }
 export function sensitivity(c){

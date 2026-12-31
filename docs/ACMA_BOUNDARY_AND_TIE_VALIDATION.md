@@ -1,0 +1,7 @@
+# ACMA — kiểm chứng biên và độ nhạy đồng hạng (31/12/2026)
+Không đổi thuật toán production, công thức, trọng số hoặc chỉ số đánh giá chính đã định trước. Bổ sung chẩn đoán vào báo cáo replay v1.
+- `node --experimental-strip-types research/acma/stress.mjs` chạy lưới 9 nhóm × 5 mức sở thích × 5 mức điểm đồng nhất × 11 trọng số (2.475 trường hợp công thức). Kiểm tra ánh xạ môn theo bảng độc lập, tính đúng I/A/P, tính đơn điệu, dữ liệu thiếu ở cả w=0/100, dữ liệu sai, đồng hạng giữ nguyên và không tạo xác suất. Không phải 2.475 học sinh, không phải đo độ chính xác. Điểm hỗn hợp và ví dụ số lẻ đã có trong bộ test replay cũ; lưới này không bao quát mọi dữ liệu.
+- `referenceDiagnostics.coverage`: số ca có ít nhất một / đủ tất cả nhãn đồng thuận trong tập ứng viên native của từng phương pháp. Đếm riêng ca có nhãn Giáo dục/Sáng tạo; không loại ca đó khỏi metric chính.
+- `pairedTieBounds`: biên thấp/cao Hit@1 và Hit@3 nếu đổi thứ tự các nhóm có điểm bằng đúng nhau, trên chính tập paired của metric cũ. `pairedDeltaBounds`: biên bảo thủ của M3 trừ baseline; không phải khoảng tin cậy. Giữ ASCII tie-break chính, không chọn cách phá hòa sau khi xem nhãn.
+- M0–M3 chưa được kiểm chứng trên mẫu thực tế độc lập được phép sử dụng. Không kết luận ưu thế ACMA dựa vào lưới kỹ thuật, dữ liệu giả lập, OULAD hoặc khảo sát trải nghiệm.
+- Khi có hồ sơ nghiên cứu hợp lệ, giữ nguyên protocol, trọng số, tập kiểm tra, phiếu độc lập và báo cáo cả coverage, không đồng thuận, biên đồng hạng và khoảng bootstrap. Không đưa hồ sơ thật hoặc báo cáo từng ca vào GitHub.

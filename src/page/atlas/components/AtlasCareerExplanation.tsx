@@ -32,6 +32,7 @@ export default function AtlasCareerExplanation({result,ratings,evidence,onExplor
  {scenario.after.length>0&&<p>Nhóm ở ba vị trí đầu (giữ đồng hạng): {scenario.after.filter(b=>b.rank<=3).flatMap(b=>b.rows.map(r=>r.label)).join(' · ')}. {scenario.topThreeMembershipChanged?'Thành phần nhóm ưu tiên thay đổi.':'Thành phần nhóm ưu tiên không đổi; điểm hoặc thứ tự vẫn có thể thay đổi.'}</p>}</>}
  <p>Thử nghiệm chỉ tính trong phiên hiện tại, không lưu Firestore hoặc thay đổi hồ sơ.</p></details>
  </>}
+ <details><summary>Độ tin cậy và phạm vi kiểm chứng</summary><p>CLA kiểm tra công thức, dữ liệu thiếu, đồng hạng và độ nhạy trọng số bằng hồ sơ giả lập. Kiểm tra kỹ thuật không chứng minh gợi ý đúng với học sinh thật; chưa có kết quả đối chứng độc lập được công bố cho chỉ số này.</p><p>Nhóm không đủ dữ liệu không bị kết luận là không phù hợp. Nhóm Giáo dục và Sáng tạo chưa có ánh xạ môn cố định, nên không tính P.</p></details>
  <p className="cla-source-caution"><strong>Giới hạn:</strong> SCI, MAS, CSL, GVI, BDI, FRI, CRI, kỹ năng, trải nghiệm và tài chính không được dùng để tính P. Dữ liệu phản tư giúp bạn tự đối chiếu, không tự loại ngành. Chỉ số chưa được kiểm định như thang đo nghề nghiệp. Phiên bản {result.version}.</p>
  </section>;
 }
