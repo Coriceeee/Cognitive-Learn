@@ -1,8 +1,8 @@
-import sys,tempfile,unittest
+import sys,tempfile,unittest,json
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from cla_stage_vocational_cp153 import patch_panel,build,render,ANCHOR,IMPORT,MOUNT
+from cla_stage_vocational_cp153 import patch_panel,build,render,render_split,ANCHOR,IMPORT,MOUNT
 from cla_collect_vocational_cp153 import QCVN
 
 class Stage(unittest.TestCase):
@@ -12,6 +12,21 @@ class Stage(unittest.TestCase):
   with self.assertRaises(ValueError):patch_panel('unknown')
  def test_render(self):
   s=render([],{'publishedRecords':0});self.assertIn('publishedRecords": 0',s);self.assertIn('admissionEligibility:null',s)
+ def test_lazy_panel(self):
+  text='const VocationalAuditCP153 = lazy(() => import("./VocationalAuditCP153"));\n'+MOUNT
+  self.assertEqual(patch_panel(text),text)
+ def test_split(self):
+  rows=[{'id':str(i),'source':'QCVN2025'} for i in range(13)]
+  meta={'sourceRecords':13,'publishedRecords':0}
+  files=render_split(rows,meta)
+  self.assertEqual(len(files),6)
+  loaded=[]
+  for i in range(1,5):
+   s=files[f'src/data/vocationalCP153/part-{i:02d}.ts']
+   loaded+=json.loads(s.split(' = ',1)[1].rstrip(';\n'))
+  self.assertEqual(loaded,rows)
+  self.assertIn('from "./vocationalCP153/meta.ts"',files['src/data/vocationalDirectoryCP153.ts'])
+  with self.assertRaises(ValueError):render_split(rows,{'sourceRecords':12})
  def test_build(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d);(p/'raw').mkdir();(p/'raw/qcvn-2025.pdf').write_bytes(b'pdf');(p/'candidates.json').write_bytes(b'[]');(p/'manifest.json').write_bytes(b'[]')
