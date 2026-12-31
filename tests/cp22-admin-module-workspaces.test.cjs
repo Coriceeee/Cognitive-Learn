@@ -33,8 +33,9 @@ function isAppRoute(pathname) {
 function sourceForPath(pathname) {
   if (pathname === "/admin") {
     // The audit anchor lives in a mounted child, not directly in AdminPage.
-    assert.ok(admin.includes('import KnowledgeBaseAuditPanel from "./KnowledgeBaseAuditPanel"'));
-    assert.ok(admin.includes('activeCluster.key === "atlas" && <KnowledgeBaseAuditPanel />'));
+    assert.ok(admin.includes('const KnowledgeBaseAuditPanel = lazy(() => import("./KnowledgeBaseAuditPanel"))'));
+    assert.ok(admin.includes('activeCluster.key === "atlas" && ('));
+    assert.ok(admin.includes('<KnowledgeBaseAuditPanel />'));
     return admin + read("src/page/nexus/KnowledgeBaseAuditPanel.tsx");
   }
   if (pathname.startsWith("/origo/") || pathname === "/origo" || pathname.startsWith("/student/") || pathname === "/student") {

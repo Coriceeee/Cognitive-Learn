@@ -24664,4 +24664,4 @@ export const vocationalRows: readonly VocationalRecord[] = [
     "admissionEligibility": null
   }
 ];
-export { vocationalMeta } from "./vocationalCP153/meta";
+export { vocationalMeta } from "./vocationalCP153/meta.ts";
