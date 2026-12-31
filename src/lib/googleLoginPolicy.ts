@@ -14,7 +14,13 @@ export function googleLoginFlow(input:{embedded:boolean;mobile:boolean;redirectR
  if(input.explicitRedirect)return input.redirectReady?'redirect':'redirect-unavailable';
  return input.mobile&&input.redirectReady?'redirect':'popup';
 }
-export const googleExternalBrowserMessage='Để đăng nhập Google, hãy mở cognitivelearn.ai.vn trực tiếp bằng Safari hoặc Chrome, không dùng trình duyệt trong Zalo/Facebook. Bạn cũng có thể đăng nhập bằng email và mật khẩu nếu đã thiết lập.';
+export const CLA_GOOGLE_LOGIN_URL = 'https://cognitivelearn.ai.vn/';
+/** Only the canonical HTTPS site can be handed to an installed Android Chrome. No auth tokens or user-controlled URL. */
+export function androidGoogleBrowserIntent(userAgent:string,origin:string):string|null {
+ if(origin!=='https://cognitivelearn.ai.vn'||!/Android/i.test(userAgent)||!googleBrowserHints(userAgent).embedded)return null;
+ return 'intent://cognitivelearn.ai.vn/#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(CLA_GOOGLE_LOGIN_URL)+';end';
+}
+export const googleExternalBrowserMessage='Để tiếp tục bằng Google, nhấn dấu ⋯ ở góc trên của Zalo rồi chọn Mở bằng trình duyệt (Safari/Chrome). Sau đó nhấn Đăng nhập bằng Google. Không cần tạo tài khoản mới.';
 export function googleSignInGuidance(code:string):string|null{
  switch(code){
   case 'auth/popup-blocked': return 'Trình duyệt đã chặn cửa sổ đăng nhập Google. Hãy dùng chế độ chuyển trang nếu có, hoặc mở website trực tiếp bằng Safari/Chrome và thử lại.';

@@ -15,8 +15,6 @@ import { NotificationBell } from "./AppNotificationCenter";
 import { clearAppNotices } from "../../lib/appNotices";
 import { disableCompanionWebPush, localPushOwner } from "../../lib/companionWebPush";
 import { canNavigate } from "../../lib/draftNavigationGuard";
-import QrPasswordSetup from "./QrPasswordSetup";
-import { mayOfferQrPassword } from "../../lib/qrPasswordLink";
 
 export default function UserMenu({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -176,9 +174,6 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
 
-{accountRole === "student" && auth.currentUser && mayOfferQrPassword(auth.currentUser) && (
-            <QrPasswordSetup key={auth.currentUser.uid} uid={auth.currentUser.uid}/>
-          )}
 <div className="user-dropdown-body compact">
   <button type="button" onClick={handleLogout}>
     <span>
