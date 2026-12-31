@@ -341,7 +341,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
 
       <section className="cla-major-card">
         <h3>7. Tìm hiểu các nhóm nghề liên quan</h3>
-        <p>Chín nhóm dưới đây là cách gom các ngành để bạn dễ tra cứu. Bạn có thể tự đánh giá mức quan tâm (0–4) hoặc để trống nếu chưa rõ. Nếu bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ; kết quả không phải trắc nghiệm tâm lý hay kết luận nghề phù hợp.</p>
+        <p>Chín nhóm dưới đây là cách gom nhiều ngành để bạn dễ tra cứu; mỗi nhóm không phải một nghề cụ thể. Bạn có thể tự đánh giá mức quan tâm (0–4) hoặc để trống nếu chưa rõ. Nếu bật đối chiếu ORIGO, hệ thống chỉ dùng điểm môn học trong cùng học kỳ; kết quả không phải trắc nghiệm tâm lý hay kết luận nghề phù hợp.</p>
         <label><input type="checkbox" checked={combine} onChange={event => { setCombine(event.target.checked); markDirty(); }} />
           Hiển thị chỉ số ưu tiên do tôi chọn (không phải Career Fit đã kiểm định)
         </label>
