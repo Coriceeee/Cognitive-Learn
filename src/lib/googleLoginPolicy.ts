@@ -20,7 +20,7 @@ export function androidGoogleBrowserIntent(userAgent:string,origin:string):strin
  if(origin!=='https://cognitivelearn.ai.vn'||!/Android/i.test(userAgent)||!googleBrowserHints(userAgent).embedded)return null;
  return 'intent://cognitivelearn.ai.vn/#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(CLA_GOOGLE_LOGIN_URL)+';end';
 }
-export const googleExternalBrowserMessage='Để tiếp tục bằng Google, nhấn dấu ⋯ ở góc trên của Zalo rồi chọn Mở bằng trình duyệt (Safari/Chrome). Sau đó nhấn Đăng nhập bằng Google. Không cần tạo tài khoản mới.';
+export const googleExternalBrowserMessage='Chọn ⋯ → Mở bằng trình duyệt → Đăng nhập bằng Google. Dùng tài khoản hiện có.';
 export function googleSignInGuidance(code:string):string|null{
  switch(code){
   case 'auth/popup-blocked': return 'Trình duyệt đã chặn cửa sổ đăng nhập Google. Hãy dùng chế độ chuyển trang nếu có, hoặc mở website trực tiếp bằng Safari/Chrome và thử lại.';

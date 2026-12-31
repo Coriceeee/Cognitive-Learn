@@ -600,7 +600,7 @@ export default function LoginPage() {
                   Thử đăng nhập Google bằng chuyển trang
                 </button>
               )}
-              {browser.embedded && <p className="login-message" role="note">Quét QR từ Zalo? {googleExternalBrowserMessage}</p>}
+              {browser.embedded && <p className="login-message" role="status" aria-live="polite">{message === googleExternalBrowserMessage ? "Để đăng nhập Google: " : "Quét QR? "}{googleExternalBrowserMessage}</p>}
 
               <p className="auth-switch cla-login-auth-switch">
                 {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
@@ -628,7 +628,7 @@ export default function LoginPage() {
                 </button>
               )}
 
-              {message && <p className="login-message" role="status" aria-live="polite">{message}</p>}
+              {message && !(browser.embedded && message === googleExternalBrowserMessage) && <p className="login-message" role="status" aria-live="polite">{message}</p>}
 
               {authNetworkError && (
                 <div className="cla-auth-network-help">

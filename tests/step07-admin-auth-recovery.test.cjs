@@ -373,3 +373,24 @@ test('AUTH-G07: iPhone Zalo retains the page and external browser guidance',asyn
     assert.equal(h.calls.popup,0);
   });
 });
+
+
+test('AUTH-G08: embedded Google guidance appears exactly once before and after pressing Google',async()=>{
+  await withGoogleWindow('Zalo iPhone',async()=>{
+    globalThis.window.location.origin='https://cognitivelearn.ai.vn';
+    const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
+    const countGuidance=node=>{
+      if(Array.isArray(node))return node.reduce((n,child)=>n+countGuidance(child),0);
+      if(typeof node==='string')return node.includes('Chọn ⋯ → Mở bằng trình duyệt')?1:0;
+      if(!node||typeof node!=='object')return 0;
+      return countGuidance(node.props?.children);
+    };
+    const initial=h.render();
+    assert.equal(countGuidance(initial),1);
+    clickGoogle(h,initial);
+    await flushGoogle();
+    assert.equal(countGuidance(h.render()),1);
+    assert.equal(h.calls.redirect,0);
+    assert.equal(h.calls.popup,0);
+  });
+});
