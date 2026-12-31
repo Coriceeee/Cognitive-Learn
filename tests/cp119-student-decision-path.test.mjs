@@ -114,7 +114,7 @@ test('CP119-04 student handoff starts with NOESIS, then explicitly points to ATL
  assert.ok(lumen.includes('href="/pronoia/scenarios"'));
  assert.ok(!lumen.includes('href="/orion/scenarios"'));
  const atlas=readFileSync(path.join(root,'src/page/atlas/components/AtlasProgramDiscoveryPanel.tsx'),'utf8');
- assert.match(atlas,/NOESIS không tự chuyển chỉ số nhận thức thành điểm xét tuyển/);
+ assert.match(atlas,/Chỉ số phân tích năng lực không được chuyển thành điểm xét tuyển/);
  assert.ok(atlas.includes('href="/origo/transcript"'));
 });
 
