@@ -233,7 +233,7 @@ export default function AtlasCareerExploration({ uid, evidence, activities, acti
   return (
     <details className="cla-major-card cla-career-profile" id="atlas-career-exploration">
       <summary>Hồ sơ hướng nghiệp cá nhân</summary>
-      <p>Phần này không bắt buộc. Bạn có thể chỉ chọn hoạt động ở phía trên để tìm ngành ngay, hoặc bổ sung sở thích, kỹ năng và trải nghiệm khi cần. Các câu trả lời là tự nhận xét, không phải bài trắc nghiệm tâm lý.</p>
+      <p>Phần này không bắt buộc. Bạn có thể chỉ chọn hoạt động ở phía trên để tìm ngành ngay, hoặc bổ sung sở thích, kỹ năng và trải nghiệm khi cần. Các câu trả lời là tự nhận xét, không phải bài trắc nghiệm tâm lý. Thông tin bạn tự khai được lưu vào hồ sơ của bạn; chức năng này không gọi Gemini và dữ liệu trong biểu mẫu không được gửi sang Gemini.</p>
       <p>{evidence ? 'Nguồn học tập: ' + evidence.termLabel + ' · ' + (evidence.source === 'legacy' ? 'hồ sơ cũ đã đối soát' : 'bảng điểm học tập') : 'Chưa bật bảng điểm; bạn vẫn có thể hoàn thiện hồ sơ sở thích và trải nghiệm.'}</p>
       <p role="status">{statusText}</p>
       {error && <p role="alert">{error}</p>}
