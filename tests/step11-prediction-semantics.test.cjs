@@ -139,10 +139,10 @@ test('CP113: NOESIS handoff to ATLAS is explicit and does not claim cognitive sc
   assert.match(noesis,/Khám phá ngành và trường tại ATLAS/);
   assert.match(noesis,/Chỉ số NOESIS không tự động trở thành điểm phù hợp ngành hoặc xác suất trúng tuyển/);
   assert.match(noesis,/href="\/atlas\/recommendations#atlas-personalized-discovery"/);
-  assert.match(atlas,/Đối chiếu học lực từ ORIGO/);
-  assert.match(atlas,/NOESIS không tự chuyển chỉ số nhận thức thành điểm xét tuyển/);
+  assert.match(atlas,/Đối chiếu kết quả học tập/);
+  assert.match(atlas,/Chỉ số phân tích năng lực không được chuyển thành điểm xét tuyển/);
   assert.match(atlas,/href="\/origo\/transcript"/);
-  assert.match(career,/dữ liệu ORIGO/);
+  assert.match(career,/bảng điểm học tập/);assert.doesNotMatch(career,/ORIGO/);
   assert.match(bridge,/primaryHref: "\/origo\/profile"/);
   assert.doesNotMatch(atlas,/xác suất trúng tuyển.*NOESIS/);
 });
