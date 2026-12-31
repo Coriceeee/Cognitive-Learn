@@ -54,7 +54,7 @@ export default function AtlasProgramDiscoveryPanel(){
   <span className="cla-eyebrow">ATLAS · KHÁM PHÁ THEO TIÊU CHÍ CÁ NHÂN</span><h2 id="atlas-personalized-title">Tìm phương án ngành và trường phù hợp mục tiêu</h2>
   <p>Chọn hoạt động bạn yêu thích, sau đó lọc ngành, trường, khu vực và tổ hợp. Atlas tìm các mã xét tuyển đã có đề án hoặc điểm nguồn; đây là công cụ khám phá, không phải phép đo phù hợp nghề nghiệp hay xác suất đỗ. Điểm học bạ và điểm thi là hai loại dữ liệu riêng.</p>
   <details open><summary>Khám phá ngành theo hoạt động bạn yêu thích</summary>
-   <p>Chọn tối đa 3 hoạt động cụ thể. Hệ thống dùng từ khóa ngành có liên quan để thu hẹp kết quả; không suy ra tính cách, không đo năng lực nghề nghiệp và không tự xếp hạng mức độ phù hợp. Bạn có thể để trống để xem tất cả ngành.</p>
+   <p>Chọn tối đa 3 hoạt động cụ thể. Hệ thống dùng từ khóa ngành có liên quan để thu hẹp kết quả; một hoạt động có thể mở ra nhiều nhóm từ khóa. Đây chỉ là mở rộng phạm vi tra cứu, không suy ra tính cách, không đo năng lực nghề nghiệp và không xếp hạng mức độ phù hợp. Bạn có thể để trống để xem tất cả ngành.</p>
    <div className="cla-activity-filter-grid" role="group" aria-label="Chọn tối đa ba hoạt động yêu thích">
     {careerActivityOptions.map(item=>{
      const checked=activities.includes(item.id);
