@@ -125,7 +125,7 @@ def collect(out,pdf_path=None,skip_hcm=False,skip_pdf=False):
                 detail={'page':page,'error':str(e)}
                 page_errors.append(detail);issues.append(f'HCM: page {page} could not be verified: {e}')
                 message=str(e).lower()
-                stop_crawl=page==1 or any(code in message for code in ('http 401','http 403','http 429','unexpected host redirect','source total changed'))
+                stop_crawl=page==1 or any(code in message for code in ('http error 401','http error 403','http error 429','unexpected host redirect','source total changed'))
                 if stop_crawl: break
             page+=1
             if planned is not None and page<=planned: time.sleep(0.4)
