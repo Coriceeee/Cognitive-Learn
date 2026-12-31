@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { auth } from "../../lib/firebase";
 import { firebaseErrorCode } from "../../lib/accountVerification";
 import { linkQrPassword, validQrPassword } from "../../lib/qrPasswordLink";
-import "./QrPasswordSetup.css";
 
 export default function QrPasswordSetup({ uid }: { uid: string }) {
   const [password, setPassword] = useState("");

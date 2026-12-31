@@ -24,7 +24,6 @@ import {
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
-import "../../components/common/QrPasswordSetup.css";
 
 // Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
 let googleRedirectResult: Promise<UserCredential | null> | undefined;

@@ -213,3 +213,5 @@
 /* CP164: compact layout for short CSS viewport height at 100% browser zoom. */
 @import "./styles/94-cla-login-short-desktop-fit.css";
 @import "./styles/95-cla-login-copy-cleanup.css";
+
+@import "./components/common/QrPasswordSetup.css";
