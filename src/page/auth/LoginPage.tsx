@@ -24,6 +24,7 @@ import {
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
 import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
+import "../../components/common/QrPasswordSetup.css";
 
 // Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
 let googleRedirectResult: Promise<UserCredential | null> | undefined;
@@ -485,6 +486,12 @@ export default function LoginPage() {
               </span>
             </div>
 
+            {browser.embedded && (
+              <div className="cla-qr-login-note" role="note">
+                <strong>Đăng nhập trực tiếp từ mã QR</strong>
+                <p>Dùng email và mật khẩu CLA để tiếp tục ngay trong ứng dụng. Không nhập mật khẩu Gmail vào CLA. Nếu chưa có tài khoản, chọn Đăng ký ngay. Nếu đã dùng Google, dùng mật khẩu CLA đã thiết lập hoặc mở trình duyệt ngoài một lần để thiết lập mật khẩu trong menu tài khoản.</p>
+              </div>
+            )}
             <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
               {mode === "register" && (
                 <label className="cla-login-field">
@@ -525,7 +532,7 @@ export default function LoginPage() {
                   <LockKeyhole aria-hidden="true" />
                   <input
                     type={passwordVisible ? "text" : "password"}
-                    placeholder="Nhập mật khẩu"
+                    placeholder={browser.embedded ? "Nhập mật khẩu CLA" : "Nhập mật khẩu"}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     required
@@ -567,7 +574,7 @@ export default function LoginPage() {
                 <span>
                   {loading
                     ? (mode === "login" ? "Đang đăng nhập..." : "Đang tạo tài khoản...")
-                    : (mode === "login" ? "Đăng nhập" : "Tạo tài khoản")}
+                    : (mode === "login" ? (browser.embedded ? "Đăng nhập bằng email" : "Đăng nhập") : "Tạo tài khoản")}
                 </span>
                 {!loading && <ArrowRight aria-hidden="true" />}
               </button>
@@ -586,7 +593,7 @@ export default function LoginPage() {
                     <path fill="#EA4335" d="M12 5.89c1.43 0 2.72.49 3.73 1.47l2.8-2.8C16.83 2.97 14.63 2 12 2a9.74 9.74 0 0 0-8.7 5.39l3.24 2.53C7.31 7.61 9.46 5.89 12 5.89Z" />
                   </svg>
                 </span>
-                <span>Đăng nhập bằng Google</span>
+                <span>{browser.embedded ? "Đăng nhập bằng Google (trình duyệt ngoài)" : "Đăng nhập bằng Google"}</span>
               </button>
 
               {offerGoogleRedirect && (
@@ -594,7 +601,6 @@ export default function LoginPage() {
                   Thử đăng nhập Google bằng chuyển trang
                 </button>
               )}
-              {browser.embedded && <p className="login-message" role="note">{googleExternalBrowserMessage}</p>}
 
               <p className="auth-switch cla-login-auth-switch">
                 {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}

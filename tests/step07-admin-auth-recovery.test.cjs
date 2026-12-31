@@ -348,3 +348,85 @@ test('AUTH-G05: desktop popup still verifies existing account',async()=>{
     assert.equal(h.reads,2);
   });
 });
+
+
+test('AUTH-G06: Zalo can use the existing email/password submit handler without Google OAuth',async()=>{
+  await withGoogleWindow('Zalo iPhone',async()=>{
+    const h=mockLogin({profile:{role:'student',active:true},authDomain:'cognitivelearn.ai.vn'});
+    const tree=h.render();
+    assert.ok(h.find(tree,node=>node.props?.className==='cla-qr-login-note'));
+    const form=h.find(tree,node=>node.type==='form');
+    await form.props.onSubmit({preventDefault(){}});
+    assert.equal(globalThis.window.location.href,'/student');
+    assert.equal(h.calls.popup,0);
+    assert.equal(h.calls.redirect,0);
+    assert.equal(h.reads,1);
+  });
+});
+
+function passwordLinkHarness({role='student',active=true,verified=true,age=1000,providers=['google.com'],swap=false,conflict=false}={}){
+  const user={uid:'original-uid',email:'synthetic@example.invalid',emailVerified:verified,providerData:providers.map(providerId=>({providerId}))};
+  const auth={currentUser:user};
+  const calls=[];
+  const helper=loadTs('src/lib/qrPasswordLink.ts',{
+    './firebase':{auth,db:{}},
+    'firebase/auth':{
+      reload:async()=>{},
+      getIdTokenResult:async()=>({authTime:new Date(Date.now()-age).toISOString()}),
+      EmailAuthProvider:{credential:(email,password)=>({email,password})},
+      linkWithCredential:async(u,credential)=>{
+        assert.equal(u.uid,'original-uid');
+        assert.equal(credential.email,user.email);
+        calls.push('link');
+        if(conflict)throw issue('auth/credential-already-in-use');
+        return {user:u};
+      },
+    },
+    'firebase/firestore':{
+      doc:(_db,col,uid)=>col+'/'+uid,
+      getDocFromServer:async ref=>{
+        assert.equal(ref,'users/original-uid');
+        calls.push('read');
+        if(swap)auth.currentUser={...user,uid:'different-uid'};
+        return {exists:()=>true,data:()=>({role,active})};
+      },
+    },
+  });
+  return {helper,calls};
+}
+test('AUTH-QR01: link password on same verified student UID after fresh server role check',async()=>{
+ const h=passwordLinkHarness();
+ await h.helper.linkQrPassword('original-uid','SyntheticPass!123','SyntheticPass!123');
+ assert.deepEqual(h.calls,['read','link']);
+});
+test('AUTH-QR02: inactive or Admin account never links through student QR setup',async()=>{
+ for(const input of [{role:'admin'},{active:false}]){
+  const h=passwordLinkHarness(input);
+  await assert.rejects(h.helper.linkQrPassword('original-uid','SyntheticPass!123','SyntheticPass!123'),/NOT_ELIGIBLE/);
+  assert.deepEqual(h.calls,['read']);
+ }
+});
+test('AUTH-QR03: stale authentication and changed UID fail closed',async()=>{
+ for(const input of [{age:360000},{swap:true}]){
+  const h=passwordLinkHarness(input);
+  await assert.rejects(h.helper.linkQrPassword('original-uid','SyntheticPass!123','SyntheticPass!123'),/RECENT_LOGIN_REQUIRED|ACCOUNT_CHANGED/);
+  assert.deepEqual(h.calls,['read']);
+ }
+});
+test('AUTH-QR04: unverified email, existing password and weak/mismatched password never link',async()=>{
+ for(const input of [{verified:false},{providers:['google.com','password']},{providers:['password']}]){
+  const h=passwordLinkHarness(input);
+  await assert.rejects(h.helper.linkQrPassword('original-uid','SyntheticPass!123','SyntheticPass!123'),/NOT_ELIGIBLE/);
+  assert.deepEqual(h.calls,[]);
+ }
+ const h=passwordLinkHarness();
+ for(const input of [['short','short'],['SyntheticPass!123','different']]){
+  await assert.rejects(h.helper.linkQrPassword('original-uid',...input),/PASSWORD_INVALID/);
+ }
+ assert.deepEqual(h.calls,[]);
+});
+test('AUTH-QR05: linking conflict is surfaced, no fallback account creation',async()=>{
+ const h=passwordLinkHarness({conflict:true});
+ await assert.rejects(h.helper.linkQrPassword('original-uid','SyntheticPass!123','SyntheticPass!123'),{code:'auth/credential-already-in-use'});
+ assert.deepEqual(h.calls,['read','link']);
+});
