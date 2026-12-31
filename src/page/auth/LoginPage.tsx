@@ -22,7 +22,7 @@ import {
   type AccountRole,
 } from "../../lib/accountVerification";
 import { probeFirebaseAuthConnection } from "../../lib/authConnectionDiagnostics";
-import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance } from "../../lib/googleLoginPolicy";
+import { googleBrowserHints, sameOriginGoogleRedirect, googleLoginFlow, googleExternalBrowserMessage, googleSignInGuidance, androidGoogleBrowserIntent } from "../../lib/googleLoginPolicy";
 import "../../styles.css";
 
 // Firebase consumes redirect results once. Reuse across React StrictMode effect replays.
@@ -291,7 +291,13 @@ export default function LoginPage() {
     setAuthProbeMessage("");
     const flow = googleLoginFlow({...browser, redirectReady, explicitRedirect});
     if (flow === "external-browser") {
+      // A user-initiated Android handoff may be supported by the host app.
+      // Never run Google OAuth inside a known embedded browser.
       setMessage(googleExternalBrowserMessage);
+      const intent = androidGoogleBrowserIntent(navigator.userAgent, window.location.origin);
+      if (intent) {
+        try { window.location.href = intent; } catch { /* Keep the manual browser instructions. */ }
+      }
       return;
     }
     if (flow === "redirect-unavailable") {
@@ -303,15 +309,8 @@ export default function LoginPage() {
       setMessage("Đang đăng nhập bằng Google...");
       const provider = new GoogleAuthProvider();
       if (flow === "redirect") {
-        // Fail closed when session storage is inaccessible; no custom OAuth state or token.
-        try {
-          const key = "cla-google-storage-probe";
-          window.sessionStorage.setItem(key, "1");
-          window.sessionStorage.removeItem(key);
-        } catch {
-          setMessage("Trình duyệt không hỗ trợ lưu phiên. " + googleExternalBrowserMessage);
-          return;
-        }
+        // Firebase SDK owns OAuth state and reports unsupported browser storage.
+        // Do not create application-managed storage keys or OAuth credentials.
         await signInWithRedirect(auth, provider);
         return;
       }
@@ -601,7 +600,7 @@ export default function LoginPage() {
                   Thử đăng nhập Google bằng chuyển trang
                 </button>
               )}
-              {browser.embedded && <p className="login-message" role="note">{googleExternalBrowserMessage}</p>}
+              {browser.embedded && <p className="login-message" role="note">Quét QR từ Zalo? {googleExternalBrowserMessage}</p>}
 
               <p className="auth-switch cla-login-auth-switch">
                 {mode === "login" ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
