@@ -159,6 +159,7 @@ export default function StudentConsentPage() {
             <span className="cla-consent-card-label">01 / DỮ LIỆU SẢN PHẨM</span>
             <h2>CLA dùng dữ liệu gì?</h2>
             <p>Thông tin hồ sơ, điểm các môn, mục tiêu, các hoạt động và dữ liệu người học chủ động nhập được dùng để tính chỉ số thử nghiệm, gợi ý học tập và định hướng tuyển sinh.</p>
+            <p>Đối với phần giải thích tùy chọn Gemini Lumen, khi bạn chủ động bấm yêu cầu, CLA gửi các chỉ số Cognitive đã có, trạng thái/thông điệp xu hướng, một số chỉ báo thói quen học, mục tiêu ngành và tóm tắt cùng tối đa bốn gợi ý nội bộ đến Gemini. Payload Lumen hiện không chứa UID, họ tên, lớp, tên trường hoặc toàn bộ học bạ. Phân tích định lượng vẫn do engine CLA thực hiện; nếu không dùng Gemini, bạn vẫn xem được phân tích nội bộ. Máy chủ kiểm tra đồng ý sản phẩm trên Firestore trước khi gửi dữ liệu này.
             <p>Dữ liệu thuộc tài khoản đang đăng nhập. CLA không cung cấp không gian truy cập hồ sơ cho tài khoản bên ngoài. Dữ liệu chia sẻ từ phiên bản cũ có thể được thu hồi tại đây.</p>
             <span className="cla-consent-chip">Không yêu cầu ngày sinh hoặc thông tin người giám hộ tại bước này</span>
           </section>

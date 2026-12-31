@@ -3,6 +3,7 @@ import process from "process";
 import { guardedJson, GeminiTransportError, visibleGeminiText } from "../server/geminiTransport.ts";
 import type { VercelRequest, VercelResponse } from "../server/vercelTypes.ts";
 import { allowGeminiOrigin } from "../server/geminiCors.js";
+import { readProductConsentFromFirestoreRest } from "../server/studentProductConsent.ts";
 
 type ObjectRecord = Record<string, unknown>;
 
@@ -265,7 +266,7 @@ async function verifyFirebaseUser(token: string, firebaseApiKey: string): Promis
 
 }
 
-async function checkActiveAccount(token: string, projectId: string, uid: string): Promise<void> {
+async function checkActiveAccount(token: string, projectId: string, uid: string): Promise<"student" | "admin"> {
 
   const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/users/${encodeURIComponent(uid)}`;
 
@@ -290,11 +291,27 @@ async function checkActiveAccount(token: string, projectId: string, uid: string)
   if (active !== true) throw new ApiError(403, "Tài khoản đã bị khóa.");
 
   if (role !== "student" && role !== "admin") {
-
     throw new ApiError(403, "Gemini Lumen hiện chỉ dành cho học sinh hoặc quản trị viên.");
-
   }
+  return role;
+}
 
+async function checkStudentProductConsent(token: string, projectId: string, uid: string): Promise<void> {
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/student_consents/${encodeURIComponent(uid)}`;
+  const result = await fetchJson(url, { headers: { Authorization: `Bearer ${token}` } }, 10_000);
+
+  if (result.status === 404) {
+    throw new ApiError(403, "Bạn cần đọc và đồng ý thông báo quyền dữ liệu trước khi gửi chỉ số Lumen đến Gemini. Phân tích nội bộ vẫn hoạt động.");
+  }
+  if (result.status === 401 || result.status === 403) {
+    throw new ApiError(403, "Không thể xác minh quyền dữ liệu trên máy chủ; CLA chưa gửi chỉ số đến Gemini. Kiểm tra trạng thái đồng ý và Firestore Rules.");
+  }
+  if (!result.ok) {
+    throw new ApiError(502, "Dịch vụ chưa xác minh được trạng thái quyền dữ liệu. CLA chưa gửi chỉ số đến Gemini.");
+  }
+  if (readProductConsentFromFirestoreRest(result.data, uid) !== "accepted") {
+    throw new ApiError(403, "Quyền dữ liệu chưa ở trạng thái đồng ý hợp lệ. Hãy xem lại thông báo tại /student/consent; phân tích nội bộ vẫn hoạt động.");
+  }
 }
 
 function enforceInstanceLimit(uid: string): void {
@@ -550,8 +567,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const token = bearer[1];
 
     const uid = await verifyFirebaseUser(token, firebaseWebKey);
+    const role = await checkActiveAccount(token, firebaseProjectId, uid);
 
-    await checkActiveAccount(token, firebaseProjectId, uid);
+    // Gemini receives learner-level cognitive and behavior context. A Student must
+    // have a server-confirmed product consent; client-side route gating is not trusted.
+    // Admin access remains a privileged synthetic-demo path, not research enrollment.
+    if (role === "student") await checkStudentProductConsent(token, firebaseProjectId, uid);
 
     enforceInstanceLimit(uid);
 
