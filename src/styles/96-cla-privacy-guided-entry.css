@@ -1,0 +1,12 @@
+
+.cla-login-reference .cla-login-privacy-brief {font-size:12px!important;line-height:1.4!important;margin:6px 0 10px!important;text-align:center;overflow-wrap:anywhere}
+.cla-login-privacy-brief a,.cla-account-privacy-links a{text-decoration:underline;text-underline-offset:3px;color:inherit;font-weight:600}
+.cla-account-privacy-links{display:grid;gap:8px;margin:10px 14px;font-size:.85rem;overflow-wrap:anywhere}
+.cla-profile-step-intro{border:1px solid #91a9bf80;border-radius:14px;padding:16px;margin:12px 0;scroll-margin-top:90px}
+.cla-profile-step-intro p{margin:6px 0 12px}
+.cla-profile-step-controls{display:flex;gap:8px;flex-wrap:wrap}
+.cla-profile-step-controls button{font:inherit;color:inherit;background:transparent;border:1px solid #91a9bf;border-radius:8px;padding:9px 12px;cursor:pointer}
+.cla-profile-step-controls button:disabled{opacity:.45;cursor:not-allowed}
+.cla-profile-step-controls button:focus-visible,.cla-login-privacy-brief a:focus-visible,.cla-account-privacy-links a:focus-visible{outline:2px solid #4285d5;outline-offset:3px}
+.cla-origo-profile-form .cla-origo-section[hidden]{display:none!important}
+@media(max-width:560px){.cla-profile-step-controls button{flex:1 1 auto}.cla-profile-step-intro{padding:12px}}

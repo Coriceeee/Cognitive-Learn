@@ -252,7 +252,7 @@ export default function StudentStorageStatusPage() {
           {lifecycleNotice && <p role="status" aria-live="polite" className="cla-my-data-footnote">{lifecycleNotice}</p>}
           {(!userDataExportEnabled || !accountErasureEnabled) && <p className="cla-my-data-footnote">Một hoặc nhiều chức năng quyền dữ liệu đang bị khóa trên môi trường này; nút tương ứng sẽ không thực hiện thao tác.</p>}
         </section>
-        <p><a href="/origo/transcript">Bảng điểm</a> · <a href="/origo/profile">Hồ sơ học tập</a> · <a href="/student">Dashboard</a></p>
+        <p><a href="/origo/transcript">Bảng điểm</a> · <a href="/origo/profile">Hồ sơ học tập</a> · <a href="/student">Dashboard</a> · <a href="/student/consent">Quyền dữ liệu</a> · <a href="/cla-privacy.html">Thông báo và liên hệ hỗ trợ</a></p>
       </section>
     </main>
   );

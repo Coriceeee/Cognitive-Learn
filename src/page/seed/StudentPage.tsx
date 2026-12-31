@@ -158,6 +158,7 @@ export default function StudentPage() {
             <div className="cla-student-home-hero__actions">
               <a className="cla-student-home-hero__primary" href={nextActionHref}>{nextActionLabel}<span aria-hidden="true">↗</span></a>
               <a className="cla-student-home-hero__secondary" href="#cla-student-intents">Chọn nhu cầu của bạn <span aria-hidden="true">↓</span></a>
+              {!hasProfile && !isAdminPreview && <a className="cla-student-home-hero__secondary" href="/origo/profile?guided=1">Nhập hồ sơ từng bước <span aria-hidden="true">↗</span></a>}
             </div>
             <div className="cla-student-home-hero__assurances" aria-label="Nguyên tắc sử dụng">
               <span><i aria-hidden="true">✓</i> Có thể bắt đầu với điểm đang có</span>

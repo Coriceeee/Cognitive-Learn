@@ -174,6 +174,10 @@ export default function UserMenu({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
 
+<div className="cla-account-privacy-links">
+  <a href="/cla-privacy.html" target="_blank" rel="noopener noreferrer">Quyền riêng tư và điều kiện sử dụng</a>
+  {accountRole === "student" && <><a href="/student/consent">Quyền dữ liệu</a><a href="/origo/data">Dữ liệu của bạn</a></>}
+</div>
 <div className="user-dropdown-body compact">
   <button type="button" onClick={handleLogout}>
     <span>

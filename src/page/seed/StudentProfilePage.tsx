@@ -176,8 +176,18 @@ function createSyntheticDemoTranscript(electives: readonly string[]): Transcript
   return result;
 }
 
+const profileSteps = [
+  { id: "goals", title: "Thông tin cơ bản", help: "Nhập họ tên, lớp, khu vực; có thể để trống ngành và trường." },
+  { id: "curriculum", title: "Môn học", help: "Chọn đúng 4 môn lựa chọn và ngoại ngữ trước khi nhập điểm." },
+  { id: "transcript", title: "Học bạ", help: "Chỉ nhập các học kỳ đã có điểm. Ô chưa có điểm để trống." },
+  { id: "behavior", title: "Thói quen học", help: "Điền 5 thông tin cần thiết; chỉ báo bổ sung không bắt buộc." },
+  { id: "finance", title: "Thông tin tùy chọn", help: "Có thể bỏ qua tài chính, du học và học bổng." },
+] as const;
+
 export default function TrangNhapHoSoHocTap() {
   const [profile, setProfile] = useState<LearningProfile>(initialProfile);
+  // Only presentation state: every field remains mounted and the existing save transaction is unchanged.
+  const [profileStep, setProfileStep] = useState<number | null>(() => new URLSearchParams(window.location.search).get("guided") === "1" ? 0 : null);
   const [selectedElectives, setSelectedElectives] =
     useState<string[]>(initialElectives);
   const [activeGrade, setActiveGrade] = useState<GradeKey>("grade12");
@@ -602,6 +612,12 @@ export default function TrangNhapHoSoHocTap() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (profileStep !== null) {
+      setProfileStep(null);
+      setMessage("Kiểm tra toàn bộ hồ sơ trước khi bấm Lưu hồ sơ học tập. Chưa có dữ liệu mới được ghi.");
+      return;
+    }
+
     if (profileReadFailed || !profileReady || !seedBaseline || loadedUid !== auth.currentUser?.uid) {
       setMessage(profileReadError || "Hồ sơ chưa tải xong hoặc phiên đăng nhập đã thay đổi. Hãy thử tải lại trước khi lưu.");
       return;
@@ -892,7 +908,23 @@ export default function TrangNhapHoSoHocTap() {
           </div>
         </header>
 
-        <nav className="cla-seed-form-nav cla-origo-profile-nav" aria-label="Đi đến từng phần hồ sơ">
+        <div className="cla-profile-step-intro" aria-label="Cách nhập hồ sơ">
+          <strong>{profileStep === null ? "Nhập hồ sơ theo cách bạn muốn" : "Bước " + (profileStep + 1) + "/5 · " + profileSteps[profileStep].title}</strong>
+          <p>{profileStep === null ? "Chọn nhập từng bước để tập trung vào một nhóm thông tin. Dữ liệu chỉ lưu lên máy chủ khi bạn kiểm tra và lưu toàn bộ hồ sơ." : profileSteps[profileStep].help}</p>
+          <div className="cla-profile-step-controls">
+            <button type="button" disabled={loading} onClick={() => setProfileStep(profileStep === null ? 0 : null)}>{profileStep === null ? "Nhập theo từng bước" : "Xem toàn bộ hồ sơ"}</button>
+            {profileStep !== null && <>
+              <button type="button" disabled={profileStep === 0 || loading} onClick={() => setProfileStep(Math.max(0, profileStep - 1))}>Quay lại</button>
+              <button type="button" disabled={loading} onClick={() => { if (profileStep === profileSteps.length - 1) { setProfileStep(null); setMessage("Hãy kiểm tra toàn bộ hồ sơ rồi bấm Lưu hồ sơ học tập."); } else setProfileStep(profileStep + 1); }}>{profileStep === profileSteps.length - 1 ? "Kiểm tra trước khi lưu" : "Tiếp theo"}</button>
+            </>}
+          </div>
+        </div>
+        <nav className="cla-seed-form-nav cla-origo-profile-nav" aria-label="Đi đến từng phần hồ sơ" onClick={event => {
+          if (profileStep === null) return;
+          const link = (event.target as HTMLElement).closest("a");
+          const index = profileSteps.findIndex(step => link?.getAttribute("href") === "#cla-seed-section-" + step.id);
+          if (index >= 0) { event.preventDefault(); setProfileStep(index); }
+        }}>
           <a href="#cla-seed-section-goals"><span>01</span> Mục tiêu</a>
           <a href="#cla-seed-section-curriculum"><span>02</span> Môn học</a>
           <a href="#cla-seed-section-transcript"><span>03</span> Bảng điểm</a>
@@ -920,8 +952,10 @@ export default function TrangNhapHoSoHocTap() {
 
         <div className="cla-transcript-page-actions"><a href="/origo/transcript">Xem bảng điểm đã lưu →</a></div>
 
-        <form className="profile-form cla-origo-profile-form" onSubmit={handleSubmit}>
-          <section id="cla-seed-section-goals" className="profile-form-section cla-origo-section">
+        <form className="profile-form cla-origo-profile-form" onSubmit={handleSubmit} onInvalidCapture={() => {
+          if (profileStep !== null) { setProfileStep(null); setMessage("Kiểm tra các trường bắt buộc trước khi lưu."); }
+        }}>
+          <section id="cla-seed-section-goals" className="profile-form-section cla-origo-section" hidden={profileStep !== null && profileStep !== 0}>
             <div className="profile-section-title">
               <span>01</span>
               <h2>Thông tin học sinh & định hướng hiện tại</h2>
@@ -999,7 +1033,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-curriculum" className="profile-form-section cla-origo-section">
+          <section id="cla-seed-section-curriculum" className="profile-form-section cla-origo-section" hidden={profileStep !== null && profileStep !== 1}>
             <div className="profile-section-title">
               <span>02</span>
               <h2>Chương trình học GDPT 2018</h2>
@@ -1119,7 +1153,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-transcript" className="profile-form-section cla-origo-section">
+          <section id="cla-seed-section-transcript" className="profile-form-section cla-origo-section" hidden={profileStep !== null && profileStep !== 2}>
             <div className="profile-section-title">
               <span>03</span>
               <h2>Bảng điểm 3 năm THPT</h2>
@@ -1316,7 +1350,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-behavior" className="profile-form-section cla-origo-section">
+          <section id="cla-seed-section-behavior" className="profile-form-section cla-origo-section" hidden={profileStep !== null && profileStep !== 3}>
             <div className="profile-section-title">
               <span>04</span>
               <h2>Thói quen học tập</h2>
@@ -1474,7 +1508,7 @@ export default function TrangNhapHoSoHocTap() {
             </div>
           </section>
 
-          <section id="cla-seed-section-finance" className="profile-form-section cla-origo-section">
+          <section id="cla-seed-section-finance" className="profile-form-section cla-origo-section" hidden={profileStep !== null && profileStep !== 4}>
             <div className="profile-section-title">
               <span>05</span>
               <h2>Tài chính, du học và học bổng (không bắt buộc)</h2>
@@ -1611,9 +1645,12 @@ export default function TrangNhapHoSoHocTap() {
               Quay lại dashboard
             </button>
 
-            <button type="submit" disabled={loading}>
+            {profileStep !== null ? <button type="button" disabled={loading} onClick={() => {
+              if (profileStep === profileSteps.length - 1) { setProfileStep(null); setMessage("Hãy kiểm tra toàn bộ hồ sơ rồi bấm Lưu hồ sơ học tập."); }
+              else { setProfileStep(profileStep + 1); document.querySelector(".cla-profile-step-intro")?.scrollIntoView({block:"start"}); }
+            }}>{profileStep === profileSteps.length - 1 ? "Kiểm tra trước khi lưu" : "Tiếp theo"}</button> : <button type="submit" disabled={loading}>
               {loading ? "Đang lưu..." : "Lưu hồ sơ học tập"}
-            </button>
+            </button>}
           </div>
 
           {message && <p className="profile-message" role={profileReadFailed ? "alert" : "status"}>{message}</p>}

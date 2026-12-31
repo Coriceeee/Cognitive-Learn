@@ -173,7 +173,7 @@ export default function StudentConsentPage() {
             <span className="cla-consent-card-label">03 / QUYỀN VÀ GIỚI HẠN</span>
             <h2>Có thể rút đồng ý</h2>
             <p>Việc rút đồng ý chặn các thao tác ghi dữ liệu học tập mới theo Rules được cấu hình. CLA sẽ thử thu hồi liên kết và báo cáo chia sẻ trên máy chủ; nếu không thành công, bạn được thông báo để thử lại. Nó <strong>không tự xóa</strong> hồ sơ học tập đã tồn tại hoặc các bản sao lưu.</p>
-            <p>Yêu cầu xuất/xóa dữ liệu cần quy trình xác minh quyền và xử lý riêng; chức năng tự động xóa chưa được triển khai.</p>
+            <p>Yêu cầu xuất/xóa dữ liệu cần xác minh quyền và dịch vụ máy chủ được bật. Xem <a href="/origo/data">Dữ liệu của bạn</a> để kiểm tra khả năng sử dụng; nếu chưa bật, liên hệ kênh hỗ trợ trong <a href="/cla-privacy.html">thông báo quyền riêng tư</a>.</p>
             <span className="cla-consent-chip">Thông báo phiên bản {STUDENT_NOTICE_VERSION}</span>
           </section>
         </div>

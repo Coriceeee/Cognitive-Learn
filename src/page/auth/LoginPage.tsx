@@ -492,6 +492,7 @@ export default function LoginPage() {
               </span>
             </div>
 
+            <p className="cla-login-privacy-brief">Bản thử nghiệm: chỉ dùng dữ liệu giả lập. <a href="/cla-privacy.html" target="_blank" rel="noopener noreferrer">Quyền riêng tư</a> · <a href="/cla-privacy.html#terms" target="_blank" rel="noopener noreferrer">Điều kiện sử dụng</a></p>
             <form className="login-form cla-login-form" onSubmit={mode === "login" ? handleLogin : handleRegister}>
               {mode === "register" && (
                 <label className="cla-login-field">
