@@ -19,7 +19,9 @@ def patch_panel(text):
     return IMPORT+'\n'+text.replace(ANCHOR,ANCHOR+'\n    '+MOUNT)
 
 def build(previous):
-    manifest,h,q,old,total,size,start,planned=verify_previous(previous)
+    manifest,h,q,old,total,size,missing_pages,planned=verify_previous(previous)
+    if missing_pages or not old['summary']['hcm'].get('sourceCountMatches') or len(h)!=total:
+        raise ValueError(f'HCM directory snapshot incomplete; missing pages: {missing_pages}. Cannot stage.')
     pdf=next(m for m in manifest if m['file'].replace('\\','/')=='raw/qcvn-2025.pdf')
     rr,meta=qcvn_candidates((previous/pdf['file']).read_bytes())
     if meta['errors'] or not meta['boundaryStartFound'] or not meta['boundaryEndFound'] or rr!=q:

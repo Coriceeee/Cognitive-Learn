@@ -96,26 +96,48 @@ def collect(out,pdf_path=None,skip_hcm=False,skip_pdf=False):
     def save(label,b,url,content_type):
         p=raw/label;p.write_bytes(b);manifests.append({'file':str(p.relative_to(out)),'url':url,'sha256':sha(b),'bytes':len(b),'contentType':content_type,'retrievedAt':now()})
     if not skip_hcm:
-        hrows=[]; counts=[]; signatures=set(); seen_ids=set(); duplicates=[]; completed=False
-        try:
-            p=1; planned=1
-            while p<=planned:
-                b,u,ct=fetch(HCM+'?pagenumber='+str(p),10*1024*1024);save(f'hcm-{p:03}.html',b,u,ct)
-                total,rs=hcm_page(b,p); counts.append(total)
-                sig=sha(json.dumps([r['id'] for r in rs]).encode())
-                if sig in signatures: raise ValueError(f'Repeated page {p}')
-                signatures.add(sig)
-                for r in rs:
-                    if r['id'] in seen_ids: duplicates.append(r['id'])
-                    seen_ids.add(r['id']);hrows.append(r)
-                if p==1:
-                    planned=(total+len(rs)-1)//len(rs)
+        hrows=[]; counts=[]; signatures=set(); seen_ids=set(); duplicates=[]; page_errors=[]; verified_pages=[]
+        planned=None; expected_total=None; page_size=None; page=1
+        while planned is None or page<=planned:
+            try:
+                b,u,ct=fetch(HCM+'?pagenumber='+str(page),10*1024*1024);save(f'hcm-{page:03}.html',b,u,ct)
+                total,rs=hcm_page(b,page)
+                if expected_total is None:
+                    expected_total=total; page_size=len(rs)
+                    if page_size<=0: raise ValueError('First listing page is empty')
+                    planned=(total+page_size-1)//page_size
                     if planned>150: raise ValueError('Pagination bound exceeded')
-                p+=1
-                if p<=planned: time.sleep(0.4)
-            completed=True
-        except Exception as e: issues.append('HCM: '+str(e))
-        rows.extend(hrows); summary['hcm']={'reportedTotals':counts,'rows':len(hrows),'uniqueDetailUrls':len(seen_ids),'duplicateDetailUrls':duplicates,'sourceCountMatches':bool(completed and counts and len(set(counts))==1 and len(hrows)==counts[0] and not duplicates),'status':'REVIEW_REQUIRED'}
+                elif total!=expected_total:
+                    raise ValueError(f'Source total changed on page {page}: {total} vs {expected_total}; stop to avoid mixed snapshots')
+                expected_rows=min(page_size,expected_total-(page-1)*page_size)
+                if expected_rows<=0 or len(rs)!=expected_rows:
+                    raise ValueError(f'Unexpected row count on page {page}: {len(rs)} vs {expected_rows}')
+                sig=sha(json.dumps([r['id'] for r in rs]).encode())
+                if sig in signatures: raise ValueError(f'Repeated page signature on page {page}')
+                signatures.add(sig)
+                page_ids=[r['id'] for r in rs]
+                repeated=[rid for rid in page_ids if rid in seen_ids]
+                if len(set(page_ids))!=len(page_ids) or repeated:
+                    duplicates.extend(repeated or [rid for rid in page_ids if page_ids.count(rid)>1])
+                    raise ValueError(f'Duplicate detail URL on page {page}')
+                hrows.extend(rs);seen_ids.update(page_ids);counts.append(total);verified_pages.append(page)
+            except Exception as e:
+                detail={'page':page,'error':str(e)}
+                page_errors.append(detail);issues.append(f'HCM: page {page} could not be verified: {e}')
+                message=str(e).lower()
+                stop_crawl=page==1 or any(code in message for code in ('http 401','http 403','http 429','unexpected host redirect','source total changed'))
+                if stop_crawl: break
+            page+=1
+            if planned is not None and page<=planned: time.sleep(0.4)
+        missing_pages=[] if planned is None else [n for n in range(1,planned+1) if n not in verified_pages]
+        complete=bool(planned and not missing_pages and expected_total is not None and len(hrows)==expected_total and len(seen_ids)==expected_total and not duplicates and len(set(counts))==1)
+        rows.extend(hrows)
+        summary['hcm']={
+            'reportedTotals':counts,'rows':len(hrows),'uniqueDetailUrls':len(seen_ids),
+            'duplicateDetailUrls':duplicates,'expectedPages':planned or 0,
+            'verifiedPages':verified_pages,'missingPages':missing_pages,'pageErrors':page_errors,
+            'sourceCountMatches':complete,'status':'REVIEW_REQUIRED'
+        }
     if not skip_pdf:
         try:
             if pdf_path: b=pdf_path.read_bytes();u=QCVN;ct='application/pdf (local supplied copy)'
