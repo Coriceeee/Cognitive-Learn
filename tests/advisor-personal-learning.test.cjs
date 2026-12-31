@@ -320,7 +320,7 @@ test('career advice cites this student profile, same-term transcript evidence an
   assert.match(answer,/Mục tiêu đang lưu trong ORIGO: ngành Khoa học dữ liệu \/ Trí tuệ nhân tạo · trường UIT/);
   assert.match(answer,/Lớp 10 8\.10\/10 · Lớp 11 8\.30\/10/);
   assert.match(answer,/Tin học 9\.2\/10 · Toán 8\.5\/10/);
-  assert.match(answer,/Lập trình, dữ liệu và công nghệ số/);
+  assert.match(answer,/Máy tính, lập trình và dữ liệu/);
   assert.match(answer,/Khoa học dữ liệu/);
   assert.match(answer,/SCI 72\/100 · MAS 65\/100 · CSL 58\/100/);
   assert.match(answer,/proxy thử nghiệm/);
@@ -345,8 +345,8 @@ test('career advice incorporates structured self-reported activities, skills, va
     careerExplorationStatus:'ready',
   });
   const answer=answerPersonalCareerAdvice(context,'student-A','Tôi nên chọn ngành học như thế nào?').answer;
-  assert.match(answer,/Phân tích dữ liệu và tìm quy luật/);
-  assert.match(answer,/Hỗ trợ, chăm sóc hoặc giải quyết vấn đề cho người khác/);
+  assert.match(answer,/Tìm số liệu, so sánh và rút ra kết luận/);
+  assert.match(answer,/Hỗ trợ, chăm sóc hoặc giải quyết việc cho người khác/);
   assert.match(answer,/Giải quyết vấn đề 4\/4/);
   assert.match(answer,/Tạo tác động tích cực cho xã hội/);
   assert.match(answer,/Làm việc cùng đội nhóm/);
