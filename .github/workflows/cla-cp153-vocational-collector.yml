@@ -1,0 +1,40 @@
+name: CP153 vocational source collector tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cla-cp153-vocational-collector.yml"
+      - "tools/cla_collect_vocational_cp153.py"
+      - "tools/cla_resume_vocational_cp153.py"
+      - "tools/cla_stage_vocational_cp153.py"
+      - "tests/test_cla_vocational_cp153.py"
+      - "tests/test_cla_resume_vocational_cp153.py"
+      - "tests/test_cla_stage_vocational_cp153.py"
+  pull_request:
+    paths:
+      - ".github/workflows/cla-cp153-vocational-collector.yml"
+      - "tools/cla_collect_vocational_cp153.py"
+      - "tools/cla_resume_vocational_cp153.py"
+      - "tools/cla_stage_vocational_cp153.py"
+      - "tests/test_cla_vocational_cp153.py"
+      - "tests/test_cla_resume_vocational_cp153.py"
+      - "tests/test_cla_stage_vocational_cp153.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned parser dependencies
+        run: python -m pip install --disable-pip-version-check "PyMuPDF==1.26.7" "beautifulsoup4==4.15.0"
+      - name: Run CP153 parser, resume and staging tests
+        run: python -m unittest discover -s tests -p "test_cla_*vocational_cp153.py" -v
