@@ -3,14 +3,21 @@
 Không ghi đè CP151/152, không ghi Firestore, không duyệt hoặc công bố tự động. Công cụ thu thập dữ liệu công khai từ cổng GDNN TP.HCM (phân trang, tự đọc tổng tại thời điểm chạy) và bảng E.1.77 của QCVN 09:2025/BCA. QCVN là danh mục mã tham chiếu lịch sử, có cả đơn vị nước ngoài/đã đổi tên; mọi dòng đều chờ đối chiếu địa bàn và hiện trạng. Mã cục bộ HCM là mã theo URL nội bộ CLA, không phải mã tuyển sinh.
 
 ## Chạy từ repository
+Dùng môi trường Python riêng và ghim PyMuPDF 1.26.7; không cài bản PyMuPDF mới nhất vào `.venv` chính của CLA vì API PDF đã thay đổi giữa các phiên bản.
+
 ```powershell
-python -m pip install beautifulsoup4 pymupdf
-python -m unittest discover -s tests -p test_cla_vocational_cp153.py -v
-python tools/cla_collect_vocational_cp153.py
+$cp153env = Join-Path $env:TEMP "CLA-CP153-Python"
+if (-not (Test-Path $cp153env)) { python -m venv $cp153env }
+$py = Join-Path $cp153env "Scripts\python.exe"
+& $py -m pip install "PyMuPDF==1.26.7" "beautifulsoup4==4.15.0"
+& $py -m unittest discover -s tests -p "test_cla_*vocational_cp153.py" -v
+& $py tools/cla_collect_vocational_cp153.py
 ```
+
 Nếu tải PDF thất bại, tải PDF gốc chính thức rồi chạy lại (mỗi lần tạo thư mục báo cáo mới):
+
 ```powershell
-python tools/cla_collect_vocational_cp153.py --skip-hcm --pdf "C:\duong-dan\08-bcaa.pdf"
+& $py tools/cla_collect_vocational_cp153.py --skip-hcm --pdf "C:\duong-dan\08-bcaa.pdf"
 ```
 
 Kết quả tại `reports/admission/cp153-YYYYMMDD-HHMMSS/`: `raw/` lưu phản hồi gốc, `manifest.json` có hash SHA-256, URL và thời điểm, `candidates.json` có bản ghi chờ duyệt, `summary.json` có lỗi và số lượng. Chỉ gửi summary trước; không commit thư mục raw khi chưa xem kích thước và nội dung. Exit 2 nghĩa là thu thập không hoàn chỉnh hoặc lỗi; dữ liệu đã lấy vẫn giữ để kiểm tra. Exit 0 không có nghĩa đã bao phủ toàn quốc hoặc đã xác minh danh tính.
