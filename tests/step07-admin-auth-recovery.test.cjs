@@ -148,10 +148,11 @@ function mockLogin({profile, failReads=0, firebaseCode='unavailable', redirectRe
     'firebase/auth':firebaseAuth,
     'firebase/firestore':firestore,
     '../../lib/firebase':{auth,db:{}},
-    '../../assets/logo cla.png':'image-placeholder',
+    '../../assets/logo cla.webp':'image-placeholder',
     '../../assets/cla-login-learning-orb.svg':'image-placeholder',
     '../../assets/cla-login-brain-hologram.svg':'image-placeholder',
     '../../styles.css':{},
+    '../../styles/login-polish.css':{},
   }).default;
   const render=()=>{cursor=0;return component();};
   const find=(node,predicate)=>{
