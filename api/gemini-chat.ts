@@ -8,6 +8,7 @@ import { answerVerifiedCutoff } from "../src/lib/atlasDecisionComparison";
 import { Buffer } from "buffer";
 import process from "process";
 import { allowGeminiOrigin } from "../server/geminiCors.js";
+import { readProductConsentFromFirestoreRest } from "../server/studentProductConsent.ts";
 
 type Plain = Record<string, unknown>;
 const asRecord = (x: unknown): Plain | null => x && typeof x === "object" && !Array.isArray(x) ? x as Plain : null;
@@ -27,7 +28,7 @@ function limit(uid: string) {
   const fresh = !old || now - old.start >= 3600000;
   limiter.set(uid, { start: fresh ? now : old.start, count: fresh ? 1 : old.count + 1, last: now });
 }
-async function authenticatedRole(token: string, firebaseKey: string, projectId: string) {
+async function authenticatedRole(token: string, firebaseKey: string, projectId: string): Promise<{ uid: string; role: "student" | "admin" }> {
   const verify = await remoteJson(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseKey)}`,
     { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: token }) }, 9000);
   if (!verify.ok) throw new ApiFault([400,401,403].includes(verify.status) ? 401 : 502, [400,401,403].includes(verify.status) ? "Phiên đăng nhập Firebase không hợp lệ." : `Firebase Auth chưa khả dụng (HTTP ${verify.status}).`);
@@ -41,8 +42,25 @@ async function authenticatedRole(token: string, firebaseKey: string, projectId: 
   const fields = asRecord(asRecord(doc.payload)?.fields);
   const active = asRecord(fields?.active)?.booleanValue;
   const role = asRecord(fields?.role)?.stringValue;
-  if (active !== true || !["student", "admin"].includes(String(role))) throw new ApiFault(403, "Tài khoản chưa được kích hoạt hoặc không có vai trò hợp lệ.");
-  return uid;
+  if (active !== true || (role !== "student" && role !== "admin")) throw new ApiFault(403, "Tài khoản chưa được kích hoạt hoặc không có vai trò hợp lệ.");
+  return { uid, role };
+}
+
+async function checkStudentProductConsent(token: string, projectId: string, uid: string): Promise<void> {
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/student_consents/${encodeURIComponent(uid)}`;
+  const result = await remoteJson(url, { headers: { Authorization: `Bearer ${token}` } }, 9000);
+  if (result.status === 404) {
+    throw new ApiFault(403, "Bạn cần đọc và đồng ý thông báo quyền dữ liệu trước khi gửi nội dung trò chuyện đến Gemini. Các câu trả lời tra cứu nội bộ vẫn hoạt động.");
+  }
+  if (result.status === 401 || result.status === 403) {
+    throw new ApiFault(403, "Không thể xác minh quyền dữ liệu trên máy chủ; CLA chưa gửi nội dung trò chuyện đến Gemini. Kiểm tra trạng thái đồng ý và Firestore Rules.");
+  }
+  if (!result.ok) {
+    throw new ApiFault(502, "Dịch vụ chưa xác minh được trạng thái quyền dữ liệu. CLA chưa gửi nội dung trò chuyện đến Gemini.");
+  }
+  if (readProductConsentFromFirestoreRest(result.payload, uid) !== "accepted") {
+    throw new ApiFault(403, "Quyền dữ liệu chưa ở trạng thái đồng ý hợp lệ. Hãy xem lại thông báo tại /student/consent; các câu trả lời nội bộ vẫn hoạt động.");
+  }
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -75,7 +93,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Only a fixed, non-personal route enum is accepted; no profile data is sent.
     const pageContext = safeAdvisorPageContext(obj.pageContext);
     const pageContextLabel = ADVISOR_PAGE_CONTEXTS[pageContext];
-    const uid = await authenticatedRole(bearer[1], firebaseKey, project);
+    const identity = await authenticatedRole(bearer[1], firebaseKey, project);
+    const uid = identity.uid;
     limit(uid);
     // Deterministic navigation works even if Gemini is unavailable, after auth checks.
     const verified = answerVerifiedCutoff(question);
@@ -85,7 +104,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const redirect = routeAdvisorQuestion(question);
     if (redirect) return res.status(200).json({ ok: true, answer: redirect.answer, destination: redirect.destination, linkLabel: redirect.label, source: redirect.source });
     if (!key) throw new ApiFault(503, "Server chưa cấu hình Gemini.");
-    // No student profile, grade, transcript or any identifiable personal details are fetched/sent.
+    // The chat text/history may contain personal details entered by the learner.
+    // A Student must have server-confirmed product consent before the external call.
+    if (identity.role === "student") await checkStudentProductConsent(bearer[1], project, uid);
+    // No student profile, grade or transcript is fetched by this endpoint.
     const instruction = [
       "Bạn là CLA Assistant, trợ lý học tập và định hướng cho học sinh THPT: hỗ trợ phương pháp học, giải thích kiến thức phổ thông, thói quen học tập, lập kế hoạch tổng quát, hướng nghiệp, tuyển sinh và cách sử dụng hệ thống.",
       "Trả lời ngay trong hội thoại, không chỉ yêu cầu mở Atlas. Với câu hỏi kiến thức hoặc phương pháp học thông thường chưa có trong kho tri thức, hãy dùng kiến thức nền đáng tin cậy để giải thích trực tiếp, nêu giới hạn khi cần và đưa ví dụ dễ áp dụng; không từ chối chỉ vì câu hỏi không nằm trong kho nguồn tuyển sinh.",

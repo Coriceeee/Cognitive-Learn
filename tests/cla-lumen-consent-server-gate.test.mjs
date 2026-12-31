@@ -52,3 +52,16 @@ test("student-facing notice explains the optional Lumen Gemini payload and local
   assert.equal((consent.match(/<p(?=[\\s>])/g) || []).length, (consent.match(/<\\/p>/g) || []).length,
     "student consent JSX paragraphs must remain balanced");
 });
+
+test("Gemini chat verifies Student consent after local answers and before external Gemini", () => {
+  const api = readFileSync("api/gemini-chat.ts", "utf8");
+  const identity = api.indexOf('const identity = await authenticatedRole(bearer[1], firebaseKey, project)');
+  const localAnswers = api.indexOf('const redirect = routeAdvisorQuestion(question)');
+  const consentCheck = api.indexOf('await checkStudentProductConsent(bearer[1], project, uid)');
+  const geminiCall = api.indexOf('await remoteJson(`https://generativelanguage.googleapis.com');
+  assert.ok(identity >= 0);
+  assert.ok(localAnswers > identity);
+  assert.ok(consentCheck > localAnswers);
+  assert.ok(geminiCall > consentCheck);
+  assert.match(api, /if \(identity\.role === "student"\) await checkStudentProductConsent/);
+});
