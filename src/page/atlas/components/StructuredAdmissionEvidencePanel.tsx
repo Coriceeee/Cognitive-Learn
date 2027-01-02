@@ -1,5 +1,6 @@
 import { eligibilityCriteria, historicalAwardEvidence, tuitionEvidence, tuitionStatusLabel } from '../../../data/structuredAdmissionEvidence';
 import type { AdmissionYear } from '../../../data/officialAdmissionSources';
+import EligibilityComparisonPanel from './EligibilityComparisonPanel';
 
 /** Read-only provenance view; never writes the student's profile or budget. */
 export default function StructuredAdmissionEvidencePanel({year}:{year:AdmissionYear}) {
@@ -20,6 +21,7 @@ export default function StructuredAdmissionEvidencePanel({year}:{year:AdmissionY
       <small>{r.label} · {r.locator} · Ngày rà soát: {r.reviewedOn}</small>
       <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">Xem toàn bộ quy định ↗</a>
     </li>)}</ul></> : <p>Chưa có điều kiện có cấu trúc cho năm này trong dữ liệu thí điểm.</p>}
+    {criteria.length>0 && <EligibilityComparisonPanel key={year} year={year} />}
     {awards.length>0 && <><h3>Học bổng lịch sử — không phải đợt mở hiện tại</h3><ul className="cla-institution-directory">{awards.map(r=><li key={r.id}>
       <strong>UIT · Chương trình tiên tiến · {r.criterion}</strong><small>{r.slots} suất · {r.coveragePercent}% học phí học kỳ I năm học {r.academicStartYear}–{r.academicStartYear+1}</small>
       <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn chính sách ↗</a>

@@ -4,13 +4,16 @@ import { officialScholarships, searchScholarships, scholarshipCountryOptions } f
 import { officialUniversities, findOfficialUniversities, admissionYears, admissionYearOptions, admissionCoverageYears, getAdmissionYearStatus } from '../src/data/officialAdmissionSources.ts';
 
 test('P1 source provenance: no duplicate scholarship IDs, source URLs and conditions present', () => {
-  assert.equal(officialScholarships.length, 7);
+  const originalIds = ['nus-asean','nus-international','nus-st','ntu-nanyang','mext-ug-2027','gks-ug-2026','melbourne-undergraduate'];
+  const expandedIds = ['utoronto-pearson','ubc-international-scholars','ubc-imes','sciencespo-boutmy','aalto-excellence','ucl-global-undergraduate'];
+  assert.equal(officialScholarships.length, 13);
+  assert.deepEqual(officialScholarships.map(item => item.id).sort(), [...originalIds,...expandedIds].sort());
   assert.equal(new Set(officialScholarships.map(item => item.id)).size, officialScholarships.length);
-  assert.deepEqual([...scholarshipCountryOptions].sort(), ['AU','JP','KR','SG']);
+  assert.deepEqual([...scholarshipCountryOptions].sort(), ['AU','CA','FI','FR','GB','JP','KR','SG']);
   for (const item of officialScholarships) {
     assert.ok(item.sourceUrl.startsWith('https://'));
     assert.equal(item.level, 'Cử nhân');
-    assert.equal(item.reviewedDate, '2026-11-11');
+    assert.equal(item.reviewedDate, originalIds.includes(item.id) ? '2026-11-11' : '2027-01-02');
     assert.ok(item.conditions.length >= 2);
     assert.ok(item.documentChecks.length >= 2);
     assert.ok(item.intakeNote.length >= 25);
@@ -21,9 +24,13 @@ test('P1 source provenance: no duplicate scholarship IDs, source URLs and condit
 });
 
 test('P1 scholarship search filters by country and label without claiming eligibility', () => {
-  assert.equal(searchScholarships('').length, 7);
+  assert.equal(searchScholarships('').length, 13);
   assert.equal(searchScholarships('', 'SG').length, 4);
   assert.equal(searchScholarships('', 'KR').length, 1);
+  assert.deepEqual(searchScholarships('', 'CA').map(item => item.id).sort(), ['ubc-imes','ubc-international-scholars','utoronto-pearson']);
+  assert.deepEqual(searchScholarships('', 'FI').map(item => item.id), ['aalto-excellence']);
+  assert.deepEqual(searchScholarships('', 'FR').map(item => item.id), ['sciencespo-boutmy']);
+  assert.deepEqual(searchScholarships('', 'GB').map(item => item.id), ['ucl-global-undergraduate']);
   assert.equal(searchScholarships('MEXT').length, 1);
   assert.equal(searchScholarships('does-not-exist').length, 0);
 });

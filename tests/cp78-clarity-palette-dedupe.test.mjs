@@ -82,7 +82,16 @@ test('CP78.04 canonical Atlas scholarship workspace uses curated sources first a
   assert.match(workspace,/useModuleDraft<ScholarshipDraft>\("haven"\)/);
   assert.match(workspace,/await save\(\{/);
   assert.match(workspace,/<details className="cla-focus-disclosure">[\s\S]*?<summary>Tìm thêm học bổng ngoài thư viện \(nâng cao\)<\/summary>[\s\S]*?<PublicSourceSearchPanel topic="scholarship" \/>/);
-  assert.match(explorer,/officialScholarships, searchScholarships/);
+  const registryImport = explorer.match(/import\s*\{([^}]+)\}\s*from\s*["']\.\.\/\.\.\/data\/officialScholarships["']/);
+  assert.ok(registryImport, 'official scholarship registry import');
+  const imported = registryImport[1].split(',').map(value => value.trim());
+  for (const name of ['officialScholarships', 'scholarshipCountryOptions', 'searchScholarships']) {
+    assert.ok(imported.includes(name), `missing scholarship import: ${name}`);
+  }
+  assert.match(explorer, /searchScholarships\(\s*query\s*,\s*countryCode\s*\)/);
+  assert.match(explorer, /officialScholarships\.length/);
+  assert.match(explorer, /scholarshipCountryOptions\.map\(/);
+  assert.match(explorer, /matches\.map\(/);
 });
 
 test('CP78.05 Lumen error and empty notice do not repeat identical headings',()=>{

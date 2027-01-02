@@ -131,6 +131,12 @@ export default function OrigoPage() {
         </section>
 
         <aside className="cla-origo-note">
+          <strong>Đối chiếu điều kiện tuyển sinh</strong>
+          <p>Kiểm tra từng điều kiện có nguồn trong ATLAS bằng thông tin tự khai; dữ liệu chưa có trong hồ sơ không được tự suy ra.</p>
+          <a href="/atlas/vietnam#atlas-eligibility-check">Mở bảng đối chiếu điều kiện ↗</a>
+        </aside>
+
+        <aside className="cla-origo-note">
           <strong>Chưa đủ 6 học kỳ cũng không sao.</strong>
           <p>Bạn vẫn có thể lưu những học kỳ đã có. Phần chưa có điểm được giữ là dữ liệu thiếu, không tự chuyển thành 0 và không bị xem là đã hoàn thành.</p>
         </aside>

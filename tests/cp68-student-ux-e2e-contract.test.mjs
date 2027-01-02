@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const runner = read('tools/cp68_student_ux_e2e.py');
+const runner = read('tools/cp68_student_ux_e2e.py').replace(/\r\n/g, '\n');
 const harness = read('tools/cp31_browser_qa_emulator.mjs');
 const workflow = read('.github/workflows/cla-decision-roadmap.yml');
 
