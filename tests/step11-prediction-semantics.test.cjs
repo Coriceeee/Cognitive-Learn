@@ -244,3 +244,26 @@ test('CP137-03 uncapped improvement remains consistent', () => {
   assert.equal(result.resultKind,'RULE_BASED_SCENARIO');
   assert.equal(result.calibrationStatus,'NOT_CALIBRATED');
 });
+
+
+test('core intelligence: direct prediction rejects explicit missing-vector metadata', () => {
+  const all = ['SCI','MAS','CSL','CRI','GVI','BDI','FRI'];
+  const complete = {...input,cognitiveVector:{...input.cognitiveVector,
+    availableDimensions:all,missingDimensions:[]}};
+  assert.equal(validatePredictionInput(complete).status,'READY');
+  assert.deepEqual(predict(complete),predict(input));
+  for (const metadata of [
+    {availableDimensions:all.filter(code=>code!=='FRI'),missingDimensions:['FRI']},
+    {availableDimensions:all,missingDimensions:['FRI']},
+    {availableDimensions:[...all,'SCI'],missingDimensions:[]},
+    {availableDimensions:null},
+    {missingDimensions:'FRI'},
+  ]) {
+    const incomplete={...input,cognitiveVector:{...input.cognitiveVector,FRI:0,...metadata}};
+    assert.equal(validatePredictionInput(incomplete).status,'BLOCKED');
+    assert.throws(()=>predict(incomplete),/Prediction input rejected/);
+  }
+  const observedZero={...complete,cognitiveVector:{...complete.cognitiveVector,FRI:0}};
+  assert.equal(validatePredictionInput(observedZero).status,'READY');
+  assert.equal(predict(observedZero).calibrationStatus,'NOT_CALIBRATED');
+});
