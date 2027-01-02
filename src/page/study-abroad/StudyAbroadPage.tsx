@@ -110,7 +110,7 @@ export default function StudyAbroadPage({ navigationHref }: { navigationHref: st
           <span className="cla-eyebrow">TRƯỜNG / CHƯƠNG TRÌNH / NGUỒN</span>
           <h2>{selectedCountry?.name ?? "Chưa chọn điểm đến"}</h2>
           {!countryCode ? <div className="cla-unverified-destination" role="status"><strong>Chọn một quốc gia để bắt đầu.</strong><p>CLA không tự chọn quốc gia thay bạn. Chỉ các điểm đến có hồ sơ nguồn mới hiển thị thông tin chi tiết; các điểm đến còn lại được ghi rõ là chưa có dữ liệu xác minh.</p></div> : selectedRoute ? <>
-            <p className="cla-source-count">Có danh sách nguồn tham khảo ban đầu; chưa kiểm định đủ điều kiện theo chương trình hoặc năm nhập học.</p>
+            <p className="cla-source-count">Có danh sách nguồn tham khảo ban đầu; chưa kiểm định đủ điều kiện theo chương trình hoặc năm nhập học.{selectedRoute.sourceCheckedOn ? " Ngày đối chiếu trang nguồn: " + selectedRoute.sourceCheckedOn + "." : ""}</p>
             <p><strong>Nhóm ngành tham khảo:</strong> {selectedRoute.studyFields.join(" · ")}</p>
             {selectedRoute.targetInstitutions.map(inst => <article key={inst.name} className="cla-study-school">
               <h3>{inst.name}</h3>
@@ -162,7 +162,7 @@ export default function StudyAbroadPage({ navigationHref }: { navigationHref: st
           <article><strong>04 · Học bổng</strong><p>Mức tài trợ, điều kiện, giấy tờ, deadline và đường dẫn cấp học bổng chính thức.</p></article>
         </div>
       </section></>}
-      <p className="cla-source-footnote">Tra cứu học bổng và khả năng tài chính chi tiết tại <a href="/atlas/scholarships">ATLAS</a>. Atlas không tự xác nhận đủ điều kiện nộp hồ sơ. Danh mục điểm đến: mã ISO 3166-1, tên hiển thị tiếng Việt. IAU WHED là nguồn tra hệ thống giáo dục và các cơ sở giáo dục được công nhận, không thay thế cổng nộp hồ sơ. Các lộ trình có nguồn minh họa được tích hợp từ ngày 08/11/2026, không tự động cập nhật; cần kiểm tra lại năm tuyển sinh khi nộp đơn.</p>
+      <p className="cla-source-footnote">Tra cứu học bổng và khả năng tài chính chi tiết tại <a href="/atlas/scholarships">ATLAS</a>. Atlas không tự xác nhận đủ điều kiện nộp hồ sơ. Danh mục điểm đến: mã ISO 3166-1, tên hiển thị tiếng Việt. IAU WHED là nguồn tra hệ thống giáo dục và các cơ sở giáo dục được công nhận, không thay thế cổng nộp hồ sơ. Các lộ trình có nguồn tham khảo được bổ sung ở nhiều thời điểm, không tự động cập nhật; cần kiểm tra lại năm tuyển sinh khi nộp đơn.</p>
     </section>
   </main>;
 }
