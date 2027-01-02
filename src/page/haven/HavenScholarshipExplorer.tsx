@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { officialScholarships, searchScholarships } from "../../data/officialScholarships";
+import { officialScholarships, scholarshipCountryOptions, searchScholarships } from "../../data/officialScholarships";
 
 /** Sourced opportunities only; does not imply eligibility, admission or award probabilities. */
 type HavenScholarshipExplorerProps = { moduleLabel?: "HAVEN" | "ATLAS"; checked: Record<string, string[]>; onCheckedChange: (update: (current: Record<string, string[]>) => Record<string, string[]>) => void };
@@ -26,19 +26,16 @@ export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checke
         <label>Quốc gia
           <select value={countryCode} onChange={event => setCountryCode(event.target.value)}>
             <option value="ALL">Tất cả điểm đến đã có nguồn</option>
-            <option value="SG">Singapore</option>
-            <option value="JP">Nhật Bản</option>
-            <option value="KR">Hàn Quốc</option>
-            <option value="AU">Úc</option>
+            {scholarshipCountryOptions.map(code => <option key={code} value={code}>{officialScholarships.find(item => item.countryCode === code)?.country ?? code}</option>)}
           </select>
         </label>
       </div>
       <div className="cla-scholarship-track" aria-label="Phạm vi nguồn học bổng">
         <div><strong>{matches.length}</strong><small>hồ sơ phù hợp bộ lọc</small></div>
-        <div><strong>4</strong><small>quốc gia có nguồn thí điểm</small></div>
+        <div><strong>{scholarshipCountryOptions.length}</strong><small>quốc gia có nguồn tham khảo</small></div>
         <div><strong>0</strong><small>học bổng đã xác nhận đang nhận hồ sơ</small></div>
       </div>
-      <p className="cla-scholarship-hint" role="status">Ngày rà soát nguồn: 11/11/2026. Hạn nộp và tính mở của kỳ tuyển phải kiểm tra trực tiếp tại nguồn; một số hồ sơ là đợt đã qua.</p>
+      <p className="cla-scholarship-hint" role="status">Ngày rà soát được ghi riêng trên từng hồ sơ. Hạn nộp và tính mở của kỳ tuyển phải kiểm tra trực tiếp tại nguồn; một số hồ sơ là đợt đã qua.</p>
       <div className="cla-scholarship-list">
         {matches.map(item => {
           const isExpanded = expandedId === item.id;
