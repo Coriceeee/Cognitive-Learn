@@ -90,3 +90,32 @@ test("CP147 injected source fixtures preserve exact school and year matching", (
   assert.equal(y2026?.counts.cutoffRecords, 0);
   assert.equal(y2026?.counts.programmeRecords, 0);
 });
+
+import { admissionNotices2027, buildAdmissionNoticeWatch2027 } from "../src/data/admissionNoticeWatch2027.ts";
+
+test("2027 notice discovery is separate from verified method and eligibility coverage", () => {
+  const w = buildAdmissionNoticeWatch2027(officialUniversities);
+  assert.equal(w.registryInstitutions, 36);
+  assert.equal(w.noticesLocated, 4);
+  assert.equal(w.provisionalNotices, 2);
+  assert.equal(w.publishedNotices, 2);
+  assert.equal(w.notReviewedInBatch, 32);
+  assert.equal(w.methodsPromoted, 0);
+  assert.equal(w.eligibilityPromoted, 0);
+  assert.equal(w.rows.length, 36);
+  assert.equal(w.rows.find(r => r.institutionId === "ctump")?.sourceStatus, "PROVISIONAL_NOTICE");
+  assert.equal(w.rows.find(r => r.institutionId === "hust")?.sourceStatus, "NOT_REVIEWED_IN_THIS_BATCH");
+  assert.equal(buildAdmissionEvidenceCoverage().summary.find(r => r.year === 2027)?.institutionsWithSources, 0);
+});
+
+test("2027 discovery rejects mismatched institutions, duplicates, years and deceptive hosts", () => {
+  const n = admissionNotices2027[0];
+  for (const bad of [
+    {...n, sourceUrl: "https://neu.edu.vn.example.com/2027"},
+    {...n, sourceUrl: "http://neu.edu.vn/2027"},
+    {...n, institutionId: "ctump"},
+    {...n, year: 2026},
+    {...n, sourceStatus: "VERIFIED_ELIGIBILITY"},
+  ]) assert.throws(() => buildAdmissionNoticeWatch2027(officialUniversities, [bad]));
+  assert.throws(() => buildAdmissionNoticeWatch2027(officialUniversities, [n, n]));
+});
