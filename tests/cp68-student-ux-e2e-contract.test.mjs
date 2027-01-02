@@ -75,3 +75,30 @@ test('CP68 runs only after a synthetic Student product-consent record is seeded 
   assert.match(workflow, /52 Student browser acceptance/);
   assert.match(workflow, /Upload CP68 student UX evidence/);
 });
+
+
+test('CP68 welcome click requires exact guided route and visible first step before PASS', () => {
+  const tour = read('src/components/common/StudentGuidedTour.tsx');
+  const profile = read('src/page/seed/StudentProfilePage.tsx');
+  const welcome = runner.slice(runner.indexOf('def complete_first_use_guides('), runner.indexOf('def exercise_assistant_chat('));
+  assert.ok(tour.includes('href="/origo/profile?guided=1"'));
+  assert.ok(tour.includes('finishWelcome("/origo/profile?guided=1")'));
+  assert.ok(profile.includes('new URLSearchParams(window.location.search).get("guided") === "1" ? 0 : null'));
+  const ordered = [
+    'start.click()',
+    "page.wait_for_url(origin + '/origo/profile?guided=1', timeout=30000)",
+    'data-cla-route="/origo/profile"',
+    'Bước 1/5 · Thông tin cơ bản',
+    "page.locator('#cla-seed-section-goals').wait_for(state='visible'",
+    "page.locator('#cla-seed-section-transcript').wait_for(state='hidden'",
+    "student-welcome-guide-save-and-start', 'result': 'PASS'",
+    "complete_module_guide(page, 'origo', width, results)",
+  ];
+  let last = -1;
+  for (const token of ordered) {
+    const index = welcome.indexOf(token, last + 1);
+    assert.ok(index > last, token);
+    last = index;
+  }
+  assert.ok(runner.includes("page.wait_for_url(origin + route, timeout=30000)"));
+});

@@ -183,9 +183,12 @@ def complete_first_use_guides(page, origin: str, width: int, results: list[dict]
     start = dialog.locator('.cla-guided-tour-actions--welcome a.is-primary')
     start.wait_for(state='visible', timeout=10000)
     start.click()
-    page.wait_for_url(origin + '/origo/profile', timeout=30000)
+    page.wait_for_url(origin + '/origo/profile?guided=1', timeout=30000)
     page.locator('#cla-page-content[data-cla-route="/origo/profile"]').wait_for(
         state='visible', timeout=30000)
+    page.locator('.cla-profile-step-intro').get_by_text('Bước 1/5 · Thông tin cơ bản', exact=True).wait_for(state='visible', timeout=30000)
+    page.locator('#cla-seed-section-goals').wait_for(state='visible', timeout=30000)
+    page.locator('#cla-seed-section-transcript').wait_for(state='hidden', timeout=30000)
     results.append({'case': f'{width}:student-welcome-guide-save-and-start', 'result': 'PASS'})
     complete_module_guide(page, 'origo', width, results)
 
