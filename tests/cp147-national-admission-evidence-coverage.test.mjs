@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   admissionCoverageYears,
   officialUniversities,
@@ -124,4 +125,23 @@ test("2027 discovery rejects mismatched institutions, duplicates, years and dece
     {...n, sourceStatus: "VERIFIED_ELIGIBILITY"},
   ]) assert.throws(() => buildAdmissionNoticeWatch2027(officialUniversities, [bad]));
   assert.throws(() => buildAdmissionNoticeWatch2027(officialUniversities, [n, n]));
+});
+
+test("student notice panel is scoped to 2027 and stays separate from verified-method results", () => {
+  const page = readFileSync(new URL("../src/page/atlas/components/OfficialAdmissionsExplorer.tsx", import.meta.url), "utf8");
+  const start = page.indexOf('{year === 2027 && <section className="cla-source-coverage" id="atlas-notice-watch-2027"');
+  const end = page.indexOf("</section>}", start);
+  assert.ok(start >= 0 && end > start);
+  const block = page.slice(start,end);
+  assert.match(block,/noticeWatch\.noticesLocated/);
+  assert.match(block,/noticeRows\.slice\(0,8\)/);
+  assert.match(block,/PROVISIONAL_NOTICE/);
+  assert.match(block,/NOT_REVIEWED_IN_THIS_BATCH/);
+  assert.match(block,/href=\{row\.sourceUrl\}/);
+  assert.match(block,/rel="noopener noreferrer"/);
+  assert.match(block,/không được dùng để tính điểm hoặc xác suất trúng tuyển/);
+  assert.doesNotMatch(block,/selected\.methods|cutoffUrl|setDoc\(|addDoc\(/);
+  assert.match(page,/findOfficialUniversities\(field, year, method\)/);
+  assert.match(page,/ministrySummary\.sourceComplete/);
+  assert.doesNotMatch(page,/20 dòng snapshot/);
 });
