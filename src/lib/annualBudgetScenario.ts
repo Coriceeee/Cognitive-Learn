@@ -10,3 +10,10 @@ export function compareAnnualBudget(i:AnnualBudgetInput){
  const rows=[{id:'confirmed',net:total-i.confirmedAid},{id:'conditional',net:total-i.confirmedAid-i.possibleAid},{id:'stress',net:stressTotal-i.confirmedAid}].map(r=>({...r,remaining:i.budget-r.net,withinBudget:r.net<=i.budget}));
  return {version:BUDGET_VERSION,total,tuitionCapStatus:i.tuitionCap===null?'UNKNOWN':i.tuition<=i.tuitionCap?'WITHIN':'EXCEEDS',rows};
 }
+
+/** Strict decimal VND input; missing and malformed amounts stay NaN, not zero. */
+export function parseAnnualBudgetAmount(raw: unknown): number {
+  if (typeof raw !== 'string' || !/^\d+$/.test(raw.trim())) return NaN;
+  const amount = Number(raw);
+  return money(amount) ? amount : NaN;
+}

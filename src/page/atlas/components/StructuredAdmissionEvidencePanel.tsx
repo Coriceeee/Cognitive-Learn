@@ -13,6 +13,7 @@ export default function StructuredAdmissionEvidencePanel({year}:{year:AdmissionY
       <strong>{r.programme==='STANDARD'?'Chương trình chuẩn':'Chương trình tiên tiến'} · {r.academicStartYear}–{r.academicStartYear+1}</strong>
       <small>{r.amount.toLocaleString('vi-VN')} đồng/năm học · Dự kiến · Ngày rà soát: {r.reviewedOn}</small>
       <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn học phí theo khóa ↗</a>
+      <a href={'/pronoia/finance?tuitionEvidence='+encodeURIComponent(r.id)+'#cla-sourced-tuition-preview'}>Mở kịch bản chi phí tham khảo ↗</a>
     </li>)}</ul></> : <p>Chưa có bản ghi học phí có cấu trúc cho khóa tuyển {year} trong dữ liệu thí điểm.</p>}
     {criteria.length>0 ? <><h3>Điều kiện riêng đã trích xuất</h3><ul className="cla-institution-directory">{criteria.map(r=><li key={r.id}>
       <strong>{r.institutionId==='hvnh'?'Học viện Ngân hàng · PTXT 2':'Đại học Quy Nhơn · Ngành đào tạo giáo viên'}</strong>

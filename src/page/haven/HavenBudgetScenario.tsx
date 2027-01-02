@@ -1,7 +1,8 @@
-import { compareAnnualBudget } from "../../lib/annualBudgetScenario";
+import { compareAnnualBudget, parseAnnualBudgetAmount } from "../../lib/annualBudgetScenario";
 import type { HavenBudgetScenarioDraft } from "../../lib/havenDraftSchema";
 import { MetricBar, chartNumber } from "../../components/common/charts/AnalyticCharts";
 import "../lumen/components/lumen-dynamic-state.css";
+import SourcedTuitionPreview from "./SourcedTuitionPreview";
 
 const fields = [
   ["budget", "Ngân sách năm"],
@@ -30,7 +31,7 @@ export default function HavenBudgetScenario({
   value,
   onChange,
 }: HavenBudgetScenarioProps) {
-  const read = (raw: string) => /^\\d+$/.test(raw.trim()) ? Number(raw) : NaN;
+  const read = parseAnnualBudgetAmount;
   function update<K extends keyof HavenBudgetScenarioDraft>(key: K, next: HavenBudgetScenarioDraft[K]) {
     onChange({ ...value, [key]: next });
   }
@@ -75,6 +76,7 @@ export default function HavenBudgetScenario({
           onChange={event => update("stressPercent", Number(event.target.value))}
         />
       </label>
+      <SourcedTuitionPreview value={value} />
       {!report ? (
         <p role="status">Nhập đủ các khoản hợp lệ; tổng hỗ trợ không vượt tổng chi phí.</p>
       ) : (

@@ -1,4 +1,5 @@
 import { officialScholarships } from "../data/officialScholarships";
+import { parseAnnualBudgetAmount } from "./annualBudgetScenario";
 
 export type HavenBudgetScenarioDraft = {
   budget: string;
@@ -58,8 +59,7 @@ export function isValidHavenBudgetScenarioDraft(value: HavenBudgetScenarioDraft)
   return amountFields.every(key => {
     const raw = value[key].trim();
     if (!raw) return true;
-    if (!/^\\d+$/.test(raw)) return false;
-    const amount = Number(raw);
+    const amount = parseAnnualBudgetAmount(raw);
     return Number.isSafeInteger(amount) && amount >= 0 && amount <= 1e12;
   }) && Number.isInteger(value.stressPercent)
     && value.stressPercent >= 0 && value.stressPercent <= 100;
