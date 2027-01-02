@@ -45,3 +45,33 @@ Technology: math=8, informatics=10, interest=4, W=50. A=90, I=100, contributions
 - Both Vercel statuses were success at audited SHA; push workflow query returned no runs. Neither establishes production E2E or research validity.
 - Run existing career-decision, NOESIS, prediction and adaptive regression gates against a recorded local SHA. Preserve research data and avoid production Rules deployment.
 - No runtime, formula or UI behavior changed by this documentation checkpoint.
+
+
+## Source audit extension (2027-01-02)
+
+| Engine | Implementation | Actual method and scope |
+|---|---|---|
+| NOESIS | `src/lib/cognitiveAdapter.ts`, `src/engines/cognitive/cognitiveEngine.ts`, `src/lib/cognitiveCompositeFormula.ts` | cla-cognitive-proxy-v2; direct or first available proxy inputs, rounded; missing values stored as numeric zero with availability metadata, never evidence of observed zero |
+| Prediction | `src/engines/prediction/predictionEngine.ts`, `predictionFeatures.ts`, `predictionValidation.ts` | Prediction Rule Engine v2.1.0-heuristic, NOT_CALIBRATED; weighted improvement up to 2 points, final score capped at 10; study hours excluded |
+| Temporal | `src/lib/temporalStudentIntelligence.ts` | cla-temporal-v1; time-weighted EMA, 7-day half-life, >=3 distinct days and >=7-day span; max 10 recent records; >28-day gap or missing breaks series; descriptive only |
+| Bayesian | `src/lib/bayesianFeedbackShadow.ts` | cla-bayes-weekly-shadow-v1; weekly Bernoulli event completion >=60%, Beta priors (1,1), (2,2), (1,2); requires >=3 regular weekly reports and reviewed trace; shadow only, unvalidated IID assumption |
+| Allocation | `src/lib/studyTimeAllocation.ts` | orion-gap-diminishing-v1; maximize sum gap_i * log(1 + extra half-hour blocks_i), exact greedy marginal gain for discrete separable concave objective; not predicted learning gain |
+| Pareto | `src/lib/scenarioDecision.ts` | orion-pareto-v1; maximize heuristic gain and feasibility, minimize hours, risk and hours caps are hard constraints, preserve equal options |
+| Adaptive | `src/lib/adaptiveNextCycle.ts` | cla-adaptive-next-cycle-v1; reviewed, server-confirmed own history and >=2 reports; completion <60% or actual hours <75% of previous plan reduce workload cap; no score-delta-driven policy, no automatic assignment |
+| Career explanation | `src/lib/careerExplanation.ts` | competition ranking, retain ties at top-three boundary, no display ranking with fewer than two comparable groups; weight comparison calls the same ACMA engine |
+| Legacy career | `src/engines/career/careerEngine.ts` | calls legacy scoreCareer; has synthetic confidence formula and default substitutions; reachable UI/API call graph still pending (connector search returned no results) |
+
+### NOESIS formula and naming reconciliation
+
+SCI/sci, actionConsistency, studyConsistency, planCompletionRate in that priority; MAS/mas, motivationLevel, motivation; CSL/csl, learningStrategy. Direct saved values take precedence. GVI=min(100,20*monthly goal changes); BDI=abs(current completion-previous completion); FRI=.6*abandonment+.4*context switching; CRI=.5*SCI+.3*MAS+.2*CSL, unless direct valid values exist. Composite=round(.3*SCI+.25*MAS+.2*CSL+.25*CRI). If CRI is derived, effective weights before intermediate rounding are .425/.325/.25; CRI is not an independent measure. Keep production MAS name Meaning Alignment Score while documenting that Master Protocol's Motivation & Action Stability has broader proposed construct. No psychometric or calibrated confidence claim.
+
+### Boundary hardening
+
+Commits 494a691 and b1ea101 add fail-closed checks for explicit availableDimensions/missingDimensions at the direct prediction validation boundary, and regression cases for missing, contradictory, duplicate, malformed metadata and observed zero. Inputs without metadata retain the legacy numeric contract, so upstream provenance gates are still necessary. No scoring coefficients or model formula changed. Tests authored, not yet executed in this audit environment.
+
+### Open verification
+
+- Local call graph for legacy career, model consumers and Gemini handoff; connector code search yielded no matches, not proof of absence.
+- Rerun all core regressions and build on synchronized HEAD. Earlier build in local log preceded fast-forward of 13 commits.
+- Do not commit local generated dist/tsbuildinfo changes accidentally; preserve research data.
+- Empirical ACMA validation, production deployment/runtime, independent rubric evidence and psychometrics remain unverified.
