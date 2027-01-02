@@ -1,5 +1,6 @@
 import { Badge } from "@astryxdesign/core/Badge";
 import { Card } from "@astryxdesign/core/Card";
+import AdmissionSessionPanel from "./AdmissionSessionPanel";
 import appLogo from "../../assets/logo cla.webp";
 import UserMenu from "../../components/common/UserMenu";
 import ModuleSectionNav from "../../components/common/ModuleSectionNav";
@@ -129,6 +130,8 @@ export default function OrigoPage() {
           </div>
           <a href="/origo/profile#cla-seed-section-curriculum">Kiểm tra thông tin môn học ↗</a>
         </section>
+
+        <AdmissionSessionPanel />
 
         <aside className="cla-origo-note">
           <strong>Đối chiếu điều kiện tuyển sinh</strong>

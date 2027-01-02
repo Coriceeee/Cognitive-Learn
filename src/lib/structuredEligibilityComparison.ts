@@ -1,5 +1,7 @@
 import { checkCriterion, eligibilityCriteria, STRUCTURED_EVIDENCE_VERSION } from '../data/structuredAdmissionEvidence.ts';
 import type { CriterionContext, CriterionInputs, EligibilityCriterion } from '../data/structuredAdmissionEvidence.ts';
+import { parseConditionInput } from './admissionConditionInput.ts';
+export { parseConditionInput } from './admissionConditionInput.ts';
 
 export const ELIGIBILITY_COMPARISON_VERSION = 'cla-structured-eligibility-comparison-v1';
 export type ConditionField = EligibilityCriterion['field'];
@@ -20,15 +22,6 @@ export function conditionOptions(year: number): ConditionOption[] {
     options.set(id, {id, context, fields});
   }
   return [...options.values()];
-}
-
-/** Explicit text inputs only. Do not coerce missing, malformed or unsupported values to zero. */
-export function parseConditionInput(field: ConditionField, raw: unknown): number | undefined {
-  if (typeof raw !== 'string') return undefined;
-  const text = raw.trim();
-  if (!(field === 'wishRank' ? /^[1-9]\d{0,3}$/ : /^\d{4}$/).test(text)) return undefined;
-  const value = Number(text);
-  return (field === 'wishRank' ? value >= 1 && value <= 1000 : value >= 1900 && value <= 2100) ? value : undefined;
 }
 
 /** Partial rule-by-rule comparison, not an eligibility or admission verdict. No writes. */

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useAdmissionSession } from '../../seed/hooks/AdmissionSessionProvider';
+import { fillMissingAdmissionInputs } from '../../../lib/admissionSessionState';
 import { compareSelfReportedConditions, conditionOptions } from '../../../lib/structuredEligibilityComparison';
 import type { ConditionField, SelfReportedConditions } from '../../../lib/structuredEligibilityComparison';
 import type { CriterionContext } from '../../../data/structuredAdmissionEvidence';
@@ -16,6 +18,10 @@ const statusLabel = (status: string) => status === 'MATCHES_CHECKED_CONDITION' ?
 
 /** Temporary worksheet: no profile, draft, storage, or network writes. */
 export default function EligibilityComparisonPanel({year}: {year: number}) {
+  const session = useAdmissionSession();
+  return <EligibilityWorksheet key={session?.sessionKey ?? 'no-session'} year={year} session={session}/>;
+}
+function EligibilityWorksheet({year,session}:{year:number;session:ReturnType<typeof useAdmissionSession>}) {
   const options = conditionOptions(year);
   const [selected, setSelected] = useState('');
   const [inputs, setInputs] = useState<SelfReportedConditions>({});
@@ -26,7 +32,7 @@ export default function EligibilityComparisonPanel({year}: {year: number}) {
   if (!options.length) return null;
   return <section id="atlas-eligibility-check" aria-labelledby="atlas-eligibility-check-title">
     <h3 id="atlas-eligibility-check-title">Đối chiếu điều kiện tuyển sinh {year}</h3>
-    <p>Nhập thông tin tự khai hoặc giả định để kiểm tra từng điều kiện. ORIGO hiện chưa lưu các trường này; không lấy điểm học bạ, lớp học hoặc nguyện vọng năm 2026 để suy ra dữ liệu năm 2027. Kết quả chỉ là tham khảo, không xác minh giấy tờ hay quyết định đủ điều kiện tuyển sinh.</p>
+    <p>Nhập thông tin tự khai hoặc giả định để kiểm tra từng điều kiện. Bạn có thể chủ động lấy thông tin đã xác nhận trong phiên ORIGO; không lấy điểm học bạ, lớp học hoặc nguyện vọng năm 2026 để suy ra dữ liệu năm 2027. Kết quả chỉ là tham khảo, không xác minh giấy tờ hay quyết định đủ điều kiện tuyển sinh.</p>
     <label>Chọn trường và phạm vi phương thức
       <select value={selected} onChange={event => {setSelected(event.target.value); clear();}}>
         <option value="">Chưa chọn phương thức</option>
@@ -34,6 +40,8 @@ export default function EligibilityComparisonPanel({year}: {year: number}) {
       </select>
     </label>
     {option && <div className="cla-explorer-filters">
+      {session?.record && session.record.year===year && option.fields.some(field=>field!=='wishRank' && session.record?.values[field]!==undefined) &&
+        <button type="button" onClick={()=>{setInputs(previous=>fillMissingAdmissionInputs(session.record,year,option.fields,previous));setConfirmed(false);}}>Điền ô trống từ ORIGO (tự khai)</button>}
       {option.fields.map(field => <label key={field}>{fieldLabels[field]}
         <input inputMode="numeric" maxLength={4} value={inputs[field] ?? ''}
           onChange={event => {setInputs(previous => ({...previous, [field]:event.target.value})); setConfirmed(false);}}
@@ -49,7 +57,7 @@ export default function EligibilityComparisonPanel({year}: {year: number}) {
         <small>{rule.locator} · Rà soát: {rule.reviewedOn} · Mã quy tắc: {rule.id}</small>
         <a href={rule.sourceUrl} target="_blank" rel="noopener noreferrer">Xem quy định gốc ↗</a>
       </li>)}</ul>
-      <p>Không đánh giá tổng thể khả năng đủ điều kiện hoặc trúng tuyển, kể cả khi tất cả điều kiện đang kiểm tra đều khớp. Giá trị dự kiến không chứng minh sự kiện đã xảy ra. Không lưu thông tin vừa nhập.</p>
+      <p>Không đánh giá tổng thể khả năng đủ điều kiện hoặc trúng tuyển, kể cả khi tất cả điều kiện đang kiểm tra đều khớp. Giá trị dự kiến không chứng minh sự kiện đã xảy ra. Không lưu thông tin vừa nhập tại ATLAS; dữ liệu chuyển từ ORIGO chỉ tồn tại trong phiên hiện tại.</p>
     </div>}
   </section>;
 }
