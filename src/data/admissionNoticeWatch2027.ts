@@ -54,6 +54,12 @@ export const admissionNotices2027: readonly AdmissionNotice2027[] = [
   {"institutionId":"hus","year":2027,"sourceUrl":"https://hus.vnu.edu.vn/thong-bao/dao-tao-tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-du-kien-146058","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy dự kiến; chưa nhập công thức quy đổi hoặc điều kiện chương trình."},
   {"institutionId":"uet","year":2027,"sourceUrl":"https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy 2027; có thể được điều chỉnh theo hướng dẫn chính thức."},
   {"institutionId":"ueh","year":2027,"sourceUrl":"https://ueh.edu.vn/tuyen-sinh/dai-hoc-chinh-quy-2027-ueh-cong-bo-phuong-thuc-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-nang-cao-yeu-cau-ngoai-ngu-dau-vao-79685","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Công bố phương thức chính quy khóa 53; không nhầm với văn bằng hai hoặc liên thông."},
+  {"institutionId":"hust","year":2027,"sourceUrl":"https://hust.edu.vn/vi/tuyen-sinh/dai-hoc/thong-tin-tuyen-sinh-dai-hoc-nam-2027-651881.html","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Phương án dự kiến công bố ngày 01/12/2026; cần kiểm tra các điều chỉnh tiếp theo trước khi áp dụng."},
+  {"institutionId":"uel","year":2027,"sourceUrl":"https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo ngày 31/12/2026; chỉ tiêu dự kiến và công thức theo từng phương thức cần đối chiếu."},
+  {"institutionId":"ump","year":2027,"sourceUrl":"https://admin.ump.edu.vn/uploads/ckeditor/files/Truong/DaoTaoDaiHoc/TuyenSinh/2027/6461_31122026_Thongtintuyensinh2027.pdf","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Văn bản 6461/TTTS-ĐHYD ngày 31/12/2026, nhận diện qua văn bản trích xuất; cần kiểm tra trực quan PDF trước khi nhập số liệu."},
+  {"institutionId":"vnuump","year":2027,"sourceUrl":"https://ump.vnu.edu.vn/article-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-(hinh-thuc-dao-tao-chinh-quy)-19879-3439.html","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy 2027 của Trường Đại học Y Dược – ĐHQGHN; không nhầm với Đại học Y Dược TP.HCM."},
+  {"institutionId":"vju","year":2027,"sourceUrl":"https://vju.ac.vn/ttts2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Cổng thông tin tuyển sinh 2027, văn bản kèm công văn 2020/ĐHVN-ĐT; kiểm tra phụ lục trước khi nhập dữ liệu."},
+  {"institutionId":"dthu","year":2027,"sourceUrl":"https://qao.dthu.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-chinh-quy-nam-2027-cua-truong-dai-hoc-dong-thap-ky-hieu-truong-spd-1927","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo của Phòng Bảo đảm chất lượng; phân biệt ngành đại học, cao đẳng và ngành dự kiến tuyển mới."},
 ];
 
 /** Separate review queue; no writes and no mutation of the curated registry. */
@@ -82,6 +88,12 @@ export function buildAdmissionNoticeWatch2027(
     hus: "hus.vnu.edu.vn",
     uet: "uet.vnu.edu.vn",
     ueh: "ueh.edu.vn",
+    hust: "hust.edu.vn",
+    uel: "uel.edu.vn",
+    ump: "ump.edu.vn",
+    vnuump: "ump.vnu.edu.vn",
+    vju: "vju.ac.vn",
+    dthu: "dthu.edu.vn",
   };
   const byId = new Map<string, AdmissionNotice2027>();
   for (const notice of notices) {
