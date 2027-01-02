@@ -38,6 +38,22 @@ export const admissionNotices2027: readonly AdmissionNotice2027[] = [
     sourceStatus: "PUBLISHED_NOTICE", reviewedOn: "2027-01-02",
     note: "Thông tin tuyển sinh hệ chính quy năm 2027 trên cổng Đại học Huế. Cần đối chiếu từng trường thành viên và chương trình trước khi nhập dữ liệu chi tiết.",
   },
+  {"institutionId":"ftu","year":2027,"sourceUrl":"https://qldt.ftu.edu.vn/thong-tin-tuyen-sinh-trinh-do-dai-hoc-hinh-thuc-dao-tao-chinh-quy-nam-2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Quyết định 5888/QĐ-ĐHNT ngày 30/12/2026; cần đối chiếu toàn văn theo cơ sở và chương trình."},
+  {"institutionId":"uit","year":2027,"sourceUrl":"https://tuyensinh.uit.edu.vn/2027-thong-tin-tuyen-sinh-trinh-do-dai-hoc-chinh-quy-nam-2027","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy kèm Quyết định 1840/QĐ-ĐHCNTT ngày 29/12/2026; không dùng thông báo đào tạo từ xa."},
+  {"institutionId":"tdtu","year":2027,"sourceUrl":"https://admission.tdtu.edu.vn/dai-hoc/tuyen-sinh/phuong-thuc-tuyen-sinh-2027","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo phương thức 2027; tách chương trình, phân hiệu Khánh Hòa và phụ lục còn cập nhật."},
+  {"institutionId":"ptit","year":2027,"sourceUrl":"https://tuyensinh.ptit.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027/","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo ngày 31/12/2026 ghi rõ dự kiến; tách BVH và BVS, chờ đề án chi tiết."},
+  {"institutionId":"haui","year":2027,"sourceUrl":"https://haui.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-nam-2027","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin tuyển sinh 2027; cần rà soát điều kiện riêng từng chương trình."},
+  {"institutionId":"ued","year":2027,"sourceUrl":"https://tuyensinh.ued.udn.vn/index.php/2026/12/30/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027/","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo ngày 30/12/2026 ghi dự kiến; giữ riêng khối đào tạo giáo viên và thi năng khiếu."},
+  {"institutionId":"vnuis","year":2027,"sourceUrl":"https://www.is.vnu.edu.vn/truong-quoc-te-thong-bao-thong-tin-du-kien-tuyen-sinh-dhcq-nam-2027/","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin dự kiến theo nhóm chương trình cấp bằng và liên kết quốc tế."},
+  {"institutionId":"qnu","year":2027,"sourceUrl":"https://tuyensinh.qnu.edu.vn/vi/tuyen-sinh-dai-hoc-chinh-quy-2027/tb-4395-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-cua-truong-dai-hoc-quy-nhon-0622","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông báo 4395/TB-ĐHQN ngày 29/12/2026; chờ rà soát toàn văn về ngành, điều kiện và chi phí."},
+  {"institutionId":"vnuued","year":2027,"sourceUrl":"https://www.education.vnu.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy 2027; tách điều kiện đào tạo giáo viên và ngoài sư phạm."},
+  {"institutionId":"hvnh","year":2027,"sourceUrl":"https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/Thong-tin-tuyen-sinh-Dai-hoc-chinh-quy-nam-2027-4201.html","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy năm 2027, không lấy phương án hội nghị làm quy tắc cuối."},
+  {"institutionId":"usshhn","year":2027,"sourceUrl":"https://tuyensinh.ussh.edu.vn/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2027-cua-truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dhqghn.html","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Quyết định 8355/QĐ-XHNV ngày 30/12/2026; mã xét tuyển 2027 thay đổi, không ghép tự động mã cũ."},
+  {"institutionId":"ueb","year":2027,"sourceUrl":"https://ueb.edu.vn/Tin-Tuc/UEB/thong-tin-tuyen-sinh-dai-hoc-nam-2027-cua-truong-dai-hoc-kinh-te-dai-hoc-quoc-gia-ha-noi/47782","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin 2027; rà soát đối tượng và quy định điểm cộng trước khi chuẩn hóa."},
+  {"institutionId":"ufm","year":2027,"sourceUrl":"https://fot.ufm.edu.vn/ufm-2027-du-kien-mo-5-nganh-dao-tao-moi-tuyen-sinh-9-700-chi-tieu-2343.html","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Bài trên website khoa thuộc trường ghi rõ phương án dự kiến; cần đối chiếu thông báo cấp trường."},
+  {"institutionId":"hus","year":2027,"sourceUrl":"https://hus.vnu.edu.vn/thong-bao/dao-tao-tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-du-kien-146058","sourceStatus":"PROVISIONAL_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy dự kiến; chưa nhập công thức quy đổi hoặc điều kiện chương trình."},
+  {"institutionId":"uet","year":2027,"sourceUrl":"https://tuyensinh.uet.vnu.edu.vn/ban-nen-biet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027/","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Thông tin chính quy 2027; có thể được điều chỉnh theo hướng dẫn chính thức."},
+  {"institutionId":"ueh","year":2027,"sourceUrl":"https://ueh.edu.vn/tuyen-sinh/dai-hoc-chinh-quy-2027-ueh-cong-bo-phuong-thuc-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-nang-cao-yeu-cau-ngoai-ngu-dau-vao-79685","sourceStatus":"PUBLISHED_NOTICE","reviewedOn":"2027-01-02","note":"Công bố phương thức chính quy khóa 53; không nhầm với văn bằng hai hoặc liên thông."},
 ];
 
 /** Separate review queue; no writes and no mutation of the curated registry. */
@@ -50,6 +66,22 @@ export function buildAdmissionNoticeWatch2027(
   const hosts: Record<string, string> = {
     neu: "neu.edu.vn", ctump: "ctump.edu.vn",
     hnue: "hnue.edu.vn", hueuni: "hueuni.edu.vn",
+    ftu: "ftu.edu.vn",
+    uit: "uit.edu.vn",
+    tdtu: "tdtu.edu.vn",
+    ptit: "ptit.edu.vn",
+    haui: "haui.edu.vn",
+    ued: "ued.udn.vn",
+    vnuis: "is.vnu.edu.vn",
+    qnu: "qnu.edu.vn",
+    vnuued: "education.vnu.edu.vn",
+    hvnh: "hvnh.edu.vn",
+    usshhn: "ussh.edu.vn",
+    ueb: "ueb.edu.vn",
+    ufm: "ufm.edu.vn",
+    hus: "hus.vnu.edu.vn",
+    uet: "uet.vnu.edu.vn",
+    ueh: "ueh.edu.vn",
   };
   const byId = new Map<string, AdmissionNotice2027>();
   for (const notice of notices) {
@@ -74,7 +106,7 @@ export function buildAdmissionNoticeWatch2027(
       sourceStatus: n?.sourceStatus ?? "NOT_REVIEWED_IN_THIS_BATCH",
       reviewedOn: n?.reviewedOn ?? null,
       nextAction: n ? "REVIEW_NOTICE_AND_ATTACHMENTS" : "FIND_OFFICIAL_2027_NOTICE",
-      note: n?.note ?? "Chưa rà soát trong đợt này; không kết luận trường chưa công bố.",
+      note: n?.note ?? "Chưa có thông báo được ghi nhận trong đợt này; không kết luận trường chưa công bố.",
     };
   });
   return {
