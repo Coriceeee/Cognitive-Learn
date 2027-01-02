@@ -35,7 +35,7 @@ export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checke
         <div><strong>{scholarshipCountryOptions.length}</strong><small>quốc gia có nguồn tham khảo</small></div>
         <div><strong>0</strong><small>học bổng đã xác nhận đang nhận hồ sơ</small></div>
       </div>
-      <p className="cla-scholarship-hint" role="status">Ngày rà soát được ghi riêng trên từng hồ sơ. Hạn nộp và tính mở của kỳ tuyển phải kiểm tra trực tiếp tại nguồn; một số hồ sơ là đợt đã qua.</p>
+      <p className="cla-scholarship-hint" role="status">Ngày rà soát nguồn: ghi riêng trên từng hồ sơ. Hạn nộp và tính mở của kỳ tuyển phải kiểm tra trực tiếp tại nguồn; một số hồ sơ là đợt đã qua.</p>
       <div className="cla-scholarship-list">
         {matches.map(item => {
           const isExpanded = expandedId === item.id;
@@ -54,7 +54,7 @@ export default function HavenScholarshipExplorer({ moduleLabel = "HAVEN", checke
             <p>{item.focus}</p>
             <div className="cla-scholarship-source">
               <strong>Căn cứ nguồn:</strong> <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceLabel} ↗</a>
-              <span>Đã rà soát {item.reviewedDate}</span>
+              <span>Ngày rà soát nguồn: {item.reviewedDate}</span>
             </div>
             <button className="cla-scholarship-expand" type="button" aria-expanded={isExpanded}
               onClick={() => setExpandedId(isExpanded ? null : item.id)}>
