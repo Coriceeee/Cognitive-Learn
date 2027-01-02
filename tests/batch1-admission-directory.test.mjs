@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {summarizeNationalAdmissionUnits} from "../src/lib/nationalInstitutionCatalog.ts";
+import {nationalAdmissionUnitSource} from "../src/data/nationalAdmissionUnits2026.ts";
 import {
   admissionYears, admissionYearOptions, admissionCoverageYears, officialUniversities, officialAdmissionRegistryMeta,
   getAdmissionYearStatus, findOfficialUniversities,
@@ -37,7 +39,18 @@ test("Batch 1 CP141 exposes the official Ministry snapshot separately from the p
   assert.match(ui,/summarizeNationalAdmissionUnits/);
   assert.match(ui,/snapshotEntries/);
   assert.match(ui,/Chỉ xác nhận có tên trong nguồn Bộ/);
-  assert.match(ui,/chưa phải danh sách đủ 405 đơn vị/);
+  assert.match(ui,/ministrySummary\.snapshotEntries !== ministrySummary\.sourceReportedUnits/);
+  assert.match(ui,/ministrySummary\.sourceComplete/);
+  assert.match(ui,/đã nhập đủ số dòng theo tổng số công bố/);
+  assert.match(ui,/chưa đối chiếu độc lập toàn bộ nguồn/);
+  assert.match(ui,/nationalAdmissionUnitSource\.sourceAsOf/);
+
+  const snapshot=summarizeNationalAdmissionUnits();
+  assert.equal(snapshot.snapshotEntries,405);
+  assert.equal(snapshot.sourceReportedUnits,405);
+  assert.equal(snapshot.sourceComplete,false);
+  assert.equal(snapshot.nationalDenominator,null);
+  assert.equal(nationalAdmissionUnitSource.sourceAsOf,"2026-12-24");
 });
 
 test("Batch 1 CP141 institution discovery remains a partial survey index, not a national denominator",()=>{

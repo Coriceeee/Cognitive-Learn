@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { nationalAdmissionUnitSource } from "../../../data/nationalAdmissionUnits2026";
 import StructuredAdmissionEvidencePanel from "./StructuredAdmissionEvidencePanel";
 import { buildAdmissionNoticeWatch2027 } from "../../../data/admissionNoticeWatch2027";
 import {
@@ -118,8 +119,8 @@ export default function OfficialAdmissionsExplorer() {
       <StructuredAdmissionEvidencePanel year={year} />
       <section className="cla-source-coverage" id="atlas-ministry-unit-directory" aria-labelledby="atlas-ministry-unit-directory-title">
         <h2 id="atlas-ministry-unit-directory-title">Danh mục đơn vị tuyển sinh của Bộ GD&amp;ĐT</h2>
-        <p>Snapshot từ cổng tuyển sinh Bộ GD&amp;ĐT ngày {officialMoetDirectorySource.asOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
-        <p className="cla-source-caution" role="note">{ministrySummary.sourceComplete ? "Snapshot CLA đã nhập đủ dòng theo tổng số công bố của nguồn tại thời điểm chụp." : "Snapshot CLA chưa đủ dòng theo tổng số công bố của nguồn."} Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
+        <p>Bản sao danh mục cổng tuyển sinh Bộ GD&amp;ĐT ngày {nationalAdmissionUnitSource.sourceAsOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
+        <p className="cla-source-caution" role="note">{ministrySummary.snapshotEntries !== ministrySummary.sourceReportedUnits ? "Số dòng snapshot CLA chưa khớp tổng số công bố của nguồn." : ministrySummary.sourceComplete ? "Snapshot CLA đã nhập đủ dòng theo tổng số công bố của nguồn tại thời điểm chụp." : "Snapshot CLA đã nhập đủ số dòng theo tổng số công bố, nhưng chưa đối chiếu độc lập toàn bộ nguồn."} Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
         <label>Tìm theo mã đơn vị hoặc tên cơ sở
           <input type="search" maxLength={120} value={ministryQuery} onChange={event => setMinistryQuery(event.target.value)} placeholder="Ví dụ: BKA, C05, dbdhss, YHB-THC…" />
         </label>
