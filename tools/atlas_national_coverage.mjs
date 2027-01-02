@@ -5,6 +5,8 @@ import {institutionDiscovery,institutionDiscoverySummary,officialMoetDirectorySo
 import {institutionDiscoverySource} from '../src/data/institutionDiscovery2026.ts';
 import {officialUniversities} from '../src/data/officialAdmissionSources.ts';
 import {buildAdmissionNoticeWatch2027} from '../src/data/admissionNoticeWatch2027.ts';
+import {structuredEvidenceSummary} from '../src/data/structuredAdmissionEvidence.ts';
+const structuredEvidencePilot=structuredEvidenceSummary();
 const noticeWatch2027=buildAdmissionNoticeWatch2027(officialUniversities);
 const local=auditNationalCoverage();
 const admissionEvidence=buildAdmissionEvidenceCoverage();
@@ -67,5 +69,5 @@ if(arg>=0){
  };
 }
 mkdirSync('reports/evidence',{recursive:true});
-writeFileSync('reports/evidence/cla_atlas_national_coverage.json',JSON.stringify({local,inventory,discovery,admissionEvidence,noticeWatch2027},null,2)+'\n');
+writeFileSync('reports/evidence/cla_atlas_national_coverage.json',JSON.stringify({local,inventory,discovery,admissionEvidence,noticeWatch2027,structuredEvidencePilot},null,2)+'\n');
 console.log(JSON.stringify({noticeWatch2027:{...noticeWatch2027,rows:undefined},summary:local.summary,openSlots:local.tasks.length,inventory,discovery:{...discovery,queue:discovery.queue.length},admissionEvidence:{summary:admissionEvidence.summary,openTasks:admissionEvidence.tasks.length,taskCountsByFacet:admissionEvidence.taskCountsByFacet,schemaGaps:admissionEvidence.schemaGaps}},null,2));

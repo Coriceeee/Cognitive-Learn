@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import StructuredAdmissionEvidencePanel from "./StructuredAdmissionEvidencePanel";
 import { buildAdmissionNoticeWatch2027 } from "../../../data/admissionNoticeWatch2027";
 import {
   admissionYearOptions, findOfficialUniversities, getAdmissionYearStatus, methodLabels, officialUniversities,
@@ -114,6 +115,7 @@ export default function OfficialAdmissionsExplorer() {
         })}
       </div>
       {results.length === 0 && <p className="cla-source-empty">Chưa có trường được xác minh cho bộ lọc này. Thử tìm lĩnh vực rộng hơn; không có kết quả không có nghĩa ngành/trường không tuyển.</p>}
+      <StructuredAdmissionEvidencePanel year={year} />
       <section className="cla-source-coverage" id="atlas-ministry-unit-directory" aria-labelledby="atlas-ministry-unit-directory-title">
         <h2 id="atlas-ministry-unit-directory-title">Danh mục đơn vị tuyển sinh của Bộ GD&amp;ĐT</h2>
         <p>Snapshot từ cổng tuyển sinh Bộ GD&amp;ĐT ngày {officialMoetDirectorySource.asOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
