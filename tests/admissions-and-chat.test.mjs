@@ -59,7 +59,7 @@ test("CP25-06: Discovery matches year/method without inventing unsupported metho
   assert.equal(findOfficialUniversities("GMO-UNKNOWN", 2026).length, 0);
 });
 test("CP25-07: International requirements have direct official endpoints and certifications", () => {
-  assert.equal(internationalRoutes.length, 7);
+  assert.equal(internationalRoutes.length, 12);
   for (const route of internationalRoutes) {
     assert.match(route.governmentSource, /^https:\/\//);
     assert.ok(route.certificates.length >= 1 && route.scholarshipDocuments.length >= 2);
@@ -414,3 +414,29 @@ test("CAREER-02: specific admission facts and their dependent follow-ups still r
   ], answer), true);
 });
 
+
+test("International route expansion keeps country-specific sources, dates and ISO identity separate", () => {
+  const codes = internationalRoutes.map(r => r.isoCode);
+  assert.equal(new Set(codes).size, 12);
+  const added = {
+    CA: ["www.educanada.ca", "you.ubc.ca"],
+    FR: ["www.campusfrance.org", "www.sciencespo.fr"],
+    NL: ["studyinnl.org", "www.utwente.nl"],
+    FI: ["www.studyinfinland.fi", "www.aalto.fi"],
+    NZ: ["www.studywithnewzealand.govt.nz", "www.auckland.ac.nz"],
+  };
+  for (const [iso, hosts] of Object.entries(added)) {
+    const route = internationalRoutes.find(r => r.isoCode === iso);
+    assert.ok(route);
+    assert.ok(findCountry(iso));
+    assert.equal(route.sourceCheckedOn, "2027-01-02");
+    assert.equal(new URL(route.governmentSource).hostname, hosts[0]);
+    assert.equal(new URL(route.targetInstitutions[0].admissionsUrl).hostname, hosts[1]);
+    assert.ok(route.academic.length > 0 && route.certificates.length > 0 && route.scholarshipDocuments.length >= 2);
+  }
+  assert.equal(internationalRoutes.some(r => r.isoCode === "VN"), false);
+  assert.equal(internationalRoutes.some(r => r.isoCode === "BR"), false);
+  const ui = readFileSync(new URL("../src/page/study-abroad/StudyAbroadPage.tsx", import.meta.url), "utf8");
+  assert.match(ui, /selectedRoute\.sourceCheckedOn/);
+  assert.match(ui, /không tự động cập nhật/);
+});
