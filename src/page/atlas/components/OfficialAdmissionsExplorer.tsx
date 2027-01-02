@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
+import { buildAdmissionNoticeWatch2027 } from "../../../data/admissionNoticeWatch2027";
 import {
   admissionYearOptions, findOfficialUniversities, getAdmissionYearStatus, methodLabels, officialUniversities,
   type AdmissionMethodTag, type AdmissionYear,
 } from "../../../data/officialAdmissionSources";
 import {
-  institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions,
+  institutionDiscoverySource, institutionDiscoverySummary, searchInstitutions, foldInstitution,
   officialMoetDirectorySource, vocationalProgrammeCatalogSource,
 } from "../../../lib/institutionDiscovery";
 import {
@@ -22,6 +23,15 @@ export default function OfficialAdmissionsExplorer() {
   const [directoryScope, setDirectoryScope] = useState<"ALL" | "REGISTRY_SOURCE" | "DISCOVERY_ONLY">("ALL");
   const [showAllDirectory, setShowAllDirectory] = useState(false);
   const [ministryQuery, setMinistryQuery] = useState("");
+  const [noticeQuery, setNoticeQuery] = useState("");
+  const [noticeScope, setNoticeScope] = useState<"ALL" | "PUBLISHED_NOTICE" | "PROVISIONAL_NOTICE" | "NOT_REVIEWED_IN_THIS_BATCH">("ALL");
+  const [showAllNotices, setShowAllNotices] = useState(false);
+  const noticeWatch = useMemo(() => buildAdmissionNoticeWatch2027(officialUniversities), []);
+  const noticeRows = useMemo(() => {
+    const q = foldInstitution(noticeQuery);
+    return noticeWatch.rows.filter(row => (noticeScope === "ALL" || row.sourceStatus === noticeScope) &&
+      (!q || foldInstitution(row.institutionName + " " + row.institutionId).includes(q)));
+  }, [noticeWatch, noticeQuery, noticeScope]);
   const results = useMemo(() => findOfficialUniversities(field, year, method), [field, year, method]);
   const yearStatus = getAdmissionYearStatus(year);
   const directoryRows = useMemo(() => searchInstitutions(directoryQuery, directoryScope), [directoryQuery, directoryScope]);
@@ -53,6 +63,35 @@ export default function OfficialAdmissionsExplorer() {
           </select>
         </label>
       </div>
+      {year === 2027 && <section className="cla-source-coverage" id="atlas-notice-watch-2027" aria-labelledby="atlas-notice-watch-title">
+        <h2 id="atlas-notice-watch-title">Thông báo tuyển sinh 2027</h2>
+        <p>Đã ghi nhận {noticeWatch.noticesLocated}/{noticeWatch.registryInstitutions} trường trong danh mục chọn lọc: {noticeWatch.publishedNotices} thông báo công bố và {noticeWatch.provisionalNotices} phương án dự kiến. Đây là các nguồn để bạn đọc trực tiếp, chưa phải dữ liệu đủ điều kiện xét tuyển trong CLA.</p>
+        <p className="cla-source-caution">Thông báo có thể thay đổi; chỉ tiêu dự kiến không phải chỉ tiêu cuối cùng. Danh sách dưới đây tìm theo tên trường, không dùng bộ lọc phương thức ở trên và không được dùng để tính điểm hoặc xác suất trúng tuyển.</p>
+        <div className="cla-explorer-filters">
+          <label>Tìm trường có thông báo
+            <input type="search" maxLength={120} value={noticeQuery} onChange={e => {setNoticeQuery(e.target.value);setShowAllNotices(false);}} placeholder="Ví dụ: Đồng Tháp, HUST, Y Dược…" />
+          </label>
+          <label>Trạng thái nguồn
+            <select value={noticeScope} onChange={e => {setNoticeScope(e.target.value as typeof noticeScope);setShowAllNotices(false);}}>
+              <option value="ALL">Tất cả trường đang theo dõi</option>
+              <option value="PUBLISHED_NOTICE">Thông báo đã công bố</option>
+              <option value="PROVISIONAL_NOTICE">Phương án dự kiến</option>
+              <option value="NOT_REVIEWED_IN_THIS_BATCH">Chưa ghi nhận thông báo</option>
+            </select>
+          </label>
+        </div>
+        <p className="cla-source-count" role="status">{noticeRows.length} trường khớp bộ lọc thông báo.</p>
+        <ul className="cla-institution-directory">
+          {(showAllNotices ? noticeRows : noticeRows.slice(0,8)).map(row => <li key={row.institutionId}>
+            <strong>{row.institutionName}</strong>
+            <small>{row.sourceStatus === "PUBLISHED_NOTICE" ? "Thông báo đã công bố" : row.sourceStatus === "PROVISIONAL_NOTICE" ? "Phương án dự kiến" : "Chưa ghi nhận thông báo 2027"}{row.reviewedOn ? " · Ghi nhận nguồn: " + row.reviewedOn : ""}</small>
+            <small>{row.note}</small>
+            <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">{row.sourceStatus === "NOT_REVIEWED_IN_THIS_BATCH" ? "Kiểm tra cổng trường" : "Đọc thông báo gốc 2027"} ↗</a>
+          </li>)}
+        </ul>
+        {noticeRows.length === 0 && <p className="cla-source-empty">Không có kết quả theo bộ lọc; không có nghĩa trường chưa công bố.</p>}
+        {noticeRows.length > 8 && <button type="button" className="cla-study-jump" onClick={() => setShowAllNotices(v => !v)}>{showAllNotices ? "Thu gọn" : `Hiển thị toàn bộ ${noticeRows.length} trường`}</button>}
+      </section>}
       <p className="cla-source-count" role="status">{results.length} / {officialUniversities.length} trường có nguồn phù hợp trong danh mục đã xác minh. Đây chưa phải danh mục toàn bộ các đại học Việt Nam.</p>
       <div className="cla-source-cards">
         {results.map(university => {
@@ -78,7 +117,7 @@ export default function OfficialAdmissionsExplorer() {
       <section className="cla-source-coverage" id="atlas-ministry-unit-directory" aria-labelledby="atlas-ministry-unit-directory-title">
         <h2 id="atlas-ministry-unit-directory-title">Danh mục đơn vị tuyển sinh của Bộ GD&amp;ĐT</h2>
         <p>Snapshot từ cổng tuyển sinh Bộ GD&amp;ĐT ngày {officialMoetDirectorySource.asOf}: đã nhập <strong>{ministrySummary.snapshotEntries}/{ministrySummary.sourceReportedUnits} dòng đơn vị</strong>. Trong snapshot hiện có {ministrySummary.higherEducationUnits} đơn vị đại học/học viện, {ministrySummary.collegeUnits} đơn vị cao đẳng, {ministrySummary.unclassifiedUnits} đơn vị chưa phân loại và {ministrySummary.campusUnits} đơn vị được ghi nhận là cơ sở/phân hiệu.</p>
-        <p className="cla-source-caution" role="note">Danh mục trong CLA hiện chỉ là snapshot một phần, chưa phải danh sách đủ 405 đơn vị. Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
+        <p className="cla-source-caution" role="note">{ministrySummary.sourceComplete ? "Snapshot CLA đã nhập đủ dòng theo tổng số công bố của nguồn tại thời điểm chụp." : "Snapshot CLA chưa đủ dòng theo tổng số công bố của nguồn."} Tổng số của Bộ là số đơn vị tuyển sinh, không đồng nghĩa số trường độc lập. Có tên/mã trong danh mục không chứng minh trường đang tuyển một ngành hoặc phương thức cụ thể trong năm đang chọn. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục gốc của Bộ ↗</a></p>
         <label>Tìm theo mã đơn vị hoặc tên cơ sở
           <input type="search" maxLength={120} value={ministryQuery} onChange={event => setMinistryQuery(event.target.value)} placeholder="Ví dụ: BKA, C05, dbdhss, YHB-THC…" />
         </label>
@@ -92,13 +131,13 @@ export default function OfficialAdmissionsExplorer() {
             <small>Chỉ xác nhận có tên trong nguồn Bộ · chưa xác minh ngành tuyển sinh theo năm.</small>
           </li>)}
         </ul>
-        {ministryRows.length === 0 && <p className="cla-source-empty">Không tìm thấy mã hoặc tên trong 20 dòng snapshot hiện có. Điều này không có nghĩa đơn vị không nằm trong danh mục đầy đủ của Bộ.</p>}
+        {ministryRows.length === 0 && <p className="cla-source-empty">Không tìm thấy mã hoặc tên trong {ministrySummary.snapshotEntries} dòng snapshot hiện có. Điều này không có nghĩa đơn vị không nằm trong danh mục đầy đủ của Bộ.</p>}
       </section>
       <section className="cla-source-coverage" id="atlas-institution-directory" aria-labelledby="atlas-institution-directory-title">
         <h2 id="atlas-institution-directory-title">Danh mục cơ sở đại học đang đối chiếu</h2>
         <p>Danh mục này có {directorySummary.surveyEntries} tên cơ sở từ khảo sát Bộ GD&amp;ĐT tại thời điểm {institutionDiscoverySource.asOf}; {directorySummary.explicitlyLinked} tên đã được liên kết tường minh với registry nguồn của CLA, {directorySummary.discoveryOnly} tên mới ở mức phát hiện. Đây là danh sách khảo sát một phần, không phải mẫu số toàn quốc và không bao gồm đầy đủ các trường cao đẳng.</p>
         <p><a href={institutionDiscoverySource.url} target="_blank" rel="noopener noreferrer">{institutionDiscoverySource.label} ↗</a>. Danh sách được chép từ văn bản PDF; chưa có xác minh trực quan từng trang và không được dùng như mã trường hay bằng chứng tuyển sinh.</p>
-        <p>Cổng tuyển sinh Bộ GD&amp;ĐT hiển thị tổng số <strong>{officialMoetDirectorySource.reportedUnits} đơn vị</strong> tại thời điểm {officialMoetDirectorySource.asOf}. CLA chưa nhập và đối chiếu độc lập đủ danh sách này; con số của cổng Bộ không được dùng làm số bản ghi đã tích hợp trong CLA. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục chính thức của Bộ ↗</a></p>
+        <p>Cổng tuyển sinh Bộ GD&amp;ĐT hiển thị tổng số <strong>{officialMoetDirectorySource.reportedUnits} đơn vị</strong> tại thời điểm {officialMoetDirectorySource.asOf}. CLA đã nhập {ministrySummary.snapshotEntries} dòng từ snapshot nguồn; chưa xác minh độc lập từng định danh hoặc tình trạng pháp lý. <a href={officialMoetDirectorySource.url} target="_blank" rel="noopener noreferrer">Mở danh mục chính thức của Bộ ↗</a></p>
         <p>Đối với trường cao đẳng và giáo dục nghề nghiệp, cần đối chiếu mã ngành/nghề theo <a href={vocationalProgrammeCatalogSource.url} target="_blank" rel="noopener noreferrer">{vocationalProgrammeCatalogSource.name}</a>, có hiệu lực từ {vocationalProgrammeCatalogSource.effectiveFrom}; không tự động dùng mã ngành cũ nếu chưa có bảng chuyển đổi.</p>
         <div className="cla-explorer-filters">
           <label>Tìm cơ sở đào tạo
@@ -125,9 +164,9 @@ export default function OfficialAdmissionsExplorer() {
         <p className="cla-source-caution">Các cơ sở chỉ có tên trong danh sách khám phá chưa được coi là đã có ngành, mã ngành, phương thức, tổ hợp, chỉ tiêu hoặc điểm chuẩn đã xác minh. Danh mục cao đẳng cần được đối chiếu từ một nguồn chính thức riêng.</p>
       </section>
       <div className="cla-compare-toggle">
-        <label><input type="checkbox" checked={compareAll} onChange={event => setCompareAll(event.target.checked)} /> Hiển thị nguồn ba năm của từng trường để so sánh thay đổi</label>
+        <label><input type="checkbox" checked={compareAll} onChange={event => setCompareAll(event.target.checked)} /> Hiển thị nguồn các năm của từng trường để so sánh thay đổi</label>
       </div>
-      {compareAll && <div className="cla-source-compare" role="region" aria-label="Bảng đối chiếu 3 năm" tabIndex={0}>
+      {compareAll && <div className="cla-source-compare" role="region" aria-label="Bảng đối chiếu theo năm" tabIndex={0}>
         <table><thead><tr><th scope="col">Trường</th>{admissionYearOptions.map(y => <th scope="col" key={y}>Năm {y}</th>)}</tr></thead><tbody>
           {results.map(u => <tr key={u.id}><th scope="row">{u.name}</th>{admissionYearOptions.map(y => {
             const record = u.years.find(item => item.year === y);
