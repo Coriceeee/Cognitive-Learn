@@ -1,5 +1,5 @@
 /** Source-scoped pilot. No automatic admission eligibility, tuition transfer or award. */
-export const STRUCTURED_EVIDENCE_VERSION = 'cla-structured-admission-evidence-v2';
+export const STRUCTURED_EVIDENCE_VERSION = 'cla-structured-admission-evidence-v3';
 const uit = 'https://tuyensinh.uit.edu.vn/hoc-phi-hoc-bong';
 const hvnh = 'https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-4201.html';
 const qnu = 'https://tuyensinh.qnu.edu.vn/vi/tuyen-sinh-dai-hoc-chinh-quy-2027/tb-4395-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-cua-truong-dai-hoc-quy-nhon-0622';
@@ -7,7 +7,7 @@ const reviewedOn = '2027-01-02';
 export type TuitionEvidence = Readonly<{
   id: string; institutionId: string; institutionLabel: string; cohortYear: number; academicStartYear: number;
   programme: string; programmeLabel: string; currency: 'VND'; unit: 'ACADEMIC_YEAR';
-  amount: number; status: 'PUBLISHED_ESTIMATE' | 'PUBLISHED_AMOUNT'; sourceUrl: string; reviewedOn: string;
+  amount: number; status: 'PUBLISHED_ESTIMATE' | 'PUBLISHED_AMOUNT' | 'PUBLISHED_ANNUAL_AVERAGE'; sourceUrl: string; reviewedOn: string;
 }>;
 const uitTuition: readonly TuitionEvidence[] = (['STANDARD', 'ADVANCED'] as const).flatMap(programme =>
   (programme === 'STANDARD' ? [37000000,42000000,47000000,53000000] : [55000000,60000000,60000000,65000000])
@@ -15,7 +15,8 @@ const uitTuition: readonly TuitionEvidence[] = (['STANDARD', 'ADVANCED'] as cons
       academicStartYear: 2025+i, programme, programmeLabel: programme === 'STANDARD' ? 'Chương trình chuẩn' : 'Chương trình tiên tiến', currency: 'VND', unit: 'ACADEMIC_YEAR', amount,
       status: 'PUBLISHED_ESTIMATE', sourceUrl: uit, reviewedOn} as const)));
 
-// HCMUS: selected programme codes, first academic year of the 2026 intake only.
+// HCMUS: fee-table programme codes, first academic year of the 2026 intake only.
+// The anomalous source code 74240102 (Vật lý học) is withheld; no inferred replacement.
 const hcmusSource = 'https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/';
 const hcmusTuition = [
   ['7420101', 'Sinh học', 38600000],
@@ -28,7 +29,62 @@ const hcmusTuition = [
   ['7480107', 'Trí tuệ nhân tạo', 40500000],
   ['7520402', 'Kỹ thuật hạt nhân', 32600000],
   ['7140103', 'Công nghệ giáo dục', 35800000],
+  ["7420201", "Công nghệ sinh học", 38600000],
+  ["7420201_DKD", "Công nghệ sinh học — tăng cường tiếng Anh", 54600000],
+  ["7440102_DKD", "Vật lý học — tăng cường tiếng Anh", 50800000],
+  ["7440107", "Công nghệ vật lý điện tử và tin học", 38600000],
+  ["7440107_DKD", "Công nghệ vật lý điện tử và tin học — tăng cường tiếng Anh", 50800000],
+  ["74401a1", "Công nghệ bán dẫn", 38600000],
+  ["7440112", "Hóa học", 38600000],
+  ["7440112_DKD", "Hóa học — tăng cường tiếng Anh", 58900000],
+  ["7440122", "Khoa học vật liệu", 38600000],
+  ["7440122_DKD", "Khoa học vật liệu — tăng cường tiếng Anh", 54600000],
+  ["7440201", "Địa chất học", 32600000],
+  ["7440206", "Kinh tế đất đai", 38600000],
+  ["7440228", "Hải dương học", 32600000],
+  ["7440228_DKD", "Hải dương học — tăng cường tiếng Anh", 45000000],
+  ["7440301", "Khoa học môi trường", 32600000],
+  ["7440301_DKD", "Khoa học môi trường — tăng cường tiếng Anh", 54600000],
+  ["7460101", "Toán học", 40500000],
+  ["7460112", "Toán ứng dụng", 40500000],
+  ["7460112_DKD", "Toán ứng dụng — tăng cường tiếng Anh", 50800000],
+  ["7460117", "Toán tin", 40500000],
+  ["7460117_DKD", "Toán tin — tăng cường tiếng Anh", 50800000],
+  ["7460201", "Thống kê", 40500000],
+  ["7510401_DKD", "Công nghệ kỹ thuật hóa học — tăng cường tiếng Anh", 59800000],
+  ["7510402", "Công nghệ vật liệu", 40500000],
+  ["7510402_DKD", "Công nghệ vật liệu — tăng cường tiếng Anh", 54600000],
+  ["7510406", "Công nghệ kỹ thuật môi trường", 32600000],
+  ["7520207", "Kỹ thuật điện tử – viễn thông", 40500000],
+  ["75202a1", "Thiết kế vi mạch", 40500000],
+  ["7520207_DKD", "Kỹ thuật điện tử – viễn thông — tăng cường tiếng Anh", 49000000],
+  ["7520403", "Vật lý y khoa", 37000000],
+  ["7520403_DKD", "Vật lý y khoa — tăng cường tiếng Anh", 50800000],
+  ["7520501", "Kỹ thuật địa chất", 32600000],
+  ["7850101", "Quản lý tài nguyên và môi trường", 32600000],
  ] as const;
+const ctuSource = 'https://tuyensinh.ctu.edu.vn/dai-hoc-chinh-quy/944-hoc-phi.html';
+// Annual averages for the 2026 intake; actual collection depends on credits.
+const ctuTuition = [
+  ["7220201", "Ngôn ngữ Anh", 28630000],
+  ["7220201C", "Ngôn ngữ Anh — chất lượng cao", 44000000],
+  ["7220201H", "Ngôn ngữ Anh — cơ sở Hậu Giang", 28630000],
+  ["7340101", "Quản trị kinh doanh", 28630000],
+  ["7340101C", "Quản trị kinh doanh — chất lượng cao", 44000000],
+  ["7340101H", "Quản trị kinh doanh — cơ sở Hậu Giang", 28630000],
+  ["7340301", "Kế toán", 28630000],
+  ["7340301S", "Kế toán — khu Sóc Trăng", 28630000],
+  ["7460108", "Khoa học dữ liệu", 32750000],
+  ["7480101", "Khoa học máy tính", 33400000],
+  ["7480103", "Kỹ thuật phần mềm", 33400000],
+  ["7480107", "Trí tuệ nhân tạo", 33400000],
+  ["7480201", "Công nghệ thông tin", 33400000],
+  ["7480201C", "Công nghệ thông tin — chất lượng cao", 44000000],
+  ["7480201H", "Công nghệ thông tin — cơ sở Hậu Giang", 33400000],
+  ["7480202", "An toàn thông tin", 33400000],
+  ["7510605", "Logistics và quản lý chuỗi cung ứng", 32750000],
+  ["7510605S", "Logistics và quản lý chuỗi cung ứng — khu Sóc Trăng", 32750000],
+] as const;
 export const tuitionEvidence: readonly TuitionEvidence[] = [
   ...uitTuition,
   ...hcmusTuition.map(([programme, programmeLabel, amount]) => ({
@@ -37,9 +93,16 @@ export const tuitionEvidence: readonly TuitionEvidence[] = [
     currency: 'VND', unit: 'ACADEMIC_YEAR', amount, status: 'PUBLISHED_AMOUNT',
     sourceUrl: hcmusSource, reviewedOn,
   } as const)),
+  ...ctuTuition.map(([programme, programmeLabel, amount]) => ({
+    id: `ctu:2026:${programme}:2026`, institutionId: 'ctu', institutionLabel: 'Đại học Cần Thơ',
+    cohortYear: 2026, academicStartYear: 2026, programme, programmeLabel,
+    currency: 'VND', unit: 'ACADEMIC_YEAR', amount, status: 'PUBLISHED_ANNUAL_AVERAGE',
+    sourceUrl: ctuSource, reviewedOn,
+  } as const)),
 ];
 export function tuitionStatusLabel(status: TuitionEvidence['status']) {
-  return status === 'PUBLISHED_ESTIMATE' ? 'Dự kiến' : 'Mức công bố trong nguồn';
+  return status === 'PUBLISHED_ESTIMATE' ? 'Dự kiến' : status === 'PUBLISHED_ANNUAL_AVERAGE'
+    ? 'Bình quân năm; thực thu theo tín chỉ' : 'Mức công bố trong nguồn';
 }
 export type TuitionQuery = {institutionId:string;cohortYear:number;academicStartYear:number;programme:string};
 /** Never substitute another cohort, programme or academic year. Estimates are not confirmed costs. */

@@ -40,7 +40,7 @@ test('historical award records are not annual cash or current eligibility',()=>{
 });
 test('source identity and no automatic promotion are explicit',()=>{
  const rows=[...tuitionEvidence,...eligibilityCriteria,...historicalAwardEvidence];
- assert.equal(new Set(rows.map(r=>r.id)).size,25);
- assert.ok(rows.every(r=>r.reviewedOn==='2027-01-02'&&['tuyensinh.uit.edu.vn','hvnh.edu.vn','tuyensinh.qnu.edu.vn','tuyensinh.hcmus.edu.vn'].includes(new URL(r.sourceUrl).hostname)));
- assert.deepEqual(structuredEvidenceSummary(),{version:'cla-structured-admission-evidence-v2',scope:'PILOT_ONLY',tuitionRows:18,eligibilityCriteria:5,historicalAwardRows:2,autoPromotedEligibility:0,autoAppliedTuition:0,autoAppliedAid:0,nationalDenominator:null});
+ assert.equal(new Set(rows.map(r=>r.id)).size,76);
+ assert.ok(rows.every(r=>r.reviewedOn==='2027-01-02'&&['tuyensinh.uit.edu.vn','hvnh.edu.vn','tuyensinh.qnu.edu.vn','tuyensinh.hcmus.edu.vn','tuyensinh.ctu.edu.vn'].includes(new URL(r.sourceUrl).hostname)));
+ assert.deepEqual(structuredEvidenceSummary(),{version:'cla-structured-admission-evidence-v3',scope:'PILOT_ONLY',tuitionRows:69,eligibilityCriteria:5,historicalAwardRows:2,autoPromotedEligibility:0,autoAppliedTuition:0,autoAppliedAid:0,nationalDenominator:null});
 });

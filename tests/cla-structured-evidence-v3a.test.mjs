@@ -6,7 +6,7 @@ import { buildSourcedTuitionScenario, tuitionIdFromSearch } from '../src/lib/sou
 const q = {institutionId:'hcmus',cohortYear:2026,academicStartYear:2026,programme:'7480107'};
 test('HCMUS source codes and published annual amounts are exact',()=>{
  const r=tuitionEvidence.filter(x=>x.institutionId==='hcmus');
- assert.deepEqual(Object.fromEntries(r.map(x=>[x.programme,x.amount])),{"7420101":38600000,"7420101_DKD":54600000,"7460108":40500000,"7460108_DKD":50800000,"7480101_TT":70000000,"7480201_DKD":49500000,"7480201_NN":40500000,"7480107":40500000,"7520402":32600000,"7140103":35800000});
+ assert.deepEqual(Object.fromEntries(r.filter(x=>["7420101","7420101_DKD","7460108","7460108_DKD","7480101_TT","7480201_DKD","7480201_NN","7480107","7520402","7140103"].includes(x.programme)).map(x=>[x.programme,x.amount])),{"7420101":38600000,"7420101_DKD":54600000,"7460108":40500000,"7460108_DKD":50800000,"7480101_TT":70000000,"7480201_DKD":49500000,"7480201_NN":40500000,"7480107":40500000,"7520402":32600000,"7140103":35800000});
  assert.ok(r.every(x=>x.cohortYear===2026&&x.academicStartYear===2026&&x.currency==='VND'&&x.unit==='ACADEMIC_YEAR'&&x.status==='PUBLISHED_AMOUNT'));
  assert.equal(tuitionStatusLabel('PUBLISHED_ESTIMATE'),'Dự kiến');
  assert.equal(tuitionStatusLabel('PUBLISHED_AMOUNT'),'Mức công bố trong nguồn');
