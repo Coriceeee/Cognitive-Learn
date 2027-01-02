@@ -1,0 +1,6 @@
+# Structured evidence V3A — 2027-01-02
+
+- HCMUS: official [2026 admissions page](https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/), section Học phí khóa 2026. Ten selected admission codes, VND for academic year 2026–2027 only. Published amounts are not verified individual invoices. No credit-to-year conversion; no extrapolation for other years. This is a selected subset, not complete school coverage.
+- HVNH: [2027 admissions page](https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2027-4201.html), sections 2.1(a) and 2.3(a). Exam year and V-SAT year are separate partial conditions, not eligibility decisions.
+- Preserves eight UIT tuition IDs, three prior condition IDs and two historical award IDs. Schema version v2; delivery V3A. 18 tuition records / 2 institutions, 5 partial conditions, 2 historical award records. No new active scholarship. No automatic eligibility or aid, no writes to Firestore or financial drafts, no national denominator. The original V1 inventory assertions are updated to the new counts; the old UIT schedule and ID behavior remain tested.
+- No production or browser acceptance is claimed. The remaining structured evidence gaps are not closed.

@@ -11,7 +11,7 @@ test('published estimates preserve exact cohort and academic year',()=>{
  assert.equal(findTuitionEvidence({...fee,institutionId:'hust'}),null); assert.equal(findTuitionEvidence({...fee,programme:'OTHER'}),null);
 });
 test('source tuition rows reproduce the two published schedules without overlap',()=>{
- assert.equal(tuitionEvidence.length,8); assert.equal(new Set(tuitionEvidence.map(r=>r.id)).size,8);
+ assert.equal(tuitionEvidence.filter(r=>r.institutionId==='uit').length,8); assert.equal(new Set(tuitionEvidence.map(r=>r.id)).size,tuitionEvidence.length);
  assert.deepEqual(tuitionEvidence.filter(r=>r.programme==='STANDARD').map(r=>r.amount),[37000000,42000000,47000000,53000000]);
  assert.deepEqual(tuitionEvidence.filter(r=>r.programme==='ADVANCED').map(r=>r.amount),[55000000,60000000,60000000,65000000]);
 });
@@ -40,7 +40,7 @@ test('historical award records are not annual cash or current eligibility',()=>{
 });
 test('source identity and no automatic promotion are explicit',()=>{
  const rows=[...tuitionEvidence,...eligibilityCriteria,...historicalAwardEvidence];
- assert.equal(new Set(rows.map(r=>r.id)).size,13);
- assert.ok(rows.every(r=>r.reviewedOn==='2027-01-02'&&['tuyensinh.uit.edu.vn','hvnh.edu.vn','tuyensinh.qnu.edu.vn'].includes(new URL(r.sourceUrl).hostname)));
- assert.deepEqual(structuredEvidenceSummary(),{version:'cla-structured-admission-evidence-v1',scope:'PILOT_ONLY',tuitionRows:8,eligibilityCriteria:3,historicalAwardRows:2,autoPromotedEligibility:0,autoAppliedTuition:0,autoAppliedAid:0,nationalDenominator:null});
+ assert.equal(new Set(rows.map(r=>r.id)).size,25);
+ assert.ok(rows.every(r=>r.reviewedOn==='2027-01-02'&&['tuyensinh.uit.edu.vn','hvnh.edu.vn','tuyensinh.qnu.edu.vn','tuyensinh.hcmus.edu.vn'].includes(new URL(r.sourceUrl).hostname)));
+ assert.deepEqual(structuredEvidenceSummary(),{version:'cla-structured-admission-evidence-v2',scope:'PILOT_ONLY',tuitionRows:18,eligibilityCriteria:5,historicalAwardRows:2,autoPromotedEligibility:0,autoAppliedTuition:0,autoAppliedAid:0,nationalDenominator:null});
 });
