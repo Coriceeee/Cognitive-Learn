@@ -40,6 +40,31 @@ export function validatePredictionInput(
     errors.push("Thiếu Cognitive Vector.");
   } else {
     for (const code of REQUIRED_DIMENSIONS) checkRange(`Chỉ báo ${code}`, input.cognitiveVector[code], 0, 100, errors);
+    // A full CognitiveVector can carry availability metadata even though the
+    // legacy scenario input type only requires numeric fields. Never promote
+    // its numeric missing-value placeholders to observations.
+    const vector = input.cognitiveVector as PredictionInput["cognitiveVector"] & {
+      availableDimensions?: unknown;
+      missingDimensions?: unknown;
+    };
+    if ("availableDimensions" in vector) {
+      const available = vector.availableDimensions;
+      if (!Array.isArray(available)) {
+        errors.push("Metadata chiều Cognitive khả dụng không hợp lệ.");
+      } else {
+        for (const code of REQUIRED_DIMENSIONS) {
+          if (available.filter(value => value === code).length !== 1) {
+            errors.push(`Thiếu hoặc trùng phép đo ${code} trong Cognitive Vector.`);
+          }
+        }
+      }
+    }
+    if ("missingDimensions" in vector) {
+      const missing = vector.missingDimensions;
+      if (!Array.isArray(missing) || missing.length !== 0) {
+        errors.push("Cognitive Vector còn chiều thiếu hoặc metadata thiếu không hợp lệ.");
+      }
+    }
   }
   if (typeof input.studyHoursPerWeek !== "number" || !Number.isFinite(input.studyHoursPerWeek)
     || input.studyHoursPerWeek < 0 || input.studyHoursPerWeek > 168) {
