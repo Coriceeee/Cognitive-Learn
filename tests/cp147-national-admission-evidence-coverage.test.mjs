@@ -96,10 +96,10 @@ import { admissionNotices2027, buildAdmissionNoticeWatch2027 } from "../src/data
 test("2027 notice discovery is separate from verified method and eligibility coverage", () => {
   const w = buildAdmissionNoticeWatch2027(officialUniversities);
   assert.equal(w.registryInstitutions, 36);
-  assert.equal(w.noticesLocated, 20);
-  assert.equal(w.provisionalNotices, 7);
-  assert.equal(w.publishedNotices, 13);
-  assert.equal(w.notReviewedInBatch, 16);
+  assert.equal(w.noticesLocated, 26);
+  assert.equal(w.provisionalNotices, 8);
+  assert.equal(w.publishedNotices, 18);
+  assert.equal(w.notReviewedInBatch, 10);
   assert.equal(w.methodsPromoted, 0);
   assert.equal(w.eligibilityPromoted, 0);
   assert.equal(w.rows.length, 36);
@@ -107,7 +107,10 @@ test("2027 notice discovery is separate from verified method and eligibility cov
   assert.equal(w.rows.find(r => r.institutionId === "ptit")?.sourceStatus, "PROVISIONAL_NOTICE");
   assert.equal(w.rows.find(r => r.institutionId === "uit")?.sourceStatus, "PUBLISHED_NOTICE");
   assert.equal(w.rows.find(r => r.institutionId === "ctump")?.sourceStatus, "PROVISIONAL_NOTICE");
-  assert.equal(w.rows.find(r => r.institutionId === "hust")?.sourceStatus, "NOT_REVIEWED_IN_THIS_BATCH");
+  assert.equal(w.rows.find(r => r.institutionId === "hust")?.sourceStatus, "PROVISIONAL_NOTICE");
+  assert.equal(w.rows.find(r => r.institutionId === "agu")?.sourceStatus, "NOT_REVIEWED_IN_THIS_BATCH");
+  assert.equal(w.rows.find(r => r.institutionId === "ump")?.sourceStatus, "PUBLISHED_NOTICE");
+  assert.equal(w.rows.find(r => r.institutionId === "vnuump")?.sourceStatus, "PUBLISHED_NOTICE");
   assert.equal(buildAdmissionEvidenceCoverage().summary.find(r => r.year === 2027)?.institutionsWithSources, 0);
 });
 
