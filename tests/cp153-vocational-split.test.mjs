@@ -6,12 +6,12 @@ import { loadVocationalDirectoryCP153 } from '../src/data/loadVocationalDirector
 
 test('CP153 split loader preserves every source record, order, metadata and review status', async () => {
   const loaded = await loadVocationalDirectoryCP153();
-  assert.equal(loaded.vocationalRows.length, 1897);
+  assert.equal(loaded.vocationalRows.length, 1998);
   assert.deepEqual(loaded.vocationalRows, legacyRows);
   assert.deepEqual(loaded.vocationalMeta, legacyMeta);
-  assert.equal(loaded.vocationalRows.filter(row => row.source === 'HCM_GDNN').length, 180);
+  assert.equal(loaded.vocationalRows.filter(row => row.source === 'HCM_GDNN').length, 281);
   assert.equal(loaded.vocationalRows.filter(row => row.source === 'QCVN2025').length, 1717);
-  assert.equal(new Set(loaded.vocationalRows.map(row => row.id)).size, 1897);
+  assert.equal(new Set(loaded.vocationalRows.map(row => row.id)).size, 1998);
   assert.ok(loaded.vocationalRows.every(row => row.reviewStatus === 'PENDING_REVIEW' && row.admissionEligibility === null));
 });
 

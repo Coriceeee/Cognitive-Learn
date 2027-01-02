@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildReviewWorksheet,worksheetCsv,csvCell} from '../research/national-catalogue/review-worksheet.mjs';
 import {sourceIndex,recordHash} from '../research/national-catalogue/release.mjs';
-test('worksheet preserves all 2684 raw identities and fingerprints, with no approvals',()=>{
+test('worksheet preserves all 2785 raw identities and fingerprints, with no approvals',()=>{
  const source=sourceIndex(),w=buildReviewWorksheet(source),map=new Map(source.map(r=>[r.id,recordHash(r)]));
- assert.equal(w.rows.length,2684);assert.equal(w.summary.nameCandidateGroups,413);assert.equal(w.summary.ambiguousGroups,27);
+ assert.equal(w.rows.length,2785);assert.equal(w.summary.nameCandidateGroups,413);assert.equal(w.summary.ambiguousGroups,27);
  assert.equal(w.summary.publishedRecords,0);assert.equal(w.summary.nationalDenominator,null);
- assert.equal(w.summary.priorityCounts.P4_SINGLETON,1706);
+ assert.equal(w.summary.priorityCounts.P4_SINGLETON,1807);
  assert.ok(w.rows.every(r=>r.sha256===map.get(r.id)&&r.reviewStatus==='PENDING_REVIEW'&&r.officialEvidenceUrl===''));
  assert.deepEqual(w,buildReviewWorksheet([...source].reverse()));
 });
