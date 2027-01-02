@@ -440,3 +440,32 @@ test("International route expansion keeps country-specific sources, dates and IS
   assert.match(ui, /selectedRoute\.sourceCheckedOn/);
   assert.match(ui, /không tự động cập nhật/);
 });
+
+import { officialScholarships, scholarshipCountryOptions, searchScholarships } from "../src/data/officialScholarships.ts";
+test("Scholarship expansion preserves existing identifiers, country coverage and source-only semantics", () => {
+  assert.equal(officialScholarships.length,13);
+  assert.equal(new Set(officialScholarships.map(x=>x.id)).size,13);
+  assert.deepEqual([...scholarshipCountryOptions].sort(),["AU","CA","FI","FR","GB","JP","KR","SG"]);
+  for (const id of ["nus-asean","nus-international","nus-st","ntu-nanyang","mext-ug-2027","gks-ug-2026","melbourne-undergraduate"]) {
+    assert.ok(officialScholarships.some(x=>x.id===id && x.reviewedDate==="2026-11-11"));
+  }
+  const added=officialScholarships.filter(x=>x.reviewedDate==="2027-01-02");
+  assert.equal(added.length,6);
+  for (const row of added) {
+    assert.equal(row.level,"Cử nhân");
+    assert.equal(row.availability,"check-cycle");
+    assert.ok(row.intakeNote.includes("chưa xác nhận đang nhận hồ sơ"));
+    assert.ok(row.documentChecks.length>=2);
+    assert.equal(new Set(row.documentChecks).size,row.documentChecks.length);
+    assert.ok(internationalRoutes.some(x=>x.isoCode===row.countryCode));
+    assert.equal(new URL(row.sourceUrl).protocol,"https:");
+  }
+  assert.equal(searchScholarships("","CA").length,3);
+  assert.equal(searchScholarships("Pearson","CA").length,1);
+  assert.equal(searchScholarships("","BR").length,0);
+  const ui=readFileSync(new URL("../src/page/haven/HavenScholarshipExplorer.tsx",import.meta.url),"utf8");
+  assert.match(ui,/scholarshipCountryOptions\.map/);
+  assert.match(ui,/scholarshipCountryOptions\.length/);
+  assert.match(ui,/item\.reviewedDate/);
+  assert.doesNotMatch(ui,/Ngày rà soát nguồn: 11\/11\/2026/);
+});
