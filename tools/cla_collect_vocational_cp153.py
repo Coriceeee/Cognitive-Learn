@@ -8,6 +8,9 @@ from bs4 import BeautifulSoup
 
 HCM='https://gdnn.tphcm.gov.vn/co-so-giao-duc-nghe-nghiep'
 QCVN='https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/08-bcaa.pdf'
+# Public portal navigation routes, not vocational detail identities.
+HCM_NAV_PATHS=frozenset({'/', '/co-so-giao-duc-nghe-nghiep', '/tin-tuc', '/co-cau-to-chuc', '/van-ban', '/gioi-thieu', '/gioi-thieu-chung', '/chuc-nang-nhiem-vu'})
+HCM_COUNT_PATTERN=r'Danh sách\s+(\d+)\s+trường,\s*cơ sở giáo dục nghề nghiệp'
 
 def clean(v): return ' '.join(str(v or '').split())
 def fold(v): return ''.join(c for c in unicodedata.normalize('NFD',clean(v).lower().replace('đ','d')) if unicodedata.category(c)!='Mn')
@@ -32,17 +35,20 @@ def kind(name):
 def hcm_page(html, page):
     soup=BeautifulSoup(html,'html.parser')
     text=clean(soup.get_text(' ',strip=True))
-    m=re.search(r'Danh sách\s+(\d+)\s+trường,\s*cơ sở giáo dục nghề nghiệp',text,re.I)
+    m=re.search(HCM_COUNT_PATTERN,text,re.I)
     if not m: raise ValueError('Reported count not found; page schema changed')
     total=int(m.group(1)); rows=[]; seen=set()
     for a in soup.find_all('a',href=True):
         name=clean(a.get_text(' ',strip=True)); url=urljoin(HCM,a['href']); u=urlsplit(url)
-        if not name or u.hostname!='gdnn.tphcm.gov.vn' or u.path in ('/','/co-so-giao-duc-nghe-nghiep') or url in seen: continue
+        if not name or u.hostname!='gdnn.tphcm.gov.vn' or (u.path.rstrip('/').lower() or '/') in HCM_NAV_PATHS or url in seen: continue
         if len(name)<5: continue
-        # A listing card must contain both labels and exactly one local detail URL.
+        # A navigation link cannot become a listing by climbing into a shared wrapper.
+        if any(p.name=='nav' or p.get('role')=='navigation' for p in a.parents): continue
+        # The listing-count heading belongs to the page, never an individual card.
         for parent in list(a.parents)[:7]:
             if parent.name in ('body','html'): break
             t=clean(parent.get_text(' ',strip=True))
+            if re.search(HCM_COUNT_PATTERN,t,re.I): break
             if 'Địa chỉ:' not in t or 'Kết quả tuyển sinh' not in t: continue
             if t.count('Kết quả tuyển sinh')!=1: break
             # Reject navigation/header anchors; candidate name must precede address.
