@@ -30,6 +30,26 @@ class Checks(unittest.TestCase):
   p.insert_text((50,180),'E.1.78. LoaiCongBo')
   rr,meta=qcvn_candidates(d.tobytes());d.close()
   self.assertEqual([r['code'] for r in rr],['TCD0104']);self.assertTrue(meta['boundaryEndFound']);self.assertEqual(rr[0]['territoryStatus'],'UNVERIFIED')
+ def test_single_last_card_does_not_absorb_navigation(self):
+  html='''<html><body><div class="page">
+  <a href="/tin-tuc">Trang chủ</a><a href="/co-cau-to-chuc">Giới thiệu</a>
+  <a href="/van-ban/">Văn bản</a><a href="/unknown-menu">Menu phụ</a>
+  <p>Danh sách 281 trường, cơ sở giáo dục nghề nghiệp</p>
+  <div class="card"><h3><a href="/trung-tam-a">Trung tâm A</a></h3>
+  <p>Địa chỉ: 52 A</p><p>Kết quả tuyển sinh: 0/0</p></div>
+  </div></body></html>'''
+  total,rows=hcm_page(html,29)
+  self.assertEqual(total,281)
+  self.assertEqual([(r['name'],r['addressAsListed'],r['sourceUrl']) for r in rows],
+                   [('Trung tâm A','52 A','https://gdnn.tphcm.gov.vn/trung-tam-a')])
+  self.assertEqual(rows[0]['sourcePage'],29)
+  self.assertEqual(rows[0]['reviewStatus'],'PENDING_REVIEW')
+  self.assertIsNone(rows[0]['admissionEligibility'])
+ def test_semantic_navigation_cannot_borrow_card_labels(self):
+  html='''<p>Danh sách 1 trường, cơ sở giáo dục nghề nghiệp</p>
+  <div><nav><a href="/unknown-menu">Menu phụ</a></nav>
+  <div><a href="/truong-a">Trường Cao đẳng A</a><p>Địa chỉ: A</p><p>Kết quả tuyển sinh: 0/0</p></div></div>'''
+  self.assertEqual([r['name'] for r in hcm_page(html,1)[1]],['Trường Cao đẳng A'])
  def test_stable_id(self): self.assertEqual(hcm_page(HTML,1)[1][0]['id'],hcm_page(HTML,2)[1][0]['id'])
  def test_collector_continues_after_unreadable_page(self):
   def listing(n,total):
